@@ -946,6 +946,20 @@
    "wartet_auf": "malte",
    "ort": "MPCDF Raven",
    "ergebnis": "Raven 28.10.: NK bestanden; H1a/b SZ_BESSER gegen Di_z2 bei ideal gleichen Operationen (+0,078/+0,108 bpc); H2a/b VORSPRUNG_VERSCHWUNDEN (Lernratenartefakt); H3 GROESSERE_LUECKE; H4 WAECHST_BEI_WENIGER_DATEN. Siehe LABORBUCH 28.10."
+  },
+  {
+   "id": "I-050",
+   "abteilung": "Kompression",
+   "status": "erledigt",
+   "modul": "phase2/runde1/i050_lauf",
+   "funktion": "einheit",
+   "prioritaet": 2,
+   "frage": "Clifford-Orbit-Codebuch (Orbit-Lloyd 8D, D8^3, |G|=1024) gegen E8-Gitter bei gleichen Bytes, PTQ Byte-LM d=128, T 4000/8000, 2 und 3 bpw. H1 TOST |A-B|<0,02 bei 2 bpw; H2 A,B besser als C,D,E (Holm); H3 Rotation allein (C-D).",
+   "notiz": "Vorregistrierung vorreg_entwurf/I-050.md (Freigabe Malte 03.11.). Seeds 3000-3004, Tuning 950.",
+   "folgen": {},
+   "wartet_auf": "malte",
+   "ort": "MPCDF Raven",
+   "ergebnis": "Raven 03.11.: H1 Gleichwertigkeit nicht nachgewiesen, A-B -0,0195 bpc (KI90 [-0,038;-0,001], zweiseitig p 0,08) -> nach Regel 'Orbit besser', aber knapp; H2 alle 6 Holm-signifikant; H3 C-D -0,131 bpc (2 bpw). Siehe LABORBUCH 03.11."
   }
  ]
 }
