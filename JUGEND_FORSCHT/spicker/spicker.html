@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>QIRE – Spicker</title>
+<style>
+@page { size: A4; margin: 13mm 14mm 14mm 14mm; }
+* { box-sizing: border-box; }
+body { font-family: "Inter", "DejaVu Sans", sans-serif; font-size: 9.2pt; line-height: 1.34; color: #1d2330; margin: 0; }
+h1 { font-family: "Inter Display", "Inter", sans-serif; font-size: 25pt; margin: 0 0 2mm; letter-spacing: -0.5px; }
+h2 { font-family: "Inter Display", "Inter", sans-serif; font-size: 15pt; margin: 0 0 3mm; padding-bottom: 1.5mm; border-bottom: 2px solid #2b59c3; color: #13285e; }
+h3 { font-size: 10.5pt; margin: 0 0 1.5mm; color: #13285e; }
+p { margin: 0 0 2mm; }
+ul { margin: 0 0 2mm; padding-left: 4.5mm; }
+li { margin-bottom: 0.8mm; }
+.seite { page-break-after: always; }
+.seite:last-child { page-break-after: auto; }
+.unter { color: #5a6475; font-size: 10.5pt; margin-bottom: 5mm; }
+.kasten { border: 1px solid #c9d3e6; border-radius: 3mm; padding: 2.6mm 3.2mm; margin-bottom: 3mm; background: #fafbfe; break-inside: avoid; }
+.blau { background: #eef3ff; border-color: #a9bdf0; }
+.gruen { background: #edf8f0; border-color: #9fd3ae; }
+.rot { background: #fdf0ef; border-color: #eab0aa; }
+.gelb { background: #fff8e6; border-color: #ecd08a; }
+.zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm; }
+.drei { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3mm; }
+.zwei > .kasten, .drei > .kasten { margin-bottom: 0; }
+.abstand { height: 3mm; }
+table { border-collapse: collapse; width: 100%; font-size: 8.8pt; margin: 1mm 0 2mm; }
+th, td { border-bottom: 1px solid #d5dbe7; padding: 1.1mm 1.5mm; text-align: left; vertical-align: top; }
+th { background: #e3eaf8; color: #13285e; }
+td.z, th.z { text-align: right; font-variant-numeric: tabular-nums; }
+.formel { font-family: "DejaVu Serif", serif; font-size: 10.5pt; text-align: center; margin: 2mm 0; }
+.klein { font-size: 8.3pt; color: #4a5468; }
+.merk { font-weight: 700; color: #13285e; }
+.tag { display: inline-block; font-size: 7.8pt; font-weight: 700; padding: 0.3mm 1.6mm; border-radius: 1.5mm; margin-right: 1mm; }
+.t-ok { background: #cdebd6; color: #1c6a35; }
+.t-nein { background: #f6d3cf; color: #9a2a1f; }
+.t-offen { background: #f7e6b5; color: #7a5a00; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.5pt; background: #eef1f6; padding: 0 1mm; border-radius: 1mm; }
+.fuss { font-size: 7.6pt; color: #6b7487; margin-top: 2mm; }
+svg text { font-family: "Inter", sans-serif; }
+.inhalt li { margin-bottom: 0.4mm; }
+</style>
+</head>
+<body>
+
+<!-- ====================== SEITE 1 ====================== -->
+<section class="seite">
+<h1>QIRE – der Spicker</h1>
+<div class="unter">Quanten-inspirierte, ressourcensparende KI · Jugend-forscht-Projekt von Malte · Stand November 2026</div>
+
+<div class="kasten blau">
+<h3>Das Projekt in einem Satz</h3>
+<p style="font-size:11pt">Ich baue KI-Schichten, die mit <b>viel weniger Parametern, Speicher und Rechenschritten</b> fast genauso gut sind wie normale – und hole mir die Bauidee aus der <b>Quantenphysik</b>: Mischen wie ein Quantengatter, Auslesen wie eine Quantenmessung.</p>
+</div>
+
+<div class="zwei">
+<div class="kasten">
+<h3>Warum das ein Problem ist</h3>
+<ul>
+<li>Eine normale KI-Schicht ist eine <b>riesige Zahlentabelle</b> (Matrix). Bei N Eingängen und N Ausgängen: <b>N² Gewichte</b>.</li>
+<li>N = 1 000 → 1 Million Zahlen. N = 1 Million → 1 Billion.</li>
+<li>Jede Zahl muss gelernt, gespeichert und bei jeder Anfrage verrechnet werden → Strom, Speicher, Zeit.</li>
+</ul>
+</div>
+<div class="kasten">
+<h3>Meine Idee</h3>
+<ul>
+<li>Ein Quantencomputer „mischt“ 2ⁿ Zahlen mit nur n Gattern – weil seine Mischungen eine <b>feste, sehr regelmäßige Struktur</b> haben.</li>
+<li>Diese Struktur (Hadamard-Matrix) kann man auch <b>auf einem normalen PC</b> nachbauen: dann braucht die Schicht statt N² nur ≈ N·log₂N Rechenschritte und fast <b>keine gelernten Gewichte</b>.</li>
+<li>Darum „quanten-<i>inspiriert</i>“: Idee aus der Physik, Rechnung klassisch.</li>
+</ul>
+</div>
+</div>
+<div class="abstand"></div>
+
+<div class="kasten gelb">
+<h3>Ehrlichkeit vorweg (wichtig für die Jury!)</h3>
+<p>Ich behaupte <b>keinen echten Quantenvorteil</b>. Mein Test I-038 hat gezeigt: Der Effekt ist komplett klassisch erklärbar – Verschränkung und gelernte Quantenwinkel bringen nichts Messbares. Was bleibt, ist ein <b>quanten-inspirierter Vorteil bei Parametern und Rechenaufwand</b>. Auf Seite 6–7 rechne ich aus, <b>wann</b> echte Quantenhardware trotzdem gewinnen <i>könnte</i> („semi-realer Quantenvorteil“).</p>
+</div>
+
+<div class="kasten">
+<h3>Was auf diesem Spicker steht</h3>
+<table class="inhalt">
+<tr><th>Seite</th><th>Thema</th><th>Kernfrage</th></tr>
+<tr><td>2</td><td>Physik-Grundlagen</td><td>Was sind Amplitude, Superposition, Hadamard, Born-Regel, Schüsse?</td></tr>
+<tr><td>3</td><td>So funktioniert eine QIRE-Schicht</td><td>Was passiert Schritt für Schritt – mit Zahlenbeispiel</td></tr>
+<tr><td>4</td><td>Wie ich forsche</td><td>Warum man mir die Zahlen glauben kann</td></tr>
+<tr><td>5</td><td>Ergebnisse</td><td>Was klappt, was nicht</td></tr>
+<tr><td>6–7</td><td>Rechnung: semi-realer Quantenvorteil</td><td>Ab wann wäre ein echter Quantenchip billiger?</td></tr>
+<tr><td>8</td><td>Weg zum Ziel + Spickfragen</td><td>Was als Nächstes kommt, was die Jury fragen wird</td></tr>
+</table>
+</div>
+
+<div class="kasten">
+<h3>Wörter, die man kennen muss</h3>
+<table>
+<tr><td style="width:27%"><b>Parameter / Gewicht</b></td><td>eine Zahl, die die KI beim Training lernt</td></tr>
+<tr><td><b>Schicht</b></td><td>ein Rechenschritt der KI: Zahlen rein → mischen → Zahlen raus</td></tr>
+<tr><td><b>MNIST / Fashion / CIFAR-10</b></td><td>Standard-Bilddatensätze: Ziffern / Kleidung / Fotos (je 10 Klassen)</td></tr>
+<tr><td><b>Seed</b></td><td>Startzahl des Zufalls; ein Seed = ein unabhängiger Versuch</td></tr>
+<tr><td><b>pp</b></td><td>Prozentpunkte (90 % → 92 % = +2 pp)</td></tr>
+<tr><td><b>bpc</b></td><td>„Bits pro Zeichen“ beim Sprachmodell: kleiner = besser</td></tr>
+</table>
+</div>
+</section>
+
+<!-- ====================== SEITE 2 ====================== -->
+<section class="seite">
+<h2>1 · Physik-Grundlagen (nur das, was QIRE braucht)</h2>
+
+<div class="zwei">
+<div class="kasten">
+<h3>Qubit und Amplituden</h3>
+<p>Ein Qubit ist nicht 0 <i>oder</i> 1, sondern eine Überlagerung (Superposition):</p>
+<p class="formel">|ψ⟩ = a·|0⟩ + b·|1⟩</p>
+<p>a und b heißen <b>Amplituden</b>. Mit n Qubits gibt es <b>2ⁿ Amplituden</b> gleichzeitig:<br>
+n = 10 → 1 024 Zahlen, n = 30 → über 1 Milliarde Zahlen.</p>
+<p class="merk">→ In QIRE ist ein Bild mit N Pixeln wie ein Zustand mit N Amplituden.</p>
+</div>
+<div class="kasten">
+<h3>Born-Regel: Messen = Quadrieren</h3>
+<p>Misst man, kommt <b>ein</b> Ergebnis heraus, zufällig. Die Wahrscheinlichkeit ist das Quadrat der Amplitude:</p>
+<p class="formel">P(0) = |a|² &nbsp;&nbsp; P(1) = |b|² &nbsp;&nbsp; (Summe = 1)</p>
+<p>Das Quadrieren ist eine <b>Nichtlinearität</b> – genau das, was eine KI zwischen ihren Schichten braucht (sonst wäre alles nur eine große lineare Rechnung).</p>
+<p class="merk">→ QIRE nutzt z² als „Aktivierungsfunktion“.</p>
+</div>
+</div>
+<div class="abstand"></div>
+
+<div class="kasten blau">
+<h3>Das Hadamard-Gatter: der perfekte Mischer</h3>
+<div style="display:grid;grid-template-columns:1.1fr 1fr;gap:4mm;align-items:center">
+<div>
+<p>Auf einem Qubit: H macht aus |0⟩ die Hälfte-Hälfte-Überlagerung.</p>
+<p class="formel">H = <span style="font-size:8pt">1/√2</span> · ( 1 &nbsp; 1 ; &nbsp;1 &nbsp;−1 )</p>
+<p>Auf n Qubits gleichzeitig (H⊗H⊗…⊗H) entsteht die <b>Hadamard-Matrix</b> der Größe 2ⁿ × 2ⁿ. Sie besteht nur aus <b>+1 und −1</b> und mischt <b>jeden Eingang mit jedem Ausgang</b>.</p>
+<ul>
+<li>Auf dem Quantenchip: nur <b>n Gatter</b> für 2ⁿ Zahlen.</li>
+<li>Auf dem PC: <b>schnelle Walsh-Hadamard-Transformation</b> (FWHT) mit N·log₂N Additionen – wie die FFT.</li>
+<li>Man muss sie <b>nicht lernen und nicht speichern</b>: 0 Parameter.</li>
+</ul>
+</div>
+<div>
+<svg viewBox="0 0 250 150" width="100%">
+<text x="0" y="12" font-size="10" fill="#13285e" font-weight="700">Hadamard-Matrix 4×4 (ohne 1/2)</text>
+<g font-size="13" text-anchor="middle">
+<g transform="translate(20,22)">
+<rect x="0" y="0" width="30" height="26" fill="#2b59c3"/><text x="15" y="18" fill="#fff">+1</text>
+<rect x="30" y="0" width="30" height="26" fill="#2b59c3"/><text x="45" y="18" fill="#fff">+1</text>
+<rect x="60" y="0" width="30" height="26" fill="#2b59c3"/><text x="75" y="18" fill="#fff">+1</text>
+<rect x="90" y="0" width="30" height="26" fill="#2b59c3"/><text x="105" y="18" fill="#fff">+1</text>
+<rect x="0" y="26" width="30" height="26" fill="#2b59c3"/><text x="15" y="44" fill="#fff">+1</text>
+<rect x="30" y="26" width="30" height="26" fill="#f2c14e"/><text x="45" y="44">−1</text>
+<rect x="60" y="26" width="30" height="26" fill="#2b59c3"/><text x="75" y="44" fill="#fff">+1</text>
+<rect x="90" y="26" width="30" height="26" fill="#f2c14e"/><text x="105" y="44">−1</text>
+<rect x="0" y="52" width="30" height="26" fill="#2b59c3"/><text x="15" y="70" fill="#fff">+1</text>
+<rect x="30" y="52" width="30" height="26" fill="#2b59c3"/><text x="45" y="70" fill="#fff">+1</text>
+<rect x="60" y="52" width="30" height="26" fill="#f2c14e"/><text x="75" y="70">−1</text>
+<rect x="90" y="52" width="30" height="26" fill="#f2c14e"/><text x="105" y="70">−1</text>
+<rect x="0" y="78" width="30" height="26" fill="#2b59c3"/><text x="15" y="96" fill="#fff">+1</text>
+<rect x="30" y="78" width="30" height="26" fill="#f2c14e"/><text x="45" y="96">−1</text>
+<rect x="60" y="78" width="30" height="26" fill="#f2c14e"/><text x="75" y="96">−1</text>
+<rect x="90" y="78" width="30" height="26" fill="#2b59c3"/><text x="105" y="96" fill="#fff">+1</text>
+</g>
+</g>
+<text x="152" y="45" font-size="9" fill="#1d2330">jede Zeile ist zu</text>
+<text x="152" y="57" font-size="9" fill="#1d2330">jeder anderen</text>
+<text x="152" y="69" font-size="9" fill="#1d2330">senkrecht</text>
+<text x="152" y="88" font-size="9" fill="#1d2330">→ keine Information</text>
+<text x="152" y="100" font-size="9" fill="#1d2330">geht verloren</text>
+<text x="152" y="112" font-size="9" fill="#1d2330">(„unitär“)</text>
+<text x="20" y="142" font-size="9" fill="#5a6475">Größer: H₈ = H₂ ⊗ H₄, H₁₆ = H₂ ⊗ H₈, …</text>
+</svg>
+</div>
+</div>
+</div>
+
+<div class="zwei">
+<div class="kasten">
+<h3>Schüsse: Messen kostet</h3>
+<p>Eine einzige Messung liefert nur <b>ein</b> Ergebnis, nicht die ganze Wahrscheinlichkeitsverteilung. Um P zu schätzen, muss man den Zustand immer wieder neu herstellen und messen: <b>S Schüsse</b>.</p>
+<p>Der Fehler schrumpft nur langsam, etwa wie 1/√S. Meine Qiskit-Rechnung (16 Amplituden, mittlerer größter Fehler):</p>
+<table>
+<tr><th>Schüsse S</th><td class="z">10</td><td class="z">100</td><td class="z">1 000</td><td class="z">10 000</td></tr>
+<tr><th>Fehler</th><td class="z">0,19</td><td class="z">0,055</td><td class="z">0,018</td><td class="z">0,006</td></tr>
+</table>
+<p class="merk">→ 10× genauer kostet 100× mehr Schüsse.</p>
+</div>
+<div class="kasten">
+<h3>Vorzeichen-Diagonale D</h3>
+<p>Hadamard allein ist immer gleich. Damit die Mischung „zufällig genug“ wird, drehe ich vorher bei manchen Eingängen das Vorzeichen um: D = diag(±1, ±1, …).</p>
+<p>Auf dem Quantenchip geht das mit <b>Z- und CZ-Gattern</b> (Phasen −1). Hintereinander:</p>
+<p class="formel">H · D · H · D &nbsp;=&nbsp; „Fastfood-2“</p>
+<p>Bekannt aus der Literatur als <b>Fastfood</b> (Le, Sarlós &amp; Smola 2013). Ich nutze es bewusst als Grundlage – Neuheit ist nicht mein Ziel, sondern ein ehrlicher Vergleich.</p>
+</div>
+</div>
+</section>
+
+<!-- ====================== SEITE 3 ====================== -->
+<section class="seite">
+<h2>2 · So funktioniert eine QIRE-Schicht</h2>
+
+<div class="kasten blau">
+<svg viewBox="0 0 720 120" width="100%">
+<defs><marker id="pf" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#13285e"/></marker></defs>
+<g font-size="12" text-anchor="middle">
+<rect x="5" y="30" width="95" height="56" rx="8" fill="#fff" stroke="#13285e"/><text x="52" y="54" font-weight="700">Eingabe x</text><text x="52" y="72" font-size="10">N Pixel/Merkmale</text>
+<line x1="100" y1="58" x2="125" y2="58" stroke="#13285e" stroke-width="2" marker-end="url(#pf)"/>
+<rect x="128" y="30" width="95" height="56" rx="8" fill="#f2c14e"/><text x="175" y="54" font-weight="700">D</text><text x="175" y="72" font-size="10">±1 umdrehen</text>
+<line x1="223" y1="58" x2="248" y2="58" stroke="#13285e" stroke-width="2" marker-end="url(#pf)"/>
+<rect x="251" y="30" width="95" height="56" rx="8" fill="#2b59c3"/><text x="298" y="54" font-weight="700" fill="#fff">H (FWHT)</text><text x="298" y="72" font-size="10" fill="#fff">alles mischen</text>
+<line x1="346" y1="58" x2="371" y2="58" stroke="#13285e" stroke-width="2" marker-end="url(#pf)"/>
+<rect x="374" y="30" width="95" height="56" rx="8" fill="#fff" stroke="#13285e" stroke-dasharray="4 3"/><text x="421" y="54" font-weight="700">(D · H)</text><text x="421" y="72" font-size="10">nochmal, optional</text>
+<line x1="469" y1="58" x2="494" y2="58" stroke="#13285e" stroke-width="2" marker-end="url(#pf)"/>
+<rect x="497" y="30" width="95" height="56" rx="8" fill="#9fd3ae"/><text x="544" y="54" font-weight="700">z²</text><text x="544" y="72" font-size="10">Born-Quadrat</text>
+<line x1="592" y1="58" x2="617" y2="58" stroke="#13285e" stroke-width="2" marker-end="url(#pf)"/>
+<rect x="620" y="30" width="95" height="56" rx="8" fill="#fff" stroke="#13285e"/><text x="667" y="54" font-weight="700">Klassen</text><text x="667" y="72" font-size="10">gruppieren/Kopf</text>
+<text x="175" y="104" font-size="10" fill="#5a6475">N Bit (Zufall, fest)</text>
+<text x="298" y="104" font-size="10" fill="#5a6475">0 Parameter</text>
+<text x="544" y="104" font-size="10" fill="#5a6475">0 Parameter</text>
+<text x="667" y="104" font-size="10" fill="#5a6475">wenige gelernt</text>
+<text x="360" y="16" font-size="11" fill="#13285e" font-weight="700">Gelernt wird fast nur noch ganz am Ende – die teure Mischung ist fest.</text>
+</g>
+</svg>
+</div>
+
+<div class="kasten">
+<h3>Zahlenbeispiel zum Mitrechnen (N = 4)</h3>
+<table>
+<tr><th style="width:30%">Schritt</th><th>Rechnung</th><th class="z">Ergebnis</th></tr>
+<tr><td>Eingabe</td><td>4 „Pixel“</td><td class="z">x = (3, 1, 2, 0)</td></tr>
+<tr><td>D = (+1, −1, +1, +1)</td><td>2. Vorzeichen umdrehen</td><td class="z">(3, −1, 2, 0)</td></tr>
+<tr><td>H₄ (Matrix von Seite 2)</td><td>Zeile 1: 3−1+2+0 · Zeile 2: 3+1+2−0 · Zeile 3: 3−1−2−0 · Zeile 4: 3+1−2+0</td><td class="z">(4, 6, 0, 2)</td></tr>
+<tr><td>Normieren (· 1/√4 = ½)</td><td>damit die Länge gleich bleibt</td><td class="z">z = (2, 3, 0, 1)</td></tr>
+<tr><td>Born-Quadrat z²</td><td>Summe 4+9+0+1 = 14 = 3²+1²+2²+0² ✓ (nichts geht verloren)</td><td class="z">(4, 9, 0, 1)</td></tr>
+<tr><td>Wahrscheinlichkeiten</td><td>durch 14 teilen</td><td class="z">(0,29 · 0,64 · 0 · 0,07)</td></tr>
+<tr><td>Klassen gruppieren</td><td>Klasse A = Ausgang 1+2, Klasse B = Ausgang 3+4</td><td class="z">A: 93 % · B: 7 %</td></tr>
+</table>
+<p class="klein">Mit 4 Zahlen sieht das harmlos aus. Bei einem 16×16-Bild sind es N = 256, beim Sprachmodell tausende – und die Struktur bleibt gleich.</p>
+</div>
+
+<div class="zwei">
+<div class="kasten">
+<h3>Warum die FWHT so schnell ist</h3>
+<svg viewBox="0 0 300 130" width="100%">
+<g font-size="10" text-anchor="middle">
+<text x="20" y="20">x₁</text><text x="20" y="50">x₂</text><text x="20" y="80">x₃</text><text x="20" y="110">x₄</text>
+<g stroke="#2b59c3" stroke-width="1.5" fill="none">
+<line x1="32" y1="17" x2="132" y2="17"/><line x1="32" y1="47" x2="132" y2="47"/><line x1="32" y1="17" x2="132" y2="47"/><line x1="32" y1="47" x2="132" y2="17"/>
+<line x1="32" y1="77" x2="132" y2="77"/><line x1="32" y1="107" x2="132" y2="107"/><line x1="32" y1="77" x2="132" y2="107"/><line x1="32" y1="107" x2="132" y2="77"/>
+</g>
+<g stroke="#e0a400" stroke-width="1.5" fill="none">
+<line x1="140" y1="17" x2="240" y2="17"/><line x1="140" y1="77" x2="240" y2="77"/><line x1="140" y1="17" x2="240" y2="77"/><line x1="140" y1="77" x2="240" y2="17"/>
+<line x1="140" y1="47" x2="240" y2="47"/><line x1="140" y1="107" x2="240" y2="107"/><line x1="140" y1="47" x2="240" y2="107"/><line x1="140" y1="107" x2="240" y2="47"/>
+</g>
+<text x="82" y="126" fill="#2b59c3">Stufe 1: a+b, a−b</text><text x="190" y="126" fill="#a87a00">Stufe 2</text>
+<text x="268" y="20">y₁</text><text x="268" y="50">y₂</text><text x="268" y="80">y₃</text><text x="268" y="110">y₄</text>
+</g>
+</svg>
+<p>„Schmetterlinge“: log₂N Stufen mit je N Additionen. Jede Stufe entspricht <b>einem</b> Hadamard-Gatter auf <b>einem</b> Qubit.</p>
+</div>
+<div class="kasten">
+<h3>Aufwand im Vergleich</h3>
+<table>
+<tr><th class="z">N</th><th class="z">dichte Schicht N²</th><th class="z">Fastfood-2</th><th class="z">Faktor</th></tr>
+<tr><td class="z">256</td><td class="z">65 536</td><td class="z">4 352</td><td class="z">15×</td></tr>
+<tr><td class="z">1 024</td><td class="z">1 048 576</td><td class="z">21 504</td><td class="z">49×</td></tr>
+<tr><td class="z">65 536</td><td class="z">4,3 Mrd.</td><td class="z">2,2 Mio.</td><td class="z">1 986×</td></tr>
+<tr><td class="z">1 Mio.</td><td class="z">1,1 Billionen</td><td class="z">43 Mio.</td><td class="z">25 575×</td></tr>
+</table>
+<p class="klein">Fastfood-2 = N (Lesen) + 2·N·log₂N. Gezählt sind Rechenschritte, keine Sekunden: Auf dem PC lohnt es sich erst ab N ≈ 1 000–2 000, weil normale Matrixrechnung extrem gut optimiert ist (I-041).</p>
+</div>
+</div>
+</section>
+
+<!-- ====================== SEITE 4 ====================== -->
+<section class="seite">
+<h2>3 · Wie ich forsche – und warum man den Zahlen glauben kann</h2>
+
+<div class="kasten blau">
+<h3>Das Problem jeder KI-Studie</h3>
+<p>Wenn man lange genug an seinem eigenen Modell herumschraubt, „gewinnt“ es immer – gegen einen schlecht eingestellten Gegner, auf einem glücklichen Zufallsstart, bei einer günstigen Trainingslänge. Deshalb habe ich mir harte Regeln gegeben, ähnlich wie in der Medizin bei Studien:</p>
+</div>
+
+<div class="drei">
+<div class="kasten">
+<h3>① Vorregistrierung</h3>
+<p>Bevor auch nur <b>eine</b> Zahl gerechnet wird, schreibe ich ins Laborbuch: Hypothese, Gegner, Seeds, Test, und ab wann sie als widerlegt gilt. Danach darf nichts mehr geändert werden.</p>
+</div>
+<div class="kasten">
+<h3>② Getrennte Seeds</h3>
+<p><b>Tuning-Seeds</b> zum Ausprobieren, <b>Mess-Seeds</b> nur für den einen echten Lauf. Jeder Lauf hat eigene, frische Seeds (z. B. 2000–2019), meist 10–20 Stück.</p>
+</div>
+<div class="kasten">
+<h3>③ Kontrollen</h3>
+<p><b>Negativkontrolle:</b> mit vertauschten Labels muss Zufall (≈ 10 %) herauskommen. <b>Positivkontrolle:</b> ein bekanntes Modell muss sein bekanntes Ergebnis erreichen. Sonst ist der Lauf ungültig.</p>
+</div>
+</div>
+<div class="abstand"></div>
+<div class="drei">
+<div class="kasten">
+<h3>④ Faire Gegner</h3>
+<p>Verglichen wird bei <b>gleichen Bytes</b> (Speicher, inkl. aller Skalen) oder <b>gleichen Rechenschritten</b>. Der Gegner bekommt dieselbe Lernraten-Suche wie mein Modell.</p>
+</div>
+<div class="kasten">
+<h3>⑤ Langweiligste Erklärung</h3>
+<p>Zu jedem Ergebnis frage ich: Was wäre die langweiligste Erklärung? Beispiel: „Nicht das Born-Quadrat hilft, sondern irgendeine Nichtlinearität“ → wird mit |z| und ReLU als Gegner getestet.</p>
+</div>
+<div class="kasten">
+<h3>⑥ Volle Trainingslänge</h3>
+<p>Mehrfach gelernt: Vorteile nach kurzem Training verschwinden oft bei vollem Training (I-044, I-045, I-049). Deshalb ≥ 2 Trainingslängen pro Vergleich.</p>
+</div>
+</div>
+<div class="abstand"></div>
+
+<div class="zwei">
+<div class="kasten">
+<h3>Statistik in Kurzform</h3>
+<ul>
+<li><b>Wilcoxon-Test / Konfidenzintervall:</b> Ist der Unterschied über alle Seeds sicher ≠ 0?</li>
+<li><b>TOST (Äquivalenztest):</b> Sind zwei Modelle nachweisbar <i>gleich gut</i> (z. B. innerhalb ±0,5 pp)? „Kein Unterschied gefunden“ ist nicht dasselbe wie „gleich“!</li>
+<li><b>Holm-Korrektur:</b> Wer viele Hypothesen testet, findet sonst zufällig etwas.</li>
+<li>Mögliche Urteile: <span class="tag t-ok">H1 belegt</span><span class="tag t-nein">H0 widerlegt</span><span class="tag t-offen">HU unentschieden</span></li>
+</ul>
+</div>
+<div class="kasten">
+<h3>Werkzeuge</h3>
+<ul>
+<li>Python, PyTorch, NumPy, SciPy, Qiskit (Quantensimulation)</li>
+<li>Eigenes „Institut“: <code>direktor.py</code> startet Läufe, speichert Zwischenstände je Seed, schreibt Ergebnisse</li>
+<li><code>LABORBUCH.md</code> (alles, auch Fehlschläge), <code>FEHLERBUCH.md</code> (eigene Fehler)</li>
+<li>Rechnen: Container (4 Kerne), mein PC (Ryzen 5 3600) und für große Läufe der Rechencluster <b>Raven</b> der Max-Planck-Gesellschaft (MPCDF)</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- ====================== SEITE 5 ====================== -->
+<section class="seite">
+<h2>4 · Ergebnisse – was klappt, was nicht</h2>
+
+<div class="kasten gruen">
+<h3>Was belegt ist</h3>
+<table>
+<tr><th style="width:44%">Befund</th><th>Zahl</th><th style="width:11%">Lauf</th></tr>
+<tr><td>Feste Hadamard-Mischung ersetzt eine gelernte Quanten-Schicht ohne Verlust</td><td>gleichwertig innerhalb ±0,5 pp (MNIST +0,18, Fashion +0,10 pp), 20 Seeds</td><td>I-038</td></tr>
+<tr><td>Ziffern erkennen mit nur <b>110</b> gelernten Zahlen</td><td>80,5 ± 0,8 % auf MNIST (Zufall wäre 10 %)</td><td>I-039</td></tr>
+<tr><td>Feste Struktur ersetzt eine Schicht mit 16,8 Mio. Gewichten (Fashion)</td><td>89,0 / 89,1 % – kein Verlust</td><td>I-042</td></tr>
+<tr><td>Struktur-Kopf im Bildnetz (CIFAR-10) mit ≈ <b>85× weniger</b> Kopf-Parametern als ein dichter Kopf (4,2 Mio.)</td><td>nicht schlechter (73,9 gegen 72,1 %); bei vollem Training 82,3 %: +0,96 pp gegen linearen, +0,59 pp gegen gleich großen dichten Kopf</td><td>I-044, I-044-v4</td></tr>
+<tr><td>Mischung + Quadrat schlägt reine Pixel-Auswertung</td><td>+2,8 pp MNIST, +1,4 pp Fashion</td><td>I-038</td></tr>
+<tr><td>Fastfood + z² im Sprachmodell bei gleicher Operationszahl besser als dichte Schicht</td><td>+0,08 bis +0,11 bpc, mit 4,4× weniger Parametern</td><td>I-045-v5</td></tr>
+<tr><td>Born-Quadrat im Tensornetz besser als GELU</td><td>+0,040 bpc, p = 5·10⁻⁵</td><td>I-047</td></tr>
+<tr><td>Rechenzeit-Gewinn ab N ≈ 1 000–2 000</td><td>Operationen 89× weniger bei N = 1 024</td><td>I-041/42</td></tr>
+</table>
+</div>
+
+<div class="kasten rot">
+<h3>Was widerlegt oder nicht belegt ist (genauso wichtig!)</h3>
+<table>
+<tr><th style="width:44%">Vermutung</th><th>Was rauskam</th><th style="width:11%">Lauf</th></tr>
+<tr><td>Es gibt einen echten Quanteneffekt (Verschränkung, gelernte Winkel)</td><td>Zufallswinkel genauso gut → klassisch erklärbar</td><td>I-038</td></tr>
+<tr><td>Das Born-Quadrat ist die beste Nichtlinearität</td><td>|z| gleich gut (−0,39 pp, gleichwertig); wechselt je Aufgabe</td><td>I-039-v2, I-042</td></tr>
+<tr><td>Struktur funktioniert auch auf Rohpixeln schwerer Bilder</td><td>CIFAR-10 Rohpixel: −6,3 pp</td><td>I-042, I-044</td></tr>
+<tr><td>Bei gleichem Speicher schlägt Hadamard + 2 Bit ein kleines Modell</td><td>Nein; Hadamard = jede andere Zufallsdrehung</td><td>I-048</td></tr>
+<tr><td>Rekurrenz/Multiskala schlägt den Transformer</td><td>Nur nach kurzem Training; bei vollem Training verloren</td><td>I-049</td></tr>
+<tr><td>Auf echter Hardware wäre die beste Mischung auch die beste</td><td>Nein: Zielkonflikt, siehe nächster Kasten</td><td>I-040-v2</td></tr>
+</table>
+</div>
+
+<div class="kasten gelb">
+<h3>Der Zielkonflikt (wichtig für Seite 6)</h3>
+<p>Eine dichte Mischung macht die Rechnung mit <b>exakten</b> Wahrscheinlichkeiten genauer (+3,5 pp), aber jede <b>einzelne Messung</b> verrät weniger über die Klasse (−0,20 Bit pro Schuss, 10/10 Seeds). Auf echter Hardware entscheidet also die Schusszahl, welche Variante gewinnt. Eine gelernte Messbasis kann beides verbessern (I-046), kostet aber viele Parameter.</p>
+</div>
+<p class="fuss">Alle Zahlen aus <code>INSTITUT/LABORBUCH.md</code> und <code>KERNAUSSAGE_2026-10-07.md</code>. Bildgrößen meist 16×16; Sprachmodell = kleines Byte-Modell auf deutschem Text.</p>
+</section>
+
+<!-- ====================== SEITE 6 ====================== -->
+<section class="seite">
+<h2>5 · Rechnung: Wann wäre ein echter Quantenchip billiger?</h2>
+<p>Meine Schichten laufen klassisch. Aber man kann <b>ausrechnen</b>, was dieselbe Schicht auf einem Quantencomputer kosten würde. Das nenne ich den <b>semi-realen Quantenvorteil</b>: keine Messung auf echter Hardware, aber eine ehrliche Ressourcenrechnung mit meinen eigenen Messwerten. Skript: <code>JUGEND_FORSCHT/spicker/rechnung.py</code>.</p>
+
+<div class="kasten">
+<h3>Teil 1 · Die Schaltung macht wirklich dasselbe (Qiskit, 4 Qubits = 16 Amplituden)</h3>
+<div style="display:grid;grid-template-columns:1.25fr 1fr;gap:4mm;align-items:center">
+<svg viewBox="0 0 330 112" width="100%">
+<g font-size="11">
+<g stroke="#1d2330" stroke-width="1"><line x1="30" y1="18" x2="320" y2="18"/><line x1="30" y1="42" x2="320" y2="42"/><line x1="30" y1="66" x2="320" y2="66"/><line x1="30" y1="90" x2="320" y2="90"/></g>
+<text x="2" y="22">q₀</text><text x="2" y="46">q₁</text><text x="2" y="70">q₂</text><text x="2" y="94">q₃</text>
+<rect x="40" y="8" width="36" height="92" fill="#fff" stroke="#13285e"/><text x="58" y="58" text-anchor="middle" font-size="9">Laden x</text>
+<g fill="#2b59c3"><rect x="90" y="9" width="18" height="18"/><rect x="90" y="33" width="18" height="18"/><rect x="90" y="57" width="18" height="18"/><rect x="90" y="81" width="18" height="18"/></g>
+<g fill="#fff" text-anchor="middle"><text x="99" y="22">H</text><text x="99" y="46">H</text><text x="99" y="70">H</text><text x="99" y="94">H</text></g>
+<g stroke="#e0a400" stroke-width="2" fill="#e0a400">
+<line x1="128" y1="18" x2="128" y2="42"/><circle cx="128" cy="18" r="3"/><circle cx="128" cy="42" r="3"/>
+<line x1="146" y1="42" x2="146" y2="66"/><circle cx="146" cy="42" r="3"/><circle cx="146" cy="66" r="3"/>
+<line x1="164" y1="66" x2="164" y2="90"/><circle cx="164" cy="66" r="3"/><circle cx="164" cy="90" r="3"/>
+<line x1="182" y1="18" x2="182" y2="90"/><circle cx="182" cy="18" r="3"/><circle cx="182" cy="90" r="3"/>
+</g>
+<g fill="#2b59c3"><rect x="200" y="9" width="18" height="18"/><rect x="200" y="33" width="18" height="18"/><rect x="200" y="57" width="18" height="18"/><rect x="200" y="81" width="18" height="18"/></g>
+<g fill="#fff" text-anchor="middle"><text x="209" y="22">H</text><text x="209" y="46">H</text><text x="209" y="70">H</text><text x="209" y="94">H</text></g>
+<g fill="#9fd3ae" stroke="#1c6a35"><rect x="240" y="9" width="22" height="18"/><rect x="240" y="33" width="22" height="18"/><rect x="240" y="57" width="22" height="18"/><rect x="240" y="81" width="22" height="18"/></g>
+<g text-anchor="middle" font-size="8"><text x="251" y="21">M</text><text x="251" y="45">M</text><text x="251" y="69">M</text><text x="251" y="93">M</text></g>
+<text x="155" y="110" text-anchor="middle" font-size="9" fill="#a87a00">CZ-Gatter = Vorzeichen D</text>
+<text x="292" y="58" text-anchor="middle" font-size="9">S-mal</text>
+</g>
+</svg>
+<ul>
+<li>Abweichung Quantenzustand ↔ klassisches H·D·H·x: <b>1·10⁻¹⁶</b> (= Rundungsfehler, also identisch)</li>
+<li>Mischung: <b>8 H + 4 CZ = 12 Gatter</b> für 16 Zahlen</li>
+<li>Born-Wahrscheinlichkeiten summieren sich zu 1 ✓</li>
+<li>Aber: einen beliebigen Vektor <b>laden</b> kostet schon 11 CNOT-Gatter plus Drehungen</li>
+</ul>
+</div>
+</div>
+
+<div class="kasten blau">
+<h3>Teil 2 · Kostenmodell (Rechenschritte bzw. Gatter, S = 100 Schüsse)</h3>
+<div class="formel">klassisch: &nbsp; N + 2·N·log₂N &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; quanten: &nbsp; S · ( Laden + 2n + n(n−1)/2 ), &nbsp; n = log₂N</div>
+<table>
+<tr><th class="z">N</th><th class="z">klassisch Fastfood-2</th><th class="z">Quanten: Laden ~2N</th><th class="z">Quanten: Daten schon im Chip</th><th class="z">Gleichstand bei S*</th></tr>
+<tr><td class="z">256</td><td class="z">4 352</td><td class="z">55 600</td><td class="z">5 200</td><td class="z">7,8</td></tr>
+<tr><td class="z">1 024</td><td class="z">21 504</td><td class="z">211 300</td><td class="z">7 500</td><td class="z">10,2</td></tr>
+<tr><td class="z">65 536</td><td class="z">2,2 Mio.</td><td class="z">13,1 Mio.</td><td class="z">16 800</td><td class="z">16,5</td></tr>
+<tr><td class="z">1 Mio. (2²⁰)</td><td class="z">43 Mio.</td><td class="z">210 Mio.</td><td class="z"><b>25 000</b></td><td class="z">20,5</td></tr>
+<tr><td class="z">1 Mrd. (2³⁰)</td><td class="z">65 Mrd.</td><td class="z">215 Mrd.</td><td class="z"><b>52 500</b></td><td class="z">30,5</td></tr>
+</table>
+<p><b>Fall A – Daten müssen erst geladen werden</b> (normales Bild): Pro Schuss kostet das Laden ~2N Gatter. Gleichstand nur, wenn <b>S kleiner als etwa log₂N + ½</b> ist. Bei 100 Schüssen verliert der Quantenchip immer.<br>
+<b>Fall B – Daten liegen schon als Quantenzustand vor</b> (z. B. aus einem Quantensensor oder einer Quantensimulation): Dann kostet nur Mischen + Messen. Bei N = 2²⁰ sind das 25 000 Gatter gegen 43 Mio. Rechenschritte: <b>≈ 1 700× weniger</b>.</p>
+</div>
+
+<div class="zwei">
+<div class="kasten">
+<h3>Zum Nachrechnen: N = 2²⁰ (≈ 1 Mio. Werte), n = 20</h3>
+<ul>
+<li>Klassisch: 2²⁰ + 2 · 2²⁰ · 20 = 41 · 2²⁰ ≈ <b>43 Mio.</b> Schritte</li>
+<li>Mischen auf dem Chip: 2·20 H + 20·19/2 CZ = 40 + 190 = <b>230 Gatter</b></li>
+<li>Fall A mit S = 16: 16 · (2·2²⁰ + 230) ≈ <b>33,6 Mio.</b> → knapp billiger</li>
+<li>Fall A mit S = 100: ≈ <b>210 Mio.</b> → 5× teurer</li>
+<li>Fall B mit S = 100: 100 · (20 + 230) = <b>25 000</b></li>
+</ul>
+</div>
+<div class="kasten gelb">
+<h3>Annahmen, die ich offen sage</h3>
+<ul>
+<li>Die Vorzeichen D kommen auf dem Chip aus CZ-Gattern. Das ergibt nur „strukturierte“ Vorzeichen, nicht völlig zufällige wie in meinen Läufen. <b>Ob das genauso gut mischt, ist ungeprüft.</b></li>
+<li>Laden ~2N Gatter ist eine Größenordnung; „Daten schon im Chip“ ist der Idealfall.</li>
+<li>Gatter ≠ Rechenschritte: Ein Gatter ist heute viel langsamer und fehleranfälliger als eine Addition.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- ====================== SEITE 6b ====================== -->
+<section class="seite">
+<h2>5 · Rechnung (Fortsetzung): Schüsse und Fazit</h2>
+<div class="kasten gruen">
+<h3>Teil 3 · Wie viele Schüsse braucht man mindestens? (aus meinen Messwerten)</h3>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:4mm">
+<div>
+<p>Jeder Schuss liefert höchstens I Bit Information über die Klasse (gemessen in I-046-v2). Für 10 Klassen und 90 % Treffer braucht man nach der <b>Fano-Ungleichung</b> mindestens</p>
+<p class="formel">log₂10 − h(0,1) − 0,1·log₂9 ≈ <b>2,54 Bit</b></p>
+<p>Also: <b>S ≥ 2,54 Bit / I</b>.</p>
+</div>
+<table>
+<tr><th>Messbasis</th><th class="z">I pro Schuss</th><th class="z">S mind.</th></tr>
+<tr><td>Identität (fest)</td><td class="z">0,360</td><td class="z">8</td></tr>
+<tr><td>Haar-Mischung (fest)</td><td class="z">0,162</td><td class="z">16</td></tr>
+<tr><td>Fastfood gelernt (384 P.)</td><td class="z">0,335</td><td class="z">8</td></tr>
+<tr><td>voll gelernt (32 640 P.)</td><td class="z">0,614</td><td class="z"><b>5</b></td></tr>
+</table>
+</div>
+</div>
+
+<div class="kasten gelb">
+<h3>Fazit der Rechnung – ehrlich</h3>
+<ul>
+<li><b>Rechnerisch</b> liegt die nötige Schusszahl mit guter Messbasis (5–8) ab N ≈ 1 000 <b>unter</b> dem Gleichstand S* (10–30), mit Haar-Mischung (16) erst ab N ≈ 65 000. Schon in Fall A gäbe es dann einen kleinen Vorteil in der <i>Anzahl</i> der Schritte.</li>
+<li><b>Aber:</b> Fano ist nur eine Untergrenze; in I-040-v2 reichen selbst 100 Schüsse nicht ganz an die exakte Genauigkeit. Ein Gatter dauert auf heutiger Hardware viel länger als eine Addition auf dem PC und ist fehlerbehaftet. Daten laden ist der Flaschenhals.</li>
+<li><b>Der semi-reale Vorteil</b> besteht daher klar nur in <b>Fall B</b> („Quantendaten“). Das passt zur Fachliteratur: Echte Lernvorteile wurden für Daten aus Quantenexperimenten gezeigt (Huang u. a., Science 2022), bei klassischen Daten lassen sich viele Verfahren „dequantisieren“ (Cotler, Huang &amp; McClean 2021).</li>
+<li><b>Meine Botschaft:</b> Die Struktur, die ein Quantenchip gratis hat, nutze ich schon heute klassisch – und ich kann ausrechnen, ab wann sie auf echter Hardware zusätzlich lohnen würde.</li>
+</ul>
+</div>
+<div class="kasten blau">
+<h3>In drei Sätzen zum Merken</h3>
+<ol style="margin:0;padding-left:5mm">
+<li>Eine feste Quanten-Struktur (Hadamard · Vorzeichen) plus Born-Quadrat ersetzt große gelernte Schichten oft ohne Verlust – mit bis zu 85× weniger Parametern.</li>
+<li>Der Effekt ist klassisch erklärbar; es ist ein quanten-inspirierter, kein echter Quantenvorteil.</li>
+<li>Auf echter Hardware würde es sich erst lohnen, wenn die Daten schon „quantig“ sind – das kann ich mit meinen eigenen Messwerten ausrechnen.</li>
+</ol>
+</div>
+</section>
+
+<!-- ====================== SEITE 7 ====================== -->
+<section class="seite">
+<h2>6 · Weg zum Ziel</h2>
+
+<div class="kasten">
+<h3>Zeitleiste</h3>
+<svg viewBox="0 0 720 92" width="100%">
+<g font-size="10.5" text-anchor="middle">
+<line x1="20" y1="40" x2="700" y2="40" stroke="#13285e" stroke-width="3"/>
+<circle cx="60" cy="40" r="7" fill="#1c6a35"/><text x="60" y="22" font-weight="700">Sept.–Okt.</text><text x="60" y="62">Grundlagen,</text><text x="60" y="75">I-038 bis I-049</text>
+<circle cx="200" cy="40" r="7" fill="#1c6a35"/><text x="200" y="22" font-weight="700">Nov. (jetzt)</text><text x="200" y="62">Phase 2: neue Wege,</text><text x="200" y="75">Vortests, I-050/I-051</text>
+<circle cx="340" cy="40" r="9" fill="#c0392b"/><text x="340" y="22" font-weight="700">30.11.2026</text><text x="340" y="62">Anmeldung</text><text x="340" y="75">Jugend forscht</text>
+<circle cx="480" cy="40" r="7" fill="#2b59c3"/><text x="480" y="22" font-weight="700">bis Mitte Dez.</text><text x="480" y="62">byte-faire Messreihe</text><text x="480" y="75">vollständig</text>
+<circle cx="640" cy="40" r="9" fill="#c0392b"/><text x="640" y="22" font-weight="700">Mitte Jan. 2027</text><text x="640" y="62">schriftliche Arbeit</text><text x="640" y="75">(ab Januar nur schreiben)</text>
+</g>
+</svg>
+</div>
+
+<div class="zwei">
+<div class="kasten blau">
+<h3>Nächste Schritte</h3>
+<ul>
+<li><b>I-051 – byte-faire Messreihe (Rückgrat der Arbeit):</b> Sprachmodell komprimieren; Hadamard-Drehung gegen alle üblichen Verfahren bei <i>gleichem Speicher</i> inkl. Skalen, mehrere Trainingslängen. Auch „alle gleich gut“ wäre ein ehrliches Ergebnis.</li>
+<li><b>I-050 – Codebuch aus Quantenstruktur:</b> Gewichte in 8er-Blöcken mit einem Codebuch aus Clifford-artigen Symmetrien speichern, gegen das berühmte E8-Gitter. Vortest: gleich gut wie E8 (2,516 gegen 2,529 bpc).</li>
+<li><b>W1 – Energie messen:</b> Joule und Sekunden auf meinem PC statt nur Rechenschritte zählen.</li>
+<li>Jeder Lauf erst nach Freigabe, vorregistriert.</li>
+</ul>
+</div>
+<div class="kasten">
+<h3>Aus Vortests aussortiert (auch das ist Forschung)</h3>
+<ul>
+<li><b>W5 Bitflips:</b> Drehung schützt nicht besser als einfaches Abschneiden (Clipping).</li>
+<li><b>W4 Drehung beim 4-Bit-Training:</b> keine Instabilität, die man beheben müsste.</li>
+<li><b>W7 Quadrat bei 4 Bit:</b> mit Hadamard sind alle Aktivierungen gleich gut.</li>
+</ul>
+<p class="klein">Vortests laufen nur auf Tuning-Seeds und zählen nie als Ergebnis.</p>
+</div>
+</div>
+<div class="abstand"></div>
+
+<div class="kasten gelb">
+<h3>Spickfragen – was ein 12er oder die Jury fragen wird</h3>
+<table>
+<tr><td style="width:34%"><b>„Ist das jetzt ein Quantencomputer?“</b></td><td>Nein. Ich leihe mir die Struktur von Quantengattern und rechne sie auf normalen Computern. Quanten-<i>inspiriert</i>.</td></tr>
+<tr><td><b>„Warum nicht einfach eine kleinere normale KI?“</b></td><td>Genau das ist mein wichtigster Gegner. Ich vergleiche immer gegen ein kleines dichtes Modell mit gleichem Speicher – und manchmal gewinnt es (I-048).</td></tr>
+<tr><td><b>„Was ist daran neu?“</b></td><td>Fastfood und Hadamard-Mischungen sind bekannt. Mein Beitrag: ein streng vorregistrierter, fairer Vergleich mit Kontrollen – und die Messung, was Mischung an Information pro Schuss kostet.</td></tr>
+<tr><td><b>„Bringt das Quadrat wirklich was?“</b></td><td>Teilweise: Im Tensornetz ja (I-047), auf Bildern ist |z| gleich gut. Ehrliche Antwort: Die Struktur trägt, das Quadrat ist eine von mehreren guten Wahlen.</td></tr>
+<tr><td><b>„Wann hätte ein echter Quantencomputer einen Vorteil?“</b></td><td>Wenn die Daten schon als Quantenzustand vorliegen: dann ≈ log²N statt N·log N Schritte (Seite 6–7). Bei normalen Bildern frisst das Laden den Vorteil.</td></tr>
+<tr><td><b>„Woher weißt du, dass es kein Zufall ist?“</b></td><td>10–20 unabhängige Seeds, vorab festgelegte Tests, Negativ- und Positivkontrolle, Holm-Korrektur.</td></tr>
+</table>
+</div>
+
+
+<p class="fuss">Quellen: Le, Sarlós &amp; Smola (2013), Fastfood; Huang u. a. (2022), Quantum advantage in learning from experiments, Science; Cotler, Huang &amp; McClean (2021), Revisiting dequantization and quantum advantage in learning tasks. Projektdaten: <code>INSTITUT/LABORBUCH.md</code>, <code>rechnung.json</code>.</p>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+{
+ "teil1": {
+  "n_qubits": 4,
+  "N": 16,
+  "max_abweichung": 1.1102230246251565e-16,
+  "gatter_mischung": {
+   "H": 8,
+   "CZ": 4
+  },
+  "born_p_summe": 0.9999999999999984,
+  "fehler_S10": 0.1869229915353251,
+  "fehler_S100": 0.055470260232931654,
+  "fehler_S1000": 0.0177567489444175,
+  "fehler_S10000": 0.005569589877509098,
+  "laden_cx": 11
+ },
+ "teil2": {
+  "S": 100,
+  "zeilen": [
+   {
+    "n": 8,
+    "N": 256,
+    "dicht": 65536,
+    "fwht_klassisch": 4352,
+    "q_pro_schuss_mischen": 44,
+    "q_gesamt_laden_beliebig": 55600,
+    "q_gesamt_quantendaten": 5200,
+    "S_gleichstand": 7.827338129496403
+   },
+   {
+    "n": 10,
+    "N": 1024,
+    "dicht": 1048576,
+    "fwht_klassisch": 21504,
+    "q_pro_schuss_mischen": 65,
+    "q_gesamt_laden_beliebig": 211300,
+    "q_gesamt_quantendaten": 7500,
+    "S_gleichstand": 10.176999526739234
+   },
+   {
+    "n": 16,
+    "N": 65536,
+    "dicht": 4294967296,
+    "fwht_klassisch": 2162688,
+    "q_pro_schuss_mischen": 152,
+    "q_gesamt_laden_beliebig": 13122400,
+    "q_gesamt_quantendaten": 16800,
+    "S_gleichstand": 16.48088764250442
+   },
+   {
+    "n": 20,
+    "N": 1048576,
+    "dicht": 1099511627776,
+    "fwht_klassisch": 42991616,
+    "q_pro_schuss_mischen": 230,
+    "q_gesamt_laden_beliebig": 209738200,
+    "q_gesamt_quantendaten": 25000,
+    "S_gleichstand": 20.497751959347415
+   },
+   {
+    "n": 30,
+    "N": 1073741824,
+    "dicht": 1152921504606846976,
+    "fwht_klassisch": 65498251264,
+    "q_pro_schuss_mischen": 495,
+    "q_gesamt_laden_beliebig": 214748414300,
+    "q_gesamt_quantendaten": 52500,
+    "S_gleichstand": 30.499992969680335
+   }
+  ]
+ },
+ "teil3": {
+  "K": 10,
+  "Pe": 0.1,
+  "I_noetig_bit": 2.5359400011538495,
+  "min_schuesse": {
+   "Identität (fest)": 8,
+   "Haar-Mischung (fest)": 16,
+   "Fastfood gelernt λ=1 (384 P.)": 8,
+   "voll gelernt λ=1 (32 640 P.)": 5
+  },
+  "I_pro_schuss": {
+   "Identität (fest)": 0.36,
+   "Haar-Mischung (fest)": 0.162,
+   "Fastfood gelernt λ=1 (384 P.)": 0.335,
+   "voll gelernt λ=1 (32 640 P.)": 0.614
+  }
+ }
+}
