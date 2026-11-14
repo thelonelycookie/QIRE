@@ -169,6 +169,7 @@
     "born_text_2022",
     "cayley_adapter2026",
     "cvnn_kopf2026",
+    "nielsenchuang2010",
     "qnbm",
     "quantum_peft2025",
     "quantum_self_attention2026",
@@ -381,6 +382,7 @@
     "cotler2021revisiting",
     "dequant_stoc2022",
     "gilfuster2025",
+    "huang2022quantumadvantage",
     "landman2023rff",
     "meyer2025lce",
     "redteam_2111_09079",
@@ -566,6 +568,7 @@
    ],
    "arbeiten": [
     "boosari_walsh2026",
+    "chee2023quip",
     "hadamard_muster_mnist2024",
     "le2013fastfood",
     "needle2",
@@ -573,6 +576,7 @@
     "quarot2024",
     "single_photon_cs2026",
     "sre_xor_fwht2025",
+    "tseng2024quipsharp",
     "walsh_2307_08384",
     "wht_cnn2025",
     "xu2025butterflyquant",
@@ -1377,6 +1381,7 @@
    ],
    "arbeiten": [
     "bowles2024better",
+    "huang2022quantumadvantage",
     "magie_vorteil2024",
     "magie_vorteil_zurueck2025",
     "qml_advantages2025",
@@ -1405,6 +1410,7 @@
    ],
    "arbeiten": [
     "bitnet158",
+    "chee2023quip",
     "courbariaux2016",
     "han2016deepcompression",
     "matryoshka_quant2025",
@@ -1412,7 +1418,9 @@
     "polarquant2026",
     "quarot2024",
     "spinquant2024",
-    "twn2016"
+    "tseng2024quipsharp",
+    "twn2016",
+    "viazovska2017"
    ],
    "pruefungen": [
     "N-VOLLTEXT2",
@@ -2999,8 +3007,11 @@
    ],
    "fundstellen": [
     "INSTITUT/IDEEN.md:102",
+    "INSTITUT/STAND.md:65",
     "INSTITUT/recherche/2026-10-05_breit/11_hardware_effizienz_klassisch.md:131",
-    "INSTITUT/recherche/2026-10-07_volltext_2.md:124"
+    "INSTITUT/recherche/2026-10-07_volltext_2.md:124",
+    "INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:15",
+    "INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:79"
    ]
   },
   "blier2018": {
@@ -3096,7 +3107,7 @@
   },
   "born_text_2022": {
    "arxiv": null,
-   "autoren": null,
+   "autoren": "Guidotti, Ferrara",
    "jahr": 2022,
    "titel": "Text Classification with Born's Rule",
    "status": "Auszug",
@@ -3107,7 +3118,6 @@
     "born-auslese"
    ],
    "unvollstaendig": [
-    "Autoren",
     "arXiv-ID"
    ],
    "fundstellen": []
@@ -3421,6 +3431,22 @@
     "INSTITUT/recherche/2026-10-05_breit/02_trainierbar_simulierbar.md:109"
    ]
   },
+  "chee2023quip": {
+   "arxiv": "2307.13304",
+   "autoren": "Chee, Cai, Kuleshov, De Sa",
+   "jahr": 2023,
+   "titel": "QuIP: 2-Bit Quantization of Large Language Models With Guarantees",
+   "status": "Volltext",
+   "kernaussage": "Inkoharenz-Vorverarbeitung mit zufaelligen orthogonalen Matrizen vor dem Runden; erste brauchbare 2-Bit-LLM-Quantisierung.",
+   "qire_bezug": "Kap. 2.4/3.3, I-048",
+   "neuheit_hinweis": "Vorlaeufer der Hadamard-Rotation vor dem Runden.",
+   "begriffe": [
+    "quantisierung-ternaer",
+    "hadamard-walsh"
+   ],
+   "unvollstaendig": [],
+   "fundstellen": []
+  },
   "chen2015hashednets": {
    "arxiv": "1504.04788",
    "autoren": "Chen et al.",
@@ -3439,7 +3465,8 @@
    ],
    "fundstellen": [
     "INSTITUT/recherche/2026-10-05_breit/05_parametereffizienz.md:20",
-    "INSTITUT/recherche/2026-10-05_breit/05_parametereffizienz.md:100"
+    "INSTITUT/recherche/2026-10-05_breit/05_parametereffizienz.md:100",
+    "INSTITUT/recherche/zyklus/STROM.md:318"
    ]
   },
   "chen2022pixelfly": {
@@ -3475,9 +3502,7 @@
    "begriffe": [
     "quantenspeicher"
    ],
-   "unvollstaendig": [
-    "Titel unverifiziert"
-   ],
+   "unvollstaendig": [],
    "fundstellen": [
     "INSTITUT/recherche/2026-10-05_breit/01_holevo.md:29",
     "INSTITUT/recherche/2026-10-05_breit/01_holevo.md:122"
@@ -3658,7 +3683,9 @@
    ],
    "fundstellen": [
     "INSTITUT/recherche/2026-10-05_breit/07_quanten_sprachmodelle.md:35",
-    "INSTITUT/recherche/2026-10-05_breit/07_quanten_sprachmodelle.md:128"
+    "INSTITUT/recherche/2026-10-05_breit/07_quanten_sprachmodelle.md:128",
+    "INSTITUT/recherche/2026-10-27_welle/w8_bericht.md:143",
+    "INSTITUT/recherche/zyklus/Z1_literatur.md:71"
    ]
   },
   "compositional_text2024": {
@@ -3694,10 +3721,7 @@
    "begriffe": [
     "dequantisierung"
    ],
-   "unvollstaendig": [
-    "Titel unverifiziert",
-    "Venue"
-   ],
+   "unvollstaendig": [],
    "fundstellen": [
     "INSTITUT/recherche/2026-10-05_breit/02_trainierbar_simulierbar.md:40",
     "INSTITUT/recherche/2026-10-05_breit/02_trainierbar_simulierbar.md:121"
@@ -3727,7 +3751,7 @@
   },
   "cvnn_kopf2026": {
    "arxiv": "2602.15283",
-   "autoren": null,
+   "autoren": "Jafari, Ozcinar, Anbarjafari",
    "jahr": 2026,
    "titel": "Complex-Valued Unitary Representations as Classification Heads for Improved Uncertainty Quantification in Deep Neural Networks",
    "status": "Auszug",
@@ -3739,10 +3763,7 @@
     "klassifikationskopf",
     "unitaer"
    ],
-   "unvollstaendig": [
-    "Autoren",
-    "Venue"
-   ],
+   "unvollstaendig": [],
    "fundstellen": [
     "INSTITUT/NEUHEIT_BORN_MAGIE.md:21",
     "INSTITUT/NEUHEIT_BORN_MAGIE.md:112",
@@ -3783,12 +3804,11 @@
     "butterfly",
     "monarch"
    ],
-   "unvollstaendig": [
-    "Titel unverifiziert"
-   ],
+   "unvollstaendig": [],
    "fundstellen": [
     "INSTITUT/recherche/2026-10-07_volltext_2.md:46",
-    "INSTITUT/recherche/2026-10-07_volltext_arxiv.md:56"
+    "INSTITUT/recherche/2026-10-07_volltext_arxiv.md:56",
+    "INSTITUT/recherche/zyklus/STROM.md:114"
    ]
   },
   "dao_monarch_mixer2023": {
@@ -3861,9 +3881,9 @@
   },
   "dequant_stoc2022": {
    "arxiv": null,
-   "autoren": null,
-   "jahr": null,
-   "titel": "(Chia/Gilyen u. a., Gharibian/Le Gall STOC 2022: QSVT-Dequantisierung)",
+   "autoren": "Gharibian, Le Gall",
+   "jahr": 2022,
+   "titel": "Dequantizing the Quantum Singular Value Transformation: Hardness and Applications to Quantum Chemistry and the Quantum PCP Conjecture",
    "status": "nur Titel",
    "kernaussage": "Dequantisierungsrahmen.",
    "qire_bezug": "Einordnung",
@@ -3872,9 +3892,6 @@
     "dequantisierung"
    ],
    "unvollstaendig": [
-    "Autoren",
-    "Jahr",
-    "Titel",
     "arXiv-ID"
    ],
    "fundstellen": []
@@ -4672,6 +4689,22 @@
     "INSTITUT/recherche/2026-10-05_breit/01_holevo.md:120"
    ]
   },
+  "huang2022quantumadvantage": {
+   "arxiv": "2112.00778",
+   "autoren": "Huang, Broughton, Cotler, Chen, Li, Mohseni, Neven, Babbush, Kueng, Preskill, McClean",
+   "jahr": 2022,
+   "titel": "Quantum advantage in learning from experiments",
+   "status": "Auszug",
+   "kernaussage": "Beweisbarer Vorteil beim Lernen aus Experimenten mit Quantenspeicher (Experiment auf Quantenhardware).",
+   "qire_bezug": "Kap. 3.4 (Abgrenzung)",
+   "neuheit_hinweis": "Aussage ueber echte Quantenhardware, nicht ueber QIRE.",
+   "begriffe": [
+    "quantenvorteil",
+    "dequantisierung"
+   ],
+   "unvollstaendig": [],
+   "fundstellen": []
+  },
   "hw_2606_21686": {
    "arxiv": "2606.21686",
    "autoren": null,
@@ -5163,9 +5196,7 @@
     "dequantisierung",
     "zufallsmerkmale"
    ],
-   "unvollstaendig": [
-    "Titel unverifiziert"
-   ],
+   "unvollstaendig": [],
    "fundstellen": [
     "INSTITUT/recherche/2026-09-29_clifford_klassifikatoren.md:45",
     "INSTITUT/recherche/2026-09-29_clifford_klassifikatoren.md:140"
@@ -5941,6 +5972,23 @@
    ],
    "fundstellen": []
   },
+  "nielsenchuang2010": {
+   "arxiv": null,
+   "autoren": "Nielsen, Chuang",
+   "jahr": 2010,
+   "titel": "Quantum Computation and Quantum Information (10th Anniversary Edition)",
+   "status": "Abstract",
+   "kernaussage": "Standardlehrbuch; Postulate der Quantenmechanik (Born-Regel), Hadamard-Gatter, Clifford-Gatter.",
+   "qire_bezug": "Kap. 2.1/2.2 (Born-Regel, Hadamard)",
+   "neuheit_hinweis": "Lehrbuch, keine Neuheitsrelevanz.",
+   "begriffe": [
+    "born-auslese"
+   ],
+   "unvollstaendig": [
+    "arXiv-ID"
+   ],
+   "fundstellen": []
+  },
   "nn_synthese2025": {
    "arxiv": "2504.15990",
    "autoren": null,
@@ -6108,9 +6156,7 @@
     "quadrat-aktivierung",
     "polynomkern"
    ],
-   "unvollstaendig": [
-    "Titel unverifiziert"
-   ],
+   "unvollstaendig": [],
    "fundstellen": [
     "INSTITUT/recherche/2026-10-07_volltext_arxiv.md:55"
    ]
@@ -6281,7 +6327,9 @@
     "Venue"
    ],
    "fundstellen": [
-    "INSTITUT/IDEEN.md:29"
+    "INSTITUT/IDEEN.md:29",
+    "INSTITUT/phase2/runde1/W5_ideen.md:40",
+    "INSTITUT/recherche/zyklus/STROM.md:202"
    ]
   },
   "qattention_survey2025": {
@@ -6649,7 +6697,8 @@
    "fundstellen": [
     "INSTITUT/recherche/2026-10-05_breit/06_skalierung.md:30",
     "INSTITUT/recherche/2026-10-05_breit/06_skalierung.md:136",
-    "INSTITUT/recherche/2026-10-07_volltext_2.md:168"
+    "INSTITUT/recherche/2026-10-07_volltext_2.md:168",
+    "INSTITUT/recherche/zyklus/STROM.md:286"
    ]
   },
   "quantum_resources2024": {
@@ -6758,7 +6807,8 @@
    ],
    "fundstellen": [
     "INSTITUT/recherche/2026-10-05_breit/06_skalierung.md:30",
-    "INSTITUT/recherche/2026-10-05_breit/06_skalierung.md:136"
+    "INSTITUT/recherche/2026-10-05_breit/06_skalierung.md:136",
+    "INSTITUT/recherche/zyklus/STROM.md:286"
    ]
   },
   "quixer2024": {
@@ -6833,9 +6883,9 @@
   },
   "redteam_2111_09079": {
    "arxiv": "2111.09079",
-   "autoren": null,
+   "autoren": "Gharibian, Le Gall",
    "jahr": 2021,
-   "titel": "(in 10_red_team bei Dequantisierung genannt)",
+   "titel": "Dequantizing the Quantum Singular Value Transformation: Hardness and Applications to Quantum Chemistry and the Quantum PCP Conjecture",
    "status": "nur Titel",
    "kernaussage": "Siehe 10_red_team 2.6.",
    "qire_bezug": "Red Team",
@@ -6843,11 +6893,7 @@
    "begriffe": [
     "dequantisierung"
    ],
-   "unvollstaendig": [
-    "Autoren",
-    "Titel",
-    "Venue"
-   ],
+   "unvollstaendig": [],
    "fundstellen": [
     "INSTITUT/recherche/2026-10-05_breit/10_red_team.md:26",
     "INSTITUT/recherche/2026-10-05_breit/10_red_team.md:202"
@@ -7002,7 +7048,10 @@
     "Venue"
    ],
    "fundstellen": [
-    "INSTITUT/recherche/2026-10-07_literatur_struktur_quadrat.md:6"
+    "INSTITUT/recherche/2026-10-07_literatur_struktur_quadrat.md:6",
+    "INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:36",
+    "INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:82",
+    "INSTITUT/recherche/2026-10-28_welle3/f1_bericht.md:63"
    ]
   },
   "resource_kernel2025": {
@@ -7189,9 +7238,7 @@
     "quadrat-aktivierung",
     "born-auslese"
    ],
-   "unvollstaendig": [
-    "Titel unverifiziert"
-   ],
+   "unvollstaendig": [],
    "fundstellen": [
     "INSTITUT/recherche/2026-10-07_volltext_arxiv.md:55"
    ]
@@ -7449,7 +7496,8 @@
    ],
    "fundstellen": [
     "INSTITUT/recherche/2026-10-05_breit/02_trainierbar_simulierbar.md:42",
-    "INSTITUT/recherche/2026-10-05_breit/02_trainierbar_simulierbar.md:122"
+    "INSTITUT/recherche/2026-10-05_breit/02_trainierbar_simulierbar.md:122",
+    "INSTITUT/recherche/zyklus/STROM.md:31"
    ]
   },
   "shofar2022": {
@@ -7573,11 +7621,13 @@
     "transformer-ffn"
    ],
    "unvollstaendig": [
-    "Titel unverifiziert",
     "Venue"
    ],
    "fundstellen": [
-    "INSTITUT/recherche/2026-10-07_volltext_arxiv.md:56"
+    "INSTITUT/recherche/2026-10-07_volltext_arxiv.md:56",
+    "INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:86",
+    "INSTITUT/recherche/2026-10-28_welle3/f1_bericht.md:62",
+    "INSTITUT/recherche/2026-10-28_welle3/f1_bericht.md:114"
    ]
   },
   "spinquant2024": {
@@ -7596,7 +7646,9 @@
     "Venue"
    ],
    "fundstellen": [
-    "INSTITUT/recherche/2026-10-05_breit/11_hardware_effizienz_klassisch.md:129"
+    "INSTITUT/recherche/2026-10-05_breit/11_hardware_effizienz_klassisch.md:129",
+    "INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:80",
+    "INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:81"
    ]
   },
   "sre_gnn2025": {
@@ -7857,9 +7909,7 @@
     "quanteninspiriert",
     "born-auslese"
    ],
-   "unvollstaendig": [
-    "Titel unverifiziert"
-   ],
+   "unvollstaendig": [],
    "fundstellen": [
     "INSTITUT/recherche/2026-10-05_breit/05_parametereffizienz.md:25",
     "INSTITUT/recherche/2026-10-05_breit/05_parametereffizienz.md:102"
@@ -7907,7 +7957,7 @@
    ]
   },
   "tang2019": {
-   "arxiv": null,
+   "arxiv": "1807.04271",
    "autoren": "Tang",
    "jahr": 2019,
    "titel": "A quantum-inspired classical algorithm for recommendation systems",
@@ -7919,11 +7969,10 @@
     "dequantisierung",
     "quanteninspiriert"
    ],
-   "unvollstaendig": [
-    "Venue",
-    "arXiv-ID"
-   ],
-   "fundstellen": []
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:100"
+   ]
   },
   "tensorgpt2023": {
    "arxiv": "2307.00526",
@@ -7944,7 +7993,8 @@
    ],
    "fundstellen": [
     "INSTITUT/recherche/2026-10-05_breit/07_quanten_sprachmodelle.md:38",
-    "INSTITUT/recherche/2026-10-05_breit/07_quanten_sprachmodelle.md:129"
+    "INSTITUT/recherche/2026-10-05_breit/07_quanten_sprachmodelle.md:129",
+    "INSTITUT/recherche/zyklus/STROM.md:178"
    ]
   },
   "tensorized_embedding2019": {
@@ -8009,6 +8059,26 @@
    ],
    "fundstellen": [
     "A/sources/literature_cards/tensor_networks.md:16"
+   ]
+  },
+  "tseng2024quipsharp": {
+   "arxiv": "2402.04396",
+   "autoren": "Tseng, Chee, Sun, Kuleshov, De Sa",
+   "jahr": 2024,
+   "titel": "QuIP#: Even Better LLM Quantization with Hadamard Incoherence and Lattice Codebooks",
+   "status": "Volltext",
+   "kernaussage": "Randomisierte Hadamard-Transformation plus E8-Gitter-Codebuch; Gruppenskalen kosten Bits.",
+   "qire_bezug": "Kap. 2.4/3.3, I-048",
+   "neuheit_hinweis": "Naechster Nachbar der Rotation vor dem Runden.",
+   "begriffe": [
+    "quantisierung-ternaer",
+    "hadamard-walsh"
+   ],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/phase2/runde1/W6_ideen.md:9",
+    "INSTITUT/phase2/runde1/W6_ideen.md:17",
+    "INSTITUT/phase2/runde1/W6_ideen.md:26"
    ]
   },
   "tsetlin_2025": {
@@ -8097,8 +8167,24 @@
     "Venue"
    ],
    "fundstellen": [
-    "INSTITUT/NEUHEIT_BORN_MAGIE.md:35"
+    "INSTITUT/NEUHEIT_BORN_MAGIE.md:35",
+    "INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:90"
    ]
+  },
+  "viazovska2017": {
+   "arxiv": "1603.04246",
+   "autoren": "Viazovska",
+   "jahr": 2017,
+   "titel": "The sphere packing problem in dimension 8",
+   "status": "Abstract",
+   "kernaussage": "E8-Gitter liefert die dichteste Kugelpackung in 8 Dimensionen.",
+   "qire_bezug": "Kap. 2.4/3.3 (E8-Codebuch in QuIP#)",
+   "neuheit_hinweis": "Mathematische Grundlage des E8-Codebuchs.",
+   "begriffe": [
+    "quantisierung-ternaer"
+   ],
+   "unvollstaendig": [],
+   "fundstellen": []
   },
   "vqa_eft2024": {
    "arxiv": null,
@@ -8274,7 +8360,8 @@
    "fundstellen": [
     "INSTITUT/recherche/2026-10-05_breit/11_hardware_effizienz_klassisch.md:126",
     "INSTITUT/recherche/2026-10-07_volltext_arxiv.md:4",
-    "INSTITUT/recherche/2026-10-07_volltext_arxiv.md:55"
+    "INSTITUT/recherche/2026-10-07_volltext_arxiv.md:55",
+    "INSTITUT/recherche/zyklus/STROM.md:365"
    ]
   },
   "yomo2025": {
@@ -8302,10 +8389,10 @@
    ]
   },
   "yu2016sorf": {
-   "arxiv": null,
-   "autoren": "Yu et al.",
+   "arxiv": "1610.09072",
+   "autoren": "Yu, Suresh, Choromanski, Holtmann-Rice, Kumar",
    "jahr": 2016,
-   "titel": "Orthogonal Random Features (SORF)",
+   "titel": "Orthogonal Random Features",
    "status": "Auszug",
    "kernaussage": "Orthogonale statt Gauss-Matrix senkt Fehler; SORF = binaere Diagonale x Walsh-Hadamard, O(d log d).",
    "qire_bezug": "I-038 H-C (Haar vs. Fastfood)",
@@ -8315,10 +8402,10 @@
     "hadamard-walsh",
     "strukturierte-schichten"
    ],
-   "unvollstaendig": [
-    "arXiv-ID"
-   ],
-   "fundstellen": []
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:35"
+   ]
   },
   "zhang2022gradient_skalierung": {
    "arxiv": "2203.09376",

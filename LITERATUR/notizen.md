@@ -8,7 +8,7 @@
 ## Dateien
 | Datei | Inhalt |
 |---|---|
-| `literatur.bib` | BibTeX aller 275 Arbeiten (Key = `nachname+jahr+kurz`), `note`-Feld mit Lesestatus, Lücken, QIRE-Bezug |
+| `literatur.bib` | BibTeX aller 280 Arbeiten (Key = `nachname+jahr+kurz`), `note`-Feld mit Lesestatus, Lücken, QIRE-Bezug |
 | `notizen.md` | diese Datei: Prüfungsübersicht, Begriffe, alle Arbeiten (alphabetisch nach Key) |
 | `neuheit_index.json` | maschinenlesbarer Index für die Ideen-KI (Format unten) |
 | `quellen_daten.py` / `erzeuge.py` | Datenquelle und Generator (`python LITERATUR/erzeuge.py [--pruefen]`) |
@@ -181,7 +181,7 @@ Lesestatus: **Volltext** (PDF gelesen) · **Abstract** (Abstract gelesen) · **A
 | `architektursuche` | ungeprueft | 5 | – |
 | `barren-plateaus` | ungeprueft | 2 | – |
 | `benchmark-qml` | gegenbefund | 5 | N-BREIT10 |
-| `born-auslese` | teilweise_bekannt | 13 | N-A, N-BREIT07 |
+| `born-auslese` | teilweise_bekannt | 14 | N-A, N-BREIT07 |
 | `butterfly` | ungeprueft | 6 | – |
 | `clifford-endmodell` | nicht_gefunden | 0 | N-C, N-I036v2 |
 | `clifford-initialisierung` | teilweise_bekannt | 8 | N-B, N-I036v2 |
@@ -192,7 +192,7 @@ Lesestatus: **Volltext** (PDF gelesen) · **Abstract** (Abstract gelesen) · **A
 | `clifford-suche-diskret` | nicht_gefunden | 3 | N-C |
 | `datenkodierung` | ungeprueft | 5 | – |
 | `datensaetze-qml` | ungeprueft | 1 | – |
-| `dequantisierung` | gegenbefund | 19 | N-BREIT02, N-BREIT10 |
+| `dequantisierung` | gegenbefund | 20 | N-BREIT02, N-BREIT10 |
 | `diskrete-winkel` | ungeprueft | 1 | – |
 | `energieeffizienz` | ungeprueft | 1 | – |
 | `expressibilitaet` | ungeprueft | 1 | – |
@@ -204,7 +204,7 @@ Lesestatus: **Volltext** (PDF gelesen) · **Abstract** (Abstract gelesen) · **A
 | `gottesman-knill` | nicht_gefunden | 2 | N-C |
 | `graphzustaende` | offen | 7 | N-BREIT09 |
 | `hadamard-produkt-verwechslung` | ungeprueft | 3 | – |
-| `hadamard-walsh` | bekannt | 13 | N-I036v2, N-STRUKTUR, N-QUADRAT-ADAPTER, N-BREIT03, N-BREIT11 |
+| `hadamard-walsh` | bekannt | 15 | N-I036v2, N-STRUKTUR, N-QUADRAT-ADAPTER, N-BREIT03, N-BREIT11 |
 | `hardware-fehlerkorrektur` | ungeprueft | 1 | – |
 | `hardware-rz-virtuell` | nicht_gefunden | 1 | N-BREIT08 |
 | `holevo` | nicht_gefunden | 8 | N-BREIT01 |
@@ -257,9 +257,9 @@ Lesestatus: **Volltext** (PDF gelesen) · **Abstract** (Abstract gelesen) · **A
 | `quanten-peft` | nicht_gefunden | 6 | N-BREIT06, N-BREIT07 |
 | `quanteninspiriert` | gegenbefund | 4 | N-BREIT10 |
 | `quantenspeicher` | ungeprueft | 1 | – |
-| `quantenvorteil` | ungeprueft | 5 | – |
+| `quantenvorteil` | ungeprueft | 6 | – |
 | `quantisierung` | ungeprueft | 1 | – |
-| `quantisierung-ternaer` | bekannt | 9 | N-VOLLTEXT2, N-BREIT05, N-BREIT11 |
+| `quantisierung-ternaer` | bekannt | 12 | N-VOLLTEXT2, N-BREIT05, N-BREIT11 |
 | `reservoir-computing` | ungeprueft | 6 | – |
 | `ressourcentheorie` | ungeprueft | 1 | – |
 | `schmidt-rang` | offen | 2 | N-BREIT09 |
@@ -459,7 +459,7 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Kernaussage:** Ternaere Gewichte {-1,0,+1}*gamma.
 - **QIRE-Bezug:** T-ternaer, IDEEN
 - **Neuheitsprüfung:** Pflichtzitat; Vergleich Clifford-Zelle gegen BitNet-ternaer.
-- **Fundstellen:** `INSTITUT/IDEEN.md:102`, `INSTITUT/recherche/2026-10-05_breit/11_hardware_effizienz_klassisch.md:131`, `INSTITUT/recherche/2026-10-07_volltext_2.md:124`
+- **Fundstellen:** `INSTITUT/IDEEN.md:102`, `INSTITUT/STAND.md:65`, `INSTITUT/recherche/2026-10-05_breit/11_hardware_effizienz_klassisch.md:131`, `INSTITUT/recherche/2026-10-07_volltext_2.md:124`, `INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:15` …
 - **Begriffe:** quantisierung-ternaer, multiplikationsfrei
 
 ### `blier2018` — The Description Length of Deep Learning Models \*
@@ -499,8 +499,8 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Begriffe:** born-auslese, nichtstabilizerness-qml
 
 ### `born_text_2022` — Text Classification with Born's Rule
-- **arXiv:** unvollständig (keine ID) · **Autoren:** unvollständig · **Jahr:** 2022 · **Venue:** NeurIPS 2022
-- **Lesestatus:** Auszug · **unvollständig:** Autoren, arXiv-ID
+- **arXiv:** unvollständig (keine ID) · **Autoren:** Guidotti, Ferrara · **Jahr:** 2022 · **Venue:** NeurIPS 2022 (NeurIPS 35)
+- **Lesestatus:** Auszug · **unvollständig:** arXiv-ID
 - **Kernaussage:** Text als Ueberlagerung von Woertern; Uebergangswahrscheinlichkeit nach Born-Regel; einbettbar in NN.
 - **QIRE-Bezug:** Aussage A (Name 'Born')
 - **Neuheitsprüfung:** Gleicher Name, andere Konstruktion.
@@ -632,13 +632,21 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-09-29_clifford_klassifikatoren.md:44`, `INSTITUT/recherche/2026-09-29_clifford_klassifikatoren.md:138`, `INSTITUT/recherche/2026-10-05_breit/01_holevo.md:36`, `INSTITUT/recherche/2026-10-05_breit/01_holevo.md:130`, `INSTITUT/recherche/2026-10-05_breit/02_trainierbar_simulierbar.md:25` …
 - **Begriffe:** klassische-simulierbarkeit, trainierbarkeit, dequantisierung
 
+### `chee2023quip` — QuIP: 2-Bit Quantization of Large Language Models With Guarantees
+- **arXiv:** 2307.13304 · **Autoren:** Chee, Cai, Kuleshov, De Sa · **Jahr:** 2023 · **Venue:** NeurIPS 2023 (NeurIPS 36)
+- **Lesestatus:** Volltext
+- **Kernaussage:** Inkoharenz-Vorverarbeitung mit zufaelligen orthogonalen Matrizen vor dem Runden; erste brauchbare 2-Bit-LLM-Quantisierung.
+- **QIRE-Bezug:** Kap. 2.4/3.3, I-048
+- **Neuheitsprüfung:** Vorlaeufer der Hadamard-Rotation vor dem Runden.
+- **Begriffe:** quantisierung-ternaer, hadamard-walsh
+
 ### `chen2015hashednets` — HashedNets
 - **arXiv:** 1504.04788 · **Autoren:** Chen et al. · **Jahr:** 2015
 - **Lesestatus:** Auszug · **unvollständig:** Venue
 - **Kernaussage:** Bei 1/64-Kompression 1,99 % Fehler auf MNIST vs. 2,69 % bei gleich grossen Standardnetzen.
 - **QIRE-Bezug:** Parametereffizienz (Zaehlfrage)
 - **Neuheitsprüfung:** Die Hashfunktion zaehlt dort als frei.
-- **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/05_parametereffizienz.md:20`, `INSTITUT/recherche/2026-10-05_breit/05_parametereffizienz.md:100`
+- **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/05_parametereffizienz.md:20`, `INSTITUT/recherche/2026-10-05_breit/05_parametereffizienz.md:100`, `INSTITUT/recherche/zyklus/STROM.md:318`
 - **Begriffe:** parametereffizienz, kompression
 
 ### `chen2022pixelfly` — Pixelated Butterfly: Simple and Efficient Sparse Training for Neural Network Models \*
@@ -651,8 +659,8 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Begriffe:** strukturierte-schichten, butterfly
 
 ### `chen2022speicher` — Exponential separations between learning with and without quantum memory \*
-- **arXiv:** 2111.05881 · **Autoren:** Chen, Cotler, Huang, Li · **Jahr:** 2022 · **Venue:** FOCS 2022 (Titel aus Wissen)
-- **Lesestatus:** Auszug · **unvollständig:** Titel unverifiziert
+- **arXiv:** 2111.05881 · **Autoren:** Chen, Cotler, Huang, Li · **Jahr:** 2022 · **Venue:** FOCS 2021 (Proc. 62nd IEEE FOCS, 2022)
+- **Lesestatus:** Auszug
 - **Kernaussage:** Ohne >= n Qubit Speicher Omega(2^((n-k)/3)) Kopien; mit Speicher O(n).
 - **QIRE-Bezug:** Holevo
 - **Neuheitsprüfung:** Auszug.
@@ -669,7 +677,7 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Begriffe:** clifford-initialisierung, clifford-suche-diskret, simulated-annealing
 
 ### `chia2022sampling` — Sampling-based sublinear low-rank matrix arithmetic framework for dequantizing quantum machine learning
-- **arXiv:** 1910.06151 · **Autoren:** Chia, Gilyen, Li, Lin, Tang, Wang · **Jahr:** 2022 · **Venue:** J. ACM 69(5) (2022)
+- **arXiv:** 1910.06151 · **Autoren:** Chia, Gilyen, Li, Lin, Tang, Wang · **Jahr:** 2022 · **Venue:** J. ACM 69(5) (2022); STOC 2020
 - **Lesestatus:** Auszug
 - **Kernaussage:** Ganze Klasse von QML-Beschleunigungen faellt unter Sampling-Zugriff klassisch nur polynomiell langsamer.
 - **QIRE-Bezug:** Einordnung
@@ -728,7 +736,7 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Kernaussage:** MPO-Zerlegung; LLaMA-2 7B auf 30 % der Groesse, > 90 % Genauigkeit (Firmenangaben teils Marketing).
 - **QIRE-Bezug:** T-Linie
 - **Neuheitsprüfung:** Auszug.
-- **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/07_quanten_sprachmodelle.md:35`, `INSTITUT/recherche/2026-10-05_breit/07_quanten_sprachmodelle.md:128`
+- **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/07_quanten_sprachmodelle.md:35`, `INSTITUT/recherche/2026-10-05_breit/07_quanten_sprachmodelle.md:128`, `INSTITUT/recherche/2026-10-27_welle/w8_bericht.md:143`, `INSTITUT/recherche/zyklus/Z1_literatur.md:71`
 - **Begriffe:** tensornetz-kompression, sprachmodell
 
 ### `compositional_text2024` — Quantum Algorithms for Compositional Text Processing
@@ -741,8 +749,8 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Begriffe:** quanten-nlp
 
 ### `cotler2021revisiting` — Revisiting dequantization and quantum advantage in learning tasks \*
-- **arXiv:** 2112.00811 · **Autoren:** Cotler, Huang, McClean · **Jahr:** 2021
-- **Lesestatus:** Auszug · **unvollständig:** Titel unverifiziert, Venue
+- **arXiv:** 2112.00811 · **Autoren:** Cotler, Huang, McClean · **Jahr:** 2021 · **Venue:** arXiv-Preprint 2021
+- **Lesestatus:** Auszug
 - **Kernaussage:** SQ-Zugang moeglicherweise zu maechtiger Rohstoff; Vergleich evtl. unfair. (Titel aus Wissen)
 - **QIRE-Bezug:** Einordnung
 - **Neuheitsprüfung:** Gegenposition zu Tang.
@@ -759,8 +767,8 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Begriffe:** quantisierung-ternaer, parametereffizienz
 
 ### `cvnn_kopf2026` — Complex-Valued Unitary Representations as Classification Heads for Improved Uncertainty Quantification in Deep Neural Networks
-- **arXiv:** 2602.15283 · **Autoren:** unvollständig · **Jahr:** 2026
-- **Lesestatus:** Auszug · **unvollständig:** Autoren, Venue
+- **arXiv:** 2602.15283 · **Autoren:** Jafari, Ozcinar, Anbarjafari · **Jahr:** 2026 · **Venue:** arXiv-Preprint 2026
+- **Lesestatus:** Auszug
 - **Kernaussage:** Komplexer Hilbertraum, Cayley-Unitaere; Auslese per Magnitude-Softmax oder Born-Regel; Magnitude-Softmax besser kalibriert (2,4x geringerer ECE auf CIFAR-10).
 - **QIRE-Bezug:** Aussage A (Born vs. linear), Q-020 P4
 - **Neuheitsprüfung:** Gegenbefund: Born NICHT besser, bei Kalibrierung schlechter; in der Diskussion von Q-020 P4 aufgreifen.
@@ -778,11 +786,11 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 
 ### `dao2022monarch` — Monarch: Expressive Structured Matrices for Efficient and Accurate Training \*
 - **arXiv:** 2204.00595 · **Autoren:** Dao u. a. · **Jahr:** 2022 · **Venue:** ICML 2022
-- **Lesestatus:** Volltext · **unvollständig:** Titel unverifiziert
+- **Lesestatus:** Volltext
 - **Kernaussage:** Produkt zweier Blockdiagonalen; 1,7-2,0x schnelleres Training bei ViT/GPT-2 ohne Qualitaetsverlust; keine Schwellenbreite angegeben.
 - **QIRE-Bezug:** I-041 (Zeitgewinn), T-Linie
 - **Neuheitsprüfung:** Volltext: Schwellenbreite nicht zitierbar.
-- **Fundstellen:** `INSTITUT/recherche/2026-10-07_volltext_2.md:46`, `INSTITUT/recherche/2026-10-07_volltext_arxiv.md:56`
+- **Fundstellen:** `INSTITUT/recherche/2026-10-07_volltext_2.md:46`, `INSTITUT/recherche/2026-10-07_volltext_arxiv.md:56`, `INSTITUT/recherche/zyklus/STROM.md:114`
 - **Begriffe:** strukturierte-schichten, butterfly, monarch
 
 ### `dao_monarch_mixer2023` — Monarch Mixer
@@ -812,9 +820,9 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-09-29_clifford_klassifikatoren.md:41`, `INSTITUT/recherche/2026-09-29_clifford_klassifikatoren.md:135`, `INSTITUT/recherche/2026-10-06_literatur_struktur.md:35`
 - **Begriffe:** reservoir-computing, klassische-simulierbarkeit, qml-bilder
 
-### `dequant_stoc2022` — (Chia/Gilyen u. a., Gharibian/Le Gall STOC 2022: QSVT-Dequantisierung)
-- **arXiv:** unvollständig (keine ID) · **Autoren:** unvollständig · **Jahr:** unvollständig · **Venue:** STOC 2022
-- **Lesestatus:** nur Titel · **unvollständig:** Autoren, Jahr, Titel, arXiv-ID
+### `dequant_stoc2022` — Dequantizing the Quantum Singular Value Transformation: Hardness and Applications to Quantum Chemistry and the Quantum PCP Conjecture
+- **arXiv:** unvollständig (keine ID) · **Autoren:** Gharibian, Le Gall · **Jahr:** 2022 · **Venue:** STOC 2022 (Proc. 54th ACM SIGACT Symposium on Theory of Computing)
+- **Lesestatus:** nur Titel · **unvollständig:** arXiv-ID
 - **Kernaussage:** Dequantisierungsrahmen.
 - **QIRE-Bezug:** Einordnung
 - **Neuheitsprüfung:** Nur im Text erwaehnt.
@@ -1157,6 +1165,14 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/01_holevo.md:27`, `INSTITUT/recherche/2026-10-05_breit/01_holevo.md:120`
 - **Begriffe:** shadow-tomography
 
+### `huang2022quantumadvantage` — Quantum advantage in learning from experiments
+- **arXiv:** 2112.00778 · **Autoren:** Huang, Broughton, Cotler, Chen, Li, Mohseni, Neven, Babbush, Kueng, Preskill, McClean · **Jahr:** 2022 · **Venue:** Science 376(6598) (2022)
+- **Lesestatus:** Auszug
+- **Kernaussage:** Beweisbarer Vorteil beim Lernen aus Experimenten mit Quantenspeicher (Experiment auf Quantenhardware).
+- **QIRE-Bezug:** Kap. 3.4 (Abgrenzung)
+- **Neuheitsprüfung:** Aussage ueber echte Quantenhardware, nicht ueber QIRE.
+- **Begriffe:** quantenvorteil, dequantisierung
+
 ### `hw_2606_21686` — (in 08_hardware bei CDR genannt)
 - **arXiv:** 2606.21686 · **Autoren:** unvollständig · **Jahr:** 2026
 - **Lesestatus:** nur Titel · **unvollständig:** Autoren, Titel, Venue
@@ -1363,7 +1379,7 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 
 ### `landman2023rff` — Classically approximating variational quantum machine learning with random Fourier features \*
 - **arXiv:** 2210.13200 · **Autoren:** Landman et al. · **Jahr:** 2023 · **Venue:** ICLR 2023 (laut Recherche)
-- **Lesestatus:** Auszug · **unvollständig:** Titel unverifiziert
+- **Lesestatus:** Auszug
 - **Kernaussage:** VQCs mit Hamilton-Kodierung klassisch per Random Fourier Features approximierbar.
 - **QIRE-Bezug:** I-038 (Wirkung klassisch)
 - **Neuheitsprüfung:** Stuetzt 'Wirkung klassisch'.
@@ -1697,6 +1713,14 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Naechster Nachbar; Idee 'Hadamard-Mischung, Nichtlinearitaet, Rueckmischung, 3 Diagonalen' nicht neu.
 - **Begriffe:** strukturierte-schichten, hadamard-walsh, adapter-peft
 
+### `nielsenchuang2010` — Quantum Computation and Quantum Information (10th Anniversary Edition)
+- **arXiv:** unvollständig (keine ID) · **Autoren:** Nielsen, Chuang · **Jahr:** 2010 · **Venue:** Cambridge University Press (2010)
+- **Lesestatus:** Abstract · **unvollständig:** arXiv-ID
+- **Kernaussage:** Standardlehrbuch; Postulate der Quantenmechanik (Born-Regel), Hadamard-Gatter, Clifford-Gatter.
+- **QIRE-Bezug:** Kap. 2.1/2.2 (Born-Regel, Hadamard)
+- **Neuheitsprüfung:** Lehrbuch, keine Neuheitsrelevanz.
+- **Begriffe:** born-auslese
+
 ### `nn_synthese2025` — (Neuronale Netze fuer naeherungsweise Clifford+T-Synthese)
 - **arXiv:** 2504.15990 · **Autoren:** unvollständig · **Jahr:** 2025
 - **Lesestatus:** nur Titel · **unvollständig:** Autoren, Titel, Venue
@@ -1762,7 +1786,7 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 
 ### `ohana2020opu_kerne` — Kernel computations from large-scale random features obtained by Optical Processing Units \*
 - **arXiv:** 1910.09880 · **Autoren:** Ohana u. a. · **Jahr:** 2020 · **Venue:** ICASSP 2020 (Titel aus Wissen)
-- **Lesestatus:** Volltext · **unvollständig:** Titel unverifiziert
+- **Lesestatus:** Volltext
 - **Kernaussage:** Optische RF = |Ux|^2, Bezug zum Polynomkern; Vergleich nur mit RBF-RF und linear.
 - **QIRE-Bezug:** I-038, I-039-v2
 - **Neuheitsprüfung:** Volltext: keine ReLU-/|.|-Ablation, keine Hadamard-Struktur.
@@ -1838,7 +1862,7 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Kernaussage:** IDEEN.md.
 - **QIRE-Bezug:** IDEEN
 - **Neuheitsprüfung:** Nur Verweis.
-- **Fundstellen:** `INSTITUT/IDEEN.md:29`
+- **Fundstellen:** `INSTITUT/IDEEN.md:29`, `INSTITUT/phase2/runde1/W5_ideen.md:40`, `INSTITUT/recherche/zyklus/STROM.md:202`
 - **Begriffe:** quantisierung-ternaer
 
 ### `qattention_survey2025` — (Survey Quanten-Attention)
@@ -1990,7 +2014,7 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Kernaussage:** Pauli-Parametrisierung, Parameterzahl logarithmisch in der Dimension, Rang voll; Saettigung ab L=3.
 - **QIRE-Bezug:** T-006, QIRE-Adapter
 - **Neuheitsprüfung:** Engste Konkurrenz/Vorarbeit zum QIRE-Adapter; Born-Quadrat-Alleinstellung widerlegt, Alleinstellung ueber Messung/Kontrollen.
-- **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/06_skalierung.md:30`, `INSTITUT/recherche/2026-10-05_breit/06_skalierung.md:136`, `INSTITUT/recherche/2026-10-07_volltext_2.md:168`
+- **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/06_skalierung.md:30`, `INSTITUT/recherche/2026-10-05_breit/06_skalierung.md:136`, `INSTITUT/recherche/2026-10-07_volltext_2.md:168`, `INSTITUT/recherche/zyklus/STROM.md:286`
 - **Begriffe:** adapter-peft, quanten-peft, born-auslese
 
 ### `quantum_resources2024` — Quantum resources of quantum and classical variational methods
@@ -2035,7 +2059,7 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Kernaussage:** < 0,02 % Speicher.
 - **QIRE-Bezug:** T-006
 - **Neuheitsprüfung:** Engste Konkurrenz/Vorarbeit.
-- **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/06_skalierung.md:30`, `INSTITUT/recherche/2026-10-05_breit/06_skalierung.md:136`
+- **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/06_skalierung.md:30`, `INSTITUT/recherche/2026-10-05_breit/06_skalierung.md:136`, `INSTITUT/recherche/zyklus/STROM.md:286`
 - **Begriffe:** adapter-peft, quanten-peft
 
 ### `quixer2024` — Quixer
@@ -2065,9 +2089,9 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/01_holevo.md:41`, `INSTITUT/recherche/2026-10-05_breit/01_holevo.md:137`, `INSTITUT/recherche/2026-10-07_volltext_2.md:94`, `INSTITUT/recherche/2026-10-07_volltext_arxiv.md:57`
 - **Begriffe:** schusszahl, holevo
 
-### `redteam_2111_09079` — (in 10_red_team bei Dequantisierung genannt)
-- **arXiv:** 2111.09079 · **Autoren:** unvollständig · **Jahr:** 2021
-- **Lesestatus:** nur Titel · **unvollständig:** Autoren, Titel, Venue
+### `redteam_2111_09079` — Dequantizing the Quantum Singular Value Transformation: Hardness and Applications to Quantum Chemistry and the Quantum PCP Conjecture
+- **arXiv:** 2111.09079 · **Autoren:** Gharibian, Le Gall · **Jahr:** 2021 · **Venue:** SIAM J. Comput. 52(4) (2023)
+- **Lesestatus:** nur Titel
 - **Kernaussage:** Siehe 10_red_team 2.6.
 - **QIRE-Bezug:** Red Team
 - **Neuheitsprüfung:** Nicht zuordenbar.
@@ -2134,7 +2158,7 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Kernaussage:** Quadrat als Aktivierung in dichten FFN.
 - **QIRE-Bezug:** I-045-v2
 - **Neuheitsprüfung:** Wechselwirkung 'strukturierte Mischung x Quadrat' nicht gefunden.
-- **Fundstellen:** `INSTITUT/recherche/2026-10-07_literatur_struktur_quadrat.md:6`
+- **Fundstellen:** `INSTITUT/recherche/2026-10-07_literatur_struktur_quadrat.md:6`, `INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:36`, `INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:82`, `INSTITUT/recherche/2026-10-28_welle3/f1_bericht.md:63`
 - **Begriffe:** quadrat-aktivierung, transformer-ffn
 
 ### `resource_kernel2025` — A Resource Efficient Quantum Kernel
@@ -2210,7 +2234,7 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 
 ### `saade2016opu` — Random Projections through Multiple Optical Scattering: Approximating kernels at the speed of light \*
 - **arXiv:** 1510.06664 · **Autoren:** Saade u. a. · **Jahr:** 2016 · **Venue:** ICASSP 2016 (Titel aus Wissen)
-- **Lesestatus:** Volltext · **unvollständig:** Titel unverifiziert
+- **Lesestatus:** Volltext
 - **Kernaussage:** Zufallsprojektion durch optische Streuung, Messung |y|^2; MNIST: Kern 1,31 %, N=10.000 Projektionen ca. 2 %, linear 12 %.
 - **QIRE-Bezug:** I-038, I-039-v2 (Quadrat)
 - **Neuheitsprüfung:** Volltext: |.|^2 als Merkmal bekannt, aber kein Vergleich mit ReLU/|.| und keine strukturierte Matrix.
@@ -2321,7 +2345,7 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Kernaussage:** VQML-Modelle sind Teilklasse von MPS-Modellen mit eingeschraenkten Koeffizienten. (Titel aus Wissen)
 - **QIRE-Bezug:** Dequantisierung
 - **Neuheitsprüfung:** Hintergrund.
-- **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/02_trainierbar_simulierbar.md:42`, `INSTITUT/recherche/2026-10-05_breit/02_trainierbar_simulierbar.md:122`
+- **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/02_trainierbar_simulierbar.md:42`, `INSTITUT/recherche/2026-10-05_breit/02_trainierbar_simulierbar.md:122`, `INSTITUT/recherche/zyklus/STROM.md:31`
 - **Begriffe:** dequantisierung, tensornetz
 
 ### `shofar2022` — Shot-frugal and robust quantum kernel classifiers
@@ -2370,11 +2394,11 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 
 ### `so2021primer` — Primer: Searching for Efficient Transformers for Language Modeling \*
 - **arXiv:** 2109.08668 · **Autoren:** So u. a. · **Jahr:** 2021
-- **Lesestatus:** Volltext · **unvollständig:** Titel unverifiziert, Venue
+- **Lesestatus:** Volltext · **unvollständig:** Venue
 - **Kernaussage:** Quadriertes ReLU im Transformer-FFN; groesster Einzelgewinn.
 - **QIRE-Bezug:** I-039-v2, I-045-v2, Quadrat-Aktivierung
 - **Neuheitsprüfung:** Volltext: kein Vergleich Quadrat gegen |x| und kein reines x^2; stuetzt 'Quadrat hilft gegen ReLU', nicht 'Quadrat schlaegt |x|'.
-- **Fundstellen:** `INSTITUT/recherche/2026-10-07_volltext_arxiv.md:56`
+- **Fundstellen:** `INSTITUT/recherche/2026-10-07_volltext_arxiv.md:56`, `INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:86`, `INSTITUT/recherche/2026-10-28_welle3/f1_bericht.md:62`, `INSTITUT/recherche/2026-10-28_welle3/f1_bericht.md:114`
 - **Begriffe:** quadrat-aktivierung, transformer-ffn
 
 ### `spinquant2024` — SpinQuant: LLM Quantization with Learned Rotations
@@ -2383,7 +2407,7 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Kernaussage:** Gelernte Rotationen.
 - **QIRE-Bezug:** T-ternaer
 - **Neuheitsprüfung:** Aus 11_hardware_effizienz_klassisch (mit [?]).
-- **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/11_hardware_effizienz_klassisch.md:129`
+- **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/11_hardware_effizienz_klassisch.md:129`, `INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:80`, `INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:81`
 - **Begriffe:** quantisierung-ternaer
 
 ### `sre_gnn2025` — Nonstabilizerness Estimation using Graph Neural Networks
@@ -2487,7 +2511,7 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 
 ### `stoudenmire2016` — Supervised Learning with Quantum-Inspired Tensor Networks \*
 - **arXiv:** 1605.05775 · **Autoren:** Stoudenmire, Schwab · **Jahr:** 2016 · **Venue:** NeurIPS 2016
-- **Lesestatus:** Auszug · **unvollständig:** Titel unverifiziert
+- **Lesestatus:** Auszug
 - **Kernaussage:** MPS-Klassifikator auf MNIST: Bonddimension m=10 ca. 5 %, m=20 ca. 2 %, m=120 0,97 % Fehler. (Titel aus Wissen)
 - **QIRE-Bezug:** Parametereffizienz (MPS nicht parameterklein)
 - **Neuheitsprüfung:** Quantum-inspired Tensornetz-Klassifikator.
@@ -2513,11 +2537,12 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Begriffe:** t-zaehlung
 
 ### `tang2019` — A quantum-inspired classical algorithm for recommendation systems
-- **arXiv:** unvollständig (keine ID) · **Autoren:** Tang · **Jahr:** 2019
-- **Lesestatus:** Auszug · **unvollständig:** Venue, arXiv-ID
+- **arXiv:** 1807.04271 · **Autoren:** Tang · **Jahr:** 2019 · **Venue:** STOC 2019 (Proc. 51st ACM SIGACT Symposium on Theory of Computing)
+- **Lesestatus:** Auszug
 - **Kernaussage:** Dequantisierung: klassischer Algorithmus mit Sampling-Zugang, nur polynomiell langsamer.
 - **QIRE-Bezug:** Einordnung 'quantum-inspired'
 - **Neuheitsprüfung:** Standardquelle.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:100`
 - **Begriffe:** dequantisierung, quanteninspiriert
 
 ### `tensorgpt2023` — TensorGPT
@@ -2526,7 +2551,7 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Kernaussage:** Bis 38,4x Embedding-Kompression.
 - **QIRE-Bezug:** T-Linie
 - **Neuheitsprüfung:** Auszug.
-- **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/07_quanten_sprachmodelle.md:38`, `INSTITUT/recherche/2026-10-05_breit/07_quanten_sprachmodelle.md:129`
+- **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/07_quanten_sprachmodelle.md:38`, `INSTITUT/recherche/2026-10-05_breit/07_quanten_sprachmodelle.md:129`, `INSTITUT/recherche/zyklus/STROM.md:178`
 - **Begriffe:** tensornetz-kompression, sprachmodell
 
 ### `tensorized_embedding2019` — Tensorized Embedding Layers
@@ -2555,6 +2580,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Literaturkarte.
 - **Fundstellen:** `A/sources/literature_cards/tensor_networks.md:16`
 - **Begriffe:** tensornetz-kompression
+
+### `tseng2024quipsharp` — QuIP#: Even Better LLM Quantization with Hadamard Incoherence and Lattice Codebooks
+- **arXiv:** 2402.04396 · **Autoren:** Tseng, Chee, Sun, Kuleshov, De Sa · **Jahr:** 2024 · **Venue:** ICML 2024 (PMLR 235)
+- **Lesestatus:** Volltext
+- **Kernaussage:** Randomisierte Hadamard-Transformation plus E8-Gitter-Codebuch; Gruppenskalen kosten Bits.
+- **QIRE-Bezug:** Kap. 2.4/3.3, I-048
+- **Neuheitsprüfung:** Naechster Nachbar der Rotation vor dem Runden.
+- **Fundstellen:** `INSTITUT/phase2/runde1/W6_ideen.md:9`, `INSTITUT/phase2/runde1/W6_ideen.md:17`, `INSTITUT/phase2/runde1/W6_ideen.md:26`
+- **Begriffe:** quantisierung-ternaer, hadamard-walsh
 
 ### `tsetlin_2025` — (Tsetlin-Maschine, Literale/Klausel mit Pruning)
 - **arXiv:** 2508.08350 · **Autoren:** unvollständig · **Jahr:** 2025
@@ -2589,8 +2623,16 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Kernaussage:** Lineare Auslese (Re/Im konkateniert).
 - **QIRE-Bezug:** Aussage A
 - **Neuheitsprüfung:** Hintergrund.
-- **Fundstellen:** `INSTITUT/NEUHEIT_BORN_MAGIE.md:35`
+- **Fundstellen:** `INSTITUT/NEUHEIT_BORN_MAGIE.md:35`, `INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:90`
 - **Begriffe:** unitaer, born-auslese
+
+### `viazovska2017` — The sphere packing problem in dimension 8
+- **arXiv:** 1603.04246 · **Autoren:** Viazovska · **Jahr:** 2017 · **Venue:** Annals of Mathematics 185(3) (2017)
+- **Lesestatus:** Abstract
+- **Kernaussage:** E8-Gitter liefert die dichteste Kugelpackung in 8 Dimensionen.
+- **QIRE-Bezug:** Kap. 2.4/3.3 (E8-Codebuch in QuIP#)
+- **Neuheitsprüfung:** Mathematische Grundlage des E8-Codebuchs.
+- **Begriffe:** quantisierung-ternaer
 
 ### `vqa_eft2024` — Variational Quantum Algorithms in the era of Early Fault Tolerance
 - **arXiv:** unvollständig (keine ID) · **Autoren:** unvollständig · **Jahr:** 2024 · **Venue:** ACM/ISCA 2024 (DOI 10.1145/3695053.3731112)
@@ -2660,7 +2702,7 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Kernaussage:** Adaptive Fastfood ersetzt FC-Schichten (ImageNet gleiche Guete mit ca. halb so vielen Parametern); MNIST: Referenz Caffe-LeNet 430.500 Param.
 - **QIRE-Bezug:** I-044-v2 (fairer Kopfvergleich), Idee 'Fastfood statt FC-Kopf'
 - **Neuheitsprüfung:** Volltext: kein linearer, kein budgetgleicher Gegner; Weight Decay nicht berichtet; Nichtlinearitaet nicht spezifiziert, kein Quadrat. 'Fastfood statt FC-Kopf' ist bekannt: Replikation.
-- **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/11_hardware_effizienz_klassisch.md:126`, `INSTITUT/recherche/2026-10-07_volltext_arxiv.md:4`, `INSTITUT/recherche/2026-10-07_volltext_arxiv.md:55`
+- **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/11_hardware_effizienz_klassisch.md:126`, `INSTITUT/recherche/2026-10-07_volltext_arxiv.md:4`, `INSTITUT/recherche/2026-10-07_volltext_arxiv.md:55`, `INSTITUT/recherche/zyklus/STROM.md:365`
 - **Begriffe:** strukturierte-schichten, hadamard-walsh, klassifikationskopf
 
 ### `yomo2025` — You Only Measure Once
@@ -2672,12 +2714,13 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/01_holevo.md:41`, `INSTITUT/recherche/2026-10-05_breit/01_holevo.md:137`, `INSTITUT/recherche/2026-10-07_volltext_2.md:95`, `INSTITUT/recherche/2026-10-07_volltext_arxiv.md:58`
 - **Begriffe:** schusszahl, marge
 
-### `yu2016sorf` — Orthogonal Random Features (SORF)
-- **arXiv:** unvollständig (keine ID) · **Autoren:** Yu et al. · **Jahr:** 2016 · **Venue:** NeurIPS 2016
-- **Lesestatus:** Auszug · **unvollständig:** arXiv-ID
+### `yu2016sorf` — Orthogonal Random Features
+- **arXiv:** 1610.09072 · **Autoren:** Yu, Suresh, Choromanski, Holtmann-Rice, Kumar · **Jahr:** 2016 · **Venue:** NeurIPS 2016 (NIPS 29)
+- **Lesestatus:** Auszug
 - **Kernaussage:** Orthogonale statt Gauss-Matrix senkt Fehler; SORF = binaere Diagonale x Walsh-Hadamard, O(d log d).
 - **QIRE-Bezug:** I-038 H-C (Haar vs. Fastfood)
 - **Neuheitsprüfung:** Hohe Naehe.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:35`
 - **Begriffe:** zufallsmerkmale, hadamard-walsh, strukturierte-schichten
 
 ### `zhang2022gradient_skalierung` — (Anfangsvarianz ~ 1/L haelt Gradienten polynomial)

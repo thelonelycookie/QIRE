@@ -222,17 +222,17 @@ A("zhang2022gradient_skalierung", "2203.09376", "Zhang u. a.", 2022, "(Anfangsva
   "Anfangsvarianz der Winkel ~ 1/L (Streuung ~ 1/sqrt(L)) hält den Gradienten polynomial statt exponentiell klein.", "T-006 (sqrt(L)-Gesetz)", "Initialisierung, kein Gewinngesetz.", "Auszug", ["trainierbarkeit", "skalierung", "initialisierung"])
 A("rff_kritik_quantum2025", None, None, None, "(Kritik/Grenzen von RFF-Dequantisierung)", "Quantum 2025 (q-2025-02-20-1640)",
   "Kritik/Grenzen der RFF-Naeherung variationaler QML.", "Dequantisierung", "Hintergrund.", "nur Titel", ["dequantisierung"])
-A("tang2019", None, "Tang", 2019, "A quantum-inspired classical algorithm for recommendation systems", None,
+A("tang2019", "1807.04271", "Tang", 2019, "A quantum-inspired classical algorithm for recommendation systems", "STOC 2019 (Proc. 51st ACM SIGACT Symposium on Theory of Computing)",
   "Dequantisierung: klassischer Algorithmus mit Sampling-Zugang, nur polynomiell langsamer.", "Einordnung 'quantum-inspired'", "Standardquelle.", "Auszug", ["dequantisierung", "quanteninspiriert"])
-A("chia2022sampling", "1910.06151", "Chia, Gilyen, Li, Lin, Tang, Wang", 2022, "Sampling-based sublinear low-rank matrix arithmetic framework for dequantizing quantum machine learning", "J. ACM 69(5) (2022)",
+A("chia2022sampling", "1910.06151", "Chia, Gilyen, Li, Lin, Tang, Wang", 2022, "Sampling-based sublinear low-rank matrix arithmetic framework for dequantizing quantum machine learning", "J. ACM 69(5) (2022); STOC 2020",
   "Ganze Klasse von QML-Beschleunigungen faellt unter Sampling-Zugriff klassisch nur polynomiell langsamer.", "Einordnung", "Standardquelle.", "Auszug", ["dequantisierung"])
-A("cotler2021revisiting", "2112.00811", "Cotler, Huang, McClean", 2021, "Revisiting dequantization and quantum advantage in learning tasks", None,
+A("cotler2021revisiting", "2112.00811", "Cotler, Huang, McClean", 2021, "Revisiting dequantization and quantum advantage in learning tasks", "arXiv-Preprint 2021",
   "SQ-Zugang moeglicherweise zu maechtiger Rohstoff; Vergleich evtl. unfair. (Titel aus Wissen)", "Einordnung", "Gegenposition zu Tang.", "Auszug", ["dequantisierung"])
 A("quantum_inspired_survey2023", "2308.11269", None, 2023, "(Survey zu quantum-inspired/Tensor-Netz-ML)", None,
   "Survey; Begriff 'quantum-inspired' wird uneinheitlich genutzt.", "Etikett 'quantum-inspired'", "Hintergrund.", "nur Titel", ["quanteninspiriert", "tensornetz"])
 A("quantum_inspired_label2026", "2604.14287", None, 2026, "(Quantum-inspired/QML Begriffsverwendung)", None,
   "Nur Snippet gesehen.", "Etikett", "Hintergrund.", "nur Titel", ["quanteninspiriert"])
-A("dequant_stoc2022", None, None, None, "(Chia/Gilyen u. a., Gharibian/Le Gall STOC 2022: QSVT-Dequantisierung)", "STOC 2022",
+A("dequant_stoc2022", None, "Gharibian, Le Gall", 2022, "Dequantizing the Quantum Singular Value Transformation: Hardness and Applications to Quantum Chemistry and the Quantum PCP Conjecture", "STOC 2022 (Proc. 54th ACM SIGACT Symposium on Theory of Computing)",
   "Dequantisierungsrahmen.", "Einordnung", "Nur im Text erwaehnt.", "nur Titel", ["dequantisierung"])
 A("pitfalls_ml2020", "2011.02832", None, 2020, "Pitfalls in Machine Learning Research (laut FORSCHUNGSMETHODIK 'Pitfalls in ML Research')", None,
   "Methodikquelle.", "FORSCHUNGSMETHODIK", "Methodik.", "nur Titel", ["statistik-methodik"])
@@ -242,7 +242,7 @@ A("opennovelty2026", "2601.01576", None, 2026, "OpenNovelty", None,
   "Werkzeug zur Neuheitspruefung (laut FORSCHUNGSMETHODIK).", "Neuheitspruefung", "Methodik.", "nur Titel", ["statistik-methodik", "neuheitspruefung"])
 
 # ---------------------------------------------------------------- Born-Auslese, Quadrat, strukturierte Schichten
-A("cvnn_kopf2026", "2602.15283", None, 2026, "Complex-Valued Unitary Representations as Classification Heads for Improved Uncertainty Quantification in Deep Neural Networks", None,
+A("cvnn_kopf2026", "2602.15283", "Jafari, Ozcinar, Anbarjafari", 2026, "Complex-Valued Unitary Representations as Classification Heads for Improved Uncertainty Quantification in Deep Neural Networks", "arXiv-Preprint 2026",
   "Komplexer Hilbertraum, Cayley-Unitaere; Auslese per Magnitude-Softmax oder Born-Regel; Magnitude-Softmax besser kalibriert (2,4x geringerer ECE auf CIFAR-10).", "Aussage A (Born vs. linear), Q-020 P4",
   "Gegenbefund: Born NICHT besser, bei Kalibrierung schlechter; in der Diskussion von Q-020 P4 aufgreifen.", "Auszug", ["born-auslese", "klassifikationskopf", "unitaer"])
 A("wellenfunktion_sprache2026", "2602.22255", None, 2026, "Deep Sequence Modeling with Quantum Dynamics: Language as a Wave Function", None,
@@ -281,7 +281,7 @@ A("moczulski2016acdc", "1511.05946", "Moczulski, M. et al.", 2016, "ACDC: A Stru
   "Diagonal*DCT*Diagonal*DCT^-1, O(N) Parameter; verschachtelt mit ReLU in CNNs.", "I-038, I-039-v2", "Hohe Naehe (Ihre genannte Familie).", "Auszug", ["strukturierte-schichten"])
 A("sindhwani2015structured", None, "Sindhwani et al.", 2015, "Structured Transforms for Small-Footprint Deep Learning", "NeurIPS 2015 (Titel aus Wissen)",
   "Toeplitz-artige Matrizen, >3,5x Kompression bei Schluesselworterkennung fast ohne Verlust.", "Strukturierte Schichten", "Mittlere Naehe (Sprache).", "Auszug", ["strukturierte-schichten"])
-A("yu2016sorf", None, "Yu et al.", 2016, "Orthogonal Random Features (SORF)", "NeurIPS 2016",
+A("yu2016sorf", "1610.09072", "Yu, Suresh, Choromanski, Holtmann-Rice, Kumar", 2016, "Orthogonal Random Features", "NeurIPS 2016 (NIPS 29)",
   "Orthogonale statt Gauss-Matrix senkt Fehler; SORF = binaere Diagonale x Walsh-Hadamard, O(d log d).", "I-038 H-C (Haar vs. Fastfood)", "Hohe Naehe.", "Auszug", ["zufallsmerkmale", "hadamard-walsh", "strukturierte-schichten"])
 A("kaleidoscope2020", None, "Dao et al.", 2020, "Kaleidoscope matrices", "ICLR 2020",
   "K-Matrizen fassen jede strukturierte Matrix; ShuffleNet +5 % ImageNet.", "Strukturierte Schichten", "Hohe Naehe.", "Auszug", ["strukturierte-schichten", "butterfly"])
@@ -312,7 +312,7 @@ A("ghorbani2021kernel", "2006.13409", "Ghorbani u. a.", 2021, "When do neural ne
   "Fashion-MNIST: NN, RF, NT, RKHS vergleichbar; mit Rauschen verschlechtern sich RF/NT/RKHS schneller.", "Feste Zufallsmerkmale vs. trainierte Schicht", "Volltext.", "Volltext", ["zufallsmerkmale"])
 A("ba2022onestep", "2205.01445", "Ba u. a.", 2022, "High-dimensional Asymptotics of Feature Learning: How One Gradient Step Improves the Representation", None,
   "Ein Gradientenschritt verbessert Merkmale gegenueber festen Zufallsmerkmalen. (Titel aus Wissen, Recherche: 'One Gradient Step')", "Zufallsmerkmale vs. Training", "Volltext.", "Volltext", ["zufallsmerkmale"])
-A("born_text_2022", None, None, 2022, "Text Classification with Born's Rule", "NeurIPS 2022",
+A("born_text_2022", None, "Guidotti, Ferrara", 2022, "Text Classification with Born's Rule", "NeurIPS 2022 (NeurIPS 35)",
   "Text als Ueberlagerung von Woertern; Uebergangswahrscheinlichkeit nach Born-Regel; einbettbar in NN.", "Aussage A (Name 'Born')", "Gleicher Name, andere Konstruktion.", "Auszug", ["born-auslese"])
 A("stoudenmire2016", "1605.05775", "Stoudenmire, Schwab", 2016, "Supervised Learning with Quantum-Inspired Tensor Networks", "NeurIPS 2016",
   "MPS-Klassifikator auf MNIST: Bonddimension m=10 ca. 5 %, m=20 ca. 2 %, m=120 0,97 % Fehler. (Titel aus Wissen)", "Parametereffizienz (MPS nicht parameterklein)", "Quantum-inspired Tensornetz-Klassifikator.", "Auszug", ["tensornetz", "quanteninspiriert", "born-auslese"])
@@ -370,7 +370,7 @@ A("aaronson2017shadow", "1711.01053", "Aaronson", 2017, "Shadow Tomography of Qu
 A("huang2020shadows", "2106.10190", "Huang, Kueng, Preskill", 2020, "Predicting many properties of a quantum system from very few measurements (Classical Shadows)", "Nature Phys. 16, 1050 (2020)",
   "M Eigenschaften mit O(log M) Zufallsmessungen. (arXiv-ID-Zuordnung unsicher: Recherche nennt 2412.03381 und 2106.10190)", "Holevo", "Auszug.", "Auszug", ["shadow-tomography"])
 A("shadows_2412_03381", "2412.03381", None, None, "(in der Recherche zusammen mit Classical Shadows genannt)", None, "Siehe huang2020shadows.", "Holevo", "Zuordnung unklar.", "nur Titel", ["shadow-tomography"])
-A("chen2022speicher", "2111.05881", "Chen, Cotler, Huang, Li", 2022, "Exponential separations between learning with and without quantum memory", "FOCS 2022 (Titel aus Wissen)",
+A("chen2022speicher", "2111.05881", "Chen, Cotler, Huang, Li", 2022, "Exponential separations between learning with and without quantum memory", "FOCS 2021 (Proc. 62nd IEEE FOCS, 2022)",
   "Ohne >= n Qubit Speicher Omega(2^((n-k)/3)) Kopien; mit Speicher O(n).", "Holevo", "Auszug.", "Auszug", ["quantenspeicher"])
 A("bennett_wiesner_superdense", "0708.3062", "Bennett, Wiesner (1992)", 1992, "Superdense coding", None, "2 Bit je gesendetem Qubit mit Verschraenkung.", "Holevo", "arXiv-ID 0708.3062 als Fundstelle, Zuordnung nicht geprueft.", "Auszug", ["holevo"])
 
@@ -512,11 +512,22 @@ A("ref_1905_01426", "1905.01426", None, 2019, "(in der Naehe von Stoudenmire&Sch
 A("redteam_2608_15617", "2608.15617", None, 2026, "(in 10_red_team bei Benchmarking genannt)", None, "Siehe 10_red_team 2.2.", "Red Team", "Nicht zuordenbar.", "nur Titel", ["benchmark-qml"])
 A("redteam_2604_18837", "2604.18837", None, 2026, "(in 10_red_team bei Benchmarking genannt)", None, "Siehe 10_red_team 2.2.", "Red Team", "Nicht zuordenbar.", "nur Titel", ["benchmark-qml"])
 A("redteam_2304_04932", "2304.04932", None, 2023, "(in 10_red_team bei Dequantisierung genannt)", None, "Siehe 10_red_team 2.6.", "Red Team", "Nicht zuordenbar.", "nur Titel", ["dequantisierung"])
-A("redteam_2111_09079", "2111.09079", None, 2021, "(in 10_red_team bei Dequantisierung genannt)", None, "Siehe 10_red_team 2.6.", "Red Team", "Nicht zuordenbar.", "nur Titel", ["dequantisierung"])
+A("redteam_2111_09079", "2111.09079", "Gharibian, Le Gall", 2021, "Dequantizing the Quantum Singular Value Transformation: Hardness and Applications to Quantum Chemistry and the Quantum PCP Conjecture", "SIAM J. Comput. 52(4) (2023)", "Siehe 10_red_team 2.6.", "Red Team", "Nicht zuordenbar.", "nur Titel", ["dequantisierung"])
 A("redteam_2508_00230", "2508.00230", None, 2025, "(in 10_red_team 2.8 genannt)", None, "Siehe 10_red_team 2.8.", "Red Team", "Nicht zuordenbar.", "nur Titel", ["adapter-peft"])
 A("hw_2606_21686", "2606.21686", None, 2026, "(in 08_hardware bei CDR genannt)", None, "Endlich-Schuss-Analyse CDR vs. ?", "Hardware", "Nicht zuordenbar.", "nur Titel", ["fehlerminderung"])
 A("hw_2607_grosse", "2608.24891", None, 2026, "(in 01_holevo bei Schusszahl vs. Marge genannt)", None, "Siehe 01_holevo 2.3.", "Holevo", "Nicht zuordenbar.", "nur Titel", ["schusszahl"])
 
+# ---- R5.4 (14.11.2026): fehlende Kap.-2/3-Quellen, Angaben per arXiv-API/Crossref/Verlagsseite geprueft
+A("viazovska2017", "1603.04246", "Viazovska", 2017, "The sphere packing problem in dimension 8", "Annals of Mathematics 185(3) (2017)",
+  "E8-Gitter liefert die dichteste Kugelpackung in 8 Dimensionen.", "Kap. 2.4/3.3 (E8-Codebuch in QuIP#)", "Mathematische Grundlage des E8-Codebuchs.", "Abstract", ["quantisierung-ternaer"])
+A("nielsenchuang2010", None, "Nielsen, Chuang", 2010, "Quantum Computation and Quantum Information (10th Anniversary Edition)", "Cambridge University Press (2010)",
+  "Standardlehrbuch; Postulate der Quantenmechanik (Born-Regel), Hadamard-Gatter, Clifford-Gatter.", "Kap. 2.1/2.2 (Born-Regel, Hadamard)", "Lehrbuch, keine Neuheitsrelevanz.", "Abstract", ["born-auslese"])
+A("chee2023quip", "2307.13304", "Chee, Cai, Kuleshov, De Sa", 2023, "QuIP: 2-Bit Quantization of Large Language Models With Guarantees", "NeurIPS 2023 (NeurIPS 36)",
+  "Inkoharenz-Vorverarbeitung mit zufaelligen orthogonalen Matrizen vor dem Runden; erste brauchbare 2-Bit-LLM-Quantisierung.", "Kap. 2.4/3.3, I-048", "Vorlaeufer der Hadamard-Rotation vor dem Runden.", "Volltext", ["quantisierung-ternaer", "hadamard-walsh"])
+A("tseng2024quipsharp", "2402.04396", "Tseng, Chee, Sun, Kuleshov, De Sa", 2024, "QuIP#: Even Better LLM Quantization with Hadamard Incoherence and Lattice Codebooks", "ICML 2024 (PMLR 235)",
+  "Randomisierte Hadamard-Transformation plus E8-Gitter-Codebuch; Gruppenskalen kosten Bits.", "Kap. 2.4/3.3, I-048", "Naechster Nachbar der Rotation vor dem Runden.", "Volltext", ["quantisierung-ternaer", "hadamard-walsh"])
+A("huang2022quantumadvantage", "2112.00778", "Huang, Broughton, Cotler, Chen, Li, Mohseni, Neven, Babbush, Kueng, Preskill, McClean", 2022, "Quantum advantage in learning from experiments", "Science 376(6598) (2022)",
+  "Beweisbarer Vorteil beim Lernen aus Experimenten mit Quantenspeicher (Experiment auf Quantenhardware).", "Kap. 3.4 (Abgrenzung)", "Aussage ueber echte Quantenhardware, nicht ueber QIRE.", "Auszug", ["quantenvorteil", "dequantisierung"])
 ALLE = _E
 
 
@@ -689,3 +700,90 @@ TITEL_AUS_WISSEN = {
     "audenaert2007chernoff", "gu2024pseudomagie", "bravyi2016gosset", "schreiber2023surrogat", "shin2024tn_dequant",
     "cotler2021revisiting", "schuld_killoran2022", "stoudenmire2016", "landman2023rff",
 }
+
+
+# ---------------------------------------------------------------------------------------------
+# BIB_EXTRA (R5.4, 14.11.2026): vollstaendige BibTeX-Angaben, geprueft per arXiv-API, Crossref (DOI)
+# und Verlags-/Proceedings-Seiten. Schluessel: Eintrag-Key. Felder: typ (article/inproceedings/book/misc),
+# author (Voll-Namen "Nachname, Vorname and ..."), journal/booktitle, volume, number, pages, publisher,
+# year (falls abweichend), doi, isbn, eprint (falls im Haupteintrag keine arXiv-ID steht), url,
+# pruefen (Liste offener Punkte -> Kommentar "% zu pruefen"), verifiziert (True: Titel/Autoren geprueft).
+# ---------------------------------------------------------------------------------------------
+BIB_EXTRA = {
+    "viazovska2017": dict(typ="article", author="Viazovska, Maryna", journal="Annals of Mathematics", volume="185", number="3",
+        pages="991--1015", doi="10.4007/annals.2017.185.3.7", verifiziert=True),
+    "nielsenchuang2010": dict(typ="book", author="Nielsen, Michael A. and Chuang, Isaac L.", publisher="Cambridge University Press",
+        edition="10th Anniversary", isbn="9781107002173", doi="10.1017/CBO9780511976667", verifiziert=True, kein_arxiv=True,
+        pruefen=["Jahr: 10th Anniversary Edition erschien 2010 (Crossref nennt 2012 fuer die Online-Ausgabe); gedruckte Auflage vor dem Zitat pruefen"]),
+    "chee2023quip": dict(typ="inproceedings", author="Chee, Jerry and Cai, Yaohui and Kuleshov, Volodymyr and De Sa, Christopher M.",
+        booktitle="Advances in Neural Information Processing Systems 36 (NeurIPS 2023)", verifiziert=True,
+        url="https://proceedings.neurips.cc/paper_files/paper/2023/hash/0df38cd13520747e1e64e5b123a78ef8-Abstract.html",
+        pruefen=["Seitenzahlen der Proceedings nicht geprueft", "Vorname von De Sa als 'Christopher M.' nicht geprueft (arXiv: 'Christopher De Sa')"]),
+    "tseng2024quipsharp": dict(typ="inproceedings", author="Tseng, Albert and Chee, Jerry and Sun, Qingyao and Kuleshov, Volodymyr and De Sa, Christopher",
+        booktitle="Proceedings of the 41st International Conference on Machine Learning (ICML 2024)", series="Proceedings of Machine Learning Research",
+        volume="235", pages="48630--48656", url="https://proceedings.mlr.press/v235/tseng24a.html", verifiziert=True),
+    "huang2022quantumadvantage": dict(typ="article",
+        author="Huang, Hsin-Yuan and Broughton, Michael and Cotler, Jordan and Chen, Sitan and Li, Jerry and Mohseni, Masoud and Neven, Hartmut and Babbush, Ryan and Kueng, Richard and Preskill, John and McClean, Jarrod R.",
+        journal="Science", volume="376", number="6598", pages="1182--1186", doi="10.1126/science.abn7293", verifiziert=True),
+    "cotler2021revisiting": dict(typ="misc", author="Cotler, Jordan and Huang, Hsin-Yuan and McClean, Jarrod R.", verifiziert=True,
+        pruefen=["Venue: keine Zeitschriften-/Konferenzfassung gefunden (arXiv-API ohne journal_ref, Crossref-Suche leer); nur Preprint zitieren"]),
+    "jafari_cvnn": None,
+    "cvnn_kopf2026": dict(typ="misc", author="Jafari, Akbar Anbar and Ozcinar, Cagri and Anbarjafari, Gholamreza", verifiziert=True,
+        pruefen=["Venue: nur arXiv-Preprint gefunden (v1 vom 17.02.2026); Erscheinen vor Abgabe pruefen",
+                 "Name 'Akbar Anbar Jafari' laut arXiv-API; im Text 'Jafari u. a.' beibehalten"]),
+    "yu2016sorf": dict(typ="inproceedings", author="Yu, Felix X. and Suresh, Ananda Theertha and Choromanski, Krzysztof M. and Holtmann-Rice, Daniel N. and Kumar, Sanjiv",
+        booktitle="Advances in Neural Information Processing Systems 29 (NIPS 2016)", pages="1975--1983",
+        url="https://papers.neurips.cc/paper_files/paper/2016/hash/53adaf494dc89ef7196d73636eb2451b-Abstract.html", verifiziert=True,
+        pruefen=["Seitenzahlen 1975--1983 nur aus Sekundaerquelle (MLAnthology), nicht auf der offiziellen Proceedings-Seite gesehen",
+                 "Vornamen-Mittelinitialen (Xinnan, M., N.) nicht geprueft"]),
+    "born_text_2022": dict(typ="inproceedings", author="Guidotti, Emanuele and Ferrara, Alfio",
+        booktitle="Advances in Neural Information Processing Systems 35 (NeurIPS 2022)",
+        url="https://proceedings.neurips.cc/paper_files/paper/2022/hash/c88d0c9bea6230b518ce71268c8e49e0-Abstract.html", verifiziert=True, kein_arxiv=True,
+        pruefen=["Seiten 30990--31001 nur aus Sekundaerquelle (GitHub bornrule), nicht geprueft", "keine arXiv-Fassung gefunden"]),
+    "tang2019": dict(typ="inproceedings", author="Tang, Ewin", booktitle="Proceedings of the 51st Annual ACM SIGACT Symposium on Theory of Computing (STOC 2019)",
+        pages="217--228", publisher="ACM", year="2019", doi="10.1145/3313276.3316310", verifiziert=True),
+    "chia2022sampling": dict(typ="article", author="Chia, Nai-Hui and Gily{\\'e}n, Andr{\\'a}s and Li, Tongyang and Lin, Han-Hsuan and Tang, Ewin and Wang, Chunhao",
+        journal="Journal of the ACM", volume="69", number="5", pages="1--72", year="2022", doi="10.1145/3549524", verifiziert=True,
+        pruefen=["Konferenzfassung: STOC 2020, S. 387--400, doi 10.1145/3357713.3384314"]),
+    "dequant_stoc2022": dict(typ="inproceedings", author="Gharibian, Sevag and Le Gall, Fran{\\c{c}}ois",
+        booktitle="Proceedings of the 54th Annual ACM SIGACT Symposium on Theory of Computing (STOC 2022)", pages="19--32", publisher="ACM",
+        doi="10.1145/3519935.3519991", eprint="2111.09079", verifiziert=True,
+        pruefen=["Journalfassung: SIAM J. Comput. 52(4), 1009--1038 (2023), doi 10.1137/22M1513721; Schluessel redteam_2111_09079 ist dieselbe Arbeit (arXiv-ID dort)"]),
+    "redteam_2111_09079": dict(typ="article", author="Gharibian, Sevag and Le Gall, Fran{\\c{c}}ois", journal="SIAM Journal on Computing",
+        volume="52", number="4", pages="1009--1038", year="2023", doi="10.1137/22M1513721", verifiziert=True),
+    "chen2022speicher": dict(typ="inproceedings", author="Chen, Sitan and Cotler, Jordan and Huang, Hsin-Yuan and Li, Jerry",
+        booktitle="2021 IEEE 62nd Annual Symposium on Foundations of Computer Science (FOCS)", pages="574--585", publisher="IEEE", year="2022",
+        doi="10.1109/FOCS52979.2021.00063", verifiziert=True),
+    "aaronson2004chp": dict(typ="article", author="Aaronson, Scott and Gottesman, Daniel", journal="Physical Review A", volume="70", number="5",
+        pages="052328", year="2004", doi="10.1103/PhysRevA.70.052328", verifiziert=True),
+    "stoudenmire2016": dict(typ="inproceedings", author="Stoudenmire, E. Miles and Schwab, David J.",
+        booktitle="Advances in Neural Information Processing Systems 29 (NIPS 2016)", pages="4799--4807", verifiziert=True,
+        pruefen=["Seitenende 4807 nicht geprueft (arXiv journal_ref nennt nur Beginn 4799)"]),
+    "gottesman1998": dict(typ="inproceedings", author="Gottesman, Daniel",
+        booktitle="Group22: Proceedings of the XXII International Colloquium on Group Theoretical Methods in Physics", pages="32--43",
+        publisher="International Press", year="1999", verifiziert=True,
+        pruefen=["Preprint 1998 (quant-ph/9807006), Proceedings-Band 1999"]),
+    "landman2023rff": dict(typ="misc", author="Landman, Jonas and Thabet, Slimane and Dalyac, Constantin and Mhiri, Hela and Kashefi, Elham", verifiziert=True,
+        pruefen=["Venue 'ICLR 2023' laut Recherche, nicht geprueft"]),
+    "le2013fastfood": dict(typ="misc", author="Le, Quoc Viet and Sarl{\\'o}s, Tam{\\'a}s and Smola, Alexander Johannes", verifiziert=True,
+        pruefen=["Venue ICML 2013 (PMLR 28) und Seiten nicht per Web geprueft; arXiv-Fassung vom 2014"]),
+    "yang2015deepfried": dict(typ="misc", author="Yang, Zichao and Moczulski, Marcin and Denil, Misha and de Freitas, Nando and Smola, Alex and Song, Le and Wang, Ziyu", verifiziert=True,
+        pruefen=["Venue ICCV 2015 nicht per Web geprueft"]),
+    "moczulski2016acdc": dict(typ="misc", author="Moczulski, Marcin and Denil, Misha and Appleyard, Jeremy and de Freitas, Nando", verifiziert=True,
+        pruefen=["Venue ICLR 2016 nicht per Web geprueft"]),
+    "dao2022monarch": dict(typ="misc", author="Dao, Tri and Chen, Beidi and Sohoni, Nimit and Desai, Arjun and Poli, Michael and Grogan, Jessica and Liu, Alexander and Rao, Aniruddh and Rudra, Atri and R{\\'e}, Christopher", verifiziert=True,
+        pruefen=["Venue ICML 2022 nicht per Web geprueft"]),
+    "saade2016opu": dict(typ="inproceedings", author="Saade, Alaa and Caltagirone, Francesco and Carron, Igor and Daudet, Laurent and Dr{\\'e}meau, Ang{\\'e}lique and Gigan, Sylvain and Krzakala, Florent",
+        booktitle="2016 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)", pages="6215--6219", doi="10.1109/ICASSP.2016.7472872",
+        verifiziert=True, titel="Random Projections through multiple optical scattering: Approximating kernels at the speed of light"),
+    "ohana2020opu_kerne": dict(typ="inproceedings", author="Ohana, Ruben and Wacker, Jonas and Dong, Jonathan and Marmin, S{\\'e}bastien and Krzakala, Florent and Filippone, Maurizio and Daudet, Laurent",
+        booktitle="ICASSP 2020 - 2020 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)", doi="10.1109/ICASSP40776.2020.9053272",
+        verifiziert=True, titel="Kernel computations from large-scale random features obtained by Optical Processing Units"),
+    "so2021primer": dict(typ="misc", author="So, David R. and Ma{\\'n}ke, Wojciech and Liu, Hanxiao and Dai, Zihang and Shazeer, Noam and Le, Quoc V.", verifiziert=True,
+        pruefen=["Venue (NeurIPS 2021) nicht per Web geprueft"]),
+    "quarot2024": dict(typ="misc", author="Ashkboos, Saleh and Mohtashami, Amirkeivan and Croci, Maximilian L. and Li, Bo and Cameron, Pashmina and Jaggi, Martin and Alistarh, Dan and Hoefler, Torsten and Hensman, James", verifiziert=True,
+        pruefen=["Venue NeurIPS 2024 nicht per Web geprueft"]),
+    "spinquant2024": dict(typ="misc", author="Liu, Zechun and Zhao, Changsheng and Fedorov, Igor and Soran, Bilge and Choudhary, Dhruv and Krishnamoorthi, Raghuraman and Chandra, Vikas and Tian, Yuandong and Blankevoort, Tijmen", verifiziert=True,
+        pruefen=["Venue (ICLR 2025?) nicht geprueft"]),
+}
+BIB_EXTRA = {k: v for k, v in BIB_EXTRA.items() if v}

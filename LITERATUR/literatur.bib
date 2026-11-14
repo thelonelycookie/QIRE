@@ -7,9 +7,13 @@
 
 @article{aaronson2004chp,
   title = {Improved simulation of stabilizer circuits},
-  author = {{Aaronson} and {Gottesman}},
+  author = {Aaronson, Scott and Gottesman, Daniel},
   year = {2004},
-  journal = {Phys. Rev. A 70, 052328 (2004)},
+  journal = {Physical Review A},
+  volume = {70},
+  number = {5},
+  pages = {052328},
+  doi = {10.1103/PhysRevA.70.052328},
   eprint = {quant-ph/0406196},
   archivePrefix = {arXiv},
   url = {https://arxiv.org/abs/quant-ph/0406196},
@@ -236,12 +240,15 @@
   note = {Lesestatus: nur Titel. unvollstaendig: Autoren, Titel, Venue. QIRE-Bezug: Hardware/Magie.},
 }
 
-@misc{born_text_2022,
+% zu pruefen: Seiten 30990--31001 nur aus Sekundaerquelle (GitHub bornrule), nicht geprueft
+% zu pruefen: keine arXiv-Fassung gefunden
+@inproceedings{born_text_2022,
   title = {Text Classification with Born's Rule},
-  author = {{unvollstaendig}},
+  author = {Guidotti, Emanuele and Ferrara, Alfio},
   year = {2022},
-  howpublished = {NeurIPS 2022},
-  note = {Lesestatus: Auszug. unvollstaendig: Autoren, arXiv-ID. QIRE-Bezug: Aussage A (Name 'Born').},
+  booktitle = {Advances in Neural Information Processing Systems 35 (NeurIPS 2022)},
+  url = {https://proceedings.neurips.cc/paper_files/paper/2022/hash/c88d0c9bea6230b518ce71268c8e49e0-Abstract.html},
+  note = {Lesestatus: Auszug. unvollstaendig: arXiv-ID. QIRE-Bezug: Aussage A (Name 'Born').},
 }
 
 @misc{bowles2024better,
@@ -388,6 +395,19 @@
   note = {Lesestatus: Abstract. QIRE-Bezug: Kernaussage, Einordnung.},
 }
 
+% zu pruefen: Seitenzahlen der Proceedings nicht geprueft
+% zu pruefen: Vorname von De Sa als 'Christopher M.' nicht geprueft (arXiv: 'Christopher De Sa')
+@inproceedings{chee2023quip,
+  title = {QuIP: 2-Bit Quantization of Large Language Models With Guarantees},
+  author = {Chee, Jerry and Cai, Yaohui and Kuleshov, Volodymyr and De Sa, Christopher M.},
+  year = {2023},
+  booktitle = {Advances in Neural Information Processing Systems 36 (NeurIPS 2023)},
+  eprint = {2307.13304},
+  archivePrefix = {arXiv},
+  url = {https://proceedings.neurips.cc/paper_files/paper/2023/hash/0df38cd13520747e1e64e5b123a78ef8-Abstract.html},
+  note = {Lesestatus: Volltext. QIRE-Bezug: Kap. 2.4/3.3, I-048.},
+}
+
 @misc{chen2015hashednets,
   title = {HashedNets},
   author = {{Chen} and others},
@@ -409,15 +429,18 @@
   note = {Lesestatus: Volltext. unvollstaendig: Titel unverifiziert. Titel/Angaben teils vom Katalogisierer ergaenzt, nicht in der Recherche belegt - vor Zitat pruefen. QIRE-Bezug: I-041 (FWHT schneller ab N=1.024).},
 }
 
-@misc{chen2022speicher,
+@inproceedings{chen2022speicher,
   title = {Exponential separations between learning with and without quantum memory},
-  author = {{Chen} and {Cotler} and {Huang} and {Li}},
+  author = {Chen, Sitan and Cotler, Jordan and Huang, Hsin-Yuan and Li, Jerry},
   year = {2022},
-  howpublished = {FOCS 2022 (Titel aus Wissen)},
+  booktitle = {2021 IEEE 62nd Annual Symposium on Foundations of Computer Science (FOCS)},
+  pages = {574--585},
+  publisher = {IEEE},
+  doi = {10.1109/FOCS52979.2021.00063},
   eprint = {2111.05881},
   archivePrefix = {arXiv},
   url = {https://arxiv.org/abs/2111.05881},
-  note = {Lesestatus: Auszug. unvollstaendig: Titel unverifiziert. Titel/Angaben teils vom Katalogisierer ergaenzt, nicht in der Recherche belegt - vor Zitat pruefen. QIRE-Bezug: Holevo.},
+  note = {Lesestatus: Auszug. QIRE-Bezug: Holevo.},
 }
 
 @misc{cheng2022clifford_init,
@@ -430,11 +453,16 @@
   note = {Lesestatus: Volltext. unvollstaendig: Venue. QIRE-Bezug: I-005, I-036 (methodisch naechste Suche: SA ueber Cliffords), B.},
 }
 
+% zu pruefen: Konferenzfassung: STOC 2020, S. 387--400, doi 10.1145/3357713.3384314
 @article{chia2022sampling,
   title = {Sampling-based sublinear low-rank matrix arithmetic framework for dequantizing quantum machine learning},
-  author = {{Chia} and {Gilyen} and {Li} and {Lin} and {Tang} and {Wang}},
+  author = {Chia, Nai-Hui and Gily{\'e}n, Andr{\'a}s and Li, Tongyang and Lin, Han-Hsuan and Tang, Ewin and Wang, Chunhao},
   year = {2022},
-  journal = {J. ACM 69(5) (2022)},
+  journal = {Journal of the ACM},
+  volume = {69},
+  number = {5},
+  pages = {1--72},
+  doi = {10.1145/3549524},
   eprint = {1910.06151},
   archivePrefix = {arXiv},
   url = {https://arxiv.org/abs/1910.06151},
@@ -512,14 +540,15 @@
   note = {Lesestatus: nur Titel. unvollstaendig: Autoren, Venue. QIRE-Bezug: Quanten-NLP.},
 }
 
+% zu pruefen: Venue: keine Zeitschriften-/Konferenzfassung gefunden (arXiv-API ohne journal_ref, Crossref-Suche leer); nur Preprint zitieren
 @misc{cotler2021revisiting,
   title = {Revisiting dequantization and quantum advantage in learning tasks},
-  author = {{Cotler} and {Huang} and {McClean}},
+  author = {Cotler, Jordan and Huang, Hsin-Yuan and McClean, Jarrod R.},
   year = {2021},
   eprint = {2112.00811},
   archivePrefix = {arXiv},
   url = {https://arxiv.org/abs/2112.00811},
-  note = {Lesestatus: Auszug. unvollstaendig: Titel unverifiziert, Venue. Titel/Angaben teils vom Katalogisierer ergaenzt, nicht in der Recherche belegt - vor Zitat pruefen. QIRE-Bezug: Einordnung.},
+  note = {Lesestatus: Auszug. QIRE-Bezug: Einordnung.},
 }
 
 @misc{courbariaux2016,
@@ -532,14 +561,16 @@
   note = {Lesestatus: Auszug. unvollstaendig: Autoren, Venue. QIRE-Bezug: Parametereffizienz.},
 }
 
+% zu pruefen: Venue: nur arXiv-Preprint gefunden (v1 vom 17.02.2026); Erscheinen vor Abgabe pruefen
+% zu pruefen: Name 'Akbar Anbar Jafari' laut arXiv-API; im Text 'Jafari u. a.' beibehalten
 @misc{cvnn_kopf2026,
   title = {Complex-Valued Unitary Representations as Classification Heads for Improved Uncertainty Quantification in Deep Neural Networks},
-  author = {{unvollstaendig}},
+  author = {Jafari, Akbar Anbar and Ozcinar, Cagri and Anbarjafari, Gholamreza},
   year = {2026},
   eprint = {2602.15283},
   archivePrefix = {arXiv},
   url = {https://arxiv.org/abs/2602.15283},
-  note = {Lesestatus: Auszug. unvollstaendig: Autoren, Venue. QIRE-Bezug: Aussage A (Born vs. linear), Q-020 P4.},
+  note = {Lesestatus: Auszug. QIRE-Bezug: Aussage A (Born vs. linear), Q-020 P4.},
 }
 
 @misc{dao2019butterfly,
@@ -553,15 +584,15 @@
   note = {Lesestatus: Auszug. unvollstaendig: Titel unverifiziert. Titel/Angaben teils vom Katalogisierer ergaenzt, nicht in der Recherche belegt - vor Zitat pruefen. QIRE-Bezug: Butterfly-Linie.},
 }
 
+% zu pruefen: Venue ICML 2022 nicht per Web geprueft
 @misc{dao2022monarch,
   title = {Monarch: Expressive Structured Matrices for Efficient and Accurate Training},
-  author = {{Dao} and others},
+  author = {Dao, Tri and Chen, Beidi and Sohoni, Nimit and Desai, Arjun and Poli, Michael and Grogan, Jessica and Liu, Alexander and Rao, Aniruddh and Rudra, Atri and R{\'e}, Christopher},
   year = {2022},
-  howpublished = {ICML 2022},
   eprint = {2204.00595},
   archivePrefix = {arXiv},
   url = {https://arxiv.org/abs/2204.00595},
-  note = {Lesestatus: Volltext. unvollstaendig: Titel unverifiziert. Titel/Angaben teils vom Katalogisierer ergaenzt, nicht in der Recherche belegt - vor Zitat pruefen. QIRE-Bezug: I-041 (Zeitgewinn), T-Linie.},
+  note = {Lesestatus: Volltext. QIRE-Bezug: I-041 (Zeitgewinn), T-Linie.},
 }
 
 @misc{dao_monarch_mixer2023,
@@ -595,11 +626,19 @@
   note = {Lesestatus: Abstract. unvollstaendig: Venue. QIRE-Bezug: I-036, Clifford-Zelle als QELM-Analogie.},
 }
 
-@misc{dequant_stoc2022,
-  title = {(Chia/Gilyen u. a., Gharibian/Le Gall STOC 2022: QSVT-Dequantisierung)},
-  author = {{unvollstaendig}},
-  howpublished = {STOC 2022},
-  note = {Lesestatus: nur Titel. unvollstaendig: Autoren, Jahr, Titel, arXiv-ID. QIRE-Bezug: Einordnung.},
+% zu pruefen: Journalfassung: SIAM J. Comput. 52(4), 1009--1038 (2023), doi 10.1137/22M1513721; Schluessel redteam_2111_09079 ist dieselbe Arbeit (arXiv-ID dort)
+@inproceedings{dequant_stoc2022,
+  title = {Dequantizing the Quantum Singular Value Transformation: Hardness and Applications to Quantum Chemistry and the Quantum PCP Conjecture},
+  author = {Gharibian, Sevag and Le Gall, Fran{\c{c}}ois},
+  year = {2022},
+  booktitle = {Proceedings of the 54th Annual ACM SIGACT Symposium on Theory of Computing (STOC 2022)},
+  pages = {19--32},
+  publisher = {ACM},
+  doi = {10.1145/3519935.3519991},
+  eprint = {2111.09079},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2111.09079},
+  note = {Lesestatus: nur Titel. unvollstaendig: arXiv-ID. QIRE-Bezug: Einordnung.},
 }
 
 @misc{dilip2022mps,
@@ -815,10 +854,14 @@
   note = {Lesestatus: Auszug. unvollstaendig: Venue. QIRE-Bezug: Datenladen (T-Zahl des Ladens).},
 }
 
-@misc{gottesman1998,
+% zu pruefen: Preprint 1998 (quant-ph/9807006), Proceedings-Band 1999
+@inproceedings{gottesman1998,
   title = {The Heisenberg representation of quantum computers},
-  author = {{Gottesman}},
-  year = {1998},
+  author = {Gottesman, Daniel},
+  year = {1999},
+  booktitle = {Group22: Proceedings of the XXII International Colloquium on Group Theoretical Methods in Physics},
+  pages = {32--43},
+  publisher = {International Press},
   eprint = {quant-ph/9807006},
   archivePrefix = {arXiv},
   url = {https://arxiv.org/abs/quant-ph/9807006},
@@ -983,6 +1026,21 @@
   archivePrefix = {arXiv},
   url = {https://arxiv.org/abs/2106.10190},
   note = {Lesestatus: Auszug. unvollstaendig: Titel unverifiziert. Titel/Angaben teils vom Katalogisierer ergaenzt, nicht in der Recherche belegt - vor Zitat pruefen. QIRE-Bezug: Holevo.},
+}
+
+@article{huang2022quantumadvantage,
+  title = {Quantum advantage in learning from experiments},
+  author = {Huang, Hsin-Yuan and Broughton, Michael and Cotler, Jordan and Chen, Sitan and Li, Jerry and Mohseni, Masoud and Neven, Hartmut and Babbush, Ryan and Kueng, Richard and Preskill, John and McClean, Jarrod R.},
+  year = {2022},
+  journal = {Science},
+  volume = {376},
+  number = {6598},
+  pages = {1182--1186},
+  doi = {10.1126/science.abn7293},
+  eprint = {2112.00778},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2112.00778},
+  note = {Lesestatus: Auszug. QIRE-Bezug: Kap. 3.4 (Abgrenzung).},
 }
 
 @misc{hw_2606_21686,
@@ -1213,15 +1271,15 @@
   note = {Lesestatus: Auszug. unvollstaendig: Autoren, Venue. QIRE-Bezug: Quanten-NLP.},
 }
 
+% zu pruefen: Venue 'ICLR 2023' laut Recherche, nicht geprueft
 @misc{landman2023rff,
   title = {Classically approximating variational quantum machine learning with random Fourier features},
-  author = {{Landman} and others},
+  author = {Landman, Jonas and Thabet, Slimane and Dalyac, Constantin and Mhiri, Hela and Kashefi, Elham},
   year = {2023},
-  howpublished = {ICLR 2023 (laut Recherche)},
   eprint = {2210.13200},
   archivePrefix = {arXiv},
   url = {https://arxiv.org/abs/2210.13200},
-  note = {Lesestatus: Auszug. unvollstaendig: Titel unverifiziert. Titel/Angaben teils vom Katalogisierer ergaenzt, nicht in der Recherche belegt - vor Zitat pruefen. QIRE-Bezug: I-038 (Wirkung klassisch).},
+  note = {Lesestatus: Auszug. QIRE-Bezug: I-038 (Wirkung klassisch).},
 }
 
 @misc{larocca2021lie,
@@ -1245,11 +1303,11 @@
   note = {Lesestatus: nur Titel. unvollstaendig: Titel. QIRE-Bezug: Trainierbarkeit.},
 }
 
+% zu pruefen: Venue ICML 2013 (PMLR 28) und Seiten nicht per Web geprueft; arXiv-Fassung vom 2014
 @misc{le2013fastfood,
   title = {Fastfood - Approximating Kernel Expansions in Loglinear Time},
-  author = {{Le} and {Sarlos} and {Smola}},
+  author = {Le, Quoc Viet and Sarl{\'o}s, Tam{\'a}s and Smola, Alexander Johannes},
   year = {2013},
-  howpublished = {ICML 2013},
   eprint = {1408.3060},
   archivePrefix = {arXiv},
   url = {https://arxiv.org/abs/1408.3060},
@@ -1511,11 +1569,11 @@
   note = {Lesestatus: nur Titel. unvollstaendig: Autoren, arXiv-ID. QIRE-Bezug: I-024.},
 }
 
+% zu pruefen: Venue ICLR 2016 nicht per Web geprueft
 @misc{moczulski2016acdc,
   title = {ACDC: A Structured Efficient Linear Layer},
-  author = {{Moczulski} and {M.} and others},
+  author = {Moczulski, Marcin and Denil, Misha and Appleyard, Jeremy and de Freitas, Nando},
   year = {2016},
-  howpublished = {ICLR 2016},
   eprint = {1511.05946},
   archivePrefix = {arXiv},
   url = {https://arxiv.org/abs/1511.05946},
@@ -1585,6 +1643,18 @@
   author = {{cactus-compute}},
   howpublished = {Projektseiten, keine begutachtete Arbeit},
   note = {Lesestatus: Auszug. unvollstaendig: Jahr, arXiv-ID. QIRE-Bezug: I-045, ff\_gelu.},
+}
+
+% zu pruefen: Jahr: 10th Anniversary Edition erschien 2010 (Crossref nennt 2012 fuer die Online-Ausgabe); gedruckte Auflage vor dem Zitat pruefen
+@book{nielsenchuang2010,
+  title = {Quantum Computation and Quantum Information (10th Anniversary Edition)},
+  author = {Nielsen, Michael A. and Chuang, Isaac L.},
+  year = {2010},
+  publisher = {Cambridge University Press},
+  edition = {10th Anniversary},
+  isbn = {9781107002173},
+  doi = {10.1017/CBO9780511976667},
+  note = {Lesestatus: Abstract. unvollstaendig: arXiv-ID. QIRE-Bezug: Kap. 2.1/2.2 (Born-Regel, Hadamard).},
 }
 
 @misc{nn_synthese2025,
@@ -1658,15 +1728,16 @@
   note = {Lesestatus: Volltext. unvollstaendig: Autoren, Venue. QIRE-Bezug: T-006 (Lagen-Saettigung).},
 }
 
-@misc{ohana2020opu_kerne,
+@inproceedings{ohana2020opu_kerne,
   title = {Kernel computations from large-scale random features obtained by Optical Processing Units},
-  author = {{Ohana} and others},
+  author = {Ohana, Ruben and Wacker, Jonas and Dong, Jonathan and Marmin, S{\'e}bastien and Krzakala, Florent and Filippone, Maurizio and Daudet, Laurent},
   year = {2020},
-  howpublished = {ICASSP 2020 (Titel aus Wissen)},
+  booktitle = {ICASSP 2020 - 2020 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)},
+  doi = {10.1109/ICASSP40776.2020.9053272},
   eprint = {1910.09880},
   archivePrefix = {arXiv},
   url = {https://arxiv.org/abs/1910.09880},
-  note = {Lesestatus: Volltext. unvollstaendig: Titel unverifiziert. Titel/Angaben teils vom Katalogisierer ergaenzt, nicht in der Recherche belegt - vor Zitat pruefen. QIRE-Bezug: I-038, I-039-v2.},
+  note = {Lesestatus: Volltext. QIRE-Bezug: I-038, I-039-v2.},
 }
 
 @misc{ohno2026lie_scaling,
@@ -1951,11 +2022,11 @@
   note = {Lesestatus: nur Titel. unvollstaendig: Autoren, Venue. QIRE-Bezug: Aussage A.},
 }
 
+% zu pruefen: Venue NeurIPS 2024 nicht per Web geprueft
 @misc{quarot2024,
   title = {QuaRot: Outlier-Free 4-Bit Inference in Rotated LLMs},
-  author = {{Ashkboos} and {S.} and others},
+  author = {Ashkboos, Saleh and Mohtashami, Amirkeivan and Croci, Maximilian L. and Li, Bo and Cameron, Pashmina and Jaggi, Martin and Alistarh, Dan and Hoefler, Torsten and Hensman, James},
   year = {2024},
-  howpublished = {NeurIPS 2024},
   eprint = {2404.00456},
   archivePrefix = {arXiv},
   url = {https://arxiv.org/abs/2404.00456},
@@ -2003,14 +2074,19 @@
   note = {Lesestatus: Volltext. unvollstaendig: Venue. QIRE-Bezug: I-040-v2.},
 }
 
-@misc{redteam_2111_09079,
-  title = {(in 10\_red\_team bei Dequantisierung genannt)},
-  author = {{unvollstaendig}},
-  year = {2021},
+@article{redteam_2111_09079,
+  title = {Dequantizing the Quantum Singular Value Transformation: Hardness and Applications to Quantum Chemistry and the Quantum PCP Conjecture},
+  author = {Gharibian, Sevag and Le Gall, Fran{\c{c}}ois},
+  year = {2023},
+  journal = {SIAM Journal on Computing},
+  volume = {52},
+  number = {4},
+  pages = {1009--1038},
+  doi = {10.1137/22M1513721},
   eprint = {2111.09079},
   archivePrefix = {arXiv},
   url = {https://arxiv.org/abs/2111.09079},
-  note = {Lesestatus: nur Titel. unvollstaendig: Autoren, Titel, Venue. QIRE-Bezug: Red Team.},
+  note = {Lesestatus: nur Titel. QIRE-Bezug: Red Team.},
 }
 
 @misc{redteam_2304_04932,
@@ -2160,15 +2236,17 @@
   note = {Lesestatus: Auszug. unvollstaendig: Autoren, Venue. QIRE-Bezug: T-006.},
 }
 
-@misc{saade2016opu,
-  title = {Random Projections through Multiple Optical Scattering: Approximating kernels at the speed of light},
-  author = {{Saade} and others},
+@inproceedings{saade2016opu,
+  title = {Random Projections through multiple optical scattering: Approximating kernels at the speed of light},
+  author = {Saade, Alaa and Caltagirone, Francesco and Carron, Igor and Daudet, Laurent and Dr{\'e}meau, Ang{\'e}lique and Gigan, Sylvain and Krzakala, Florent},
   year = {2016},
-  howpublished = {ICASSP 2016 (Titel aus Wissen)},
+  booktitle = {2016 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)},
+  pages = {6215--6219},
+  doi = {10.1109/ICASSP.2016.7472872},
   eprint = {1510.06664},
   archivePrefix = {arXiv},
   url = {https://arxiv.org/abs/1510.06664},
-  note = {Lesestatus: Volltext. unvollstaendig: Titel unverifiziert. Titel/Angaben teils vom Katalogisierer ergaenzt, nicht in der Recherche belegt - vor Zitat pruefen. QIRE-Bezug: I-038, I-039-v2 (Quadrat).},
+  note = {Lesestatus: Volltext. QIRE-Bezug: I-038, I-039-v2 (Quadrat).},
 }
 
 @misc{salek2018qib,
@@ -2345,19 +2423,21 @@
   note = {Lesestatus: Auszug. unvollstaendig: Autoren, Venue. QIRE-Bezug: I-036-v3 (naechster Nachbar).},
 }
 
+% zu pruefen: Venue (NeurIPS 2021) nicht per Web geprueft
 @misc{so2021primer,
   title = {Primer: Searching for Efficient Transformers for Language Modeling},
-  author = {{So} and others},
+  author = {So, David R. and Ma{\'n}ke, Wojciech and Liu, Hanxiao and Dai, Zihang and Shazeer, Noam and Le, Quoc V.},
   year = {2021},
   eprint = {2109.08668},
   archivePrefix = {arXiv},
   url = {https://arxiv.org/abs/2109.08668},
-  note = {Lesestatus: Volltext. unvollstaendig: Titel unverifiziert, Venue. Titel/Angaben teils vom Katalogisierer ergaenzt, nicht in der Recherche belegt - vor Zitat pruefen. QIRE-Bezug: I-039-v2, I-045-v2, Quadrat-Aktivierung.},
+  note = {Lesestatus: Volltext. unvollstaendig: Venue. QIRE-Bezug: I-039-v2, I-045-v2, Quadrat-Aktivierung.},
 }
 
+% zu pruefen: Venue (ICLR 2025?) nicht geprueft
 @misc{spinquant2024,
   title = {SpinQuant: LLM Quantization with Learned Rotations},
-  author = {{Liu} and {Z.} and others},
+  author = {Liu, Zechun and Zhao, Changsheng and Fedorov, Igor and Soran, Bilge and Choudhary, Dhruv and Krishnamoorthi, Raghuraman and Chandra, Vikas and Tian, Yuandong and Blankevoort, Tijmen},
   year = {2024},
   eprint = {2405.16406},
   archivePrefix = {arXiv},
@@ -2476,15 +2556,17 @@
   note = {Lesestatus: Auszug. unvollstaendig: Autoren, Venue. QIRE-Bezug: B.},
 }
 
-@misc{stoudenmire2016,
+% zu pruefen: Seitenende 4807 nicht geprueft (arXiv journal_ref nennt nur Beginn 4799)
+@inproceedings{stoudenmire2016,
   title = {Supervised Learning with Quantum-Inspired Tensor Networks},
-  author = {{Stoudenmire} and {Schwab}},
+  author = {Stoudenmire, E. Miles and Schwab, David J.},
   year = {2016},
-  howpublished = {NeurIPS 2016},
+  booktitle = {Advances in Neural Information Processing Systems 29 (NIPS 2016)},
+  pages = {4799--4807},
   eprint = {1605.05775},
   archivePrefix = {arXiv},
   url = {https://arxiv.org/abs/1605.05775},
-  note = {Lesestatus: Auszug. unvollstaendig: Titel unverifiziert. Titel/Angaben teils vom Katalogisierer ergaenzt, nicht in der Recherche belegt - vor Zitat pruefen. QIRE-Bezug: Parametereffizienz (MPS nicht parameterklein).},
+  note = {Lesestatus: Auszug. QIRE-Bezug: Parametereffizienz (MPS nicht parameterklein).},
 }
 
 @misc{surrogat_skalierbar2025,
@@ -2507,11 +2589,18 @@
   note = {Lesestatus: Auszug. unvollstaendig: Autoren, Venue. QIRE-Bezug: B.},
 }
 
-@misc{tang2019,
+@inproceedings{tang2019,
   title = {A quantum-inspired classical algorithm for recommendation systems},
-  author = {{Tang}},
+  author = {Tang, Ewin},
   year = {2019},
-  note = {Lesestatus: Auszug. unvollstaendig: Venue, arXiv-ID. QIRE-Bezug: Einordnung 'quantum-inspired'.},
+  booktitle = {Proceedings of the 51st Annual ACM SIGACT Symposium on Theory of Computing (STOC 2019)},
+  pages = {217--228},
+  publisher = {ACM},
+  doi = {10.1145/3313276.3316310},
+  eprint = {1807.04271},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/1807.04271},
+  note = {Lesestatus: Auszug. QIRE-Bezug: Einordnung 'quantum-inspired'.},
 }
 
 @misc{tensorgpt2023,
@@ -2554,6 +2643,20 @@
   note = {Lesestatus: nur Titel. unvollstaendig: Autoren, Venue. QIRE-Bezug: A/sources.},
 }
 
+@inproceedings{tseng2024quipsharp,
+  title = {QuIP\#: Even Better LLM Quantization with Hadamard Incoherence and Lattice Codebooks},
+  author = {Tseng, Albert and Chee, Jerry and Sun, Qingyao and Kuleshov, Volodymyr and De Sa, Christopher},
+  year = {2024},
+  booktitle = {Proceedings of the 41st International Conference on Machine Learning (ICML 2024)},
+  series = {Proceedings of Machine Learning Research},
+  volume = {235},
+  pages = {48630--48656},
+  eprint = {2402.04396},
+  archivePrefix = {arXiv},
+  url = {https://proceedings.mlr.press/v235/tseng24a.html},
+  note = {Lesestatus: Volltext. QIRE-Bezug: Kap. 2.4/3.3, I-048.},
+}
+
 @misc{tsetlin_2025,
   title = {(Tsetlin-Maschine, Literale/Klausel mit Pruning)},
   author = {{unvollstaendig}},
@@ -2592,6 +2695,21 @@
   archivePrefix = {arXiv},
   url = {https://arxiv.org/abs/1511.06464},
   note = {Lesestatus: Auszug. unvollstaendig: Autoren, Venue. QIRE-Bezug: Aussage A.},
+}
+
+@article{viazovska2017,
+  title = {The sphere packing problem in dimension 8},
+  author = {Viazovska, Maryna},
+  year = {2017},
+  journal = {Annals of Mathematics},
+  volume = {185},
+  number = {3},
+  pages = {991--1015},
+  doi = {10.4007/annals.2017.185.3.7},
+  eprint = {1603.04246},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/1603.04246},
+  note = {Lesestatus: Abstract. QIRE-Bezug: Kap. 2.4/3.3 (E8-Codebuch in QuIP\#).},
 }
 
 @misc{vqa_eft2024,
@@ -2661,11 +2779,11 @@
   note = {Lesestatus: Volltext. unvollstaendig: Venue. QIRE-Bezug: T-Linie (Butterfly), B, T-ternaer.},
 }
 
+% zu pruefen: Venue ICCV 2015 nicht per Web geprueft
 @misc{yang2015deepfried,
   title = {Deep Fried Convnets},
-  author = {{Yang} and others},
+  author = {Yang, Zichao and Moczulski, Marcin and Denil, Misha and de Freitas, Nando and Smola, Alex and Song, Le and Wang, Ziyu},
   year = {2015},
-  howpublished = {ICCV 2015},
   eprint = {1412.7149},
   archivePrefix = {arXiv},
   url = {https://arxiv.org/abs/1412.7149},
@@ -2682,12 +2800,18 @@
   note = {Lesestatus: Volltext. unvollstaendig: Autoren, Venue. QIRE-Bezug: I-040-v2 H2.},
 }
 
-@misc{yu2016sorf,
-  title = {Orthogonal Random Features (SORF)},
-  author = {{Yu} and others},
+% zu pruefen: Seitenzahlen 1975--1983 nur aus Sekundaerquelle (MLAnthology), nicht auf der offiziellen Proceedings-Seite gesehen
+% zu pruefen: Vornamen-Mittelinitialen (Xinnan, M., N.) nicht geprueft
+@inproceedings{yu2016sorf,
+  title = {Orthogonal Random Features},
+  author = {Yu, Felix X. and Suresh, Ananda Theertha and Choromanski, Krzysztof M. and Holtmann-Rice, Daniel N. and Kumar, Sanjiv},
   year = {2016},
-  howpublished = {NeurIPS 2016},
-  note = {Lesestatus: Auszug. unvollstaendig: arXiv-ID. QIRE-Bezug: I-038 H-C (Haar vs. Fastfood).},
+  booktitle = {Advances in Neural Information Processing Systems 29 (NIPS 2016)},
+  pages = {1975--1983},
+  eprint = {1610.09072},
+  archivePrefix = {arXiv},
+  url = {https://papers.neurips.cc/paper_files/paper/2016/hash/53adaf494dc89ef7196d73636eb2451b-Abstract.html},
+  note = {Lesestatus: Auszug. QIRE-Bezug: I-038 H-C (Haar vs. Fastfood).},
 }
 
 @misc{zhang2022gradient_skalierung,

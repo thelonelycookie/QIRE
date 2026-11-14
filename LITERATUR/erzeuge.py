@@ -70,12 +70,13 @@ def bib_autoren(a):
 
 
 def unvollstaendig(e):
+    x = getattr(Q, "BIB_EXTRA", {}).get(e["key"], {})
     fehlt = []
     if not e["autoren"]:
         fehlt.append("Autoren")
     if not e["jahr"]:
         fehlt.append("Jahr")
-    if e["titel"].startswith("(") or e["key"] in Q.TITEL_AUS_WISSEN:
+    if e["titel"].startswith("(") or (e["key"] in Q.TITEL_AUS_WISSEN and not x.get("verifiziert")):
         fehlt.append("Titel unverifiziert" if e["key"] in Q.TITEL_AUS_WISSEN else "Titel")
     if not e["venue"]:
         fehlt.append("Venue")
@@ -113,25 +114,36 @@ def schreibe_bib(fund):
          "% Autoren: nur Nachnamen (Vornamen stehen in den Quellen nicht); 'and others' = Liste im Original laenger.", ""]
     for e in sorted(Q.ALLE, key=lambda x: x["key"]):
         luecken = unvollstaendig(e)
+        x = getattr(Q, "BIB_EXTRA", {}).get(e["key"], {})
         felder = OrderedDict()
-        felder["title"] = esc(e["titel"])
-        felder["author"] = bib_autoren(e["autoren"])
-        if e["jahr"]:
-            felder["year"] = str(e["jahr"])
-        if e["venue"]:
+        felder["title"] = esc(x.get("titel", e["titel"]))
+        felder["author"] = x["author"] if x.get("author") else bib_autoren(e["autoren"])
+        if e["jahr"] or x.get("year"):
+            felder["year"] = str(x.get("year") or e["jahr"])
+        if x:
+            for k in ("journal", "booktitle", "series", "volume", "number", "pages", "publisher", "edition", "isbn", "doi"):
+                if x.get(k):
+                    felder[k] = x[k]
+        elif e["venue"]:
             felder["journal" if re.search(r"Phys|Nat|Quantum \d|PRL|PRX|J\. ACM|JMLR", e["venue"] or "") else "howpublished"] = esc(e["venue"])
-        if e["arxiv"]:
-            felder["eprint"] = e["arxiv"]
+        ea = e["arxiv"] or x.get("eprint")
+        if ea:
+            felder["eprint"] = ea
             felder["archivePrefix"] = "arXiv"
-            felder["url"] = "https://arxiv.org/abs/" + e["arxiv"]
+        if x.get("url"):
+            felder["url"] = x["url"]
+        elif ea:
+            felder["url"] = "https://arxiv.org/abs/" + ea
         n = f"Lesestatus: {e['status']}."
         if luecken:
             n += " unvollstaendig: " + ", ".join(luecken) + "."
-        if e["key"] in Q.TITEL_AUS_WISSEN or "aus Wissen" in e["kern"]:
+        if (e["key"] in Q.TITEL_AUS_WISSEN or "aus Wissen" in e["kern"]) and not x.get("verifiziert"):
             n += " Titel/Angaben teils vom Katalogisierer ergaenzt, nicht in der Recherche belegt - vor Zitat pruefen."
         n += " QIRE-Bezug: " + e["qire"] + "."
         felder["note"] = esc(n)
-        typ = "article" if "journal" in felder else "misc"
+        typ = x.get("typ") or ("article" if "journal" in felder else "misc")
+        for pz in x.get("pruefen", []):
+            z.append("% zu pruefen: " + pz)
         z.append("@" + typ + "{" + e["key"] + ",")
         for k, v in felder.items():
             z.append(f"  {k} = {{{v}}}," if k != "author" else f"  author = {{{v}}},")
