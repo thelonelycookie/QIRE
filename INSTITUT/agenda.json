@@ -567,7 +567,7 @@
    "modul": "abteilungen.mnist100",
    "prioritaet": 1,
    "frage": "MNIST mit ~100 Parametern: erreicht eine Born-Zelle (Haar/Fastfood-Mischung, Gruppierung) >= 70 % bei <= 110 trainierten reellen Parametern, gleichwertig zur klassischen 5x5->3 tanh->10 (H2) und traegt die Mischung (H3)?",
-   "notiz": "PLAN_2026-10-06_gesamt.md P2. Arme a-f (a Gruppierung+10 Bias, b +10x10, c quadrierte Pixel ohne Mischung, d klassisch 118 P., e Fisher-Top-9, f Klassenregister ohne Kopf), Kontrollen PK-1 Voll-Kopf, PK-2 (d), NK Zufallslabel. Seeds 2020-2039, Tuning-Seeds 2090-2092 (gittersuche_stabil, nie Test). Zaehlung: reell + Strukturbits (formal/streng) getrennt, Bit/pp. Vorregistriert vor jeder Testzahl; Rauchtest auf Mess-Seed 2020 im Modulkopf offengelegt. Freigabe E2 steht aus (nicht gestartet). ~10-15 min bei INSTITUT_PROZESSE=4. Start: cd INSTITUT; INSTITUT_PROZESSE=4 python direktor.py lauf I-039 (Status vorher auf offen setzen) oder python abteilungen/mnist100.py",
+   "notiz": "PLAN_2026-10-06_gesamt.md P2. Arme a-f (a Gruppierung+10 Bias, b +10x10, c quadrierte Pixel ohne Mischung, d klassisch 118 P., e Fisher-Top-9, f Klassenregister ohne Kopf), Kontrollen PK-1 Voll-Kopf, PK-2 (d), NK Zufallslabel. Seeds 2020-2039, Tuning-Seeds 2090-2092 (gittersuche_stabil, nie Test). Zaehlung: reell + Strukturbits (formal/streng) getrennt, Bit/pp. Vorregistriert vor jeder Testzahl; Rauchtest auf Mess-Seed 2020 im Modulkopf offengelegt. Freigabe erledigt. ~10-15 min bei INSTITUT_PROZESSE=4. Start: cd INSTITUT; INSTITUT_PROZESSE=4 python direktor.py lauf I-039 (Status vorher auf offen setzen) oder python abteilungen/mnist100.py",
    "folgen": {},
    "wartet_auf": "niemand",
    "ort": ""
@@ -591,7 +591,7 @@
    "modul": "abteilungen.holevo_wirkungsgrad",
    "prioritaet": 2,
    "frage": "Holevo-Wirkungsgrad: wie viel der Holevo-Groesse chi_C nutzt eine Born-Auslese pro Schuss (Identitaet, Haar, Fastfood-2, Bent-4x4, Clifford-Suche), schlaegt ein schussbewusster Kopf den exakt trainierten bei S<=100 (H2), und sagt eta=I/chi den Schussbedarf fuer 90 % voraus (H3)?",
-   "notiz": "PLAN_2026-10-06_gesamt.md P4, Vorlage recherche/2026-10-05_vertiefung/v4_holevo_schuesse.md. H1 I(Klasse;1 Schuss) Identitaet > Haar und > Suche (Wilcoxon, p=max); H2 schussbewusst > exakt bei S in {10,30,100}; H3 Spearman eta~S90 ueber 5 Arme (exakter Permutationstest). Holm ueber H1-H3. Koepfe auf S in {10,30,100,300,1000}, L2 auf Tuning-Seed 2098. Seeds 2050-2059, MNIST (Fashion optional beschreibend: argumente {\"fashion\": true}). Neuheitspruefung des Wirkungsgrad-Masses steht aus (E4). Vorregistrierung LABORBUCH.md 06.10.2026 (I-040). Wiederaufnahme je (Seed, Arm) in ergebnisse/_zwischen_I-040/. Laufzeit ~20-25 min bei INSTITUT_PROZESSE=4 (Suche 6 min je Seed dominiert). Freigabe E2 steht aus. Start: cd INSTITUT; INSTITUT_PROZESSE=4 python direktor.py lauf I-040 (Status vorher auf offen setzen).",
+   "notiz": "PLAN_2026-10-06_gesamt.md P4, Vorlage recherche/2026-10-05_vertiefung/v4_holevo_schuesse.md. H1 I(Klasse;1 Schuss) Identitaet > Haar und > Suche (Wilcoxon, p=max); H2 schussbewusst > exakt bei S in {10,30,100}; H3 Spearman eta~S90 ueber 5 Arme (exakter Permutationstest). Holm ueber H1-H3. Koepfe auf S in {10,30,100,300,1000}, L2 auf Tuning-Seed 2098. Seeds 2050-2059, MNIST (Fashion optional beschreibend: argumente {\"fashion\": true}). Neuheitspruefung des Wirkungsgrad-Masses steht aus (E4). Vorregistrierung LABORBUCH.md 06.10.2026 (I-040). Wiederaufnahme je (Seed, Arm) in ergebnisse/_zwischen_I-040/. Laufzeit ~20-25 min bei INSTITUT_PROZESSE=4 (Suche 6 min je Seed dominiert). Freigabe erledigt. Start: cd INSTITUT; INSTITUT_PROZESSE=4 python direktor.py lauf I-040 (Status vorher auf offen setzen).",
    "folgen": {},
    "wartet_auf": "niemand",
    "ort": ""
@@ -603,7 +603,7 @@
    "modul": "abteilungen.holevo_wirkungsgrad_v2",
    "prioritaet": 2,
    "frage": "Holevo-Wirkungsgrad v2 (Folge von I-040, PK-1 versagt): bei I-038-Kopf und relativer PK-1 (Identitaet exakt >= Pixel-Softmax - 2 pp): H1 Identitaet beste I/Schuss, H2 schussbewusst > bester exakter Kopf bei S<=100, H3 eta sagt S90 voraus, H4 Zielkonflikt (Haar^2 exakt > Identitaet exakt UND I(id) > I(Haar)).",
-   "notiz": "Ursache PK-1-Versagen: I-040 wählte L2 des exakten Kopfs unter Schussrauschen (0,09) + max_iter 200; I-038 Kopf L2 3e-3, iter 500 gibt Identitaet 0,9005 (Tuning-Seed 2198: 0,904 gegen 0,874). Seeds 2150-2159, Tuning 2198. Holm ueber H1-H4. Vorregistrierung LABORBUCH 06.10.2026 (I-040-v2). Wiederaufnahme je (Seed, Arm) in ergebnisse/_zwischen_I-040-v2/. Laufzeit ~25 min bei INSTITUT_PROZESSE=4. Freigabe von Malte steht aus (nicht gestartet). Start: cd INSTITUT; INSTITUT_PROZESSE=4 python direktor.py lauf I-040-v2; Fashion optional (argumente {\"fashion\": true}), nur beschreibend.",
+   "notiz": "Ursache PK-1-Versagen: I-040 wählte L2 des exakten Kopfs unter Schussrauschen (0,09) + max_iter 200; I-038 Kopf L2 3e-3, iter 500 gibt Identitaet 0,9005 (Tuning-Seed 2198: 0,904 gegen 0,874). Seeds 2150-2159, Tuning 2198. Holm ueber H1-H4. Vorregistrierung LABORBUCH 06.10.2026 (I-040-v2). Wiederaufnahme je (Seed, Arm) in ergebnisse/_zwischen_I-040-v2/. Laufzeit ~25 min bei INSTITUT_PROZESSE=4. Freigabe erledigt. Start: cd INSTITUT; INSTITUT_PROZESSE=4 python direktor.py lauf I-040-v2; Fashion optional (argumente {\"fashion\": true}), nur beschreibend.",
    "folgen": {},
    "wartet_auf": "niemand",
    "ort": ""
@@ -615,7 +615,7 @@
    "modul": "abteilungen.skalierung_n10",
    "prioritaet": 2,
    "frage": "Skalierung n=8 -> 10: bleibt der Vorsprung Haar² - Pixel-Softmax bei 32x32 (1.024 Merkmale) bestehen und waechst er (Differenz-in-Differenz), waechst der Born-Vorsprung gegen |z|, ist Fastfood² bei 32x32 gleichwertig zu Haar², und wie verhalten sich Operationen und Zeit FWHT-Fastfood gegen dichte Matmul (N=256..16.384)?",
-   "notiz": "PLAN_2026-10-06_gesamt.md P5. MNIST+Fashion, 16x16 (Flaechenmittel) gegen 32x32 (bilinear aus 28x28, Resampling, kein neuer Inhalt). Arme je Aufloesung: Pixel-Softmax, Haar², Fastfood-2², Haar|z|, Identitaet². H1 Haar²-Pixel@32>0; H2 (Haar²-Pixel)_32-(..)_16>0; H3 (Haar²-|z|)_32-(..)_16>0; Holm x3 je Datensatz; H4 Fastfood²≡Haar²@32 TOST ±0,5 pp. Seeds 2060-2069, Tuning 2097 (L2). Zeitmessung beschreibend. Vorregistrierung LABORBUCH.md 06.10.2026 (I-041). Wiederaufnahme je (Datensatz, Seed) in ergebnisse/_zwischen_I-041.json. Freigabe E2 steht aus. Start: cd INSTITUT; INSTITUT_PROZESSE=4 OMP_NUM_THREADS=1 python direktor.py lauf I-041.",
+   "notiz": "PLAN_2026-10-06_gesamt.md P5. MNIST+Fashion, 16x16 (Flaechenmittel) gegen 32x32 (bilinear aus 28x28, Resampling, kein neuer Inhalt). Arme je Aufloesung: Pixel-Softmax, Haar², Fastfood-2², Haar|z|, Identitaet². H1 Haar²-Pixel@32>0; H2 (Haar²-Pixel)_32-(..)_16>0; H3 (Haar²-|z|)_32-(..)_16>0; Holm x3 je Datensatz; H4 Fastfood²≡Haar²@32 TOST ±0,5 pp. Seeds 2060-2069, Tuning 2097 (L2). Zeitmessung beschreibend. Vorregistrierung LABORBUCH.md 06.10.2026 (I-041). Wiederaufnahme je (Datensatz, Seed) in ergebnisse/_zwischen_I-041.json. Freigabe erledigt. Start: cd INSTITUT; INSTITUT_PROZESSE=4 OMP_NUM_THREADS=1 python direktor.py lauf I-041.",
    "folgen": {},
    "wartet_auf": "niemand",
    "ort": ""
@@ -627,7 +627,7 @@
    "modul": "abteilungen.struktur_gross",
    "prioritaet": 1,
    "frage": "Strukturschicht in gross: ersetzt Fastfood-2 (fest oder mit trainierten Diagonalen) + z² eine dichte erste Schicht in einem 2-Schicht-MLP auf Rohpixeln (CIFAR-10, Fashion 32x32) bei N=1024/4096/16384 (H1 Nichtunterlegenheit 1 pp mit >=100x weniger Parametern; H2 Born-Quadrat gegen |z|/ReLU; H3 Pareto E gegen Rang-K bei gleichem Budget; H4 Inferenzzeit B gegen A)?",
-   "notiz": "Vorregistrierung LABORBUCH.md 06.10.2026 (I-042). 8 Arme A-G + K (Budgetkontrolle), Seeds 2200-2204, Tuning 2299. Profil gekuerzt (5 Epochen, N=16384 nur A,B,C,D,E,K) fest, Schaetzung ca. 1,6 h bei 4 Prozessen. Wiederaufnahme je (Datensatz,N,Seed) in ergebnisse/_zwischen_I-042.json. Freigabe von Malte steht aus (Lauf nicht gestartet). Start: cd INSTITUT; INSTITUT_PROZESSE=4 OMP_NUM_THREADS=1 python direktor.py lauf I-042.",
+   "notiz": "Vorregistrierung LABORBUCH.md 06.10.2026 (I-042). 8 Arme A-G + K (Budgetkontrolle), Seeds 2200-2204, Tuning 2299. Profil gekuerzt (5 Epochen, N=16384 nur A,B,C,D,E,K) fest, Schaetzung ca. 1,6 h bei 4 Prozessen. Wiederaufnahme je (Datensatz,N,Seed) in ergebnisse/_zwischen_I-042.json. Freigabe erledigt. Start: cd INSTITUT; INSTITUT_PROZESSE=4 OMP_NUM_THREADS=1 python direktor.py lauf I-042.",
    "folgen": {},
    "wartet_auf": "niemand",
    "ort": ""
@@ -652,7 +652,7 @@
    "modul": "abteilungen.struktur_tief",
    "prioritaet": 1,
    "frage": "Strukturschicht auf CIFAR-10: tiefer und im CNN. Schliesst man die -6 pp Luecke (I-042: dicht 55,3 vs. Struktur 49,1 bei N=16k) durch (a) mehrere Fastfood-Schichten hintereinander (Teil 1, MLP N=4096: A, A2, S1/S2/S3 mit trainierten Diagonalen; H1 S3 >= A-1pp, H2 S3-S1>0) oder (b) Struktur in einem kleinen CNN (Teil 2: Kd/Ks Kopfschicht, H3 Ks >= Kd-1pp bei >=10x weniger Kopfparametern; Kcd/Kcs Kanalmischung, H4 Kcs >= Kcd-1pp)?",
-   "notiz": "Vorregistrierung LABORBUCH.md 06.10.2026 (I-044). Seeds 2300-2304, Tuning 2399. Profil standard (4 Epochen) fest, Fallback (3 Epochen) per I044_PROFIL=fallback. Wiederaufnahme je (Teil,Arm,Seed) in ergebnisse/_zwischen_I-044.json. Freigabe von Malte steht aus (Lauf nicht gestartet). Start: cd INSTITUT; INSTITUT_PROZESSE=4 OMP_NUM_THREADS=1 python3 direktor.py lauf I-044.",
+   "notiz": "Vorregistrierung LABORBUCH.md 06.10.2026 (I-044). Seeds 2300-2304, Tuning 2399. Profil standard (4 Epochen) fest, Fallback (3 Epochen) per I044_PROFIL=fallback. Wiederaufnahme je (Teil,Arm,Seed) in ergebnisse/_zwischen_I-044.json. Freigabe erledigt. Start: cd INSTITUT; INSTITUT_PROZESSE=4 OMP_NUM_THREADS=1 python3 direktor.py lauf I-044.",
    "folgen": {},
    "wartet_auf": "niemand",
    "ort": ""
@@ -664,7 +664,7 @@
    "modul": "abteilungen.struktur_sprache",
    "prioritaet": 1,
    "frage": "Strukturschicht im kleinen Sprachmodell (Container): ersetzt eine Fastfood-FFN (trainierte Diagonalen, O(N)) die dichten FFN-Matrizen eines 4-lagigen Decoder-Transformers (d=256, Byte-Ebene, deutscher Text UD_German-GSD)? Arme D dicht, S Fastfood gleicher Breite, Sb Fastfood 4x breit, L niedriger Rang (Budget wie S), Sz (S mit z^2, Nebenarm). H1 Sb <= D + 0,02 bpc bei weniger FFN-Parametern; H2 S < L; H3 Sb schneller als D (Inferenz je Token).",
-   "notiz": "Vorregistrierung LABORBUCH.md 07.10.2026 (I-045). Seeds 2400-2404, Tuning 2499. Profil standard (1000 Schritte, Batch 8x128) fest, Fallback (600) per I045_PROFIL=fallback. Wiederaufnahme je (Teil,Arm,Seed) in ergebnisse/_zwischen_I-045.json. Geschaetzt ca. 1,4 h bei 4 Prozessen. Freigabe von Malte steht aus (Lauf nicht gestartet). Start: cd INSTITUT; INSTITUT_PROZESSE=4 OMP_NUM_THREADS=1 python3 direktor.py lauf I-045.",
+   "notiz": "Vorregistrierung LABORBUCH.md 07.10.2026 (I-045). Seeds 2400-2404, Tuning 2499. Profil standard (1000 Schritte, Batch 8x128) fest, Fallback (600) per I045_PROFIL=fallback. Wiederaufnahme je (Teil,Arm,Seed) in ergebnisse/_zwischen_I-045.json. Geschaetzt ca. 1,4 h bei 4 Prozessen. Freigabe erledigt. Start: cd INSTITUT; INSTITUT_PROZESSE=4 OMP_NUM_THREADS=1 python3 direktor.py lauf I-045.",
    "folgen": {},
    "wartet_auf": "niemand",
    "ort": ""
@@ -677,7 +677,7 @@
    "funktion": "lauf_r",
    "prioritaet": 2,
    "frage": "Replikation von I-042 mit mehr Seeds (15 neue, 2210-2224): tragende Vergleiche bei N=16384: Fashion32 H1 (B, E >= A - 1 pp, >=100x weniger Parameter) und H3 (E - K), CIFAR H1. Arme A, B, E (+K nur Fashion). Kriterien woertlich wie I-042; Holm ueber die 5 uebernommenen Tests; Tuning aus I-042 uebernommen; gepoolt (Original+Replikation) nur beschreibend.",
-   "notiz": "Vorregistrierung LABORBUCH.md 07.10.2026 (I-042-r). Seeds 2210-2224, Tuning-Lernraten fest aus I-042 (keine Suche), 5 Epochen. Schaetzung ca. 1,8 h bei 4 Prozessen; Fallback nur bei Zeitnot: I042R_PROFIL=zehn (Seeds 2210-2219, ca. 1,2 h). Wiederaufnahme je (Datensatz,N,Seed) in ergebnisse/_zwischen_I-042-r.json. Freigabe von Malte steht aus (Lauf nicht gestartet). Start: cd INSTITUT; INSTITUT_PROZESSE=4 OMP_NUM_THREADS=1 python3 direktor.py lauf I-042-r.",
+   "notiz": "Vorregistrierung LABORBUCH.md 07.10.2026 (I-042-r). Seeds 2210-2224, Tuning-Lernraten fest aus I-042 (keine Suche), 5 Epochen. Schaetzung ca. 1,8 h bei 4 Prozessen; Fallback nur bei Zeitnot: I042R_PROFIL=zehn (Seeds 2210-2219, ca. 1,2 h). Wiederaufnahme je (Datensatz,N,Seed) in ergebnisse/_zwischen_I-042-r.json. Freigabe erledigt. Start: cd INSTITUT; INSTITUT_PROZESSE=4 OMP_NUM_THREADS=1 python3 direktor.py lauf I-042-r.",
    "folgen": {},
    "wartet_auf": "niemand",
    "ort": ""
@@ -690,7 +690,7 @@
    "funktion": "lauf_r",
    "prioritaet": 2,
    "frage": "Replikation von I-044 Teil 2 mit mehr Seeds (15 neue, 2310-2324): H3 (Ks >= Kd - 1 pp bei >=10x weniger Kopfparametern) und H4 (Kcs >= Kcd - 1 pp). Kriterien woertlich wie I-044; Holm ueber H3, H4; Tuning und Nichtlinearitaet aus I-044 uebernommen; gepoolt nur beschreibend.",
-   "notiz": "Vorregistrierung LABORBUCH.md 07.10.2026 (I-044-r). Seeds 2310-2324, Lernraten und Nichtlinearitaet (Ks: z2) fest aus I-044, 4 Epochen, NK nur Ks (2 Epochen). Schaetzung ca. 0,6 h bei 4 Prozessen; Fallback nur bei Zeitnot: I044R_PROFIL=zehn (Seeds 2310-2319). Wiederaufnahme je (Teil,Arm,Seed) in ergebnisse/_zwischen_I-044-r.json. Freigabe von Malte steht aus (Lauf nicht gestartet). Start: cd INSTITUT; INSTITUT_PROZESSE=4 OMP_NUM_THREADS=1 python3 direktor.py lauf I-044-r.",
+   "notiz": "Vorregistrierung LABORBUCH.md 07.10.2026 (I-044-r). Seeds 2310-2324, Lernraten und Nichtlinearitaet (Ks: z2) fest aus I-044, 4 Epochen, NK nur Ks (2 Epochen). Schaetzung ca. 0,6 h bei 4 Prozessen; Fallback nur bei Zeitnot: I044R_PROFIL=zehn (Seeds 2310-2319). Wiederaufnahme je (Teil,Arm,Seed) in ergebnisse/_zwischen_I-044-r.json. Freigabe erledigt. Start: cd INSTITUT; INSTITUT_PROZESSE=4 OMP_NUM_THREADS=1 python3 direktor.py lauf I-044-r.",
    "folgen": {},
    "wartet_auf": "niemand",
    "ort": ""
@@ -703,7 +703,7 @@
    "funktion": "lauf_v2",
    "prioritaet": 2,
    "frage": "Bestaetigung des I-045-Nebenbefunds (Sz 3,410 gegen D 3,516 bpc): Arme D_gelu, D_z2, Sz, S_gelu, L_z2, D_relu2 (FFN-Breite 1024). H1 Sz < D_gelu; H2 Sz vs D_z2 (TOST +-0,02 bpc ODER zweiseitig); H3 D_z2 < D_gelu (Aktivierungseffekt). Holm ueber H1-H3, 10 Seeds, Divergenz = HU.",
-   "notiz": "Vorregistrierung LABORBUCH.md 07.10.2026 (I-045-v2). Seeds 2410-2419, Tuning 2498 (gittersuche_stabil, verlaengerbar), Profil standard 1000 Schritte. Fallback nur Zeitnot: I045V2_PROFIL=acht (Seeds 2410-2417). Wiederaufnahme je (Teil,Arm,Seed) in ergebnisse/_zwischen_I-045-v2.json. Geschaetzt ca. 1,6-2,0 h bei 4 Prozessen. Freigabe von Malte steht aus (Lauf nicht gestartet). Start: cd INSTITUT; INSTITUT_PROZESSE=4 OMP_NUM_THREADS=1 python3 direktor.py lauf I-045-v2.",
+   "notiz": "Vorregistrierung LABORBUCH.md 07.10.2026 (I-045-v2). Seeds 2410-2419, Tuning 2498 (gittersuche_stabil, verlaengerbar), Profil standard 1000 Schritte. Fallback nur Zeitnot: I045V2_PROFIL=acht (Seeds 2410-2417). Wiederaufnahme je (Teil,Arm,Seed) in ergebnisse/_zwischen_I-045-v2.json. Geschaetzt ca. 1,6-2,0 h bei 4 Prozessen. Freigabe erledigt. Start: cd INSTITUT; INSTITUT_PROZESSE=4 OMP_NUM_THREADS=1 python3 direktor.py lauf I-045-v2.",
    "folgen": {},
    "wartet_auf": "niemand",
    "ort": ""
@@ -732,7 +732,7 @@
    "frage": "Budgetgleich (FLOP-gleich): Ist Sz (Fastfood + z2, Breite 4d) bei gleichen FFN-FLOPs/Token besser als eine dichte FFN (Df_z2, h=580) bzw. Niedrigrang-FFN (Lk_z2, Rang 116)? d=512, T=16000 (Haupt) und T=4000. Beschreibend: Dk_z2 (parametergleich, h=10), Df_gelu, D_z2 (volle Breite). H1 Sz < Df_z2, H2 Sz < Lk_z2 (Holm, n=8).",
    "notiz": "Vorregistrierung LABORBUCH.md 26.10.2026, geaendert vor dem Start (Abschnitt 'I-045-v4 AENDERUNG': Hauptgegner FLOP-gleich statt parametergleich). Seeds 2620-2627 (Messung), 2628-2629 (NK), Tuning 2699. 100 Aufgaben, laengste T=16000 (D_z2, ca. 4,6 h bei 1,0 / 6,0 h bei 1,3 Aufschlag). Rechnen auf MPCDF Raven (bis 72 Prozesse, 24-h-Limit): Wiederaufnahme in ergebnisse/_zwischen_I-045-v4.json, Checkpoint alle 2000 Schritte in ergebnisse/_ckpt_I-045-v4/. Schaetzung ca. 246 Kernstunden, ca. 9 h Wandzeit. Wartet auf Maltes Freigabe. Start: cd INSTITUT; INSTITUT_PROZESSE=72 OMP_NUM_THREADS=1 python3 direktor.py lauf I-045-v4.",
    "folgen": {},
-   "wartet_auf": "malte",
+   "wartet_auf": "niemand",
    "ort": "MPCDF Raven",
    "ergebnis": "Raven 27.10.: NK bestanden; H1 H0 (Df_z2 besser, -0,081 bpc); H2 H0 (Lk_z2 besser, -0,088 bpc). Sz nur speicherarm, nicht rechenarm. Siehe LABORBUCH 27.10."
   },
@@ -772,7 +772,7 @@
    "frage": "Epochenreihe 4/12/24/48 fuer Ks, Klin, Kklein MIT Lernratensuche je (Arm, Epochenzahl) und Standard-Augmentierung (Crop pad 4 + Spiegeln): schliesst die beiden Vorbehalte von I-044-v3. H1 Ks>Klin und H2 Ks>Kklein je bei der auf Validierung gewaehlten Epochenzahl jedes Arms (Holm, n=10), H3 Trend (Ks-Klin)@48-(Ks-Klin)@4 zweiseitig.",
    "notiz": "Vorregistrierung LABORBUCH.md (I-044-v4, Ende). Seeds 2710-2719, Tuning 2399 (Ratensuche je Arm und Epochenzahl, Epochenauswahl auf Validierung), NK Ks permutiert 4 Ep. mit Augmentierung. Wiederaufnahme je Aufgabe (auch Tuning) in ergebnisse/_zwischen_I-044-v4.json. Rechnen auf MPCDF Raven (bis 72 Prozesse, 24-h-Limit; geschaetzt ca. 55 Kernstunden, Wandzeit ca. 3-4 h bei 72 Prozessen). Freigabe Malte 27.10. nach Ermessen. Start: cd INSTITUT; INSTITUT_PROZESSE=72 OMP_NUM_THREADS=1 python3 direktor.py lauf I-044-v4.",
    "folgen": {},
-   "wartet_auf": "malte",
+   "wartet_auf": "niemand",
    "ort": "MPCDF Raven",
    "ergebnis": "Raven 28.10.: NK bestanden; H1 STRUKTUR_HAELT (Ks-Klin +0,96 pp), H2 STRUKTUR_HAELT (Ks-Kklein +0,59 pp), H3 WAECHST (+3,20 pp von 4 zu 48 Epochen). Alle Arme waehlen 48 Epochen (Gitterrand). Siehe LABORBUCH 28.10."
   },
@@ -799,7 +799,7 @@
    "frage": "Pareto Genauigkeit x Information pro Schuss bei GLEICHEM Parameterbudget: U_voll (32.640), U_ff (Fastfood/Hadamard, trainierte Drehwinkel, 384), U_givens (384 Givens-Rotationen) je l in {0, .25, 1} gegen fest id/haar. H1 U_ff(l=.25) dominiert id UND haar; H2 U_ff nicht unterlegen gegen U_voll (I_C -0,05 Bit, acc -0,5 pp); H3 U_ff besser als U_givens in I_C. Holm, n=10.",
    "notiz": "Vorregistrierung LABORBUCH.md (I-046-v2, Ende). Seeds 2640-2649 (Messung, NK auf denselben Seeds), Tuning 2697. 11 Arme, 400 Adam-Schritte, Wiederaufnahme je Aufgabe (auch Tuning) in ergebnisse/_zwischen_I-046-v2.json. Rechnen auf MPCDF Raven (bis 72 Prozesse, 24-h-Limit). Wartet auf Maltes Freigabe. Start: cd INSTITUT; INSTITUT_PROZESSE=72 OMP_NUM_THREADS=1 python3 direktor.py lauf I-046-v2.",
    "folgen": {},
-   "wartet_auf": "malte",
+   "wartet_auf": "niemand",
    "ort": "MPCDF Raven",
    "ergebnis": "Raven 27.10.: NK/PK bestanden; H1 H0, H2 H0, H3 H0. Bei 384 Parametern dominiert keine strukturierte Drehung id und haar. Siehe LABORBUCH 28.10."
   },
@@ -813,7 +813,7 @@
    "frage": "Tensornetz-FFN (MPO/Tensor-Train, Quanten-Vielteilchenphysik) im Sprachmodell bei gleichen FFN-FLOPs: TT_z2 (chi=4, 512=8·8·8, 2048=16·16·8) gegen Df_gelu (dicht h=580, bester v4-Gegner) und Lk_z2 (Rang 116). d=512, T=16000 (Haupt) und 4000. H1 TT_z2 < Df_gelu, H2 TT_z2 < Lk_z2 (Holm, n=8); H3 beschreibend zweiseitig TT_z2 vs TT_gelu (traegt das Born-Quadrat?). Beschreibend: TT_z2_klein (chi=2), Df_z2, Sz.",
    "notiz": "Vorregistrierung LABORBUCH.md 27.10.2026 (I-047). Seeds 2680-2687 (Messung), 2688-2689 (NK), Tuning 2693 (Lernrate je Arm bei T=4000, gilt fuer alle T). 116 Aufgaben, Wiederaufnahme je Aufgabe in ergebnisse/_zwischen_I-047.json, Checkpoint alle 2000 Schritte in ergebnisse/_ckpt_I-047/. Freigabe Malte 27.10. nach Ermessen. Rechnen auf MPCDF Raven (bis 72 Prozesse, 24-h-Limit). Laufzeit und Kernstunden siehe LABORBUCH. Start: cd INSTITUT; INSTITUT_PROZESSE=72 OMP_NUM_THREADS=1 python3 direktor.py lauf I-047.",
    "folgen": {},
-   "wartet_auf": "malte",
+   "wartet_auf": "niemand",
    "ort": "MPCDF Raven",
    "ergebnis": "Raven 28.10.: NK bestanden; H1 H0 (Df_gelu -0,061 bpc besser), H2 H0 (Lk_z2 -0,059 besser); H3 QUADRAT_TRAEGT (+0,040 bpc). Siehe LABORBUCH 28.10."
   },
@@ -867,9 +867,9 @@
    "status": "erledigt",
    "prioritaet": 1,
    "frage": "Gleiche Struktur, ternaere Parameter: Zelle mit Butterfly-Struktur (8 Qubits x 4 Lagen, 32 2x2-Bloecke) deren Eintraege ternaer {-1,0,+1}·gamma statt Ry-Winkel sind. Liegt der Abstand cliff0/voll gegen ternaer_quad an der Clifford-/Rotationsgeometrie oder an der Parameterzahl/dichten Struktur? Arme: voll, cliff0, identitaet, ternaer_quad, dicht_quad, bfly_tern_quad, bfly_tern, bfly_real_quad, bfly_real. B-1 (primaer): bfly_tern_quad >= cliff0 - 1 pp; B-2: bfly_tern_quad >= voll - 1 pp; Holm ueber B-1/B-2; B-3 Pareto/Lueckenanteile beschreibend; Vorbedingungen V-1, V-2 wie T-ternaer.",
-   "notiz": "Vorregistrierung LABORBUCH.md 27.10.2026 (T-ternaer-butterfly). Modul gebaut, Vortest bestanden (direktor.py vortest). Seeds Mess 2660-2669, Tuning/Rauchtest 2694-2696 (seeds.json). Wiederaufnahme je Aufgabe in ergebnisse/_zwischen_T-ternaer-butterfly.json. Laufzeit (Schaetzung aus Einzelmessung): ca. 7,4 Kernstunden, ca. 1,9 h bei 4 Prozessen (laeuft also auch im Container, grenzwertig), ca. 30 min bei 72 Prozessen (Raven). Freigabe von Malte steht aus (Lauf nicht gestartet). Start: cd INSTITUT; INSTITUT_PROZESSE=4 OMP_NUM_THREADS=1 python3 direktor.py lauf T-ternaer-butterfly.",
+   "notiz": "Vorregistrierung LABORBUCH.md 27.10.2026 (T-ternaer-butterfly). Modul gebaut, Vortest bestanden (direktor.py vortest). Seeds Mess 2660-2669, Tuning/Rauchtest 2694-2696 (seeds.json). Wiederaufnahme je Aufgabe in ergebnisse/_zwischen_T-ternaer-butterfly.json. Laufzeit (Schaetzung aus Einzelmessung): ca. 7,4 Kernstunden, ca. 1,9 h bei 4 Prozessen (laeuft also auch im Container, grenzwertig), ca. 30 min bei 72 Prozessen (Raven). Freigabe erledigt. Start: cd INSTITUT; INSTITUT_PROZESSE=4 OMP_NUM_THREADS=1 python3 direktor.py lauf T-ternaer-butterfly.",
    "folgen": {},
-   "wartet_auf": "malte",
+   "wartet_auf": "niemand",
    "ort": "MPCDF Raven oder Container",
    "modul": "abteilungen.ternaer_butterfly",
    "funktion": "lauf_butterfly",
@@ -915,7 +915,7 @@
    "frage": "Multiskala (Hourglass, Pooling x4 kausal verschoben) + diagonale komplexe Rekurrenz (LRU) im Byte-Sprachmodell (UD_German-GSD, Kontext 256, d=128) bei gleichen FLOPs: HGLRU gegen flach FLOP-gleich (FF, 3 Lagen d=124). T in {2000, 8000, 16000}, Lernrate je (Arm, T) auf Validierung. H1 V = bpc(FF) - bpc(HGLRU) >= 0,03 bpc bei T=16000 (n=10, einseitig gepaart t); H2 beschreibend zweiseitig: schrumpft der Vorsprung mit T (Fruehregime-Pruefung, V(16000)-V(2000)). Beschreibend: Arme F4, FF4, FP (parametergleich), HG, LRU; FLOPs/Token, Parameter, us/Token.",
    "notiz": "Vorregistrierung LABORBUCH.md 27.10.2026 (I-049). Seeds 2900-2909 (Messung), 2910-2911 (NK, permutierte Bytes), Tuning/Rauchtest 2990 (Lernrate je Arm und T bei voller Schrittzahl, gittersuche_stabil, hoechstens 3 Runden). 214 Aufgaben (7 Arme x 3 T x 10 Seeds + 4 NK), Wiederaufnahme je Aufgabe in ergebnisse/_zwischen_I-049.json, Checkpoint alle 2000 Schritte in ergebnisse/_ckpt_I-049/. Freigabe Malte 27.10. (mach alle). Rechnen auf MPCDF Raven (bis 72 Prozesse, 24-h-Limit); geschaetzt 203 Kernstunden, ca. 8 h Wandzeit bei 72 Prozessen (Aufschlag 1,3). Start: cd INSTITUT; INSTITUT_PROZESSE=72 OMP_NUM_THREADS=1 python3 direktor.py lauf I-049.",
    "folgen": {},
-   "wartet_auf": "malte",
+   "wartet_auf": "niemand",
    "ort": "MPCDF Raven",
    "ergebnis": "Raven 28.10.: NK bestanden; H1 H0 (HGLRU -0,055 bpc schlechter als FF bei T=16000); H2 SCHRUMPFT (Vorsprung nur im Fruehregime). Siehe LABORBUCH 28.10."
   },
@@ -929,7 +929,7 @@
    "frage": "Kompression bei gleichen Bytes der Linearschichten (MNIST, Fashion-MNIST: MLP 784-512-512-10; Byte-LM d=128, 16000 Schritte): grosses Modell + Hadamard-Rotation + Clip bei 2/3 Bit gegen kleines dichtes fp16 (Form getunt), Niedrigrang fp16 und Entropie-Rang fp16. H1 had2 >= klein + 0,2 pp (Bild) bzw. 0,02 bpc (LM), Holm ueber 3 Datensaetze; H2 had = Zufalls-Orthogonale (TOST ±0,2 pp / ±0,02 bpc, Holm ueber 6 Zellen); H3 Entropie-Rang > gleichmaessiger Rang bei gleichen Parametern (Holm ueber 6 Zellen). n=10. Bytes und MACs werden ausgewiesen (Speicher-, nicht FLOP-Aussage).",
    "notiz": "Vorregistrierung LABORBUCH.md 27.10.2026 (I-048). Seeds 2800-2809 (Messung), 2810-2811 (NK), Tuning 2890 (Lernrate/Form je Arm auf Validierung bei voller Schrittzahl). 286 Aufgaben in zwei Stufen (Stufe 2 benutzt die Gross-Modelle aus Stufe 1), Wiederaufnahme je Aufgabe in ergebnisse/_zwischen_I-048.json, Checkpoint im Training alle 1000 (Bild) bzw. 2000 (LM) Schritte in ergebnisse/_ckpt_I-048/. Freigabe Malte 27.10. (mach alle). Rechnen auf MPCDF Raven (bis 72 Prozesse, 24-h-Limit; geschaetzt 49 Kernstunden, ca. 1,9 h Wandzeit bei Aufschlag 1,3). Start: cd INSTITUT; INSTITUT_PROZESSE=72 OMP_NUM_THREADS=1 python3 direktor.py lauf I-048.",
    "folgen": {},
-   "wartet_auf": "malte",
+   "wartet_auf": "niemand",
    "ort": "MPCDF Raven",
    "ergebnis": "Raven 28.10.: NK bestanden; H1 MNIST HU (+0,15 pp), Fashion H0, LM H0; H2 Hadamard = Zufalls-Orthogonale; H3 Entropie-Rang nicht besser (LM b2 H0). Kleines dichtes fp16 bei gleichen Bytes nicht geschlagen. Siehe LABORBUCH 28.10."
   },
@@ -943,7 +943,7 @@
    "frage": "Nachpruefung I-045-v3/v4: Faktoren Datenmenge (voll vs. Haelfte), T in {4000, 16000}, d in {256, 512}, Lernrate je (Arm, d, T) neu. Arme Sz, Df_z2 (Matmul-FLOP-gleich, h=388/580), Di_z2 (ideal gleiche Operationen, h=42/46), Dk_z2 (parametergleich), D_gelu (volle Breite). H1a/b Sz < Di_z2 (T=16000, voll); H2a/b Vorsprung der schmalen dichten FFN (D_gelu - Df_z2) bleibt oder verschwindet (Holm ueber H1a-H2b); H3 Ueberanpassungsluecke, H4 Wechselwirkung mit der Datenmenge (nicht in Holm). Train- und Test-bpc, beide FLOP-Zaehlungen.",
    "notiz": "Vorregistrierung LABORBUCH.md 27.10.2026 (Entwurf INSTITUT/vorreg_entwurf/I-045-v5.md). Seeds 2840-2847 (Messung), 2848-2849 (NK), Tuning 2891. 324 Aufgaben (320 Mess + 4 NK), Tuning 20 Schluessel (Gitter 1e-4/3e-4/9e-4, hoechstens 2 Runden). Laengste Aufgabe D_gelu d=512 T=16000 (ca. 4,6 h bei 1,0 / 6,0 h bei 1,3 Aufschlag). Rechnen auf MPCDF Raven (bis 72 Prozesse, 24-h-Limit): Wiederaufnahme in ergebnisse/_zwischen_I-045-v5.json, Checkpoint alle 2000 Schritte in ergebnisse/_ckpt_I-045-v5/. Schaetzung ca. 606 Kernstunden, ca. 19 h Wandzeit (Aufschlag 1,3; bei 1,5 ca. 22 h, dann ggf. zweiter Job mit demselben Kommando). Wartet auf Maltes Freigabe. Start: cd INSTITUT; INSTITUT_PROZESSE=72 OMP_NUM_THREADS=1 python3 direktor.py lauf I-045-v5.",
    "folgen": {},
-   "wartet_auf": "malte",
+   "wartet_auf": "niemand",
    "ort": "MPCDF Raven",
    "ergebnis": "Raven 28.10.: NK bestanden; H1a/b SZ_BESSER gegen Di_z2 bei ideal gleichen Operationen (+0,078/+0,108 bpc); H2a/b VORSPRUNG_VERSCHWUNDEN (Lernratenartefakt); H3 GROESSERE_LUECKE; H4 WAECHST_BEI_WENIGER_DATEN. Siehe LABORBUCH 28.10."
   }
