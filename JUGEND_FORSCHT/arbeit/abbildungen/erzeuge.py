@@ -191,7 +191,7 @@ def abb04_effizienz():
         ax1.text(x.mean() - 1.2, y, komma(x.mean(), 1), ha="right", va="center", fontsize=7, color="white",
                  fontweight="bold")
     ax1.axvline(70, color=F["schwarz"], ls="--", lw=0.9)
-    ax1.text(69.6, -0.62, "Ziel 70 %", fontsize=7, va="center", ha="right")
+    ax1.text(70.4, -0.62, "Ziel 70 %", fontsize=7, va="center", ha="left")
     ax1.set_yticks(range(len(arme)), [a[1] for a in arme][::-1])
     ax1.set_xlim(40, 90)
     ax1.set_ylim(-0.9, len(arme) - 0.45)
@@ -216,7 +216,7 @@ def abb04_effizienz():
     ax2.set_xlabel("Breite N der Schicht")
     ax2.set_ylabel("dicht ÷ Fastfood\n(> 1: Fastfood schneller)")
     ax2.yaxis.set_major_formatter(FuncFormatter(lambda v, _: komma(v, 0 if v >= 1 else 1)))
-    ax2.legend(loc="upper left", frameon=False, fontsize=7)
+    ax2.legend(loc="lower right", frameon=False, fontsize=7)
     ax2.set_title("(b) Rechenzeit (CPU, 1 Thread)")
     speichern(fig, "abb04_effizienz")
 
@@ -225,7 +225,7 @@ def abb04_effizienz():
 def abb05_grenzen():
     stil8()
     r = lade("I-042-r")["zeilen"]
-    v3 = lade("I-044-v3")["zeilen"]
+    v3 = lade("I-044-v4")["zeilen"]
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(BREITE, 5.0), gridspec_kw={"hspace": 0.55})
     gruppen = [("CIFAR-10", r["cifar10"]["16384"], [("A", "dicht", F["grau"]), ("B", "Fastfood + z²", F["gruen"])]),
                ("Fashion-MNIST 32×32", r["fashion32"]["16384"], [("A", "dicht", F["grau"]), ("B", "Fastfood + z²", F["gruen"])])]
@@ -248,7 +248,7 @@ def abb05_grenzen():
     ax1.legend(loc="upper left", frameon=False, ncol=2, fontsize=7, bbox_to_anchor=(0.0, 1.0))
     ax1.set_title("(a) Erste Schicht N = 16.384, Rohpixel (15 Seeds)")
     # b) Epochenreihe CNN-Kopf
-    eps = [4, 12, 24]
+    eps = [4, 12, 24, 48]
     serien = [("Ks", "Strukturkopf (Fastfood + z²)", F["gruen"], "o"), ("Klin", "linearer Kopf", F["blau"], "s"),
               ("Kklein", "kleiner dichter Kopf", F["orange"], "^")]
     for k, lab, farbe, mk in serien:
@@ -266,7 +266,7 @@ def abb05_grenzen():
     ax2.set_ylabel("Testgenauigkeit CIFAR-10 in %")
     ax2.yaxis.set_major_formatter(fmt(0))
     ax2.legend(loc="lower right", frameon=False, fontsize=7)
-    ax2.set_title("(b) CNN-Kopf: Vorsprung schrumpft (8 Seeds)")
+    ax2.set_title("(b) CNN-Kopf (I-044-v4, 10 Seeds)")
     speichern(fig, "abb05_grenzen")
 
 
@@ -307,35 +307,52 @@ def abb06_pareto():
     speichern(fig, "abb06_pareto_schuss")
 
 
-# ------------------------------------------------------------------ Abb. 7: Sprachmodell (I-045-v2)
-def abb07_sprache():
-    stil8()
-    d = lade("I-045-v2")
-    z = [row for row in d["zeilen"] if row["teil"] == "mess"]
-    par = d["auswertung"]["parameter"]
-    arme = [("D_gelu", "dicht, GELU"), ("D_relu2", "dicht, ReLU²"), ("D_z2", "dicht, Quadrat z²"),
-            ("L_z2", "niedriger Rang, z²"), ("S_gelu", "Fastfood, GELU"), ("Sz", "Fastfood, z²")]
-    farben = {"D_gelu": F["grau"], "D_relu2": F["grau"], "D_z2": F["grau"], "L_z2": F["orange"], "S_gelu": F["himmel"],
-              "Sz": F["gruen"]}
-    fig, ax = plt.subplots(figsize=(BREITE, 2.9))
+# ------------------------------------------------------------------ Abb. 7: Sprachmodell (I-045-v2, I-045-v5)
+def _sprache_panel(ax, zeilen, par, arme, farben, xlim, xticks, titel, xlabel, xtxt):
     for i, (a, name) in enumerate(arme):
-        x = np.array([row["bpc"] for row in z if row["arm"] == a])
+        x = np.array([row["bpc"] for row in zeilen(a)])
         lo, hi = ki(x)
         y = len(arme) - 1 - i
         ax.errorbar(x.mean(), y, xerr=[[x.mean() - lo], [hi - x.mean()]], fmt="o", color=farben[a], ms=5, lw=1.2,
                     capsize=2.5, mec=F["schwarz"], mew=0.6)
         ffn = par[a]["ffn"]
-        ax.text(3.79, y, f"{komma(ffn / 1000, 1)} k" if ffn < 1e5 else f"{komma(ffn / 1e6, 1)} Mio.", fontsize=7,
+        ax.text(xtxt, y, f"{komma(ffn / 1000, 1)} k" if ffn < 1e6 else f"{komma(ffn / 1e6, 1)} Mio.", fontsize=7,
                 va="center", ha="right")
-    ax.text(3.79, len(arme) - 0.35, "FFN-Parameter", fontsize=7, ha="right", va="center", fontweight="bold")
+    ax.text(xtxt, len(arme) - 0.35, "FFN-Parameter", fontsize=7, ha="right", va="center", fontweight="bold")
     ax.set_yticks(range(len(arme)), [a[1] for a in arme][::-1])
-    ax.set_xlim(3.30, 3.80)
-    ax.set_xticks([3.3, 3.4, 3.5, 3.6])
+    ax.set_xlim(*xlim)
+    ax.set_xticks(xticks)
     ax.set_ylim(-0.6, len(arme) - 0.1)
-    ax.set_xlabel("Testverlust in Bit je Zeichen (kleiner ist besser)\nMittel, 90-%-KI, 10 Seeds")
+    ax.set_xlabel(xlabel)
     ax.xaxis.set_major_formatter(fmt(1))
     ax.grid(axis="y", visible=False)
-    ax.set_title("Kleines Sprachmodell (4 Lagen, d = 256, Deutsch)")
+    ax.set_title(titel)
+
+
+def abb07_sprache():
+    stil8()
+    d = lade("I-045-v2")
+    z = [row for row in d["zeilen"] if row["teil"] == "mess"]
+    arme = [("D_gelu", "dicht, GELU"), ("D_relu2", "dicht, ReLU²"), ("D_z2", "dicht, Quadrat z²"),
+            ("L_z2", "niedriger Rang, z²"), ("S_gelu", "Fastfood, GELU"), ("Sz", "Fastfood, z²")]
+    farben = {"D_gelu": F["grau"], "D_relu2": F["grau"], "D_z2": F["grau"], "L_z2": F["orange"], "S_gelu": F["himmel"],
+              "Sz": F["gruen"]}
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(BREITE, 5.6), gridspec_kw={"hspace": 0.78})
+    _sprache_panel(ax1, lambda a: [r for r in z if r["arm"] == a], d["auswertung"]["parameter"], arme, farben,
+                   (3.30, 3.80), [3.3, 3.4, 3.5, 3.6],
+                   "(a) Frühregime: 1.000 Schritte, d = 256 (I-045-v2)",
+                   "Testverlust in Bit je Zeichen (kleiner ist besser)\nMittel, 90-%-KI, 10 Seeds", 3.79)
+    v5 = lade("I-045-v5")
+    z5 = [row for row in v5["zeilen"] if row["teil"] == "mess" and row["d"] == 256 and row["T"] == 16000
+          and row["anteil"] == 1.0]
+    par5 = {a: v5["auswertung"]["parameter"][f"{a}|256"] for a in ("Sz", "Df_z2", "Di_z2", "Dk_z2", "D_gelu")}
+    arme5 = [("D_gelu", "dicht, GELU"), ("Df_z2", "dicht z², gleiche FLOP"), ("Di_z2", "dicht z², gleiche Operationen"),
+             ("Dk_z2", "dicht z², gleiche Parameter"), ("Sz", "Fastfood, z²")]
+    farben5 = {"D_gelu": F["grau"], "Df_z2": F["grau"], "Di_z2": F["orange"], "Dk_z2": F["himmel"], "Sz": F["gruen"]}
+    _sprache_panel(ax2, lambda a: [r for r in z5 if r["arm"] == a], par5, arme5, farben5,
+                   (2.0, 2.55), [2.0, 2.1, 2.2, 2.3, 2.4],
+                   "(b) Volles Training: 16.000 Schritte, d = 256 (I-045-v5)",
+                   "Testverlust in Bit je Zeichen (kleiner ist besser)\nMittel, 90-%-KI, 16 Seeds", 2.54)
     speichern(fig, "abb07_sprachmodell")
 
 

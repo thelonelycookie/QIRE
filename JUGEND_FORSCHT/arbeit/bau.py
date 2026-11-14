@@ -18,8 +18,7 @@ h1 { font-size: 15pt; line-height: 1.3; margin: 1.2em 0 .4em; break-after: avoid
 h2 { font-size: 12.5pt; line-height: 1.3; margin: 1em 0 .3em; break-after: avoid; }
 h3 { font-size: 11pt; line-height: 1.3; margin: .8em 0 .2em; break-after: avoid; }
 p { margin: 0 0 .5em; orphans: 2; widows: 2; }
-h1.kap { break-before: page; margin-top: 0; }
-h1.kap.erstes { break-before: auto; }
+h1.kap, h2.kap { font-size: 15pt; margin-top: 1.2em; }
 figure { margin: .6em auto; width: 8cm; text-align: center; break-inside: avoid; }
 figure img { width: 8cm; max-width: 100%; height: auto; }
 figcaption { font-size: 9.5pt; line-height: 1.3; text-align: left; margin-top: .2em; }
@@ -33,6 +32,8 @@ blockquote { margin: .5em 1cm; font-size: 10pt; }
 .platzhalter { color: #c00; font-weight: bold; }
 .titelblatt { break-after: page; text-align: center; padding-top: 6cm; }
 """
+
+KAP = re.compile(r"^#{1,2}\s+(Kapitel\s+)?\d+[\s:]")
 
 def lade():
     teile, fehlt = [], []
@@ -51,6 +52,7 @@ def vorbereiten(text):
         pfad = re.sub(r"\.pdf(?=[)\s#])", ".png", m.group(0))
         return pfad
     text = re.sub(r"!\[[^\]]*\]\([^)]*\)", bild, text)
+    text = re.sub(r"^(#{1,2} .*?)\s*$", lambda m: m.group(1) + " {.kap}" if KAP.match(m.group(1)) else m.group(1), text, flags=re.M)
     text = re.sub(r"(\[PLATZHALTER[^\]]*\])", r"[\1]{.platzhalter}", text)
     return text
 
@@ -71,7 +73,6 @@ def main():
         if name.startswith("titel"):
             h = f'<section class="titelblatt">{h}</section>'
         else:
-            h = h.replace("<h1", '<h1 class="kap%s"' % (" erstes" if i == 0 else ""), 1)
             h = f'<section data-kap="{name}">{h}</section>'
         teile.append(h)
     html = (f'<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>QIRE Entwurf</title>'
@@ -99,37 +100,48 @@ const { chromium } = require('playwright');
 def auswerten(kapitel):
     import pdfplumber
     with pdfplumber.open(AUS) as pdf:
-        seiten = [(s.extract_text() or "") for s in pdf.pages]
+        seiten = [(s.extract_text() or "").replace("\n", " ") for s in pdf.pages]
     n = len(seiten)
     print(f"\nSeiten gesamt: {n}   Datei: {AUS.name}  {AUS.stat().st_size/1024:.0f} KB")
-    # Kapitelanfang = erste Seite, die die erste Überschrift enthält
-    start = []
-    pos = 0
+    eintraege = []   # (datei, titel, wörter)
     for name, md in kapitel:
-        m = re.search(r"^#\s+(.+)$", md, flags=re.M)
-        titel = re.sub(r"[*_`$\\]", "", m.group(1)).strip() if m else None
+        teile = re.split(r"^(?=#{1,2} )", md, flags=re.M)
+        akt = None
+        for t in teile:
+            m = re.match(r"#{1,2} (.*?)(\s*\{\.kap\})?\s*$", t.split("\n")[0])
+            if m and m.group(2):
+                akt = [name, re.sub(r"[*_`$\\]", "", m.group(1)).strip(), 0]
+                eintraege.append(akt)
+            if akt is None:
+                akt = [name, "(Vorspann)", 0]; eintraege.append(akt)
+            akt[2] += len(re.findall(r"\w+", re.sub(r"\$[^$]*\$|[#*`|]", " ", t)))
+    eintraege = [e for e in eintraege if e[2] > 0]
+    pos, starts = 0, []
+    for name, titel, w in eintraege:
         s = None
-        if titel:
-            key = titel[:25]
+        if titel != "(Vorspann)":
+            key = titel[:22]
             for i in range(pos, n):
-                if key in seiten[i].replace("\n", " "):
+                if key in seiten[i]:
                     s = i; break
-        if s is not None:
-            pos = s
-        start.append(s)
-    textseiten = 0
-    for k, (name, md) in enumerate(kapitel):
-        w = len(re.findall(r"\w+", re.sub(r"\$[^$]*\$|[#*`|]", " ", md)))
-        s = start[k]
-        if s is None:
-            print(f"  {name:24s} Wörter {w:5d}  Seiten ?"); continue
-        e = next((x for x in start[k+1:] if x is not None), n)
-        e = max(e, s + 1) if e == s else e
-        anz = e - s
+        if s is not None: pos = s
+        starts.append(s)
+    textseiten = 0.0
+    for k, (name, titel, w) in enumerate(eintraege):
+        s = starts[k]
         zaehlt = not (name.startswith("titel") or name.startswith("quellen"))
-        if zaehlt: textseiten += anz
-        print(f"  {name:24s} Wörter {w:5d}  S. {s+1}-{e}  ({anz} S.){'' if zaehlt else ' [zählt nicht]'}")
-    print(f"Textseiten (ohne Titel/Quellen, grob, Kapitel beginnen auf neuer Seite): {textseiten}  (Ziel <= 15)")
+        sp = f"ab S. {s+1}" if s is not None else "S. ?"
+        print(f"  {titel[:34]:34s} {name:20s} {w:5d} Wörter  {sp}")
+    # Textseiten: Seiten von erster Kapitelseite bis Beginn quellen/Ende, Anteil der letzten Seite grob
+    ende = n
+    for k, (name, titel, w) in enumerate(eintraege):
+        if name.startswith("quellen") and starts[k] is not None:
+            ende = starts[k]; break
+    anf = 0
+    for k, (name, titel, w) in enumerate(eintraege):
+        if not name.startswith("titel") and starts[k] is not None:
+            anf = starts[k]; break
+    print(f"Textseiten (ohne Titel/Quellen, ganze Seiten): {ende-anf}  (Ziel <= 15)   Wörter gesamt: {sum(e[2] for e in eintraege)}")
 
 if __name__ == "__main__":
     main()

@@ -1,4 +1,4 @@
-# START — Einstieg für jede Sitzung (Stand 14.10.2026)
+# START — Einstieg für jede Sitzung (Stand 15.11.2026)
 
 **Gearbeitet wird nur noch auf `main`.** Alle früheren Branches sind zusammengeführt und bleiben als Archiv stehen.
 Abgeschlossene Zwischenstände liegen auf dem Branch `archiv/zwischenstaende-2026-10-14`; die Ergebnisse selbst bleiben in `main`.
@@ -7,7 +7,7 @@ Abgeschlossene Zwischenstände liegen auf dem Branch `archiv/zwischenstaende-202
 1. `CLAUDE.md`: Regeln (Deutsch, kurz, Opus plant/Sonnet führt aus, Commits nur unter Maltes Namen).
 2. **Diese Datei.**
 3. `INSTITUT/UEBERGABE.md` §2–3: Vorgaben und Protokollregeln (verbindlich).
-4. Bei Bedarf: `INSTITUT/HANDOVER_2026-10-06.md` (letzter Forschungsstand), `INSTITUT/KERNAUSSAGE_2026-10-07.md`, `INSTITUT/PLAN_2026-10-06_gesamt.md`, `IDEEN_KI/PLAN_2026-10-13.md`.
+4. Bei Bedarf: `INSTITUT/HANDOVER_2026-10-06.md` (letzter Forschungsstand), `INSTITUT/KERNAUSSAGE_2026-11-15.md`, `INSTITUT/PLAN_2026-10-06_gesamt.md`, `IDEEN_KI/PLAN_2026-10-13.md`.
 
 ## 2. Wo was liegt
 | Ordner | Inhalt |
@@ -31,11 +31,14 @@ bash werkzeuge/hooks_installieren.sh                   # einmalig: Vorregistrier
 IDEEN_KI/start.cmd  /  IDEEN_KI/stopp.cmd [/hart]      # Ideen-KI (siehe IDEEN_KI/README.md)
 ```
 
-## 4. Offen (Stand 14.10.)
+## 4. Offen (Stand 15.11.)
 - **Malte am PC:** M0-Modellmessung für die Ideen-KI (`IDEEN_KI/README.md`), dann erste Nacht; Hook einmal installieren.
-- **T-006** (Adapter L = 20/40): Rohdaten auf `main`, Auswertung steht aus. Ob der Lauf fertig wurde, prüfen.
-- Nächste Forschung laut Handover: I-043 (Fastfood-Schicht im Sprachmodell), jeweils erst nach Maltes Freigabe.
-- Jugend forscht: Anmeldung bis **30.11.2026** (Zeitleiste in `JUGEND_FORSCHT/ZEITLEISTE.md`).
+- **I-050/I-051 (Raven):** gerechnet, die 8 Commits liegen nur auf Raven. **Push nach `main` offen**; bis dahin keine Ergebnis-JSON, kein LABORBUCH-Eintrag, kein Agenda-Punkt (Platzhalter in der Arbeit).
+- **I-043-1B:** Raven GPU seit 29.10. gestartet, keine Ergebnisse im Repo (Agenda `offen`).
+- **T-006** (Adapter L = 20/40): **ausgewertet** (Projekttagebuch 07.10.: K1 STRENG_MONOTON, K2 LORA_BESSER, K3 SAETTIGT_UNTER_WURZEL); nur `qire_L10_600` offen (1/8).
+- **Schreibphase:** Plan in `INSTITUT/PLAN_2026-11-15_wochenende.md`; Arbeitsstand (Befundtabelle `befunde.md`, Anmeldung, Kapitelentwürfe, Abbildungen) in `JUGEND_FORSCHT/arbeit/`; aktuelle Kernaussage `INSTITUT/KERNAUSSAGE_2026-11-15.md`.
+- Neue vorregistrierte Läufe erst nach Maltes Freigabe.
+- Jugend forscht: Anmeldung bis **30.11.2026** (intern 23.11.; Zeitleiste in `JUGEND_FORSCHT/ZEITLEISTE.md`). Titelwahl und Fachgebiet: Malte.
 
 ## 5. Bekannte Mängel (aus der Endkontrolle 14.10., nicht behoben, weil Ergebnisse festgeschrieben sind)
 - `abteilungen/struktur_aequivalenz.py` (I-038): Der einseitige Wilcoxon-Test liefert in Gegenrichtung einen zu kleinen p-Wert. In Datenrichtung ist er korrekt.
