@@ -75,49 +75,47 @@ def ki(x):
 # ------------------------------------------------------------------ Abb. 1: QIRE-Zelle (Skizze, ohne Daten)
 def abb01_zelle():
     stil8()
-    fig, ax = plt.subplots(figsize=(BREITE, 3.35))
+    fig, ax = plt.subplots(figsize=(BREITE, 3.5))
     ax.set_xlim(0, 10)
     ax.set_ylim(0, 10)
     ax.axis("off")
+    fs = 6.1
 
-    def kasten(x, y, b, h, text, farbe, fett=False, textfarbe="#222222", gestrichelt=False):
-        ax.add_patch(FancyBboxPatch((x, y), b, h, boxstyle="round,pad=0.04,rounding_size=0.18", fc=farbe,
-                                    ec="#222222", lw=0.9, ls="--" if gestrichelt else "-"))
-        ax.text(x + b / 2, y + h / 2, text, ha="center", va="center", fontsize=7.2, color=textfarbe,
-                fontweight="bold" if fett else "normal", linespacing=1.15)
+    def kasten(x, y, b, h, text, farbe):
+        ax.add_patch(FancyBboxPatch((x, y), b, h, boxstyle="round,pad=0.03,rounding_size=0.15", fc=farbe,
+                                    ec="#222222", lw=0.9))
+        ax.text(x + b / 2, y + h / 2, text, ha="center", va="center", fontsize=fs, color="#222222", linespacing=1.2)
 
-    def pfeil(x0, y0, x1, y1):
-        ax.add_patch(FancyArrowPatch((x0, y0), (x1, y1), arrowstyle="-|>", mutation_scale=8, lw=0.9, color="#222222"))
+    def pfeil(x0, y0, x1, y1, farbe="#222222", beide=False):
+        ax.add_patch(FancyArrowPatch((x0, y0), (x1, y1), arrowstyle="<|-|>" if beide else "-|>", mutation_scale=8,
+                                     lw=1.0, color=farbe))
 
-    spalten = [(0.1, 1.7), (2.45, 2.7), (5.8, 1.85), (8.2, 1.7)]
-    ueberschriften = ["Eingabe", "Mischung", "Auslese", "Kopf"]
-    for (x, b), u in zip(spalten, ueberschriften):
-        ax.text(x + b / 2, 9.6, u, ha="center", va="center", fontsize=8, fontweight="bold")
-
-    # Zeile 1: gelernte QIRE-Zelle
-    y1, h = 5.6, 2.5
-    ax.text(0.1, 8.65, "(a) QIRE-Zelle, gelernt", fontsize=7.5, style="italic", va="center")
-    kasten(0.1, y1, 1.7, h, "Bild x\n16×16 = 256\nAmplituden", "#F2F2F2")
-    kasten(2.45, y1, 2.7, h, "Ry(θ)-Lagen\n+ CNOT-Ring\n(32 Winkel gelernt)", "#CFE7F5")
-    kasten(5.8, y1, 1.85, h, "Born-Regel\np = |ψ|²", "#F9E3B0")
-    kasten(8.2, y1, 1.7, h, "linear\n→ 10 Klassen", "#F2F2F2")
-    for (x0, x1) in [(1.8, 2.45), (5.15, 5.8), (7.65, 8.2)]:
-        pfeil(x0, y1 + h / 2, x1, y1 + h / 2)
-
-    # Zeile 2: feste Mischung
-    y2 = 1.55
-    ax.text(0.1, 4.75, "(b) feste Mischung (Fastfood)", fontsize=7.5, style="italic", va="center")
-    kasten(0.1, y2, 1.7, h, "Bild x\n16×16 = 256", "#F2F2F2")
-    kasten(2.45, y2, 2.7, h, "H · D₂ · H · D₁\n(Hadamard, feste\nVorzeichen, O(N log N))", "#CDEBDD")
-    kasten(5.8, y2, 1.85, h, "Quadrat\nz²", "#F9E3B0")
-    kasten(8.2, y2, 1.7, h, "linear\n→ 10 Klassen", "#F2F2F2")
-    for (x0, x1) in [(1.8, 2.45), (5.15, 5.8), (7.65, 8.2)]:
-        pfeil(x0, y2 + h / 2, x1, y2 + h / 2)
-
-    ax.text(5.0, 0.55, "gleichwertig (TOST ±0,5 pp): Wirkung klassisch erklärbar (I-038)", ha="center", va="center",
-            fontsize=7.2, fontweight="bold", color=F["rot"])
-    ax.annotate("", xy=(3.8, 5.0), xytext=(3.8, 4.55), arrowprops=dict(arrowstyle="<->", lw=1.1, color=F["rot"]))
-    ax.text(3.95, 4.78, "≡", fontsize=11, va="center", color=F["rot"], fontweight="bold")
+    spalten = [(0.05, 1.75), (2.35, 3.05), (6.0, 1.9), (8.5, 1.45)]
+    for (x, b), u in zip(spalten, ["Eingabe", "Mischung", "Auslese", "Kopf"]):
+        ax.text(x + b / 2, 9.65, u, ha="center", va="center", fontsize=7.6, fontweight="bold")
+    h = 2.3
+    zeilen = [
+        (6.1, "(a) QIRE-Zelle, gelernt", 8.7,
+         ["Bild x\n256 Werte\n(16×16)", "Ry(θ)-Lagen\n+ CNOT-Ring\n32 Winkel\ngelernt", "Born-Regel\np = |ψ|²", "linear\n10 Klassen"],
+         "#CFE7F5"),
+        (1.7, "(b) feste Mischung (Fastfood)", 4.55,
+         ["Bild x\n256 Werte\n(16×16)", "H · D₂ · H · D₁\nHadamard, feste\nVorzeichen,\n0 gelernt", "Quadrat\nz²", "linear\n10 Klassen"],
+         "#CDEBDD"),
+    ]
+    for y, titel, ytitel, texte, mischfarbe in zeilen:
+        ax.text(0.05, ytitel, titel, fontsize=7, style="italic", va="center")
+        farben = ["#F2F2F2", mischfarbe, "#F9E3B0", "#F2F2F2"]
+        for (x, b), t, fc in zip(spalten, texte, farben):
+            kasten(x, y, b, h, t, fc)
+        for i in range(3):
+            x0 = spalten[i][0] + spalten[i][1]
+            x1 = spalten[i + 1][0]
+            pfeil(x0 + 0.03, y + h / 2, x1 - 0.03, y + h / 2)
+    xm = spalten[1][0] + spalten[1][1] / 2
+    pfeil(xm, 4.05, xm, 6.05, F["rot"], beide=True)
+    ax.text(xm + 0.3, 5.05, "≡", fontsize=12, va="center", color=F["rot"], fontweight="bold")
+    ax.text(5.0, 0.65, "gleichwertig (TOST ±0,5 pp), Wirkung klassisch\nerklärbar (I-038)",
+            ha="center", va="center", fontsize=6.8, fontweight="bold", color=F["rot"], linespacing=1.3)
     speichern(fig, "abb01_qire_zelle")
 
 
@@ -193,9 +191,10 @@ def abb04_effizienz():
         ax1.text(x.mean() - 1.2, y, komma(x.mean(), 1), ha="right", va="center", fontsize=7, color="white",
                  fontweight="bold")
     ax1.axvline(70, color=F["schwarz"], ls="--", lw=0.9)
-    ax1.text(70.4, len(arme) - 0.45, "Ziel 70 %", fontsize=7, va="center")
+    ax1.text(69.6, -0.62, "Ziel 70 %", fontsize=7, va="center", ha="right")
     ax1.set_yticks(range(len(arme)), [a[1] for a in arme][::-1])
     ax1.set_xlim(40, 90)
+    ax1.set_ylim(-0.9, len(arme) - 0.45)
     ax1.set_xlabel("Testgenauigkeit MNIST in % (Mittel, 90-%-KI, 20 Seeds)")
     ax1.xaxis.set_major_formatter(fmt(0))
     ax1.grid(axis="y", visible=False)
@@ -292,18 +291,18 @@ def abb06_pareto():
         ax.errorbar(info.mean(), acc.mean(), xerr=[[info.mean() - lx], [hx - info.mean()]],
                     yerr=[[acc.mean() - ly], [hy - acc.mean()]], fmt=mk, color=farbe, ms=4.5, lw=0.9, capsize=1.8,
                     mfc=farbe if a in fest else "white")
-    verschiebung = {"id": (0.0, -0.75, "center"), "haar": (0.012, -0.55, "left"), "L0": (0.012, 0.35, "left"),
-                    "L25": (-0.012, -0.55, "right"), "L50": (-0.012, -0.3, "right"), "L75": (-0.012, 0.3, "right"),
-                    "L90": (0.0, 0.5, "center"), "L100": (0.0, -0.8, "center")}
-    for a, (dx, dy, ha) in verschiebung.items():
+    versatz = {"id": (6, -13), "haar": (6, -13), "L0": (6, 6), "L25": (-26, -17), "L50": (-34, -15),
+               "L75": (-40, 14), "L90": (-6, 14), "L100": (4, -17)}
+    for a, (dx, dy) in versatz.items():
         x, y = punkte[a]
-        ax.text(x + dx, y + dy, namen[a], fontsize=6.8, ha=ha, va="center")
+        ax.annotate(namen[a], (x, y), xytext=(dx, dy), textcoords="offset points", fontsize=6.8, va="center",
+                    arrowprops=dict(arrowstyle="-", lw=0.5, color=F["grau"], shrinkA=0, shrinkB=3))
     ax.set_xlabel("Information pro Schuss in Bit (Mittel, 90-%-KI)")
     ax.set_ylabel("Genauigkeit bei exakter Auslese in %")
     ax.xaxis.set_major_formatter(fmt(1))
     ax.yaxis.set_major_formatter(fmt(0))
     ax.set_xlim(0.05, 0.72)
-    ax.set_ylim(87.5, 98)
+    ax.set_ylim(88, 98)
     ax.set_title("MNIST, 10 Seeds: Zielkonflikt Genauigkeit gegen Information")
     speichern(fig, "abb06_pareto_schuss")
 
@@ -326,11 +325,12 @@ def abb07_sprache():
         ax.errorbar(x.mean(), y, xerr=[[x.mean() - lo], [hi - x.mean()]], fmt="o", color=farben[a], ms=5, lw=1.2,
                     capsize=2.5, mec=F["schwarz"], mew=0.6)
         ffn = par[a]["ffn"]
-        ax.text(3.64, y, f"{komma(ffn / 1000, 1)} k" if ffn < 1e5 else f"{komma(ffn / 1e6, 1)} Mio.", fontsize=7,
+        ax.text(3.79, y, f"{komma(ffn / 1000, 1)} k" if ffn < 1e5 else f"{komma(ffn / 1e6, 1)} Mio.", fontsize=7,
                 va="center", ha="right")
-    ax.text(3.64, len(arme) - 0.35, "FFN-Parameter", fontsize=7, ha="right", va="center", fontweight="bold")
+    ax.text(3.79, len(arme) - 0.35, "FFN-Parameter", fontsize=7, ha="right", va="center", fontweight="bold")
     ax.set_yticks(range(len(arme)), [a[1] for a in arme][::-1])
-    ax.set_xlim(3.30, 3.66)
+    ax.set_xlim(3.30, 3.80)
+    ax.set_xticks([3.3, 3.4, 3.5, 3.6])
     ax.set_ylim(-0.6, len(arme) - 0.1)
     ax.set_xlabel("Testverlust in Bit je Zeichen (kleiner ist besser)\nMittel, 90-%-KI, 10 Seeds")
     ax.xaxis.set_major_formatter(fmt(1))
