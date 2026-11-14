@@ -1,3 +1,5 @@
+> **Ersetzt durch `KERNAUSSAGE_2026-11-15.md`** (Stand 15.11.2026). Diese Datei bleibt als Stand vom 07.10.2026 unverändert erhalten.
+
 # Kernaussage-Entwurf für die Jugend-forscht-Arbeit (07.10.2026)
 
 *Entwurf, ehrlich. Alle Zahlen aus `LABORBUCH.md` (06.10.), `PLAN_2026-10-06_gesamt.md`, `recherche/2026-10-06_literatur_struktur.md`. Literaturangaben stammen nur aus Suchauszügen (kein Volltext gelesen).*
