@@ -8,7 +8,7 @@ Feste Mischungen dieser Art sind bekannt (Fastfood, Le u. a. 2013; Kapitel 3). N
 
 **Leitfrage:** Wie viel Ressourcen (Parameter, Bytes, Rechenzeit) spart eine feste, quanten-inspirierte Mischung gegenüber fair eingestellten klassischen Schichten, und welcher Teil der Quanten-Anleihe ist dafür nötig?
 
-Meine Erwartung: Parameter sparen ja, Bytes und Rechenzeit vielleicht, die Quanten-Anleihe kaum. Kapitel 11.1 antwortet in einer Tabelle.
+[PLATZHALTER Malte: deine Erwartung vor den Messungen in einem Satz.] Kapitel 11.1 antwortet in einer Tabelle.
 
 Daraus folgen vier Teilfragen, die ich in vorregistrierten Läufen geprüft habe (Kapitel 4):
 1. Ist eine gelernte Quantenschaltung (QIRE-Zelle) mehr als eine feste Mischung? (Kapitel 5)
