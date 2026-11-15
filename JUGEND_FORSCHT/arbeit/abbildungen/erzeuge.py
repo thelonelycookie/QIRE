@@ -310,8 +310,8 @@ def abb06_pareto():
     ax.xaxis.set_major_formatter(fmt(1))
     ax.yaxis.set_major_formatter(fmt(0))
     ax.set_xlim(0.05, 0.75)
-    ax.set_ylim(88, 98.5)
-    ax.legend(loc="lower right", frameon=False, fontsize=6.6, labelspacing=0.5)
+    ax.set_ylim(84.2, 98.5)
+    ax.legend(loc="lower left", frameon=False, fontsize=6.6, labelspacing=0.5, bbox_to_anchor=(0.0, -0.01))
     ax.set_title("MNIST, 10 Seeds: Genauigkeit gegen Information")
     speichern(fig, "abb06_pareto_schuss")
 
