@@ -114,7 +114,7 @@ def abb01_zelle():
     xm = spalten[1][0] + spalten[1][1] / 2
     pfeil(xm, 4.05, xm, 6.05, F["rot"], beide=True)
     ax.text(xm + 0.3, 5.05, "≡", fontsize=12, va="center", color=F["rot"], fontweight="bold")
-    ax.text(5.0, 0.65, "gleichwertig (TOST ±0,5 pp), Wirkung klassisch\nerklärbar (I-038)",
+    ax.text(5.0, 0.65, "gleich gut (Unterschied < 0,5 Prozentpunkte),\nWirkung klassisch",
             ha="center", va="center", fontsize=6.8, fontweight="bold", color=F["rot"], linespacing=1.3)
     speichern(fig, "abb01_qire_zelle")
 
@@ -123,8 +123,8 @@ def abb01_zelle():
 def abb02_aequivalenz():
     stil8()
     d = lade("I-038")
-    paare = [("qire", "haar_sq", "QIRE gelernt − Haar²"), ("qire", "qire_zufall", "QIRE gelernt − Zufallswinkel"),
-             ("fastfood2", "haar_sq", "Fastfood-2 − Haar²")]
+    paare = [("qire", "haar_sq", "QIRE gelernt − Zufallsmischung"), ("qire", "qire_zufall", "QIRE gelernt − Zufallswinkel"),
+             ("fastfood2", "haar_sq", "Fastfood − Zufallsmischung")]
     fig, ax = plt.subplots(figsize=(BREITE, 2.35))
     ax.axvspan(-0.5, 0.5, color=F["himmel"], alpha=0.25, lw=0, label="Äquivalenzband ±0,5 pp")
     ax.axvline(0, color=F["schwarz"], lw=0.8)
@@ -164,7 +164,7 @@ def abb03_nichtlinearitaet():
             ax.errorbar(x.mean(), y + off, xerr=[[x.mean() - lo], [hi - x.mean()]], fmt=mk, color=farbe, ms=4.5,
                         capsize=2.5, lw=1.1, label=dsname if i == 0 else None)
     ax.set_yticks(range(len(arme)), [a[1] for a in arme][::-1])
-    ax.set_xlabel("Differenz zu „Mischung + Quadrat (Haar²)“ in Prozentpunkten\n(Mittel, 90-%-KI, 20 Seeds; < 0 heißt schlechter)")
+    ax.set_xlabel("Differenz zu „Zufallsmischung + Quadrat“ in Prozentpunkten\n(Mittel, 90-%-KI, 20 Seeds; < 0 heißt schlechter)")
     ax.xaxis.set_major_formatter(fmt(0))
     ax.grid(axis="y", visible=False)
     ax.legend(loc="lower left", frameon=False, fontsize=7)
@@ -174,31 +174,29 @@ def abb03_nichtlinearitaet():
 # ------------------------------------------------------------------ Abb. 4: Effizienz (I-039, I-041)
 def abb04_effizienz():
     stil8()
-    d = lade("I-039")
+    d = lade("I-039-v2")
     z = d["zeilen"]
-    arme = [("b_ff", "Born + Fastfood\n(110 Parameter)", F["gruen"]),
-            ("b_haar", "Born + Haar\n(110 Parameter)", F["himmel"]),
-            ("c", "Quadrat ohne Mischung\n(110 Parameter)", F["grau"]),
-            ("d", "klassisch 5×5→3→10\n(118 Parameter)", F["orange"]),
-            ("e", "9 beste Pixel\n(100 Parameter)", F["purpur"])]
+    arme = [("b_ff", "Fastfood + Quadrat\n(110 Parameter, 882 Strukturbit)", F["gruen"], None),
+            ("k3_abs", "gleiche Mischung, |z| statt Quadrat\n(882 Strukturbit)", F["himmel"], None),
+            ("k1_lin", "lineare Schicht, gleiche\nPixelgruppierung (850 Bit)", F["grau"], None),
+            ("d", "klassisch 5×5→3→10, 118 Param.\nkein fairer Vergleich (ohne Bits)", F["orange"], "///")]
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(BREITE, 5.1), gridspec_kw={"height_ratios": [1.15, 1], "hspace": 0.62})
-    for i, (a, name, farbe) in enumerate(arme):
+    for i, (a, name, farbe, schraff) in enumerate(arme):
         x = np.array([r["acc"][a] for r in z]) * 100
         lo, hi = ki(x)
         y = len(arme) - 1 - i
-        ax1.barh(y, x.mean(), color=farbe, height=0.62, xerr=[[x.mean() - lo], [hi - x.mean()]],
+        ax1.barh(y, x.mean(), color=farbe, height=0.62, xerr=[[x.mean() - lo], [hi - x.mean()]], hatch=schraff,
+                 edgecolor="white" if schraff else None,
                  error_kw={"ecolor": F["schwarz"], "capsize": 2.5, "lw": 1})
         ax1.text(x.mean() - 1.2, y, komma(x.mean(), 1), ha="right", va="center", fontsize=7, color="white",
-                 fontweight="bold")
-    ax1.axvline(70, color=F["schwarz"], ls="--", lw=0.9)
-    ax1.text(70.4, -0.62, "Ziel 70 %", fontsize=7, va="center", ha="left")
+                 fontweight="bold", bbox=dict(boxstyle="round,pad=0.12", fc="#333333", ec="none", alpha=0.55) if schraff else None)
     ax1.set_yticks(range(len(arme)), [a[1] for a in arme][::-1])
-    ax1.set_xlim(40, 90)
-    ax1.set_ylim(-0.9, len(arme) - 0.45)
+    ax1.set_xlim(60, 90)
+    ax1.set_ylim(-0.6, len(arme) - 0.45)
     ax1.set_xlabel("Testgenauigkeit MNIST in % (Mittel, 90-%-KI, 20 Seeds)")
     ax1.xaxis.set_major_formatter(fmt(0))
     ax1.grid(axis="y", visible=False)
-    ax1.set_title("(a) Genauigkeit bei etwa 100 trainierten Parametern")
+    ax1.set_title("(a) Genauigkeit bei gleichem Bitbudget")
     # b) Zeit
     zm = lade("I-041")["zeitmessung"]["zusammenfassung"]
     Ns = sorted(int(k) for k in zm["batch1"]["verhaeltnis"])
@@ -213,7 +211,7 @@ def abb04_effizienz():
     ax2.set_yscale("log")
     ax2.set_xticks(Ns, [f"{n // 1024}k" if n >= 1024 else str(n) for n in Ns])
     ax2.minorticks_off()
-    ax2.set_xlabel("Breite N der Schicht")
+    ax2.set_xlabel("Breite N der Schicht (Anzahl Eingänge)")
     ax2.set_ylabel("dicht ÷ Fastfood\n(> 1: Fastfood schneller)")
     ax2.yaxis.set_major_formatter(FuncFormatter(lambda v, _: komma(v, 0 if v >= 1 else 1)))
     ax2.set_ylim(0.03, 2e5)
@@ -248,11 +246,11 @@ def abb05_grenzen():
     ax1.yaxis.set_major_formatter(fmt(0))
     ax1.grid(axis="x", visible=False)
     ax1.legend(loc="upper left", frameon=False, ncol=2, fontsize=7, bbox_to_anchor=(0.0, 1.0))
-    ax1.set_title("(a) Erste Schicht N = 16.384, Rohpixel (15 Seeds)")
+    ax1.set_title("(a) Eine Schicht mit N = 16.384 (15 Seeds)")
     # b) Epochenreihe CNN-Kopf
     eps = [4, 12, 24, 48]
-    serien = [("Ks", "Strukturkopf (Fastfood + z²)", F["gruen"], "o"), ("Klin", "linearer Kopf", F["blau"], "s"),
-              ("Kklein", "kleiner dichter Kopf", F["orange"], "^")]
+    serien = [("Ks", "Strukturkopf (≈ 49 k Parameter)", F["gruen"], "o"), ("Klin", "linearer Kopf (≈ 10 k)", F["blau"], "s"),
+              ("Kklein", "dichter Kopf, gleich groß (≈ 49,7 k)", F["orange"], "^")]
     for k, lab, farbe, mk in serien:
         m, lo, hi = [], [], []
         for e in eps:
@@ -268,7 +266,7 @@ def abb05_grenzen():
     ax2.set_ylabel("Testgenauigkeit CIFAR-10 in %")
     ax2.yaxis.set_major_formatter(fmt(0))
     ax2.legend(loc="lower right", frameon=False, fontsize=7)
-    ax2.set_title("(b) CNN-Kopf (I-044-v4, 10 Seeds)")
+    ax2.set_title("(b) CNN mit strukturiertem Kopf (10 Seeds)")
     speichern(fig, "abb05_grenzen")
 
 
@@ -276,36 +274,45 @@ def abb05_grenzen():
 def abb06_pareto():
     stil8()
     z = [row for row in lade("I-046")["zeilen"] if row["teil"] == "t"]
-    namen = {"id": "Identität (fest)", "haar": "Haar (fest)", "L0": "gelernt λ = 0", "L25": "λ = 0,25", "L50": "λ = 0,5",
-             "L75": "λ = 0,75", "L90": "λ = 0,9", "L100": "gelernt λ = 1"}
-    fest = {"id", "haar"}
-    fig, ax = plt.subplots(figsize=(BREITE, 3.3))
-    punkte = {}
-    for a in namen:
-        zz = [row for row in z if row["arm"] == a]
-        acc = np.array([row["acc_inf"] for row in zz]) * 100
-        info = np.array([row["I_C"] for row in zz])
-        punkte[a] = (info.mean(), acc.mean())
+    z2 = [row for row in lade("I-046-v2")["zeilen"] if row["teil"] == "t"]
+
+    def pkt(zz, a):
+        zz = [row for row in zz if row["arm"] == a]
+        return (np.array([row["I_C"] for row in zz]), np.array([row["acc_inf"] for row in zz]) * 100)
+
+    fig, ax = plt.subplots(figsize=(BREITE, 3.6))
+
+    def zeichne(zz, a, farbe, mk, voll, label=None):
+        info, acc = pkt(zz, a)
         lx, hx = ki(info)
         ly, hy = ki(acc)
-        farbe = F["schwarz"] if a in fest else F["gruen"]
-        mk = "D" if a in fest else "o"
         ax.errorbar(info.mean(), acc.mean(), xerr=[[info.mean() - lx], [hx - info.mean()]],
-                    yerr=[[acc.mean() - ly], [hy - acc.mean()]], fmt=mk, color=farbe, ms=4.5, lw=0.9, capsize=1.8,
-                    mfc=farbe if a in fest else "white")
-    versatz = {"id": (6, -13), "haar": (6, -13), "L0": (6, 6), "L25": (-26, -17), "L50": (-34, -15),
-               "L75": (-40, 14), "L90": (-6, 14), "L100": (4, -17)}
-    for a, (dx, dy) in versatz.items():
-        x, y = punkte[a]
-        ax.annotate(namen[a], (x, y), xytext=(dx, dy), textcoords="offset points", fontsize=6.8, va="center",
+                    yerr=[[acc.mean() - ly], [hy - acc.mean()]], fmt=mk, color=farbe, ms=4.8, lw=0.9, capsize=1.8,
+                    mfc=farbe if voll else "white", label=label)
+        return info.mean(), acc.mean()
+
+    lam = {a: zeichne(z, a, F["gruen"], "o", False) for a in ("L0", "L25", "L50", "L75", "L90", "L100")}
+    ax.plot([lam[a][0] for a in lam], [lam[a][1] for a in lam], "-", color=F["gruen"], lw=0.8, alpha=0.7, zorder=0)
+    ax.errorbar([], [], fmt="o", color=F["gruen"], mfc="white", ms=4.8,
+                label="gelernte Basis, 32.640 Parameter\n(kein fairer Gegner)")
+    fest = {a: zeichne(z, a, F["schwarz"], "D", True) for a in ("id", "haar")}
+    ax.errorbar([], [], fmt="D", color=F["schwarz"], ms=4.8, label="feste Basen, 0 Parameter")
+    ff = {a: zeichne(z2, a, F["orange"], "s", True) for a in ("ff0", "ff25", "ff100")}
+    ax.plot([ff[a][0] for a in ff], [ff[a][1] for a in ff], "-", color=F["orange"], lw=0.8, alpha=0.7, zorder=0)
+    ax.errorbar([], [], fmt="s", color=F["orange"], ms=4.8, label="Fastfood-Basis, 384 Parameter\n(fairer Gegner)")
+    notiz = [(lam["L0"], "stärker auf Genauigkeit", (6, 7)), (lam["L100"], "stärker auf Information", (-10, -16)),
+             (fest["id"], "Pixelbasis", (6, -12)), (fest["haar"], "Zufallsbasis", (6, -12))]
+    for (x, y), s, (dx, dy) in notiz:
+        ax.annotate(s, (x, y), xytext=(dx, dy), textcoords="offset points", fontsize=6.8, va="center",
                     arrowprops=dict(arrowstyle="-", lw=0.5, color=F["grau"], shrinkA=0, shrinkB=3))
     ax.set_xlabel("Information pro Schuss in Bit (Mittel, 90-%-KI)")
     ax.set_ylabel("Genauigkeit bei exakter Auslese in %")
     ax.xaxis.set_major_formatter(fmt(1))
     ax.yaxis.set_major_formatter(fmt(0))
-    ax.set_xlim(0.05, 0.72)
-    ax.set_ylim(88, 98)
-    ax.set_title("MNIST, 10 Seeds: Zielkonflikt Genauigkeit gegen Information")
+    ax.set_xlim(0.05, 0.75)
+    ax.set_ylim(88, 98.5)
+    ax.legend(loc="lower right", frameon=False, fontsize=6.6, labelspacing=0.5)
+    ax.set_title("MNIST, 10 Seeds: Genauigkeit gegen Information")
     speichern(fig, "abb06_pareto_schuss")
 
 
@@ -335,26 +342,26 @@ def abb07_sprache():
     stil8()
     d = lade("I-045-v2")
     z = [row for row in d["zeilen"] if row["teil"] == "mess"]
-    arme = [("D_gelu", "dicht, GELU"), ("D_relu2", "dicht, ReLU²"), ("D_z2", "dicht, Quadrat z²"),
-            ("L_z2", "niedriger Rang, z²"), ("S_gelu", "Fastfood, GELU"), ("Sz", "Fastfood, z²")]
+    arme = [("D_gelu", "dicht + GELU"), ("D_relu2", "dicht + ReLU²"), ("D_z2", "dicht + z²"),
+            ("L_z2", "niedriger Rang + z²"), ("S_gelu", "Fastfood + GELU"), ("Sz", "Fastfood + z²")]
     farben = {"D_gelu": F["grau"], "D_relu2": F["grau"], "D_z2": F["grau"], "L_z2": F["orange"], "S_gelu": F["himmel"],
               "Sz": F["gruen"]}
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(BREITE, 5.6), gridspec_kw={"hspace": 0.78})
     _sprache_panel(ax1, lambda a: [r for r in z if r["arm"] == a], d["auswertung"]["parameter"], arme, farben,
                    (3.30, 3.80), [3.3, 3.4, 3.5, 3.6],
-                   "(a) Frühregime: 1.000 Schritte, d = 256 (I-045-v2)",
+                   "(a) Früh im Training: 1.000 Schritte",
                    "Testverlust in Bit je Zeichen (kleiner ist besser)\nMittel, 90-%-KI, 10 Seeds", 3.79)
     v5 = lade("I-045-v5")
     z5 = [row for row in v5["zeilen"] if row["teil"] == "mess" and row["d"] == 256 and row["T"] == 16000
           and row["anteil"] == 1.0]
     par5 = {a: v5["auswertung"]["parameter"][f"{a}|256"] for a in ("Sz", "Df_z2", "Di_z2", "Dk_z2", "D_gelu")}
-    arme5 = [("D_gelu", "dicht, GELU"), ("Df_z2", "dicht z², gleiche FLOP"), ("Di_z2", "dicht z², gleiche Operationen"),
-             ("Dk_z2", "dicht z², gleiche Parameter"), ("Sz", "Fastfood, z²")]
+    arme5 = [("D_gelu", "dicht + GELU"), ("Df_z2", "dicht + z², gleicher Rechenaufwand"), ("Di_z2", "dicht + z², gleiche Operationszahl"),
+             ("Dk_z2", "dicht + z², gleiche Parameter"), ("Sz", "Fastfood + z²")]
     farben5 = {"D_gelu": F["grau"], "Df_z2": F["grau"], "Di_z2": F["orange"], "Dk_z2": F["himmel"], "Sz": F["gruen"]}
     _sprache_panel(ax2, lambda a: [r for r in z5 if r["arm"] == a], par5, arme5, farben5,
                    (2.0, 2.55), [2.0, 2.1, 2.2, 2.3, 2.4],
-                   "(b) Volles Training: 16.000 Schritte, d = 256 (I-045-v5)",
-                   "Testverlust in Bit je Zeichen (kleiner ist besser)\nMittel, 90-%-KI, 16 Seeds", 2.54)
+                   "(b) Volles Training: 16.000 Schritte",
+                   "Testverlust in Bit je Zeichen (kleiner ist besser)\nMittel, 90-%-KI, 8 Seeds", 2.54)
     speichern(fig, "abb07_sprachmodell")
 
 
