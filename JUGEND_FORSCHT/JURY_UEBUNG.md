@@ -1,6 +1,6 @@
 # Jury-Übungsset (R4.2)
 
-*Stand 14.10.2026. Die 27 Fragen stammen wörtlich im Sinn aus `UEBERARBEITUNG_2026-09-23/BERICHT/RECHERCHE_2026-09-28/07_schriftliche_arbeit_jury.md` §4 (dort: Ableitung aus den Jurykriterien, keine offiziell veröffentlichte Liste). Kurzform der Quelle dort: „Recherche 07“.*
+*Stand 14.10.2026; ergänzt am 15.11.2026 um Teil 4 „Stand 15.11.“ am Ende. Bei Widerspruch gilt Teil 4. Die 27 Fragen stammen wörtlich im Sinn aus `UEBERARBEITUNG_2026-09-23/BERICHT/RECHERCHE_2026-09-28/07_schriftliche_arbeit_jury.md` §4 (dort: Ableitung aus den Jurykriterien, keine offiziell veröffentlichte Liste). Kurzform der Quelle dort: „Recherche 07“.*
 *Antworten sind Kurzfassungen (je ca. 30 Sekunden) und folgen `CLAUDE.md`: ehrlich „quanten-inspiriert“, nicht „Quantenvorteil“. Zahlen stehen mit Quelle da. Alles mit „zu prüfen“ ist unsicher oder muss Malte in eigenen Worten bestätigen. Malte muss jede Antwort selbst erklären können (Eigenanteil, Kriterium Nr. 1).*
 
 Abkürzungen: LB = `INSTITUT/LABORBUCH.md`, KA = `INSTITUT/KERNAUSSAGE_2026-10-07.md`, UE = `INSTITUT/UEBERGABE.md`, HO = `INSTITUT/HANDOVER_2026-10-06.md`, ERG = `INSTITUT/ergebnisse/`, HA = `UEBERARBEITUNG_2026-09-23/A/HANDOFF_AKTUELL.md`, FB = `INSTITUT/FEHLERBUCH.md`.
@@ -84,11 +84,11 @@ Gemessen werden: reelle Parameter, formale und strenge Strukturbits (I-039: 110 
 Ehrlich: strukturierte Mischungen und |·|² sind bekannt (Fastfood 2013, SORF 2016, OPU-Merkmale, Primer 2021). Beitrag: kontrollierter, vorregistrierter Vergleich mit Negativ-/Positivkontrollen und die Messung der Information pro Schuss (I-040-v2, I-046: Literaturlücke plausibel, nicht bewiesen). Beleg: KA §1 Satz 3; `recherche/2026-10-06_literatur_struktur.md`; LB 07.10.2026 I-046.
 
 **24. Wichtigster offener Punkt, nächster Schritt?**
-T-006-Auswertung, Fastfood-Schicht in einem Sprachmodell (I-043 auf PC, I-045-v2 Replikation), MPI-Skalierung ≥ 1 Mrd. Parameter, Volltext-Neuheitsprüfung. Beleg: KA §4.
+T-006-Auswertung, Fastfood-Schicht in einem Sprachmodell (I-043 auf PC, I-045-v2 Replikation) **[Veraltet: T-006 ausgewertet, I-045 bis v5 und I-049 gelaufen; offen sind I-043-1B, I-050/I-051 (Push), siehe Teil 4]**, MPI-Skalierung ≥ 1 Mrd. Parameter, Volltext-Neuheitsprüfung. Beleg: KA §4.
 
 ### Selbstkritik
 **25. Größte Schwäche?**
-(1) Kleine Benchmarks. (2) Wirkung klassisch erklärbar, kein Quantenvorteil. (3) Der Vorsprung des Strukturkopfes ist ein Trainingsbudget-Effekt (I-044-v3: bei 24 Epochen −0,51 pp gegen linearen Kopf). (4) Literatur nur aus Suchauszügen. Beleg: KA §3, §4; `ERG/I-044-v3__20261007_153149.json`.
+(1) Kleine Benchmarks. (2) Wirkung klassisch erklärbar, kein Quantenvorteil. (3) Der Vorsprung des Strukturkopfes ist ein Trainingsbudget-Effekt (I-044-v3: bei 24 Epochen −0,51 pp gegen linearen Kopf). **[Veraltet: I-044-v3 war nicht der letzte Stand; I-044-v4 korrigiert (+0,96 pp bei 48 Epochen), siehe Teil 4 F3.]** (4) Literatur nur aus Suchauszügen. Beleg: KA §3, §4; `ERG/I-044-v3__20261007_153149.json`.
 
 **26. Welches Ergebnis hat dich überrascht oder deine Erwartung widerlegt?**
 Der Haar-Befund: eine zufällige Haar-Orthogonale + Quadrat ist gleichauf mit gelernter QIRE-Zelle (0,938 / 0,834 gegen 0,938 / 0,837; Erkundung v3), danach I-038 H-A bis H-C vorregistriert bestätigt. Zweitens: der „+5,61 pp“-Vorsprung aus I-039 war kein Born-Effekt (I-039-v2). Drittens: I-035, Magiebedarf nicht aus der Generalisierungslücke vorhersagbar (H0). Beleg: HO §2; LB 06.10.2026; UE §4.
@@ -113,7 +113,7 @@ Als Quantenelement ja: gelernte Winkel tragen nichts Messbares (I-038 H-A: +0,18
 Gemessen: Quadrat gegen |z| MNIST +0,35 pp, Fashion 0,00 (I-038 H-G); I-039-v2 GLEICHWERTIG; I-042 wechselt je Aufgabe. Quadrat ist **nicht** die bessere Nichtlinearität. Beleg: KA §3.
 
 **Z5. Primer kennt „squared ReLU“ schon. Wo ist das neu?**
-Nicht neu, so in der Arbeit. Neuer Teil: Sz (Fastfood + z²) schlägt D_z2 (dicht + z²) um 0,075 bpc (Wechselwirkung); in kleinem Modell, ein Datensatz, Literaturprüfung dazu offen. Beleg: LB 07.10.2026 I-045-v2 (Satz zu Literatur am Ende abgeschnitten, **zu prüfen**).
+Nicht neu, so in der Arbeit. Neuer Teil: Sz (Fastfood + z²) schlägt D_z2 (dicht + z²) um 0,075 bpc (Wechselwirkung); in kleinem Modell, ein Datensatz, Literaturprüfung dazu offen. Beleg: LB 07.10.2026 I-045-v2 (Satz zu Literatur am Ende abgeschnitten, **zu prüfen**). **[Veraltet: I-045-v2 ist nicht der letzte Stand. „Sz schlägt dicht“ war ein Frühregime-Effekt (I-045-v3 bis v5, I-049 H2); so nicht mehr sagen, siehe Teil 4 F7. Rahimi und Recht (2007) im Text nachtragen, siehe F2.]**
 
 **Z6. Ist „110 Parameter“ nicht geschönt, wenn 882 bis 3.046 Strukturbits dazukommen?**
 Beide Zahlen werden berichtet (formal 882, streng 3.046). Der faire Bitvergleich I-039-v2 zeigt: Mit gleichem Bitbudget und |z| erreicht ein klassisches Modell dasselbe (80,65 gegen 80,26 %). Die 110 Parameter zeigen Struktur, keinen Born-Vorteil. Beleg: LB 06.10.2026 I-039, I-039-v2.
@@ -147,8 +147,46 @@ Zustimmen und abgrenzen: Fastfood ist Grundlage und zitiert (`CLAUDE.md`: Neuhei
 
 ---
 
-## Teil 3: Offene Lücken für Malte (vor dem Gespräch schließen)
+## Teil 3: Offene Lücken für Malte (Stand 14.10.; aktueller Stand siehe Teil 4) (vor dem Gespräch schließen)
 1. Fragen 2, 3, 16, 20, 21: Teile hängen von Maltes eigenem Wissen oder Projekt-A-Material ab.
 2. Frage 8/14: Hardware- und Datenaufteilungsdetails je Modul bündeln.
 3. T-006 und I-043 fehlen noch (Fragen 19, 24).
 4. Neue Fragen kann die Ideen-KI später erzeugen (`IDEEN_KI/PLAN_2026-10-13.md` §8 R4.2); nur nach Freigabe.
+
+---
+
+## Teil 4: Stand 15.11.2026 (zehn harte Fragen aus der Prüfung des Rohentwurfs)
+
+*Quelle: `JUGEND_FORSCHT/arbeit/pruefung.md` §4 (Jury-Rolle: Bundesjury Mathematik/Informatik plus ML-Professor), Zahlen dort aus `befunde.md` und den Ergebnis-JSONs, Kernaussage in `INSTITUT/KERNAUSSAGE_2026-11-15.md`. Letzter Stand der Läufe: I-044-v4, I-045-v5, I-049, I-042-r, I-039-v2; I-050/I-051 noch nicht im Repo (Push von Raven fehlt), I-043-1B ohne Ergebnis. Antworten sind Skizzen (je ca. 30 Sekunden); Malte formuliert sie selbst. Ersetzt in Teil 1 und 2: Frage 25 (3), 24, Z5.*
+
+**F1. Die gelernte Zelle mit 2602 Parametern ist so gut wie eine feste Matrix ohne Parameter. Was ist dann noch „Quanten“?**
+Nur die Rechenvorschrift: Mischung wie eine Hadamard-Lage, Auslese wie die Born-Regel. I-038 H-A/H-B/H-C: alle Differenzen ≤ 0,22 pp, gleichwertig im Band ±0,5 pp. Clifford ist klassisch simulierbar (Gottesman-Knill). Daher „quanten-inspiriert“, kein Quantenvorteil; der Wert liegt im Nachweis statt in der Behauptung. (Ersetzt Z3 im Ton, Zahlen gleich.)
+
+**F2. Feste Zufallsschicht + Nichtlinearität + trainierter Kopf: das sind Random Features (Rahimi und Recht 2007). Beitrag?**
+Zustimmen; Fastfood (2013) ist die schnelle Variante, zitiert. Beitrag: kontrollierter, vorregistrierter Vergleich, *wann* es trägt: Fashion 32×32 ja (+0,23 pp gegen 16,8 Mio. Parameter, I-042-r), CIFAR-Rohpixel nein (−6,33 pp), CNN-Kopf ja (+0,59 pp bei gleichem Budget, I-044-v4); das Born-Quadrat ist dabei nichts Besonderes (I-038 H-G, I-039-v2, I-041 H3). **Rahimi und Recht noch im Text nachtragen.**
+
+**F3. Strukturkopf 49 k Parameter, linearer Kopf 10 k: ist +0,96 pp nicht einfach „mehr Parameter“?** (Ersetzt die I-044-v3-Antwort in Frage 25.)
+Deshalb der Gegner mit gleichem Budget (Kklein ≈ 49,7 k): +0,59 pp [+0,39; +0,78], Holm-p 0,000176 (I-044-v4 H2). Grenzen: alle Arme wählen 48 Epochen (Gitterrand), ein Datensatz, keine Replikation. Der frühere Eindruck „Budgeteffekt, −0,51 pp bei 24 Epochen“ (I-044-v3) ist durch v4 korrigiert.
+
+**F4. In I-039-v2 erreicht schon ein *linearer* Arm mit deiner Pixelgruppierung 79,4 %, Fastfood + |z| 80,65 %. Ist die Gruppierung der Trick?**
+Ja, weitgehend: k1_lin 79,4, k2_relu 79,8, k3_abs 80,65, b_ff 80,26 %; ohne Gruppierung klassisch 75,0 %. Der Vorsprung kommt aus Gruppierung (850 Strukturbit) plus Mischung, nicht aus dem Quadrat. Deshalb steht „110 Parameter“ nur mit Bit-Vorbehalt (ersetzt Z6 im Detail).
+
+**F5. Der Niedrigrang-Gegner in I-042-r kommt auf Fashion nur auf 66 %: Strohmann?**
+Wahrscheinlich ja (K 66,34 %, 5 Epochen, Lernrate auf einem Seed gesucht). Die Aussage stützt sich daher nur auf den Vergleich mit der dichten Schicht (+0,23 pp, nicht unterlegen, 15 Seeds). Nächster Schritt: Low-Rank mit gleicher Lernratensuche neu messen.
+
+**F6. Kap. 4: „exakter Wilcoxon, nie asymptotisch“; Kap. 10: Holm-p 9,87·10⁻⁵ bei 10 Seeds. Was gilt?**
+Die Sprachmodell-Läufe sind mit einseitigem gepaartem t-Test vorregistriert (`struktur_sprache.py`, n = 10); Kap. 4.5 beschreibt nur die Bildläufe. Fehler in der Beschreibung, nicht in der Auswertung; der Text wird korrigiert. (Ergänzt Frage 11 und Z7.)
+
+**F7. Fastfood spart Rechenzeit, im Sprachmodell verliert es bei gleichen FLOPs. Was stimmt?** (Ersetzt den I-045-v2-Stand in Z5 und Frage 12/Z12.)
+Beides, in verschiedenen Lagen. Einzelschicht, CPU, ein Thread: schneller ab N = 1024 (Batch 1), ab N ≥ 4096 3,6- bis 19-mal (Fashion, I-042 H4). Sprachmodell bei gleichen Matmul-FLOPs: −0,0808 bpc gegen dicht (I-045-v4 H1, H0). Bei ideal gleichen Operationen vorn (I-045-v5), aber das ist eine Zählung, keine Zeit; Torch-FWHT bei Batch 1 6,7- bis 8-mal langsamer. Ehrlich: Vorteil beim Speicher (Sz 43 k gegen 2,38 M FFN-Parameter), Zeit nur bei großen Einzelschichten. „Sz schlägt dicht“ war Frühregime (I-045-v3, I-049 H2).
+
+**F8. Code, Literatur und Textentwürfe entstanden mit KI. Was ist deine Leistung? Erkläre `labor/statistik.py` ohne Hilfe.** (Ergänzt Fragen 1 bis 4.)
+**Malte füllt mit wahren Beispielen** (Platzhalter in Kap. 4.7): eigene Fragestellung, Entscheidungen, Regeln (Vorregistrierung, Tuning- gegen Mess-Seeds, Negativkontrolle) erklären; angezweifelte Ergebnisse und die daraufhin angesetzten Läufe (I-039-v2, I-042-r, I-044-v4, I-045-v3 bis v5); TOST an der Tafel vorrechnen. KI-Nutzung offen nennen, wie im KI-Leitbild verlangt.
+
+**F9. Warum ±0,5 pp? Und wenn [+0,05; +0,31] die Null ausschließt, ist die gelernte Zelle doch besser?** (Ersetzt Z8 im Detail.)
+Grenze vor dem Lauf relativ zum erwarteten Effekt festgelegt (I-038; I-039-v2 ±1 pp). +0,18 pp ist statistisch erkennbar, praktisch bedeutungslos und kostet 2602 Parameter. Gegen Zufallswinkel +0,22, Fastfood-2 gegen Haar² +0,09 pp; bei 32×32 +0,07/+0,10 pp (I-041 H4). „Gleichwertig“ = kein Unterschied, der die Grenze erreicht.
+
+**F10. Warum versagt die feste Mischung auf CIFAR-Rohpixeln, hält aber als CNN-Kopf? Lokalitäts-Erklärung getestet?** (Ersetzt Fragen 15 und 17 im Stand.)
+−6,33 pp (I-042-r); mehr Schichten helfen nicht (I-044 H1 −5,63, H2 −1,50 pp). Hinter CNN-Merkmalen +0,96 pp gegen linear, +0,59 pp gegen gleich großen dichten Kopf (I-044-v4). Lokalität ist **ungetestete** Deutung. Testvorschlag: blockweise statt globale Mischung, oder MNIST mit vertauschten Pixeln (globale Mischung sollte nicht stören, ein CNN schon).
+
+**Offen für Malte (Stand 15.11.):** Platzhalter in Kap. 1 und 4 füllen (F8), Rahimi und Recht nachtragen (F2), Kap. 4.5 Teststatistik korrigieren (F6), nach Push von Raven I-050/I-051 aufnehmen (ersetzt die Lücke „T-006 und I-043 fehlen“ aus Teil 3: T-006 ist ausgewertet, `KERNAUSSAGE_2026-11-15.md` Nr. 8; I-043-1B bleibt offen).
