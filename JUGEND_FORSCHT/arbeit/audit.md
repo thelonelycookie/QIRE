@@ -64,3 +64,42 @@ Zusätzlich nur klargestellt (Zahl stimmt): kap05_06 §6.4 −0,1060 bpc mit Zus
 | 16,8 Mio.; N ≥ 4096; +0,5 pp ±; 20/15/10/8 Seeds in Texten und Abb.-Unterschriften | kap05_06–kap11 | jeweiliges `seeds`/`n` im JSON | ok |
 
 Nicht auffindbar: keine Zahl. Hinweis: I-008 A-2 im JSON lautet „H0: born signifikant besser“; der Text „Parität schlägt Born nicht (H0)“ ist inhaltlich richtig. Abbildungen selbst (PDF) nicht geprüft, nur ihre Unterschriften.
+
+## Runde 2
+
+*Stand 15.11.2026. Geprüft: alle seit a09dfbc neuen oder geänderten Zahlen und Sachaussagen in kap01–kap04, kap05_06–kap11, ueberblick.md und Bildunterschriften gegen `INSTITUT/ergebnisse/*.json` (`urteil`), LABORBUCH, `seeds.json`, `START.md`, Abteilungs-Code (Teststatistik). Nichts committet.*
+
+### Korrekturen (4)
+
+| Stelle | Befund | Korrektur |
+|---|---|---|
+| kap04 §4.4 „Seit den Läufen ab I-036“ | `seeds.json`: Block 2000er ab I-038; I-036-v2/v3 nutzten Seeds 750–815 | „Seit I-038“ |
+| kap04 §4.5 „Messphysik (I-046-v2)“ | exakter Wilcoxon, n = 10, gilt auch für I-040-v2 und I-046 (Holm-p 0,0039 und 0,00293 = Vielfache von 1/1024) | Klammer ergänzt |
+| kap07_08 §7.1: „großer dichter Kopf war unregularisiert, also ein schwacher Gegner“ | nicht belegt; LB I-044-v2: Kreg (regularisiert) ist noch schlechter als Kd | ersetzt durch „sogar schlechter als ein linearer Kopf“ (LB: Kd −1,2 pp gegen Klin) |
+| kap07_08 §7.2: Niedrigrang-Gegner „war wohl schlecht eingestellt und zählt nicht“ | Arm K ist nach Code nur eine Rang-Budgetkontrolle (Budget von E), Einstellung nicht belegt | neutral als „Niedrigrang-Kontrolle mit dem Parameterbudget der trainierten Variante“, Wertung gestrichen |
+| kap05_06 §5.1 „höchstens +0,2 pp“ | H-B MNIST +0,22 pp | „etwa +0,2 pp“ |
+
+### Neue Zahlen, geprüft und ok
+
+| Zahl | Quelle |
+|---|---|
+| 79,4 % (lineare Schicht, Pixelgruppen); 66,34 % (Niedrigrang) | I-039-v2 `urteil["Z"]` k1_lin; I-042-r `urteil["B-Fashion"]` K |
+| 118 Parameter (Gegner), 110 (Zelle), 882/3046 Bit, ±0,81 = Standardabweichung | LB I-039-v2 Arme; I-039 `H1`, `H2`; Code `mnist100.py` (sd, ddof = 1) |
+| 49,7 k / ≈ 10 k Kopfparameter; +0,59 pp, Epochenreihe | LB I-044-v4/I-044-v2 Arme; I-044-v4 `urteil["H2"]` (n = 10) |
+| −5,63 pp (3 Strukturschichten gegen dichte Schicht) und −1,50 pp (gegen eine Strukturschicht), je 5 Seeds | I-044 `urteil["H1"]`, `["H2"]`, Seeds 2300–2304 |
+| ρ = +0,7, p = 0,93, 5 Arme, Erwartung negativ | I-040-v2 `urteil["H3"]`; LB I-040-v2 „H3 … einseitig ρ < 0 (nur 5 Punkte)“ |
+| Zielkonflikt (H4), +0,201 Bit, 10/10; I-046 H1 +0,412 Bit/+1,176 pp; I-046-v2 −1,320 pp/−0,1518 Bit | I-040-v2 `H1`, `H4`; I-046 `H1`; I-046-v2 `H2` |
+| ±0,02 bpc (I-045-v5), I-045-v5 +0,0781/+0,1082 | I-045-v5 `H1a`, `H1b`, `H2b` |
+| I-047 H1/H2 und I-049 H1 widerlegt (neue Aussage „weitere Bauformen schlagen die dichte Referenz nicht“) | I-047 `H1`, `H2`; I-049 `H1` |
+| NK-Band 5–15 % | LB/Code (Band 0,05–0,15) |
+| Wilcoxon n = 5: kleinster p 1/32; n = 10: 1/1024 | `struktur_gross.py` Kopf; `statistik.kleinster_p` |
+| Seeds 310–319 (T-ternaer/I-005-v2), 100–109 (I-015-hybrid/I-024), Raven-Läufe, I-043-1B ab 29.10., I-050/I-051 ohne Ergebnisse | `seeds.json` `ausnahmen`; LB „Gerechnet auf MPCDF Raven“; START.md Z. 36–37 |
+| Wilcoxon I-038 „in Gegenrichtung zu klein“ | START.md Z. 44; `struktur_aequivalenz.wilcoxon_einseitig` |
+| Kap. 11.1-Tabelle (16,8 Mio./+0,23; +0,59; −6,33; −2,758/−1,686; 3,6–19×; −0,0808; +0,35/0,00; +3,5 pp) | stimmt mit Kap. 5–10 überein, Quellen wie Runde 1 |
+| Überblick (16,8 Mio. Parameter, mehrfach schneller, kleines dichtes Modell gewinnt bei Bytes) | stimmt mit Kap. 7, 8, 11 überein |
+
+### Widersprüche zwischen Kapiteln
+Keine gefunden: Kap. 11.1, Fazit und Überblick stimmen mit Kap. 5–10 überein (Zahlen und Richtung). Abb. 4a-Unterschrift (I-039-v2, gleiches Bitbudget) passt zu Kap. 7.1.
+
+### Nicht belegbare Aussagen
+Bereits als `[PLATZHALTER Malte: …]` markiert (Kap. 1: Erwartung; Kap. 4.7: Anlass, eigene Ideen, Raven-Zugang). Keine weiteren erfundenen Motive gefunden; „Mich interessierte …“ (Kap. 1) bleibt als Formulierung aus Runde 1 stehen, Anlass steht im Platzhalter. Abbildungen (PDF) nicht inhaltlich geprüft, nur Unterschriften.

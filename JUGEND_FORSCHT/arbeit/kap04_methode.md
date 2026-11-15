@@ -8,7 +8,7 @@ Dieses Kapitel beschreibt, wie die Ergebnisse der Kapitel 5 bis 10 zustande komm
 Jeder Lauf wird vor dem Rechnen festgelegt: Hypothesen, Urteilskriterien, Seeds (Startwerte des Zufallsgenerators; je Seed eine unabhängige Wiederholung), Arme (die verglichenen Varianten) und Auswertung. Die Kriterien stehen im Code, das Urteil entsteht automatisch; eine Sperre beim Speichern lässt Ergebnisse nur zu, wenn Modul, Kennung und Seeds vorher eingetragen waren. pp = Prozentpunkte, bpc = Bit pro Zeichen (Sprachmodell, kleiner ist besser).
 
 ### 4.2 Tuning- und Mess-Seeds
-Seit den Läufen ab I-036 gilt: Messläufe nutzen Seeds ab 2000 mit Endziffern unter 90, Tuning und Rauchtests Endziffern ab 90 (z. B. 2099); ein Seed wird je Datensatz nur einmal vergeben. Die Lernrate wird für jeden Arm, auch für Referenzarme, auf eigenen Tuning-Seeds mit gleichem Budget gesucht (maßgeblich: der schlechteste Seed).
+Seit I-038 gilt: Messläufe nutzen Seeds ab 2000 mit Endziffern unter 90, Tuning und Rauchtests Endziffern ab 90 (z. B. 2099); ein Seed wird je Datensatz nur einmal vergeben. Die Lernrate wird für jeden Arm, auch für Referenzarme, auf eigenen Tuning-Seeds mit gleichem Budget gesucht (maßgeblich: der schlechteste Seed).
 
 **Ausnahmen.** Ältere Läufe der Clifford-Linie haben eigene Bereiche; ihre Rauchtests liefen auf Mess-Seeds. T-ternaer (MNIST) und I-005-v2 (Fashion) teilen die Seeds 310 bis 319 auf verschiedenen Datensätzen. I-015-hybrid war als „frisch“ angemeldet, teilt aber die MNIST-Seeds 100 bis 109 mit I-024. Kapitel 5 und 6 nutzen davon nur I-005-v2.
 
@@ -22,7 +22,7 @@ Ein Vorteil zählt nur gegen die stärksten klassischen Gegner bei gleichem Budg
 Alle Vergleiche sind gepaart: Je Seed laufen zwei Arme auf denselben Daten, getestet wird die Differenz. Berichtet werden Mittel und 90-%-Konfidenzintervall (t-Intervall), nie der beste Lauf. Der Test stand je Lauf vorab fest:
 - **Bildläufe** (I-038, I-041, I-039-v2, I-005-v2): exakter Wilcoxon-Test, einseitig, wenn die Richtung vorab feststand.
 - **CIFAR-10 und Sprachmodell** (I-042, I-044, I-044-v4, I-045-Reihe, I-047, I-048): einseitiger gepaarter t-Test. Wilcoxon wäre bei n = 5 (I-042, I-044) zu grob (kleinster p-Wert 1/32) und steht dort nur beschreibend daneben; bei n = 10 reicht er nur bis p = 0,001.
-- **Messphysik** (I-046-v2): exakter Wilcoxon, n = 10.
+- **Messphysik** (I-040-v2, I-046, I-046-v2): exakter Wilcoxon, n = 10.
 - **Gleichwertigkeit** (TOST) in allen Gruppen: zwei einseitige t-Tests gegen die Bandgrenzen, Band ±0,5 pp (I-039-v2: ±1 pp; I-045-v5: ±0,02 bpc). Gleichwertig heißt: Das 90-%-Intervall liegt ganz im vorab festgelegten Band (5 % Irrtumswahrscheinlichkeit). Das Intervall kann die Null ausschließen und doch im Band liegen: messbar, aber praktisch bedeutungslos.
 - **Holm-Korrektur** (gegen Zufallstreffer bei mehreren Tests) nur über die vorab angemeldete Familie (I-038: sieben Hypothesen je Datensatz).
 - **±** vor einer Grenze (±0,5 pp) heißt: Band um null. Streuungen benenne ich ausdrücklich.
