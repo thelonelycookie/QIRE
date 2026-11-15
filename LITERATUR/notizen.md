@@ -8,7 +8,7 @@
 ## Dateien
 | Datei | Inhalt |
 |---|---|
-| `literatur.bib` | BibTeX aller 280 Arbeiten (Key = `nachname+jahr+kurz`), `note`-Feld mit Lesestatus, Lücken, QIRE-Bezug |
+| `literatur.bib` | BibTeX aller 510 Arbeiten (Key = `nachname+jahr+kurz`), `note`-Feld mit Lesestatus, Lücken, QIRE-Bezug |
 | `notizen.md` | diese Datei: Prüfungsübersicht, Begriffe, alle Arbeiten (alphabetisch nach Key) |
 | `neuheit_index.json` | maschinenlesbarer Index für die Ideen-KI (Format unten) |
 | `quellen_daten.py` / `erzeuge.py` | Datenquelle und Generator (`python LITERATUR/erzeuge.py [--pruefen]`) |
@@ -319,6 +319,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Andere Auswahlregel (nicht Verlustanstieg-Ranking auf Clifford-Gitter).
 - **Begriffe:** pruning-pqc
 
+### `aggarwal2026rethinking` — Rethinking Attention Output Projection: Structured Hadamard Transforms for Efficient Transformers
+- **arXiv:** 2603.08343 · **Autoren:** Aggarwal, Kumar · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:268
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:268`
+- **Begriffe:** 
+
 ### `aghajanyan2021` — Intrinsic Dimensionality Explains the Effectiveness of Language Model Fine-Tuning \*
 - **arXiv:** 2012.13255 · **Autoren:** Aghajanyan et al. · **Jahr:** 2021
 - **Lesestatus:** Auszug · **unvollständig:** Titel unverifiziert, Venue
@@ -327,6 +336,42 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Auszug.
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/05_parametereffizienz.md:18`, `INSTITUT/recherche/2026-10-05_breit/05_parametereffizienz.md:97`
 - **Begriffe:** parametereffizienz, intrinsische-dimension, adapter-peft
+
+### `ai2025practical` — Practical Efficiency of Muon for Pretraining
+- **arXiv:** 2505.02222 · **Autoren:** AI, :, Shah, Polloreno, Stratos, Monk, Chaluvaraju, Hojel et al. · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w8_bericht.md:169
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-27_welle/w8_bericht.md:169`
+- **Begriffe:** 
+
+### `aizpurua2024quantum` — Quantum Large Language Models via Tensor Network Disentanglers
+- **arXiv:** 2410.17397 · **Autoren:** Aizpurua, Loren, Jahromi, Singh, Orus · **Jahr:** 2024
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/Z1_literatur.md:73
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/Z1_literatur.md:73`
+- **Begriffe:** 
+
+### `albert2025randlora` — RandLoRA: Full-rank parameter-efficient fine-tuning of large models
+- **arXiv:** 2502.00987 · **Autoren:** Albert, Zhang, Saratchandran, Rodriguez-Opazo, Hengel, Abbasnejad · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/Z1_literatur.md:77
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/Z1_literatur.md:77`
+- **Begriffe:** 
+
+### `allenzhu2024physics` — Physics of Language Models: Part 3.3, Knowledge Capacity Scaling Laws
+- **arXiv:** 2404.05405 · **Autoren:** Allen-Zhu, Li · **Jahr:** 2024
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/Z1_grenzen.md:76
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/Z1_grenzen.md:76`
+- **Begriffe:** 
 
 ### `almost_ft_qml2025` — Almost fault-tolerant QML
 - **arXiv:** 2507.18954 · **Autoren:** unvollständig · **Jahr:** 2025
@@ -364,6 +409,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:46`, `INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:117`
 - **Begriffe:** datenkodierung, amplitudenkodierung
 
+### `an2026rest` — ReST-KV: Robust KV Cache Eviction with Layer-wise Output Reconstruction and Spatial-Temporal Smoothing
+- **arXiv:** 2605.08840 · **Autoren:** An, Lu, Zhu, Yu, Zhao, Wu, Tang, Wang · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:270
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:270`
+- **Begriffe:** 
+
 ### `angrisani2025pauli` — (Pauli-Propagation, klassische Schaetzung)
 - **arXiv:** 2409.01706 · **Autoren:** Angrisani et al. · **Jahr:** 2025 · **Venue:** PRL 2025
 - **Lesestatus:** Auszug · **unvollständig:** Titel
@@ -372,6 +426,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Hintergrund.
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/02_trainierbar_simulierbar.md:35`, `INSTITUT/recherche/2026-10-05_breit/02_trainierbar_simulierbar.md:116`
 - **Begriffe:** dequantisierung, pauli-propagation
+
+### `anjum2024tensor` — Tensor Train Low-rank Approximation (TT-LoRA): Democratizing AI with Accelerated LLMs
+- **arXiv:** 2408.01008 · **Autoren:** Anjum, Eren, Boureima, Alexandrov, Bhattarai · **Jahr:** 2024
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w8_bericht.md:117
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-27_welle/w8_bericht.md:117`
+- **Begriffe:** 
 
 ### `anticoncentration2025` — Anticoncentration in Clifford Circuits and Beyond: Pseudo-Magic States
 - **arXiv:** 2502.20455 · **Autoren:** unvollständig · **Jahr:** 2025
@@ -389,6 +452,33 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **QIRE-Bezug:** UEBERGABE
 - **Neuheitsprüfung:** Als bekannt eingestuft.
 - **Begriffe:** approximatives-laden
+
+### `ardakani2025llmpi` — LLMPi: Optimizing LLMs for High-Throughput on Raspberry Pi
+- **arXiv:** 2504.02118 · **Autoren:** Ardakani, Malekar, Zand · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:222
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:222`
+- **Begriffe:** 
+
+### `ashkboos2025halo` — HALO: Hadamard-Assisted Lower-Precision Optimization for LLMs
+- **arXiv:** 2501.02625 · **Autoren:** Ashkboos, Nikdan, Tabesh, Castro, Hoefler, Alistarh · **Jahr:** 2025 · **Venue:** Advances in Neural Information Processing Systems 38 (NeurIPS 2025), pp. 118871-118896; doi:10.52202/085713-3966
+- **Lesestatus:** nur Titel
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:29
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:29`
+- **Begriffe:** 
+
+### `atallah2026layer` — Layer-wise QUBO-Based Training of CNN Classifiers for Quantum Annealing
+- **arXiv:** 2603.02958 · **Autoren:** Atallah, Herrman · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:218
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:218`
+- **Begriffe:** 
 
 ### `audenaert2007chernoff` — Discriminating states: the quantum Chernoff bound \*
 - **arXiv:** quant-ph/0610027 · **Autoren:** Audenaert et al. · **Jahr:** 2007 · **Venue:** PRL 98, 160501
@@ -408,6 +498,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-10-07_volltext_2.md:49`
 - **Begriffe:** zufallsmerkmale
 
+### `bacellar2026from` — From Arithmetic to Logic: The Resilience of Logic and Lookup-Based Neural Networks Under Parameter Bit-Flips
+- **arXiv:** 2603.22770 · **Autoren:** Bacellar, Chemudupati, Nag, Seigler, Lima, França, John · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/phase2/runde1/W5_ideen.md:9
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/phase2/runde1/W5_ideen.md:9`, `INSTITUT/phase2/runde1/W5_ideen.md:41`, `INSTITUT/recherche/zyklus/STROM.md:62`
+- **Begriffe:** 
+
 ### `banchi2021qib` — Generalization in quantum machine learning: a quantum information standpoint \*
 - **arXiv:** 2102.08991 · **Autoren:** Banchi, Pereira, Pirandola · **Jahr:** 2021 · **Venue:** PRX Quantum 2021 (Titel aus Wissen)
 - **Lesestatus:** Volltext · **unvollständig:** Titel unverifiziert
@@ -416,6 +515,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Volltext: methodisches Vorbild, andere Achse.
 - **Fundstellen:** `INSTITUT/recherche/2026-10-07_volltext_2.md:98`
 - **Begriffe:** information-bottleneck, schusszahl
+
+### `bathula2026embeddings` — Embeddings Are Overpriced? A Frozen 16 MB Vocabulary for Small and Ternary Language Models
+- **arXiv:** 2610.22428 · **Autoren:** Bathula · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:356
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:356`
+- **Begriffe:** 
 
 ### `begusic2023clifford_perturbation` — Clifford Perturbation Theory
 - **arXiv:** 2306.04797 · **Autoren:** Begusic, Chan (laut Recherche) · **Jahr:** 2023
@@ -426,6 +534,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-09-29_clifford_klassifikatoren.md:30`, `INSTITUT/recherche/2026-09-29_clifford_klassifikatoren.md:128`, `INSTITUT/recherche/2026-10-05_breit/02_trainierbar_simulierbar.md:36`, `INSTITUT/recherche/2026-10-05_breit/02_trainierbar_simulierbar.md:117`, `INSTITUT/recherche/2026-10-05_breit/04_magie.md:61` …
 - **Begriffe:** clifford-naehe, klassische-simulierbarkeit
 
+### `benbasat2026quantizing` — Quantizing With Randomized Hadamard Transforms: Efficient Heuristic Now Proven
+- **arXiv:** 2605.06014 · **Autoren:** Ben-Basat, Kuszmaul, Mitzenmacher, Portnoy, Vargaftik · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:65
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:65`
+- **Begriffe:** 
+
 ### `bennett_wiesner_superdense` — Superdense coding
 - **arXiv:** 0708.3062 · **Autoren:** Bennett, Wiesner (1992) · **Jahr:** 1992
 - **Lesestatus:** Auszug · **unvollständig:** Venue
@@ -434,6 +551,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** arXiv-ID 0708.3062 als Fundstelle, Zuordnung nicht geprueft.
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/01_holevo.md:31`, `INSTITUT/recherche/2026-10-05_breit/01_holevo.md:125`
 - **Begriffe:** holevo
+
+### `bergach2026training` — Training Transformers in Cosine Coefficient Space
+- **arXiv:** 2604.04440 · **Autoren:** Bergach · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/phase2/runde1/W6_ideen.md:44
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/phase2/runde1/W6_ideen.md:44`
+- **Begriffe:** 
 
 ### `bermejo2024qcnn` — QCNNs are (effectively) classically simulable
 - **arXiv:** 2408.12739 · **Autoren:** Bermejo et al. · **Jahr:** 2025 · **Venue:** PRX Quantum
@@ -452,6 +578,24 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Lehre: Fits an wenigen Punkten fragil.
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/06_skalierung.md:18`, `INSTITUT/recherche/2026-10-05_breit/06_skalierung.md:128`
 - **Begriffe:** skalierungsgesetze
+
+### `beuria2026lindblad` — Lindblad-Inspired Multi-Timescale Reservoir Computing with Separable Rotation and Dissipation
+- **arXiv:** 2608.04028 · **Autoren:** Beuria, Shukla · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:117
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:117`, `INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:119`
+- **Begriffe:** 
+
+### `bingham2026legolm` — LegoLM: Structured Weight Sharing for Large Language Models
+- **arXiv:** 2608.08652 · **Autoren:** Bingham · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:139
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:139`
+- **Begriffe:** 
 
 ### `bitnet158` — BitNet b1.58
 - **arXiv:** 2402.17764 · **Autoren:** Ma u. a. · **Jahr:** 2024
@@ -587,6 +731,24 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-09-29_clifford_klassifikatoren.md:28`
 - **Begriffe:** clifford-initialisierung
 
+### `can2019kerdock` — Kerdock Codes Determine Unitary 2-Designs
+- **arXiv:** 1904.07842 · **Autoren:** Can, Rengaswamy, Calderbank, Pfister · **Jahr:** 2019 · **Venue:** IEEE Trans. Inf. Theory, vol. 66, no. 10, pp. 6104 - 6120 (2020); doi:10.1109/TIT.2020.3015683
+- **Lesestatus:** nur Titel
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/phase2/runde1/W6_ideen.md:10
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/phase2/runde1/W6_ideen.md:10`, `INSTITUT/phase2/runde1/W6_ideen.md:17`, `INSTITUT/phase2/runde1/W6_ideen.md:35`, `INSTITUT/phase2/runde1/W6_ideen.md:43`
+- **Begriffe:** 
+
+### `cao2026shared` — Shared Low-rank Basis Factorization for Data-free Mixture-of-Experts Compression
+- **arXiv:** 2610.09342 · **Autoren:** Cao, Shao, Qiu, Atarashi, Kashima, Zhao · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/Z1_kombinator.md:98
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/Z1_kombinator.md:98`, `INSTITUT/recherche/zyklus/Z1_kombinator.md:165`
+- **Begriffe:** 
+
 ### `caro2022generalisierung` — Generalization in quantum machine learning from few training data \*
 - **arXiv:** 2111.05292 · **Autoren:** Caro et al. · **Jahr:** 2022 · **Venue:** Nat. Commun. 2022
 - **Lesestatus:** Auszug · **unvollständig:** Titel unverifiziert
@@ -595,6 +757,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Hintergrund.
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/06_skalierung.md:37`, `INSTITUT/recherche/2026-10-05_breit/06_skalierung.md:140`
 - **Begriffe:** generalisierung-qml, skalierung
+
+### `castro2025quartet` — Quartet: Native FP4 Training Can Be Optimal for Large Language Models
+- **arXiv:** 2505.14669 · **Autoren:** Castro, Panferov, Tabesh, Sieberling, Chen, Nikdan, Ashkboos, Alistarh · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/Z1_literatur.md:79
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/Z1_literatur.md:79`
+- **Begriffe:** 
 
 ### `cayley_adapter2026` — Cayley Unitary Adapters
 - **arXiv:** 2605.05914 · **Autoren:** unvollständig · **Jahr:** 2026
@@ -632,6 +803,24 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-09-29_clifford_klassifikatoren.md:44`, `INSTITUT/recherche/2026-09-29_clifford_klassifikatoren.md:138`, `INSTITUT/recherche/2026-10-05_breit/01_holevo.md:36`, `INSTITUT/recherche/2026-10-05_breit/01_holevo.md:130`, `INSTITUT/recherche/2026-10-05_breit/02_trainierbar_simulierbar.md:25` …
 - **Begriffe:** klassische-simulierbarkeit, trainierbarkeit, dequantisierung
 
+### `chavan2026s2d` — S2D: Selective Spectral Decay for Quantization-Friendly Conditioning of Neural Activations
+- **arXiv:** 2602.14432 · **Autoren:** Chavan, Lele, Bamba, Dayal, Raghunathan, Gupta · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:103
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:103`
+- **Begriffe:** 
+
+### `chavlis2024dendrites` — Dendrites endow artificial neural networks with accurate, robust and parameter-efficient learning
+- **arXiv:** 2404.03708 · **Autoren:** Chavlis, Poirazi · **Jahr:** 2024
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-28_welle2/k4_ideen.md:8
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-28_welle2/k4_ideen.md:8`
+- **Begriffe:** 
+
 ### `chee2023quip` — QuIP: 2-Bit Quantization of Large Language Models With Guarantees
 - **arXiv:** 2307.13304 · **Autoren:** Chee, Cai, Kuleshov, De Sa · **Jahr:** 2023 · **Venue:** NeurIPS 2023 (NeurIPS 36)
 - **Lesestatus:** Volltext
@@ -648,6 +837,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Die Hashfunktion zaehlt dort als frei.
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/05_parametereffizienz.md:20`, `INSTITUT/recherche/2026-10-05_breit/05_parametereffizienz.md:100`, `INSTITUT/recherche/zyklus/STROM.md:318`
 - **Begriffe:** parametereffizienz, kompression
+
+### `chen2019symplectic` — Symplectic Recurrent Neural Networks
+- **arXiv:** 1909.13334 · **Autoren:** Chen, Zhang, Arjovsky, Bottou · **Jahr:** 2019 · **Venue:** 8th International Conference on Learning Representations (ICLR 2020)
+- **Lesestatus:** nur Titel
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:108
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:108`
+- **Begriffe:** 
 
 ### `chen2022pixelfly` — Pixelated Butterfly: Simple and Efficient Sparse Training for Neural Network Models \*
 - **arXiv:** 2112.00029 · **Autoren:** Chen, Dao u. a. · **Jahr:** 2022 · **Venue:** ICLR 2022
@@ -667,6 +865,42 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/01_holevo.md:29`, `INSTITUT/recherche/2026-10-05_breit/01_holevo.md:122`
 - **Begriffe:** quantenspeicher
 
+### `chen2024ternaryllm` — TernaryLLM: Ternarized Large Language Model
+- **arXiv:** 2406.07177 · **Autoren:** Chen, Li, Xu, Zhu, Li, Tian, Barsoum, Wang et al. · **Jahr:** 2024 · **Venue:** Machine Intelligence Research (2026); doi:10.1007/s11633-026-1665-6
+- **Lesestatus:** nur Titel
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:243
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:243`
+- **Begriffe:** 
+
+### `chen2025q` — Q-MambaIR: Accurate Quantized Mamba for Efficient Image Restoration
+- **arXiv:** 2503.21970 · **Autoren:** Chen, Qin, Zhang, Magno, Benini, Li · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:242
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:242`
+- **Begriffe:** 
+
+### `chen2025scaling` — Scaling Law for Quantization-Aware Training
+- **arXiv:** 2505.14302 · **Autoren:** Chen, Zhang, Liu, Zeng, Xue, Liu, Li, Ma et al. · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:171
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:171`, `INSTITUT/recherche/zyklus/STROM.md:278`
+- **Begriffe:** 
+
+### `chen2026bpdq` — BPDQ: Bit-Plane Decomposition Quantization on a Variable Grid for Large Language Models
+- **arXiv:** 2602.04163 · **Autoren:** Chen, Li, Xiong, Wang, Yang, Xiao, Li, Wu et al. · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:203
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:203`
+- **Begriffe:** 
+
 ### `cheng2022clifford_init` — Clifford Circuit Initialisation for Variational Quantum Algorithms
 - **arXiv:** 2207.01539 · **Autoren:** Cheng, Khosla, Self, Lin, Li, Medina, Kim · **Jahr:** 2022
 - **Lesestatus:** Volltext · **unvollständig:** Venue
@@ -676,6 +910,24 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/NEUHEIT_BORN_MAGIE.md:52`, `INSTITUT/NEUHEIT_BORN_MAGIE.md:114`, `INSTITUT/recherche/2026-09-28_neuheit_magie.md:53`, `INSTITUT/recherche/2026-09-28_neuheit_magie.md:189`, `INSTITUT/recherche/2026-09-29_clifford_klassifikatoren.md:27` …
 - **Begriffe:** clifford-initialisierung, clifford-suche-diskret, simulated-annealing
 
+### `cheng2026predicting` — Predicting When Random Low-Dimensional Reparameterizations Train Neural Networks
+- **arXiv:** 2608.12597 · **Autoren:** Cheng, Eslamian, Cheng, Zargham, Cheng · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:363
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:363`
+- **Begriffe:** 
+
+### `cheung2019superposition` — Superposition of many models into one
+- **arXiv:** 1902.05522 · **Autoren:** Cheung, Terekhov, Chen, Agrawal, Olshausen · **Jahr:** 2019
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:103
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:103`
+- **Begriffe:** 
+
 ### `chia2022sampling` — Sampling-based sublinear low-rank matrix arithmetic framework for dequantizing quantum machine learning
 - **arXiv:** 1910.06151 · **Autoren:** Chia, Gilyen, Li, Lin, Tang, Wang · **Jahr:** 2022 · **Venue:** J. ACM 69(5) (2022); STOC 2020
 - **Lesestatus:** Auszug
@@ -684,6 +936,87 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Standardquelle.
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/01_holevo.md:36`, `INSTITUT/recherche/2026-10-05_breit/01_holevo.md:129`, `INSTITUT/recherche/2026-10-05_breit/02_trainierbar_simulierbar.md:40`, `INSTITUT/recherche/2026-10-05_breit/02_trainierbar_simulierbar.md:121`, `INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:36` …
 - **Begriffe:** dequantisierung
+
+### `chiang2024quamba` — Quamba: A Post-Training Quantization Recipe for Selective State Space Models
+- **arXiv:** 2410.13229 · **Autoren:** Chiang, Chang, Frumkin, Wu, Marculescu · **Jahr:** 2024
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:299
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:299`, `INSTITUT/recherche/zyklus/Z1_kombinator.md:114`, `INSTITUT/recherche/zyklus/Z1_kombinator.md:164`
+- **Begriffe:** 
+
+### `chiang2025quamba2` — Quamba2: A Robust and Scalable Post-training Quantization Framework for Selective State Space Models
+- **arXiv:** 2503.22879 · **Autoren:** Chiang, Chang, Frumkin, Wu, Abdelfattah, Marculescu · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:48
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:48`, `INSTITUT/recherche/zyklus/Z1_kombinator.md:114`, `INSTITUT/recherche/zyklus/Z1_kombinator.md:164`
+- **Begriffe:** 
+
+### `chitsaz2024exploring` — Exploring Quantization for Efficient Pre-Training of Transformer Language Models
+- **arXiv:** 2407.11722 · **Autoren:** Chitsaz, Fournier, Mordido, Chandar · **Jahr:** 2024
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:209
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:209`
+- **Begriffe:** 
+
+### `chmiel2025fp4` — FP4 All the Way: Fully Quantized Training of LLMs
+- **arXiv:** 2505.19115 · **Autoren:** Chmiel, Fishman, Banner, Soudry · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:301
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:301`
+- **Begriffe:** 
+
+### `choi2025rotate` — Rotate, Clip, and Partition: Towards W2A4KV4 Quantization by Integrating Rotation and Learnable Non-uniform Quantizer
+- **arXiv:** 2502.15779 · **Autoren:** Choi, Song, Lim, Yoo · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:8
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:8`
+- **Begriffe:** 
+
+### `chong2026nanoquant` — NanoQuant: Efficient Sub-1-Bit Quantization of Large Language Models
+- **arXiv:** 2602.06694 · **Autoren:** Chong, Kim, Kim, Choi · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/Z1_grenzen.md:76
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/Z1_grenzen.md:76`
+- **Begriffe:** 
+
+### `choromanski2016recycling` — Recycling Randomness with Structure for Sublinear time Kernel Expansions
+- **arXiv:** 1605.09049 · **Autoren:** Choromanski, Sindhwani · **Jahr:** 2016
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:35
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:35`
+- **Begriffe:** 
+
+### `chung2026low` — Low-Bit N-Gram Embeddings for Language Models
+- **arXiv:** 2610.31646 · **Autoren:** Chung, Du · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:357
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:357`
+- **Begriffe:** 
+
+### `cim2026pretraining` — Pretraining large language models with MXFP4 on Native FP4 Hardware
+- **arXiv:** 2605.09825 · **Autoren:** Cim, Arora, Palangappa, Hodak, Dwivedula, Arunachalam, Kandemir · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/phase2/runde3/W4_vortest.md:23
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/phase2/runde3/W4_vortest.md:23`
+- **Begriffe:** 
 
 ### `clapton2024` — Clapton
 - **arXiv:** 2406.15721 · **Autoren:** unvollständig · **Jahr:** 2024
@@ -775,6 +1108,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/NEUHEIT_BORN_MAGIE.md:21`, `INSTITUT/NEUHEIT_BORN_MAGIE.md:112`, `INSTITUT/NEUHEIT_BORN_MAGIE.md:121`
 - **Begriffe:** born-auslese, klassifikationskopf, unitaer
 
+### `dalberto2026statistical` — Statistical Inference and Quality Measures of KV Cache Quantisations Inspired by TurboQuant
+- **arXiv:** 2605.08114 · **Autoren:** D'Alberto · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:86
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:86`
+- **Begriffe:** 
+
 ### `dao2019butterfly` — Learning Fast Algorithms for Linear Transforms Using Butterfly Factorizations \*
 - **arXiv:** 1903.05895 · **Autoren:** Dao u. a. · **Jahr:** 2019 · **Venue:** ICML 2019
 - **Lesestatus:** Auszug · **unvollständig:** Titel unverifiziert
@@ -820,6 +1162,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-09-29_clifford_klassifikatoren.md:41`, `INSTITUT/recherche/2026-09-29_clifford_klassifikatoren.md:135`, `INSTITUT/recherche/2026-10-06_literatur_struktur.md:35`
 - **Begriffe:** reservoir-computing, klassische-simulierbarkeit, qml-bilder
 
+### `deng2025vim` — ViM-VQ: Efficient Post-Training Vector Quantization for Visual Mamba
+- **arXiv:** 2503.09509 · **Autoren:** Deng, Li, Wang, Xu, Gu, Huang · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:241
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:241`
+- **Begriffe:** 
+
 ### `dequant_stoc2022` — Dequantizing the Quantum Singular Value Transformation: Hardness and Applications to Quantum Chemistry and the Quantum PCP Conjecture
 - **arXiv:** unvollständig (keine ID) · **Autoren:** Gharibian, Le Gall · **Jahr:** 2022 · **Venue:** STOC 2022 (Proc. 54th ACM SIGACT Symposium on Theory of Computing)
 - **Lesestatus:** nur Titel · **unvollständig:** arXiv-ID
@@ -827,6 +1178,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **QIRE-Bezug:** Einordnung
 - **Neuheitsprüfung:** Nur im Text erwaehnt.
 - **Begriffe:** dequantisierung
+
+### `dettmers20218` — 8-bit Optimizers via Block-wise Quantization
+- **arXiv:** 2110.02861 · **Autoren:** Dettmers, Lewis, Shleifer, Zettlemoyer · **Jahr:** 2021
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:106
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:106`
+- **Begriffe:** 
 
 ### `dilip2022mps` — (MPS-Korrespondenz fuer Zustandspraeparation)
 - **arXiv:** 2204.11170 · **Autoren:** Dilip, Liu, Smith, Pollmann · **Jahr:** 2022 · **Venue:** PRR 4, 043007
@@ -836,6 +1196,60 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Auszug.
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:25`, `INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:110`
 - **Begriffe:** zustandspraeparation, tensornetz
+
+### `domb2026hyperquant` — HyperQuant: A Rate-Distortion-Optimal Quantization Pipeline for Large Language and Diffusion Models
+- **arXiv:** 2606.23406 · **Autoren:** Domb, Sackstein, Solberg · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/phase2/runde1/W6_ideen.md:11
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/phase2/runde1/W6_ideen.md:11`
+- **Begriffe:** 
+
+### `dong2026dissecting` — Dissecting Outlier Dynamics in LLM NVFP4 Pretraining
+- **arXiv:** 2602.02047 · **Autoren:** Dong, Fan, Tao, Mou, Hu, Tang, Yu, Wang et al. · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:149
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:149`
+- **Begriffe:** 
+
+### `dong2026hifa4` — HiFA4: Training-Free 4-bit FlashAttention on Ascend HIF4 NPUs for LLM Inference
+- **arXiv:** 2607.04302 · **Autoren:** Dong, Li, Gao, Li, Zhang, Sun, Chen, Zou · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:228
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:228`
+- **Begriffe:** 
+
+### `dremov2025compute` — Compute-Optimal Quantization-Aware Training
+- **arXiv:** 2509.22935 · **Autoren:** Dremov, Grangier, Katharopoulos, Hannun · **Jahr:** 2025 · **Venue:** International Conference on Learning Representations (ICLR), 2026
+- **Lesestatus:** nur Titel
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:151
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:151`
+- **Begriffe:** 
+
+### `du2024bitdistiller` — BitDistiller: Unleashing the Potential of Sub-4-Bit LLMs via Self-Distillation
+- **arXiv:** 2402.10631 · **Autoren:** Du, Zhang, Cao, Guo, Cao, Chu, Xu · **Jahr:** 2024
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/Z1_kombinator.md:34
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/Z1_kombinator.md:34`, `INSTITUT/recherche/zyklus/Z1_kombinator.md:167`
+- **Begriffe:** 
+
+### `duan2026eva` — EVA: Accelerating LLM Decoding via an Efficient Vector Quantization Architecture
+- **arXiv:** 2605.24144 · **Autoren:** Duan, Guo, Wei, Shan, Fu, Chen, Xu, Zhang et al. · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:85
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:85`
+- **Begriffe:** 
 
 ### `duneau2024` — Scalable and interpretable QNLP: an implementation on trapped ions
 - **arXiv:** 2409.08777 · **Autoren:** Duneau et al. · **Jahr:** 2024
@@ -855,6 +1269,24 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `A/sources/literature_cards/energy_aware_training.md:39`
 - **Begriffe:** energieeffizienz
 
+### `egiazarian2024extreme` — Extreme Compression of Large Language Models via Additive Quantization
+- **arXiv:** 2401.06118 · **Autoren:** Egiazarian, Panferov, Kuznedelev, Frantar, Babenko, Alistarh · **Jahr:** 2024
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:96
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:96`
+- **Begriffe:** 
+
+### `elhoushi2024layerskip` — LayerSkip: Enabling Early Exit Inference and Self-Speculative Decoding
+- **arXiv:** 2404.16710 · **Autoren:** Elhoushi, Shrivastava, Liskovich, Hosmer, Wasti, Lai, Mahmoud, Acun et al. · **Jahr:** 2024 · **Venue:** doi:10.18653/v1/2024.acl-long.681
+- **Lesestatus:** nur Titel
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:332
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:332`
+- **Begriffe:** 
+
 ### `elivagar2024` — Elivagar
 - **arXiv:** 2401.09393 · **Autoren:** unvollständig · **Jahr:** 2024
 - **Lesestatus:** Auszug · **unvollständig:** Autoren, Venue
@@ -872,6 +1304,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Vor Etappe 2 pruefen.
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/02_trainierbar_simulierbar.md:88`, `INSTITUT/recherche/2026-10-05_breit/02_trainierbar_simulierbar.md:125`
 - **Begriffe:** verschraenkung, trainierbarkeit
+
+### `fan2021expressivity` — On Expressivity and Trainability of Quadratic Networks
+- **arXiv:** 2110.06081 · **Autoren:** Fan, Li, Wang, Lai, Wang · **Jahr:** 2021
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-28_welle3/f1_bericht.md:64
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-28_welle3/f1_bericht.md:64`, `INSTITUT/recherche/2026-10-28_welle3/f1_bericht.md:115`
+- **Begriffe:** 
 
 ### `fano_2019` — (Fano-Ungleichung; Quelle in der Recherche nur als Link)
 - **arXiv:** 1901.00555 · **Autoren:** unvollständig · **Jahr:** 2019
@@ -935,6 +1376,24 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/05_parametereffizienz.md:19`, `INSTITUT/recherche/2026-10-05_breit/05_parametereffizienz.md:99`
 - **Begriffe:** parametereffizienz, pruning-klassisch
 
+### `frankle2020training` — Training BatchNorm and Only BatchNorm: On the Expressive Power of Random Features in CNNs
+- **arXiv:** 2003.00152 · **Autoren:** Frankle, Schwab, Morcos · **Jahr:** 2020
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:113
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:113`
+- **Begriffe:** 
+
+### `frantar2025compression` — Compression Scaling Laws:Unifying Sparsity and Quantization
+- **arXiv:** 2502.16440 · **Autoren:** Frantar, Evci, Park, Houlsby, Alistarh · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:267
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:267`
+- **Begriffe:** 
+
 ### `frqi_neqr_2025` — (FRQI/NEQR-Vergleich fuer Klassifikation)
 - **arXiv:** 2507.22039 · **Autoren:** unvollständig · **Jahr:** 2025
 - **Lesestatus:** Auszug · **unvollständig:** Autoren, Titel, Venue
@@ -943,6 +1402,51 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Auszug.
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:31`, `INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:113`
 - **Begriffe:** datenkodierung
+
+### `fuengfusin2024harden` — Harden Deep Neural Networks Against Fault Injections Through Weight Scaling
+- **arXiv:** 2411.18993 · **Autoren:** Fuengfusin, Tamukoh · **Jahr:** 2024
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/phase2/runde1/W5_ideen.md:9
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/phase2/runde1/W5_ideen.md:9`, `INSTITUT/phase2/runde1/W5_ideen.md:23`, `INSTITUT/phase2/runde1/W6_ideen.md:54`
+- **Begriffe:** 
+
+### `gadhikar2025optrot` — OptRot: Mitigating Weight Outliers via Data-Free Rotations for Post-Training Quantization
+- **arXiv:** 2512.24124 · **Autoren:** Gadhikar, Grazzi, Hensman · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:190
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:190`
+- **Begriffe:** 
+
+### `gao2026cubicquant` — CubicQuant: Parametric Non-Uniform Codebooks for High-Throughput LLM Inference with 1-8-Bit Weights
+- **arXiv:** 2608.06763 · **Autoren:** Gao · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/phase2/runde1/W6_ideen.md:26
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/phase2/runde1/W6_ideen.md:26`, `INSTITUT/recherche/zyklus/STROM.md:204`
+- **Begriffe:** 
+
+### `georganas2025ml` — ML-SpecQD: Multi-Level Speculative Decoding with Quantized Drafts
+- **arXiv:** 2503.13565 · **Autoren:** Georganas, Kalamkar, Kozlov, Heinecke · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:313
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:313`, `INSTITUT/recherche/zyklus/Z1_kombinator.md:66`, `INSTITUT/recherche/zyklus/Z1_kombinator.md:168`
+- **Begriffe:** 
+
+### `georganas2025pushing` — Pushing the Envelope of LLM Inference with Ultra-Low-Bit Quantized Models
+- **arXiv:** 2508.06753 · **Autoren:** Georganas, Kalamkar, Heinecke, Dubey · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:26
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:26`
+- **Begriffe:** 
 
 ### `ghorbani2021kernel` — When do neural networks outperform kernel methods?
 - **arXiv:** 2006.13409 · **Autoren:** Ghorbani u. a. · **Jahr:** 2021
@@ -1006,6 +1510,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Mittlere Naehe ('ab welcher Breite').
 - **Begriffe:** strukturierte-schichten
 
+### `gonzalez2021learning` — Learning with Density Matrices and Random Features
+- **arXiv:** 2102.04394 · **Autoren:** González, Gallego, Toledo-Cortés, Vargas-Calderón · **Jahr:** 2021 · **Venue:** Quantum Mach. Intell. 4, 23 (2022); doi:10.1007/s42484-022-00079-9
+- **Lesestatus:** nur Titel
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:115
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:115`
+- **Begriffe:** 
+
 ### `gosset_kothari` — Quantum State Preparation with Optimal T-Count
 - **arXiv:** 2411.04790 · **Autoren:** Gosset, Kothari · **Jahr:** 2024
 - **Lesestatus:** Auszug · **unvollständig:** Venue
@@ -1023,6 +1536,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Standardquelle.
 - **Fundstellen:** `INSTITUT/recherche/2026-09-29_clifford_klassifikatoren.md:56`, `INSTITUT/recherche/2026-09-29_clifford_klassifikatoren.md:132`
 - **Begriffe:** gottesman-knill, klassische-simulierbarkeit
+
+### `gottweis2025accelerating` — Accelerating scientific discovery with Co-Scientist
+- **arXiv:** 2502.18864 · **Autoren:** Gottweis, Weng, Daryin, Tu, Sirkovic, Myaskovsky, Glowaty, Weissenberger et al. · **Jahr:** 2025 · **Venue:** doi:10.1038/s41586-026-10644-y
+- **Lesestatus:** nur Titel
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/Z1_kreativforschung.md:188
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/Z1_kreativforschung.md:188`
+- **Begriffe:** 
 
 ### `gpu_sim2025` — (GPU-Simulation: cuQuantum, PennyLane-Lightning-GPU u. a.)
 - **arXiv:** 2509.04955 · **Autoren:** unvollständig · **Jahr:** 2025
@@ -1050,6 +1572,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Naechster Verwandter von 'Magie bestimmt Lernkosten', aber nicht dasselbe wie M50.
 - **Begriffe:** nichtstabilizerness-qml, lernbarkeit-stabilizer
 
+### `gu2023mamba` — Mamba: Linear-Time Sequence Modeling with Selective State Spaces
+- **arXiv:** 2312.00752 · **Autoren:** Gu, Dao · **Jahr:** 2023
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:89
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:89`
+- **Begriffe:** 
+
 ### `gu2024pseudomagie` — Pseudomagic quantum states \*
 - **arXiv:** 2308.16228 · **Autoren:** Gu, Leone, Ghosh, Eisert, Yelin, Quek · **Jahr:** 2024 · **Venue:** Phys. Rev. Lett. 132, 210602 (2024)
 - **Lesestatus:** Auszug · **unvollständig:** Titel unverifiziert
@@ -1058,6 +1589,24 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Betrifft rechenbeschraenkte Unterscheidung, nicht exakt berechnete SRE kleiner Zellen.
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/04_magie.md:133`, `INSTITUT/recherche/2026-10-05_breit/04_magie.md:293`
 - **Begriffe:** sre, pseudomagie
+
+### `guo2025optimal` — Optimal Brain Restoration for Joint Quantization and Sparsification of LLMs
+- **arXiv:** 2509.11177 · **Autoren:** Guo, Li, Benini · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:46
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:46`
+- **Begriffe:** 
+
+### `guo2026tfl` — TFL: Targeted Bit-Flip Attack on Large Language Model
+- **arXiv:** 2602.17837 · **Autoren:** Guo, Chakrabarti, Fan · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:63
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:63`
+- **Begriffe:** 
 
 ### `hadamard_adapter2024` — Hadamard-Adapter
 - **arXiv:** 2407.11033 · **Autoren:** unvollständig · **Jahr:** 2024
@@ -1103,6 +1652,33 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `A/sources/literature_cards/pruning.md:14`
 - **Begriffe:** pruning-klassisch, quantisierung-ternaer
 
+### `han2025polarquant` — PolarQuant: Quantizing KV Caches with Polar Transformation
+- **arXiv:** 2502.02617 · **Autoren:** Han, Kacham, Karbasi, Mirrokni, Zandieh · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/phase2/runde1/W6_ideen.md:35
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/phase2/runde1/W6_ideen.md:35`
+- **Begriffe:** 
+
+### `han2026efq` — EFQ-Softmax: Exp-Free Quantization for Softmax
+- **arXiv:** 2609.09721 · **Autoren:** Han, Wan, Wang, Xie, Yan, You, Zhang · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:226
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:226`
+- **Begriffe:** 
+
+### `haziza2025accelerating` — Accelerating Transformer Inference and Training with 2:4 Activation Sparsity
+- **arXiv:** 2503.16672 · **Autoren:** Haziza, Chou, Choudhary, Wehrstedt, Massa, Yu, Jeong, Rao et al. · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:36
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:36`, `INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:85`
+- **Begriffe:** 
+
 ### `hein2003schmidt` — Multiparty entanglement in graph states \*
 - **arXiv:** quant-ph/0307130 · **Autoren:** Hein et al. (laut Recherche) · **Jahr:** 2003
 - **Lesestatus:** Auszug · **unvollständig:** Titel unverifiziert, Venue
@@ -1119,6 +1695,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **QIRE-Bezug:** Magie-Dosis/Trainierbarkeit
 - **Neuheitsprüfung:** Hintergrund.
 - **Begriffe:** trainierbarkeit, clifford-naehe
+
+### `hoang2025beyond` — Beyond local reconstruction: Geometry-preserving output alignment for binary LLM quantization
+- **arXiv:** 2512.21651 · **Autoren:** Hoang, Pham, Nguyen, le, Cai, Do · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/Z1_literatur.md:65
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/Z1_literatur.md:65`
+- **Begriffe:** 
 
 ### `hoffmann2022chinchilla` — Training Compute-Optimal Large Language Models (Chinchilla) \*
 - **arXiv:** 2203.15556 · **Autoren:** Hoffmann et al. · **Jahr:** 2022
@@ -1147,6 +1732,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:26`, `INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:111`
 - **Begriffe:** zustandspraeparation, tensornetz
 
+### `hou2023sequential` — Sequential learning on a Tensor Network Born machine with Trainable Token Embedding
+- **arXiv:** 2311.05050 · **Autoren:** Hou, Li, You · **Jahr:** 2023
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w8_bericht.md:158
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-27_welle/w8_bericht.md:158`
+- **Begriffe:** 
+
 ### `hu2023eigentasks` — Tackling Sampling Noise in Physical Systems for Machine Learning Applications: Fundamental Limits and Eigentasks \*
 - **arXiv:** 2307.16083 · **Autoren:** Hu, Angelatos, Khan u. a. · **Jahr:** 2023 · **Venue:** Phys. Rev. X 13 (2023)
 - **Lesestatus:** Volltext · **unvollständig:** Titel unverifiziert
@@ -1155,6 +1749,24 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Volltext: Theorie zu H4; Mass ist Kapazitaet, nicht I(Klasse;1 Schuss). Zwingend zitieren.
 - **Fundstellen:** `INSTITUT/recherche/2026-10-07_volltext_2.md:92`, `INSTITUT/recherche/2026-10-07_volltext_arxiv.md:57`
 - **Begriffe:** information-pro-schuss, schusszahl, reservoir-computing
+
+### `hu2025elucidating` — Elucidating the Design Space of FP4 training
+- **arXiv:** 2509.17791 · **Autoren:** Hu, Luschi, Balanca · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:150
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:150`
+- **Begriffe:** 
+
+### `hu2026hardware` — Hardware-Aware FP4 FlashAttention-4
+- **arXiv:** 2609.04105 · **Autoren:** Hu · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:227
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:227`
+- **Begriffe:** 
 
 ### `huang2020shadows` — Predicting many properties of a quantum system from very few measurements (Classical Shadows) \*
 - **arXiv:** 2106.10190 · **Autoren:** Huang, Kueng, Preskill · **Jahr:** 2020 · **Venue:** Nature Phys. 16, 1050 (2020)
@@ -1172,6 +1784,51 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **QIRE-Bezug:** Kap. 3.4 (Abgrenzung)
 - **Neuheitsprüfung:** Aussage ueber echte Quantenhardware, nicht ueber QIRE.
 - **Begriffe:** quantenvorteil, dequantisierung
+
+### `huang2025convrot` — ConvRot: Rotation-Based Plug-and-Play 4-bit Quantization for Diffusion Transformers
+- **arXiv:** 2512.03673 · **Autoren:** Huang, Han, Zhou, Chen, Zhu, Wang · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:67
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:67`
+- **Begriffe:** 
+
+### `huang2026not` — Not All Errors Are Equal: A Systematic Study of Error Propagation in Large Language Model Inference
+- **arXiv:** 2606.02430 · **Autoren:** Huang, Di, Li · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/phase2/runde1/W5_ideen.md:23
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/phase2/runde1/W5_ideen.md:23`
+- **Begriffe:** 
+
+### `huang2026qift` — Qift: Shift-Friendly No-Zero W2 Post-Training Quantization for Rotated W2A4/KV4 LLM Inference
+- **arXiv:** 2606.02823 · **Autoren:** Huang, Tsai · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/ARCHIV.md:25
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/ARCHIV.md:25`, `INSTITUT/recherche/zyklus/Z3_ideen.md:8`
+- **Begriffe:** 
+
+### `huang2026quasar` — Quasar: Quantized Self-Speculative Acceleration for Rapid Inference via Memory-Efficient Verification
+- **arXiv:** 2603.01399 · **Autoren:** Huang, Wen · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:314
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:314`
+- **Begriffe:** 
+
+### `husom2025sustainable` — Sustainable LLM Inference for Edge AI: Evaluating Quantized LLMs for Energy Efficiency, Output Accuracy, and Inference Latency
+- **arXiv:** 2504.03360 · **Autoren:** Husom, Goknil, Astekin, Shar, Kåsen, Sen, Mithassel, Soylu · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:223
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:223`
+- **Begriffe:** 
 
 ### `hw_2606_21686` — (in 08_hardware bei CDR genannt)
 - **arXiv:** 2606.21686 · **Autoren:** unvollständig · **Jahr:** 2026
@@ -1263,6 +1920,24 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-10-07_volltext_2.md:93`
 - **Begriffe:** schusszahl
 
+### `islambouli2026aaac` — AAAC: Activation-Aware Adaptive Codebooks for 4-bit LLM Weight Quantization
+- **arXiv:** 2605.08692 · **Autoren:** IslamBouli, Jin · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:316
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:316`
+- **Begriffe:** 
+
+### `isogai2026winning` — Winning Lottery Tickets in Neural Networks via a Quantum-Inspired Classical Algorithm
+- **arXiv:** 2605.13979 · **Autoren:** Isogai, Yamasaki, Sonoda, Murao · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:30
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:30`
+- **Begriffe:** 
+
 ### `ivaki2025reservoir` — Optimal quantum reservoir learning in proximity to universality
 - **arXiv:** 2510.18623 · **Autoren:** Ivaki, Karjula, Ala-Nissila · **Jahr:** 2025 · **Venue:** PRA 2025/26 (laut Recherche)
 - **Lesestatus:** Abstract
@@ -1272,6 +1947,24 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-09-29_clifford_klassifikatoren.md:78`, `INSTITUT/recherche/2026-09-29_clifford_klassifikatoren.md:141`, `INSTITUT/recherche/2026-10-05_breit/04_magie.md:109`, `INSTITUT/recherche/2026-10-05_breit/04_magie.md:112`, `INSTITUT/recherche/2026-10-05_breit/04_magie.md:128` …
 - **Begriffe:** nichtstabilizerness-qml, reservoir-computing, magie-dosis
 
+### `iyengar2026bcjr` — BCJR-QAT: A Differentiable Relaxation of Trellis-Coded Weight Quantization
+- **arXiv:** 2605.10655 · **Autoren:** Iyengar · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:81
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:81`
+- **Begriffe:** 
+
+### `jang2025blockdialect` — BlockDialect: Block-wise Fine-grained Mixed Format Quantization for Energy-Efficient LLM Inference
+- **arXiv:** 2501.01144 · **Autoren:** Jang, Tambe · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:119
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:119`
+- **Begriffe:** 
+
 ### `jaques_rattew_qram` — QRAM: A Survey and Critique
 - **arXiv:** 2305.10310 · **Autoren:** Jaques, Rattew · **Jahr:** 2025 · **Venue:** Quantum 9, 1922 (2025)
 - **Lesestatus:** Auszug
@@ -1280,6 +1973,33 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Auszug.
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:37`, `INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:114`
 - **Begriffe:** qram
+
+### `javanmard2026compressing` — Compressing Transformer Language Models via Matrix Product Operator Decomposition: A Case Study on PicoGPT
+- **arXiv:** 2603.28534 · **Autoren:** Javanmard, Pandit, Mardani · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/Z1_literatur.md:72
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/Z1_literatur.md:72`
+- **Begriffe:** 
+
+### `jeong2024sdq` — SDQ: Sparse Decomposed Quantization for LLM Inference
+- **arXiv:** 2406.13868 · **Autoren:** Jeong, Tsai, Keckler, Krishna · **Jahr:** 2024
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:238
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:238`
+- **Begriffe:** 
+
+### `jokar2026transforms` — Transforms for LLM Quantization: The Great Inversion and Format Co-Design
+- **arXiv:** 2608.25188 · **Autoren:** Jokar · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/phase2/runde1/W6_ideen.md:8
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/phase2/runde1/W6_ideen.md:8`, `INSTITUT/phase2/runde1/W6_ideen.md:64`, `INSTITUT/recherche/zyklus/STROM.md:255`, `INSTITUT/recherche/zyklus/Z3_ideen.md:9`
+- **Begriffe:** 
 
 ### `kaleidoscope2020` — Kaleidoscope matrices \*
 - **arXiv:** unvollständig (keine ID) · **Autoren:** Dao et al. · **Jahr:** 2020 · **Venue:** ICLR 2020
@@ -1296,6 +2016,78 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **QIRE-Bezug:** Quadrat = Grad-2-Polynomkern
 - **Neuheitsprüfung:** Hohe Naehe.
 - **Begriffe:** polynomkern, zufallsmerkmale
+
+### `kaushal2024spectra` — Spectra: Surprising Effectiveness of Pretraining Ternary Language Models at Scale
+- **arXiv:** 2407.12327 · **Autoren:** Kaushal, Vaidhya, Mondal, Pandey, Bhagat, Rish · **Jahr:** 2024
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/Z1_literatur.md:81
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/Z1_literatur.md:81`
+- **Begriffe:** 
+
+### `kim2023mixture` — Mixture of Quantized Experts (MoQE): Complementary Effect of Low-bit Quantization and Robustness
+- **arXiv:** 2310.02410 · **Autoren:** Kim, Fahim, Awadalla · **Jahr:** 2023
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:336
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:336`
+- **Begriffe:** 
+
+### `kim2023token` — Token-Scaled Logit Distillation for Ternary Weight Generative Language Models
+- **arXiv:** 2308.06744 · **Autoren:** Kim, Lee, Lee, Hong, Chang, Sung, Choi · **Jahr:** 2023
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:244
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:244`
+- **Begriffe:** 
+
+### `kim2025not` — Not All Bits Are Equal: Scale-Dependent Memory Optimization Strategies for Reasoning Models
+- **arXiv:** 2510.10964 · **Autoren:** Kim, Ewer, Moon, Park, Papailiopoulos · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:32
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:32`
+- **Begriffe:** 
+
+### `kim2026gyrot` — GyRot: Leveraging Hidden Synergy between Rotation and Fine-grained Group Quantization for Low-bit LLM Inference
+- **arXiv:** 2607.27694 · **Autoren:** Kim, Choi, Kim, Oh, Yoo · **Jahr:** 2026 · **Venue:** Proc. 2026 IEEE Int. Symp. High-Performance Computer Architecture (HPCA), 2026, pp. 1-15; doi:10.1109/HPCA68181.2026.11408453
+- **Lesestatus:** nur Titel
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:60
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:60`
+- **Begriffe:** 
+
+### `kim2026lightrot` — LightRot: A Light-Weighted Rotation Scheme and Architecture for Accurate Low-Bit Large Language Model Inference
+- **arXiv:** 2607.27704 · **Autoren:** Kim, Choi, Oh, Kim, Yoo · **Jahr:** 2026 · **Venue:** IEEE Journal on Emerging and Selected Topics in Circuits and Systems, vol. 15, no. 2, pp. 231-243, June 2025; doi:10.1109/JETCAS.2025.3558300
+- **Lesestatus:** nur Titel
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:24
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:24`
+- **Begriffe:** 
+
+### `kim2026respinquant` — ReSpinQuant: Efficient Layer-Wise LLM Quantization via Subspace Residual Rotation Approximation
+- **arXiv:** 2604.11080 · **Autoren:** Kim, Wee, Kim, Hwang, Lee, Kwak · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:187
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:187`
+- **Begriffe:** 
+
+### `kim2026ssdi8` — SSDi8: Accurate and Efficient 8-bit Quantization for State Space Duality
+- **arXiv:** 2608.21952 · **Autoren:** Kim, Ko, Kang, Kim, Lee, Lee, Yoon, Jung · **Jahr:** 2026 · **Venue:** International Conference on Learning Representations (ICLR), 2026
+- **Lesestatus:** nur Titel
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:47
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:47`
+- **Begriffe:** 
 
 ### `kissinger2020t_reduktion` — Reducing the number of non-Clifford gates in quantum circuits
 - **arXiv:** unvollständig (keine ID) · **Autoren:** Kissinger, van de Wetering · **Jahr:** 2020 · **Venue:** Phys. Rev. A 102 (2020)
@@ -1323,6 +2115,42 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/08_hardware.md:37`, `INSTITUT/recherche/2026-10-05_breit/08_hardware.md:103`
 - **Begriffe:** amplitudenkodierung, zustandspraeparation
 
+### `koohpayegani2023nola` — NOLA: Compressing LoRA using Linear Combination of Random Basis
+- **arXiv:** 2310.02556 · **Autoren:** Koohpayegani, Navaneet, Nooralinejad, Kolouri, Pirsiavash · **Jahr:** 2023
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/Z1_literatur.md:75
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/Z1_literatur.md:75`
+- **Begriffe:** 
+
+### `kopiczko2023vera` — VeRA: Vector-based Random Matrix Adaptation
+- **arXiv:** 2310.11454 · **Autoren:** Kopiczko, Blankevoort, Asano · **Jahr:** 2023
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/Z1_kombinator.md:90
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/Z1_kombinator.md:90`, `INSTITUT/recherche/zyklus/Z1_kombinator.md:165`, `INSTITUT/recherche/zyklus/Z1_literatur.md:76`
+- **Begriffe:** 
+
+### `kozyrev2026why` — Why Gated DeltaNet Survives 4-Bit Quantization: NVFP4 W4A4 for the Recurrent Half of a Hybrid 27B LLM
+- **arXiv:** 2609.04098 · **Autoren:** Kozyrev, Maiboroda · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:154
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:154`
+- **Begriffe:** 
+
+### `krishnan2026stigmergic` — Stigmergic optimal transport
+- **arXiv:** 2601.04111 · **Autoren:** Krishnan, Mahadevan · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-28_welle2/k4_ideen.md:13
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-28_welle2/k4_ideen.md:13`
+- **Begriffe:** 
+
 ### `krona2022` — KronA
 - **arXiv:** 2212.10650 · **Autoren:** Edalati et al. · **Jahr:** 2022
 - **Lesestatus:** Auszug · **unvollständig:** Venue
@@ -1341,6 +2169,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/06_skalierung.md:28`, `INSTITUT/recherche/2026-10-05_breit/06_skalierung.md:134`, `INSTITUT/recherche/2026-10-05_breit/10_red_team.md:206`
 - **Begriffe:** adapter-peft, kronecker
 
+### `kubler2025proximal` — A Proximal Operator for Inducing 2:4-Sparsity
+- **arXiv:** 2501.18015 · **Autoren:** Kübler, Wang, Sabach, Ansari, Kleindessner, Budhathoki, Cevher, Karypis · **Jahr:** 2025 · **Venue:** Transactions on Machine Learning Research, 2835-8856, 2025 (https://openreview.net/forum?id=AsFbXRIe4q)
+- **Lesestatus:** nur Titel
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:192
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:192`
+- **Begriffe:** 
+
 ### `kulshrestha2024qadaprune` — QAdaPrune: Adaptive Parameter Pruning For Training Variational Quantum Circuits
 - **arXiv:** 2408.13352 · **Autoren:** Kulshrestha et al. · **Jahr:** 2024
 - **Lesestatus:** Auszug · **unvollständig:** Venue
@@ -1349,6 +2186,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Pruning, nicht Clifford-Rundung; Auswahlregel Naehe zu 0.
 - **Fundstellen:** `INSTITUT/NEUHEIT_BORN_MAGIE.md:61`, `INSTITUT/NEUHEIT_BORN_MAGIE.md:103`
 - **Begriffe:** pruning-pqc, magie-kompression
+
+### `kumar2024scaling` — Scaling Laws for Precision
+- **arXiv:** 2411.04330 · **Autoren:** Kumar, Ankner, Spector, Bordelon, Muennighoff, Paul, Pehlevan, Ré et al. · **Jahr:** 2024
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:278
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:278`, `INSTITUT/recherche/zyklus/Z1_grenzen.md:76`
+- **Begriffe:** 
 
 ### `kyriienko2025diskret` — Advantage for Discrete Variational Quantum Algorithms in Circuit Recompilation
 - **arXiv:** 2510.01154 · **Autoren:** Kyriienko, Umeano, Holmes · **Jahr:** 2025
@@ -1377,6 +2223,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/07_quanten_sprachmodelle.md:17`, `INSTITUT/recherche/2026-10-05_breit/07_quanten_sprachmodelle.md:117`
 - **Begriffe:** quanten-nlp
 
+### `lan2019albert` — ALBERT: A Lite BERT for Self-supervised Learning of Language Representations
+- **arXiv:** 1909.11942 · **Autoren:** Lan, Chen, Goodman, Gimpel, Sharma, Soricut · **Jahr:** 2019
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:101
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:101`
+- **Begriffe:** 
+
 ### `landman2023rff` — Classically approximating variational quantum machine learning with random Fourier features \*
 - **arXiv:** 2210.13200 · **Autoren:** Landman et al. · **Jahr:** 2023 · **Venue:** ICLR 2023 (laut Recherche)
 - **Lesestatus:** Auszug
@@ -1385,6 +2240,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Stuetzt 'Wirkung klassisch'.
 - **Fundstellen:** `INSTITUT/recherche/2026-09-29_clifford_klassifikatoren.md:45`, `INSTITUT/recherche/2026-09-29_clifford_klassifikatoren.md:140`
 - **Begriffe:** dequantisierung, zufallsmerkmale
+
+### `lange2025shinkaevolve` — ShinkaEvolve: Towards Open-Ended And Sample-Efficient Program Evolution
+- **arXiv:** 2509.19349 · **Autoren:** Lange, Imajuku, Cetin · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/Z1_kreativforschung.md:183
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/Z1_kreativforschung.md:183`
+- **Begriffe:** 
 
 ### `larocca2021lie` — (Saettigung beim Rang der dynamischen Lie-Algebra)
 - **arXiv:** 2109.11676 · **Autoren:** Larocca u. a. · **Jahr:** 2021
@@ -1413,6 +2277,24 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/11_hardware_effizienz_klassisch.md:125`, `INSTITUT/recherche/2026-10-06_literatur_struktur.md:18`, `INSTITUT/recherche/2026-10-07_volltext_arxiv.md:55`
 - **Begriffe:** strukturierte-schichten, hadamard-walsh, zufallsmerkmale, polynomkern
 
+### `lee2025littlebit` — LittleBit: Ultra Low-Bit Quantization via Latent Factorization
+- **arXiv:** 2506.13771 · **Autoren:** Lee, Kim, You, Kim · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:140
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:140`
+- **Begriffe:** 
+
+### `lei2026arkv` — ARKV: Adaptive and Resource-Efficient KV Cache Management under Limited Memory Budget for Long-Context Inference in LLMs
+- **arXiv:** 2603.08727 · **Autoren:** Lei, Ilager · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:271
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:271`
+- **Begriffe:** 
+
 ### `leone2022sre` — Stabilizer Renyi entropy
 - **arXiv:** 2106.12587 · **Autoren:** Leone, Oliviero, Hamma · **Jahr:** 2022 · **Venue:** Phys. Rev. Lett. 128, 050402 (2022)
 - **Lesestatus:** Abstract
@@ -1430,6 +2312,87 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Nur Suchauszug.
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/05_parametereffizienz.md:18`, `INSTITUT/recherche/2026-10-05_breit/05_parametereffizienz.md:96`
 - **Begriffe:** parametereffizienz, intrinsische-dimension
+
+### `li2023memory` — Memory Efficient Optimizers with 4-bit States
+- **arXiv:** 2309.01507 · **Autoren:** Li, Chen, Zhu · **Jahr:** 2023
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:107
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:107`
+- **Begriffe:** 
+
+### `li2024eagle` — EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty
+- **arXiv:** 2401.15077 · **Autoren:** Li, Wei, Zhang, Zhang · **Jahr:** 2024
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:100
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:100`
+- **Begriffe:** 
+
+### `li2025icquant` — ICQuant: Index Coding enables Low-bit LLM Quantization
+- **arXiv:** 2505.00850 · **Autoren:** Li, Hanna, Fragouli, Diggavi · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/Z1_literatur.md:63
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/Z1_literatur.md:63`
+- **Begriffe:** 
+
+### `li2026interleaved` — Interleaved diffractive networks for information transfer through random diffusers
+- **arXiv:** 2603.07975 · **Autoren:** Li, Wu, Chen, Yang, Ozcan · **Jahr:** 2026 · **Venue:** Laser & Photonics Reviews (2026); doi:10.1002/lpor.71471
+- **Lesestatus:** nur Titel
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-28_welle2/k4_ideen.md:10
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-28_welle2/k4_ideen.md:10`
+- **Begriffe:** 
+
+### `li2026l20` — L20-Edu-135M: An Auditable Single-GPU Study of Data-Efficient Small Language Modeling
+- **arXiv:** 2606.22189 · **Autoren:** Li · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:366
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:366`
+- **Begriffe:** 
+
+### `li2026scalebits` — ScaleBITS: Scalable Bitwidth Search for Hardware-Aligned Mixed-Precision LLMs
+- **arXiv:** 2602.17698 · **Autoren:** Li, Chou, Fromm, Liu, Pan, Fragouli · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:131
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:131`
+- **Begriffe:** 
+
+### `li2026understanding` — Understanding Quantization-Aware Training: Gradients at Quantized Weights Bias to the Low-Loss Basin
+- **arXiv:** 2606.09012 · **Autoren:** Li, Ma, Cui · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:360
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:360`
+- **Begriffe:** 
+
+### `limisiewicz2026compute` — Compute Optimal Tokenization
+- **arXiv:** 2605.01188 · **Autoren:** Limisiewicz, Pagnoni, Iyer, Lewis, Mehta, Liu, Li, Ghosh et al. · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:34
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:34`
+- **Begriffe:** 
+
+### `lin2026duquant` — DuQuant++: Fine-grained Rotation Enhances Microscaling FP4 Quantization
+- **arXiv:** 2604.17789 · **Autoren:** Lin, Jia, Xu, Yao, Guo, Wu, Lu, Wei et al. · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:188
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:188`
+- **Begriffe:** 
 
 ### `lipardi2026magic_qas` — Magic-Informed Quantum Architecture Search
 - **arXiv:** 2605.03932 · **Autoren:** Lipardi et al. · **Jahr:** 2026
@@ -1449,6 +2412,96 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-09-29_hardware_demo.md:49`
 - **Begriffe:** magic-state-kosten
 
+### `liu2023deja` — Deja Vu: Contextual Sparsity for Efficient LLMs at Inference Time
+- **arXiv:** 2310.17157 · **Autoren:** Liu, Wang, Dao, Zhou, Yuan, Song, Shrivastava, Zhang et al. · **Jahr:** 2023 · **Venue:** Proceedings of the 40th International Conference on Machine Learning, 2023, 919
+- **Lesestatus:** nur Titel
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:111
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:111`
+- **Begriffe:** 
+
+### `liu2024kivi` — KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache
+- **arXiv:** 2402.02750 · **Autoren:** Liu, Yuan, Jin, Zhong, Xu, Braverman, Chen, Hu · **Jahr:** 2024 · **Venue:** doi:10.13140/RG.2.2.28167.37282
+- **Lesestatus:** nur Titel
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:98
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:98`
+- **Begriffe:** 
+
+### `liu2024vptq` — VPTQ: Extreme Low-bit Vector Post-Training Quantization for Large Language Models
+- **arXiv:** 2409.17066 · **Autoren:** Liu, Wen, Wang, Ye, Zhang, Cao, Li, Yang · **Jahr:** 2024
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/Z1_literatur.md:60
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/Z1_literatur.md:60`
+- **Begriffe:** 
+
+### `liu2025la` — La RoSA: Enhancing LLM Efficiency via Layerwise Rotated Sparse Activation
+- **arXiv:** 2507.01299 · **Autoren:** Liu, Xu, Wu, Chen, Zhou, Tao, Hu · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:300
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:300`
+- **Begriffe:** 
+
+### `liu2025muon` — Muon is Scalable for LLM Training
+- **arXiv:** 2502.16982 · **Autoren:** Liu, Su, Yao, Jiang, Lai, Du, Qin, Xu et al. · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w8_bericht.md:163
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-27_welle/w8_bericht.md:163`
+- **Begriffe:** 
+
+### `liu2025paretoq` — ParetoQ: Improving Scaling Laws in Extremely Low-bit LLM Quantization
+- **arXiv:** 2502.02631 · **Autoren:** Liu, Zhao, Huang, Chen, Zhang, Zhao, Roy, Jin et al. · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:12
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:12`
+- **Begriffe:** 
+
+### `liu2026position` — Position: LLM Inference Should Be Evaluated as Energy-to-Token Production
+- **arXiv:** 2605.11733 · **Autoren:** Liu, Yuan, Tang, Dong, Zhao, Wang, Li, Chu · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:224
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:224`
+- **Begriffe:** 
+
+### `liu2026prox` — Prox: Training-Free FFN Activation Sparsity via Approximate Intermediate-Channel Salience in LLMs
+- **arXiv:** 2607.27591 · **Autoren:** Liu, Chen, Chen, Yuan, Bai, Wu, Wei · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:130
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:130`
+- **Begriffe:** 
+
+### `liu2026rotated` — Rotated Robustness: A Training-Free Defense against Bit-Flip Attacks on Large Language Models
+- **arXiv:** 2603.16382 · **Autoren:** Liu, Chen · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/phase2/runde1/W5_ideen.md:14
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/phase2/runde1/W5_ideen.md:14`, `INSTITUT/phase2/runde1/W6_ideen.md:53`, `INSTITUT/recherche/zyklus/STROM.md:61`
+- **Begriffe:** 
+
+### `liu2026stquant` — STQuant: Spatio-Temporal Adaptive Framework for Optimizer Quantization in Large Multimodal Model Training
+- **arXiv:** 2604.06836 · **Autoren:** Liu, Hu, Xu, Tang, Wang, Yu · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:137
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:137`
+- **Begriffe:** 
+
 ### `livni2014` — On the Computational Efficiency of Training Neural Networks
 - **arXiv:** unvollständig (keine ID) · **Autoren:** Livni et al. · **Jahr:** 2014 · **Venue:** NeurIPS 2014
 - **Lesestatus:** Auszug · **unvollständig:** arXiv-ID
@@ -1465,6 +2518,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Auszug.
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/07_quanten_sprachmodelle.md:38`, `INSTITUT/recherche/2026-10-05_breit/07_quanten_sprachmodelle.md:129`
 - **Begriffe:** tensornetz-kompression, sprachmodell
+
+### `lopezpiqueres2025metatt` — MetaTT: A Global Tensor-Train Adapter for Parameter-Efficient Fine-Tuning
+- **arXiv:** 2506.09105 · **Autoren:** Lopez-Piqueres, Deshpande, Ray, Villani, Pistoia, Kumar · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w8_bericht.md:127
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-27_welle/w8_bericht.md:127`
+- **Begriffe:** 
 
 ### `lora_miub2025` — MIUB-Skalierungsgesetz fuer LoRA
 - **arXiv:** 2501.03152 · **Autoren:** unvollständig · **Jahr:** 2025
@@ -1483,6 +2545,24 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Auszug.
 - **Begriffe:** architektursuche, simulated-annealing
 
+### `lu2024ai` — The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery
+- **arXiv:** 2408.06292 · **Autoren:** Lu, Lu, Lange, Foerster, Clune, Ha · **Jahr:** 2024
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/Z1_kreativforschung.md:163
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/Z1_kreativforschung.md:163`
+- **Begriffe:** 
+
+### `lu2026repair` — Repair Brain Damage: Real-Numbered Error Correction Code for Neural Network
+- **arXiv:** 2602.00076 · **Autoren:** Lu, Cho, Jin, Xu · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/phase2/runde1/W5_ideen.md:32
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/phase2/runde1/W5_ideen.md:32`
+- **Begriffe:** 
+
 ### `luo_li_sparse` — Sparse Quantum State Preparation (Luo-Li)
 - **arXiv:** 2608.00414 · **Autoren:** Luo, Li · **Jahr:** unvollständig
 - **Lesestatus:** nur Titel · **unvollständig:** Jahr, Venue
@@ -1492,6 +2572,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:19`, `INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:106`
 - **Begriffe:** zustandspraeparation
 
+### `ma2019tensorized` — A Tensorized Transformer for Language Modeling
+- **arXiv:** 1906.09777 · **Autoren:** Ma, Zhang, Zhang, Duan, Hou, Song, Zhou · **Jahr:** 2019
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/LABORBUCH.md:1832
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/LABORBUCH.md:1832`
+- **Begriffe:** 
+
 ### `ma2023photonen` — (Stochastisches Training fuer wenige Photonen)
 - **arXiv:** 2307.15712 · **Autoren:** Ma, Wang, Laydevant, Wright, McMahon · **Jahr:** 2023
 - **Lesestatus:** Volltext · **unvollständig:** Titel, Venue
@@ -1500,6 +2589,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** 'Fuer das Rauschmodell trainieren' ist bekannt.
 - **Fundstellen:** `INSTITUT/recherche/2026-10-07_volltext_2.md:96`
 - **Begriffe:** schusszahl
+
+### `ma2025bitnet` — BitNet b1.58 2B4T Technical Report
+- **arXiv:** 2504.12285 · **Autoren:** Ma, Wang, Huang, Zhang, Hu, Song, Xia, Wei · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:15
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:15`, `INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:78`, `INSTITUT/recherche/2026-10-28_welle3/f1_bericht.md:63`, `INSTITUT/recherche/zyklus/Z1_literatur.md:80`
+- **Begriffe:** 
 
 ### `magic_robustness_1807_10296` — (Robustheit der Magie / Mana / Stabilizer-Polytop; Zuordnung unklar)
 - **arXiv:** 1807.10296 · **Autoren:** unvollständig · **Jahr:** 2018
@@ -1528,6 +2626,24 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/04_magie.md:125`, `INSTITUT/recherche/2026-10-05_breit/04_magie.md:127`, `INSTITUT/recherche/2026-10-05_breit/04_magie.md:304`
 - **Begriffe:** nichtstabilizerness-qml, quantenvorteil
 
+### `malandrino2026unfolding` — Unfolding the Leech Lattice: Fused Multi-Shell Decoding and VRAM Layouts for 2-Bit LLM Weights
+- **arXiv:** 2609.02652 · **Autoren:** Malandrino · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:84
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:84`
+- **Begriffe:** 
+
+### `malinovskii2024pv` — PV-Tuning: Beyond Straight-Through Estimation for Extreme LLM Compression
+- **arXiv:** 2405.14852 · **Autoren:** Malinovskii, Mazur, Ilin, Kuznedelev, Burlachenko, Yi, Alistarh, Richtarik · **Jahr:** 2024
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/Z1_literatur.md:59
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/Z1_literatur.md:59`
+- **Begriffe:** 
+
 ### `maronese2026expressibility` — High-expressibility Quantum Neural Networks using only classical resources
 - **arXiv:** 2506.13605 · **Autoren:** Maronese, Ferrari, Vandelli, Dragoni · **Jahr:** 2026 · **Venue:** Quantum Mach. Intell. 2026
 - **Lesestatus:** Abstract
@@ -1545,6 +2661,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Auszug.
 - **Fundstellen:** `INSTITUT/recherche/2026-09-29_clifford_klassifikatoren.md:34`, `INSTITUT/recherche/2026-09-29_clifford_klassifikatoren.md:130`
 - **Begriffe:** architektursuche
+
+### `maskey20261` — 1-Bit Wonder: Improving QAT Performance in the Low-Bit Regime through K-Means Quantization
+- **arXiv:** 2602.15563 · **Autoren:** Maskey, Eichenberg, Messner, Orr · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:9
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:9`
+- **Begriffe:** 
 
 ### `materialisierung2026` — (Materialisierung, Stabilizer)
 - **arXiv:** 2604.15405 · **Autoren:** unvollständig · **Jahr:** 2026
@@ -1626,6 +2751,24 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/01_holevo.md:44`, `INSTITUT/recherche/2026-10-05_breit/01_holevo.md:134`
 - **Begriffe:** holevo
 
+### `mehta2014exact` — An exact mapping between the Variational Renormalization Group and Deep Learning
+- **arXiv:** 1410.3831 · **Autoren:** Mehta, Schwab · **Jahr:** 2014
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/LABORBUCH.md:1875
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/LABORBUCH.md:1875`, `INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:96`, `INSTITUT/vorreg_entwurf/I-049.md:13`
+- **Begriffe:** 
+
+### `meng2026sharq` — SharQ: Bridging Activation Sparsity and FP4 Quantization for LLM Inference
+- **arXiv:** 2606.26587 · **Autoren:** Meng, Luo, Zhao, Liu, Zheng, Ma, Zhang · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:128
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:128`
+- **Begriffe:** 
+
 ### `meyer2025lce` — Trainability of Quantum Models Beyond Known Classical Simulability
 - **arXiv:** 2507.06344 · **Autoren:** Meyer, Scala, Tacchino, Lucchi · **Jahr:** 2025
 - **Lesestatus:** Abstract · **unvollständig:** Venue
@@ -1635,6 +2778,33 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-09-29_clifford_klassifikatoren.md:29`, `INSTITUT/recherche/2026-09-29_clifford_klassifikatoren.md:126`, `INSTITUT/recherche/2026-10-05_breit/04_magie.md:137`, `INSTITUT/recherche/2026-10-05_breit/04_magie.md:143`, `INSTITUT/recherche/2026-10-05_breit/04_magie.md:298`
 - **Begriffe:** clifford-naehe, trainierbarkeit, dequantisierung
 
+### `mikolov2013distributed` — Distributed Representations of Words and Phrases and their Compositionality
+- **arXiv:** 1310.4546 · **Autoren:** Mikolov, Sutskever, Chen, Corrado, Dean · **Jahr:** 2013
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:110
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:110`
+- **Begriffe:** 
+
+### `mirzadeh2023relu` — ReLU Strikes Back: Exploiting Activation Sparsity in Large Language Models
+- **arXiv:** 2310.04564 · **Autoren:** Mirzadeh, Alizadeh, Mehta, Mundo, Tuzel, Samei, Rastegari, Farajtabar · **Jahr:** 2023
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:36
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:36`, `INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:83`
+- **Begriffe:** 
+
+### `mishra2025recipes` — Recipes for Pre-training LLMs with MXFP8
+- **arXiv:** 2506.08027 · **Autoren:** Mishra, Stosic, Layton, Micikevicius · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:273
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:273`
+- **Begriffe:** 
+
 ### `mnisq2026` — MNISQ: A Large-Scale Quantum Circuit Dataset
 - **arXiv:** unvollständig (keine ID) · **Autoren:** unvollständig · **Jahr:** 2026 · **Venue:** Nature Scientific Data (doi 10.1038/s41597-026-07493-9)
 - **Lesestatus:** nur Titel · **unvollständig:** Autoren, arXiv-ID
@@ -1642,6 +2812,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **QIRE-Bezug:** I-024
 - **Neuheitsprüfung:** Ohne Magie-Bezug.
 - **Begriffe:** datensaetze-qml
+
+### `mo2024lut` — LUT Tensor Core: A Software-Hardware Co-Design for LUT-Based Low-Bit LLM Inference
+- **arXiv:** 2408.06003 · **Autoren:** Mo, Wang, Wei, Zeng, Cao, Ma, Jing, Cao et al. · **Jahr:** 2024 · **Venue:** doi:10.1145/3695053.3731057
+- **Lesestatus:** nur Titel
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:166
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:166`
+- **Begriffe:** 
 
 ### `moczulski2016acdc` — ACDC: A Structured Efficient Linear Layer
 - **arXiv:** 1511.05946 · **Autoren:** Moczulski, M. et al. · **Jahr:** 2016 · **Venue:** ICLR 2016
@@ -1661,6 +2840,24 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `A/sources/literature_cards/mixture_of_experts.md:19`
 - **Begriffe:** mixture-of-experts
 
+### `mouret2015illuminating` — Illuminating search spaces by mapping elites
+- **arXiv:** 1504.04909 · **Autoren:** Mouret, Clune · **Jahr:** 2015
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/Z1_kreativforschung.md:193
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/Z1_kreativforschung.md:193`
+- **Begriffe:** 
+
+### `mozaffari2024slim` — SLiM: One-shot Quantization and Sparsity with Low-rank Approximation for LLM Weight Compression
+- **arXiv:** 2410.09615 · **Autoren:** Mozaffari, Yazdanbakhsh, Dehnavi · **Jahr:** 2024
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:45
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:45`, `INSTITUT/recherche/zyklus/Z1_kombinator.md:146`, `INSTITUT/recherche/zyklus/Z1_kombinator.md:166`
+- **Begriffe:** 
+
 ### `mps_adaptiv2024` — (konstante Tiefe mit adaptiven Schaltungen)
 - **arXiv:** 2404.16083 · **Autoren:** unvollständig · **Jahr:** 2024
 - **Lesestatus:** nur Titel · **unvollständig:** Autoren, Titel, Venue
@@ -1679,6 +2876,33 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:27`, `INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:111`
 - **Begriffe:** zustandspraeparation
 
+### `nagar2026beyond` — Beyond Oversquashing: Understanding Signal Propagation in GNNs Via Observables
+- **arXiv:** 2605.13383 · **Autoren:** Nagar, Lin, Levie · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:66
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:66`, `INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:117`, `INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:119`
+- **Begriffe:** 
+
+### `nahid2026q` — Q-Interference: Memory-Efficient Phase-Aware Quantum-Inspired Attention
+- **arXiv:** 2608.17288 · **Autoren:** Nahid, Imu, Gu, Ma, Cai, Xu · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:285
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:285`
+- **Begriffe:** 
+
+### `nargund2026ternarylm` — TernaryLM: Memory-Efficient Language Modeling via Native 1.5-Bit Quantization with Adaptive Layer-wise Scaling
+- **arXiv:** 2602.07374 · **Autoren:** Nargund, Shukla · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:115
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:115`
+- **Begriffe:** 
+
 ### `natural_quantization2025` — Natural Quantization of NN
 - **arXiv:** 2503.15482 · **Autoren:** unvollständig · **Jahr:** 2025
 - **Lesestatus:** nur Titel · **unvollständig:** Autoren, Venue
@@ -1687,6 +2911,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Randtreffer.
 - **Fundstellen:** `INSTITUT/recherche/2026-10-07_volltext_2.md:130`
 - **Begriffe:** quantisierung-ternaer
+
+### `nazri2025karipap` — KARIPAP: Quantum-Inspired Tensor Network Compression of Large Language Models Using Infinite Projected Entangled Pair States and Tensor Renormalization Group
+- **arXiv:** 2510.21844 · **Autoren:** Nazri · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:220
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:220`, `INSTITUT/recherche/zyklus/STROM.md:278`
+- **Begriffe:** 
 
 ### `ncc_phase_2022` — Lernen von Phasenzustaenden
 - **arXiv:** 2208.07851 · **Autoren:** unvollständig · **Jahr:** 2022
@@ -1713,6 +2946,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Naechster Nachbar; Idee 'Hadamard-Mischung, Nichtlinearitaet, Rueckmischung, 3 Diagonalen' nicht neu.
 - **Begriffe:** strukturierte-schichten, hadamard-walsh, adapter-peft
 
+### `nguyen2026muonssm` — MuonSSM: Orthogonalizing State Space Models for Sequence Modeling
+- **arXiv:** 2606.30461 · **Autoren:** Nguyen, Vo, Vo, Nguyen, Pham · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:93
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:93`
+- **Begriffe:** 
+
 ### `nielsenchuang2010` — Quantum Computation and Quantum Information (10th Anniversary Edition)
 - **arXiv:** unvollständig (keine ID) · **Autoren:** Nielsen, Chuang · **Jahr:** 2010 · **Venue:** Cambridge University Press (2010)
 - **Lesestatus:** Abstract · **unvollständig:** arXiv-ID
@@ -1720,6 +2962,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **QIRE-Bezug:** Kap. 2.1/2.2 (Born-Regel, Hadamard)
 - **Neuheitsprüfung:** Lehrbuch, keine Neuheitsrelevanz.
 - **Begriffe:** born-auslese
+
+### `nikdan2026eco` — ECO: Quantized Training without Full-Precision Master Weights
+- **arXiv:** 2601.22101 · **Autoren:** Nikdan, Zandieh, Alistarh, Mirrokni · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:163
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:163`
+- **Begriffe:** 
 
 ### `nn_synthese2025` — (Neuronale Netze fuer naeherungsweise Clifford+T-Synthese)
 - **arXiv:** 2504.15990 · **Autoren:** unvollständig · **Jahr:** 2025
@@ -1739,6 +2990,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-09-28_neuheit_magie.md:104`, `INSTITUT/recherche/2026-09-28_neuheit_magie.md:120`, `INSTITUT/recherche/2026-09-28_neuheit_magie.md:195`
 - **Begriffe:** generalisierung-qml
 
+### `noh2025jack` — Jack Unit: An Area- and Energy-Efficient Multiply-Accumulate (MAC) Unit Supporting Diverse Data Formats
+- **arXiv:** 2507.04772 · **Autoren:** Noh, Kim, Kim, Kim, Kung, Kim · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:176
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:176`
+- **Begriffe:** 
+
 ### `nonstab_optimierung2025` — Role of Nonstabilizerness in Quantum Optimization
 - **arXiv:** 2505.17185 · **Autoren:** unvollständig · **Jahr:** 2025
 - **Lesestatus:** Auszug · **unvollständig:** Autoren, Venue
@@ -1747,6 +3007,33 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Magie als Suchkriterium.
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/04_magie.md:120`, `INSTITUT/recherche/2026-10-05_breit/04_magie.md:123`, `INSTITUT/recherche/2026-10-05_breit/04_magie.md:296`
 - **Begriffe:** nichtstabilizerness-qml
+
+### `nooralinejad2022pranc` — PRANC: Pseudo RAndom Networks for Compacting deep models
+- **arXiv:** 2206.08464 · **Autoren:** Nooralinejad, Abbasi, Koohpayegani, Meibodi, Khan, Kolouri, Pirsiavash · **Jahr:** 2022
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/Z1_literatur.md:74
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/Z1_literatur.md:74`
+- **Begriffe:** 
+
+### `novikov2015tensorizing` — Tensorizing Neural Networks
+- **arXiv:** 1509.06569 · **Autoren:** Novikov, Podoprikhin, Osokin, Vetrov · **Jahr:** 2015
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/LABORBUCH.md:1832
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/LABORBUCH.md:1832`
+- **Begriffe:** 
+
+### `novikov2025alphaevolve` — AlphaEvolve: A coding agent for scientific and algorithmic discovery
+- **arXiv:** 2506.13131 · **Autoren:** Novikov, Vũ, Eisenberger, Dupont, Huang, Wagner, Shirobokov, Kozlovskii et al. · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/Z1_kreativforschung.md:178
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/Z1_kreativforschung.md:178`
+- **Begriffe:** 
 
 ### `nqs_magie2024` — Retrieving non-stabilizerness with Neural Networks
 - **arXiv:** 2403.00919 · **Autoren:** unvollständig · **Jahr:** 2024
@@ -1775,6 +3062,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/NEUHEIT_BORN_MAGIE.md:64`
 - **Begriffe:** nichtstabilizerness-nqs, magie-kompression
 
+### `nvidia2025pretraining` — Pretraining Large Language Models with NVFP4
+- **arXiv:** 2509.25149 · **Autoren:** NVIDIA, Abecassis, Agrusa, Ahn, Alben, Alborghetti, Andersch, Arayandi et al. · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/phase2/runde3/W4_vortest.md:24
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/phase2/runde3/W4_vortest.md:24`, `INSTITUT/recherche/zyklus/Z1_literatur.md:78`
+- **Begriffe:** 
+
 ### `oft2023` — OFT (Orthogonal Finetuning)
 - **arXiv:** 2306.07280 · **Autoren:** unvollständig · **Jahr:** 2023
 - **Lesestatus:** Volltext · **unvollständig:** Autoren, Venue
@@ -1783,6 +3079,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Volltext: kein Exponent.
 - **Fundstellen:** `INSTITUT/recherche/2026-10-07_volltext_2.md:172`
 - **Begriffe:** adapter-peft, unitaer
+
+### `oh2025t` — T-SAR: A Full-Stack Co-design for CPU-Only Ternary LLM Inference via In-Place SIMD ALU Reorganization
+- **arXiv:** 2511.13676 · **Autoren:** Oh, Nam, Bhattacharjya, Chen, Das, Yun, Jang, Ding et al. · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:312
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:312`
+- **Begriffe:** 
 
 ### `ohana2020opu_kerne` — Kernel computations from large-scale random features obtained by Optical Processing Units \*
 - **arXiv:** 1910.09880 · **Autoren:** Ohana u. a. · **Jahr:** 2020 · **Venue:** ICASSP 2020 (Titel aus Wissen)
@@ -1820,6 +3125,33 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:19`, `INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:93`, `INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:106`
 - **Begriffe:** zustandspraeparation, t-zaehlung
 
+### `orvieto2023resurrecting` — Resurrecting Recurrent Neural Networks for Long Sequences
+- **arXiv:** 2303.06349 · **Autoren:** Orvieto, Smith, Gu, Fernando, Gulcehre, Pascanu, De · **Jahr:** 2023
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:88
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:88`
+- **Begriffe:** 
+
+### `ouderaa2026leech` — Leech Lattice Vector Quantization for Efficient LLM Compression
+- **arXiv:** 2603.11021 · **Autoren:** Ouderaa, Baalen, Whatmough, Nagel · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/phase2/runde1/W6_ideen.md:18
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/phase2/runde1/W6_ideen.md:18`
+- **Begriffe:** 
+
+### `ouyang2024low` — Low-Bit Quantization Favors Undertrained LLMs: Scaling Laws for Quantized LLMs with 100T Training Tokens
+- **arXiv:** 2411.17691 · **Autoren:** Ouyang, Ge, Hartvigsen, Zhang, Mi, Yu · **Jahr:** 2024
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:12
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:12`, `INSTITUT/recherche/zyklus/STROM.md:171`, `INSTITUT/recherche/zyklus/STROM.md:278`
+- **Begriffe:** 
+
 ### `pan2021wht` — (Schnelle Walsh-Hadamard-Schicht, multiplikationsfrei; Titel nicht genannt)
 - **arXiv:** 2104.07085 · **Autoren:** Pan u. a. · **Jahr:** 2021
 - **Lesestatus:** Abstract · **unvollständig:** Titel, Venue
@@ -1829,6 +3161,24 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-10-07_volltext_2.md:126`
 - **Begriffe:** hadamard-walsh, multiplikationsfrei, strukturierte-schichten
 
+### `panferov2025quest` — QuEST: Stable Training of LLMs with 1-Bit Weights and Activations
+- **arXiv:** 2502.05003 · **Autoren:** Panferov, Chen, Tabesh, Castro, Nikdan, Alistarh · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:33
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:33`
+- **Begriffe:** 
+
+### `panferov2026quartet` — Quartet II: Accurate LLM Pre-Training in NVFP4 by Improved Unbiased Gradient Estimation
+- **arXiv:** 2601.22813 · **Autoren:** Panferov, Schultheis, Tabesh, Alistarh · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:28
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:28`
+- **Begriffe:** 
+
 ### `pareto_nas2018` — Pareto-Optimal Device-Aware Neural Architectures
 - **arXiv:** 1808.09830 · **Autoren:** unvollständig · **Jahr:** 2018
 - **Lesestatus:** Auszug · **unvollständig:** Autoren, Venue
@@ -1837,6 +3187,51 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Literaturkarte.
 - **Fundstellen:** `A/sources/literature_cards/pareto_optimization.md:18`
 - **Begriffe:** pareto, architektursuche
+
+### `park2025figlut` — FIGLUT: An Energy-Efficient Accelerator Design for FP-INT GEMM Using Look-Up Tables
+- **arXiv:** 2503.06862 · **Autoren:** Park, Kwon, Kim, Bae, Park, Lee, Lee · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:25
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:25`
+- **Begriffe:** 
+
+### `park2025riemannian` — Riemannian Optimization for LoRA on the Stiefel Manifold
+- **arXiv:** 2508.17901 · **Autoren:** Park, Kang, Lee, Lee, Kim, Lee · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:297
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:297`
+- **Begriffe:** 
+
+### `patel2026turboangle` — TurboAngle: Near-Lossless KV Cache Compression via Uniform Angle Quantization
+- **arXiv:** 2603.27467 · **Autoren:** Patel · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/phase2/runde1/W6_ideen.md:35
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/phase2/runde1/W6_ideen.md:35`
+- **Begriffe:** 
+
+### `pavlov2026influence` — Influence-Inspired Spectral Rotations for Extreme Low-Bit LLM Quantization
+- **arXiv:** 2605.25203 · **Autoren:** Pavlov · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:93
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:93`
+- **Begriffe:** 
+
+### `peng2025rwkv` — RWKV-7 "Goose" with Expressive Dynamic State Evolution
+- **arXiv:** 2503.14456 · **Autoren:** Peng, Zhang, Goldstein, Alcaide, Du, Hou, Lin, Liu et al. · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:21
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:21`, `INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:87`
+- **Begriffe:** 
 
 ### `perezsalinas2020reupload` — Data re-uploading for a universal quantum classifier \*
 - **arXiv:** 1907.02085 · **Autoren:** Perez-Salinas et al. · **Jahr:** 2020 · **Venue:** Quantum 4, 226
@@ -1856,6 +3251,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/FORSCHUNGSMETHODIK.md:56`
 - **Begriffe:** statistik-methodik
 
+### `poeta2024benchmarking` — A Benchmarking Study of Kolmogorov-Arnold Networks on Tabular Data
+- **arXiv:** 2406.14529 · **Autoren:** Poeta, Giobergia, Pastor, Cerquitelli, Baralis · **Jahr:** 2024 · **Venue:** doi:10.1109/AICT61888.2024.10740444
+- **Lesestatus:** nur Titel
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:31
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:31`
+- **Begriffe:** 
+
 ### `polarquant2026` — PolarQuant
 - **arXiv:** 2603.29078 · **Autoren:** unvollständig · **Jahr:** 2026
 - **Lesestatus:** nur Titel · **unvollständig:** Autoren, Venue
@@ -1864,6 +3268,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Nur Verweis.
 - **Fundstellen:** `INSTITUT/IDEEN.md:29`, `INSTITUT/phase2/runde1/W5_ideen.md:40`, `INSTITUT/recherche/zyklus/STROM.md:202`
 - **Begriffe:** quantisierung-ternaer
+
+### `prejzner2026bielik` — Bielik-Q2-Sharp: A Comparative Study of Extreme 2-bit Quantization Methods for a Polish 11B Language Model
+- **arXiv:** 2603.04162 · **Autoren:** Prejzner · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/Z1_literatur.md:64
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/Z1_literatur.md:64`
+- **Begriffe:** 
 
 ### `qattention_survey2025` — (Survey Quanten-Attention)
 - **arXiv:** 2504.03192 · **Autoren:** unvollständig · **Jahr:** 2025
@@ -2071,6 +3484,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/07_quanten_sprachmodelle.md:22`, `INSTITUT/recherche/2026-10-05_breit/07_quanten_sprachmodelle.md:115`
 - **Begriffe:** quanten-nlp, sprachmodell, born-auslese
 
+### `raji2025ecc` — An ECC-based Fault Tolerance Approach for DNNs
+- **arXiv:** 2508.12347 · **Autoren:** Raji, Zaree, Soroush · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/phase2/runde1/W5_ideen.md:9
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/phase2/runde1/W5_ideen.md:9`, `INSTITUT/phase2/runde1/W5_ideen.md:24`, `INSTITUT/phase2/runde1/W5_ideen.md:33`
+- **Begriffe:** 
+
 ### `ravi2022cafqa` — CAFQA: A classical simulation bootstrap for variational quantum algorithms (Clifford Ansatz For Quantum Accuracy)
 - **arXiv:** 2202.12924 · **Autoren:** Ravi, Gokhale et al. (weitere Autoren in der Recherche nicht verifiziert) · **Jahr:** 2022
 - **Lesestatus:** Abstract · **unvollständig:** Venue
@@ -2152,6 +3574,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:26`, `INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:111`
 - **Begriffe:** zustandspraeparation
 
+### `reinhardt2024sinekan` — SineKAN: Kolmogorov-Arnold Networks Using Sinusoidal Activation Functions
+- **arXiv:** 2407.04149 · **Autoren:** Reinhardt, Dinesh, Gleyzer · **Jahr:** 2024 · **Venue:** Frontiers in Artificial Intelligence, vol. 7, 2025; doi:10.3389/frai.2024.1462952
+- **Lesestatus:** nur Titel
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:92
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:92`
+- **Begriffe:** 
+
 ### `relu2_sparsitaet2024` — ReLU^2 fuer Sparsitaet (Titel nicht woertlich genannt)
 - **arXiv:** 2402.03804 · **Autoren:** unvollständig · **Jahr:** 2024
 - **Lesestatus:** Auszug · **unvollständig:** Autoren, Venue
@@ -2169,6 +3600,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Nicht gelesen.
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/09_graphzustaende.md:82`, `INSTITUT/recherche/2026-10-05_breit/09_graphzustaende.md:263`
 - **Begriffe:** graphzustaende
+
+### `rezazadeh2026liqss` — LiQSS: Post-Transformer Linear Quantum-Inspired State-Space Tensor Networks for Real-Time 6G
+- **arXiv:** 2601.12375 · **Autoren:** Rezazadeh, Chergui, Gargari, Bennis, Song, Liu, Debbah · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:258
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:258`, `INSTITUT/recherche/zyklus/STROM.md:278`
+- **Begriffe:** 
 
 ### `rff_kritik_quantum2025` — (Kritik/Grenzen von RFF-Dequantisierung)
 - **arXiv:** unvollständig (keine ID) · **Autoren:** unvollständig · **Jahr:** unvollständig · **Venue:** Quantum 2025 (q-2025-02-20-1640)
@@ -2214,6 +3654,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/02_trainierbar_simulierbar.md:34`, `INSTITUT/recherche/2026-10-05_breit/02_trainierbar_simulierbar.md:116`
 - **Begriffe:** dequantisierung, pauli-propagation
 
+### `rusch2019constructing` — Constructing Gradient Controllable Recurrent Neural Networks Using Hamiltonian Dynamics
+- **arXiv:** 1911.05035 · **Autoren:** Rusch, Pearson, Zygalakis · **Jahr:** 2019
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:43
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:43`, `INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:107`, `INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:119`
+- **Begriffe:** 
+
 ### `rydberggpt2026` — Do Quantum Models Scale Like LLMs? (RydbergGPT)
 - **arXiv:** 2609.20912 · **Autoren:** unvollständig · **Jahr:** 2026
 - **Lesestatus:** Auszug · **unvollständig:** Autoren, Venue
@@ -2257,6 +3706,33 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **QIRE-Bezug:** I-040
 - **Neuheitsprüfung:** Auszug.
 - **Begriffe:** schusszahl, generalisierung-qml
+
+### `sander2026advancing` — Advancing Model Refinement: Muon-Optimized Distillation and Quantization for LLM Deployment
+- **arXiv:** 2601.09865 · **Autoren:** Sander, Jalaian, Dasari · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:329
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:329`
+- **Begriffe:** 
+
+### `sanjeet2026pushing` — Pushing the Limits of Block Rotations in Post-Training Quantization
+- **arXiv:** 2601.22347 · **Autoren:** Sanjeet, Colbert, Monteagudo-Lago, Franco, Umuroglu, Fraser · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:67
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:67`
+- **Begriffe:** 
+
+### `saxena2025kvlinc` — KVLinC : KV Cache Quantization with Hadamard Rotation and Linear Correction
+- **arXiv:** 2510.05373 · **Autoren:** Saxena, Roy · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:80
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:80`
+- **Begriffe:** 
 
 ### `sbaiz2021singlephoton` — Single-Photon Image Classification
 - **arXiv:** 2008.05859 · **Autoren:** Sbaiz, Fischbacher u. a. · **Jahr:** 2021 · **Venue:** ICLR 2021
@@ -2321,6 +3797,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/01_holevo.md:27`, `INSTITUT/recherche/2026-10-05_breit/01_holevo.md:120`
 - **Begriffe:** shadow-tomography
 
+### `shafipour2024seedlm` — SeedLM: Compressing LLM Weights into Seeds of Pseudo-Random Generators
+- **arXiv:** 2410.10714 · **Autoren:** Shafipour, Harrison, Horton, Marker, Bedayat, Mehta, Rastegari, Najibi et al. · **Jahr:** 2024
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:97
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:97`, `INSTITUT/recherche/zyklus/Z1_grenzen.md:76`, `INSTITUT/recherche/zyklus/Z1_kombinator.md:42`
+- **Begriffe:** 
+
 ### `shallow_magic_depth2025` — Classical Simulability of Quantum Circuits with Shallow Magic Depth
 - **arXiv:** 2409.13809 · **Autoren:** unvollständig · **Jahr:** 2025 · **Venue:** PRX Quantum 6, 010337 (2025)
 - **Lesestatus:** Auszug · **unvollständig:** Autoren
@@ -2329,6 +3814,24 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Hintergrund.
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/02_trainierbar_simulierbar.md:36`, `INSTITUT/recherche/2026-10-05_breit/02_trainierbar_simulierbar.md:117`
 - **Begriffe:** klassische-simulierbarkeit, magie-tiefe
+
+### `sharify2026dirotq` — DiRotQ: Rotation-Aware Quantization for 4-bit Diffusion Transformers
+- **arXiv:** 2605.16732 · **Autoren:** Sharify, Salmani, Mostafa · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:191
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:191`
+- **Begriffe:** 
+
+### `sharma2026qam` — QAM-W: Joint 2D Codebook Quantization for LLM Weights via Hadamard Rotation and Activation-Aware Scaling
+- **arXiv:** 2605.26339 · **Autoren:** Sharma, Dobek · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/phase2/runde1/W6_ideen.md:9
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/phase2/runde1/W6_ideen.md:9`, `INSTITUT/phase2/runde1/W6_ideen.md:35`, `INSTITUT/recherche/zyklus/STROM.md:6`
+- **Begriffe:** 
 
 ### `shende2006` — Synthesis of quantum logic circuits \*
 - **arXiv:** quant-ph/0406176 · **Autoren:** Shende, Bullock, Markov · **Jahr:** 2006 · **Venue:** IEEE TCAD
@@ -2366,6 +3869,33 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/08_hardware.md:39`, `INSTITUT/recherche/2026-10-05_breit/08_hardware.md:103`
 - **Begriffe:** datenkodierung
 
+### `shutova2025cache` — Cache Me If You Must: Adaptive Key-Value Quantization for Large Language Models
+- **arXiv:** 2501.19392 · **Autoren:** Shutova, Malinovskii, Egiazarian, Kuznedelev, Mazur, Surkov, Ermakov, Alistarh · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/Z1_literatur.md:66
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/Z1_literatur.md:66`
+- **Begriffe:** 
+
+### `si2024can` — Can LLMs Generate Novel Research Ideas? A Large-Scale Human Study with 100+ NLP Researchers
+- **arXiv:** 2409.04109 · **Autoren:** Si, Yang, Hashimoto · **Jahr:** 2024
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/Z1_kreativforschung.md:158
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/Z1_kreativforschung.md:158`
+- **Begriffe:** 
+
+### `sikdar2026layerroute` — LayerRoute: Adaptive Layer-Skipping with LoRA-Preserved Quality for Efficient LLM Inference
+- **arXiv:** 2609.13682 · **Autoren:** Sikdar · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:333
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:333`
+- **Begriffe:** 
+
 ### `sim_verrauschte_magie2026` — Klassische Simulation mit verrauschten Magiezustaenden
 - **arXiv:** 2601.10111 · **Autoren:** unvollständig · **Jahr:** 2026
 - **Lesestatus:** nur Titel · **unvollständig:** Autoren, Venue
@@ -2400,6 +3930,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Volltext: kein Vergleich Quadrat gegen |x| und kein reines x^2; stuetzt 'Quadrat hilft gegen ReLU', nicht 'Quadrat schlaegt |x|'.
 - **Fundstellen:** `INSTITUT/recherche/2026-10-07_volltext_arxiv.md:56`, `INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:86`, `INSTITUT/recherche/2026-10-28_welle3/f1_bericht.md:62`, `INSTITUT/recherche/2026-10-28_welle3/f1_bericht.md:114`
 - **Begriffe:** quadrat-aktivierung, transformer-ffn
+
+### `son2025nsnquant` — NSNQuant: A Double Normalization Approach for Calibration-Free Low-Bit Vector Quantization of KV Cache
+- **arXiv:** 2505.18231 · **Autoren:** Son, Choi, Yoo · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/phase2/runde1/W6_ideen.md:17
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/phase2/runde1/W6_ideen.md:17`
+- **Begriffe:** 
 
 ### `spinquant2024` — SpinQuant: LLM Quantization with Learned Rotations
 - **arXiv:** 2405.16406 · **Autoren:** Liu, Z. et al. · **Jahr:** 2024
@@ -2518,6 +4057,51 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/05_parametereffizienz.md:25`, `INSTITUT/recherche/2026-10-05_breit/05_parametereffizienz.md:102`
 - **Begriffe:** tensornetz, quanteninspiriert, born-auslese
 
+### `stutz2020bit` — Bit Error Robustness for Energy-Efficient DNN Accelerators
+- **arXiv:** 2006.13977 · **Autoren:** Stutz, Chandramoorthy, Hein, Schiele · **Jahr:** 2020
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/phase2/runde1/W5_ideen.md:9
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/phase2/runde1/W5_ideen.md:9`, `INSTITUT/phase2/runde1/W5_ideen.md:14`, `INSTITUT/phase2/runde1/W5_ideen.md:15`, `INSTITUT/phase2/runde1/W5_ideen.md:42`, `INSTITUT/phase2/runde1/W5_ideen.md:50` …
+- **Begriffe:** 
+
+### `stutz2021random` — Random and Adversarial Bit Error Robustness: Energy-Efficient and Secure DNN Accelerators
+- **arXiv:** 2104.08323 · **Autoren:** Stutz, Chandramoorthy, Hein, Schiele · **Jahr:** 2021
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/phase2/runde1/W5_ideen.md:9
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/phase2/runde1/W5_ideen.md:9`, `INSTITUT/phase2/runde1/W5_ideen.md:50`
+- **Begriffe:** 
+
+### `su2025rotatekv` — RotateKV: Accurate and Robust 2-Bit KV Cache Quantization for LLMs via Outlier-Aware Adaptive Rotations
+- **arXiv:** 2501.16383 · **Autoren:** Su, Chen, Shen, Wei, Li, Yu, Yuan · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:79
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:79`
+- **Begriffe:** 
+
+### `su2026d` — D-Quant: Driftable Entropy Coding for KV Cache Quantization
+- **arXiv:** 2609.19880 · **Autoren:** Su, Liu, Yu, Zhu · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:206
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:206`
+- **Begriffe:** 
+
+### `su2026muonq` — MuonQ: Enhancing Low-Bit Muon Quantization via Directional Fidelity Optimization
+- **arXiv:** 2605.11396 · **Autoren:** Su, Zhang, Liu, Zhao, Zhang · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:136
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:136`
+- **Begriffe:** 
+
 ### `surrogat_skalierbar2025` — (Skalierbarkeit klassischer Surrogate fuer Quantenmodelle)
 - **arXiv:** 2508.06131 · **Autoren:** unvollständig · **Jahr:** 2025
 - **Lesestatus:** nur Titel · **unvollständig:** Autoren, Titel, Venue
@@ -2526,6 +4110,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Hintergrund.
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/02_trainierbar_simulierbar.md:41`
 - **Begriffe:** dequantisierung
+
+### `szorc2025element` — Element-wise Modulation of Random Matrices for Efficient Neural Layers
+- **arXiv:** 2512.13480 · **Autoren:** Szorc · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:364
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:364`
+- **Begriffe:** 
 
 ### `t_count_numerisch2026` — T Count as a Numerically Solvable Minimization Problem
 - **arXiv:** 2603.25101 · **Autoren:** unvollständig · **Jahr:** 2026
@@ -2536,6 +4129,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/NEUHEIT_BORN_MAGIE.md:63`
 - **Begriffe:** t-zaehlung
 
+### `tang2018quantum` — Quantum principal component analysis only achieves an exponential speedup because of its state preparation assumptions
+- **arXiv:** 1811.00414 · **Autoren:** Tang · **Jahr:** 2018 · **Venue:** Phys. Rev. Lett. 127, 060503 (2021); doi:10.1103/PhysRevLett.127.060503
+- **Lesestatus:** nur Titel
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/Z1_grenzen.md:76
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/Z1_grenzen.md:76`
+- **Begriffe:** 
+
 ### `tang2019` — A quantum-inspired classical algorithm for recommendation systems
 - **arXiv:** 1807.04271 · **Autoren:** Tang · **Jahr:** 2019 · **Venue:** STOC 2019 (Proc. 51st ACM SIGACT Symposium on Theory of Computing)
 - **Lesestatus:** Auszug
@@ -2544,6 +4146,24 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Standardquelle.
 - **Fundstellen:** `INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:100`
 - **Begriffe:** dequantisierung, quanteninspiriert
+
+### `tang2024bi` — Bi-Mamba: Towards Accurate 1-Bit State Space Models
+- **arXiv:** 2411.11843 · **Autoren:** Tang, Ma, Li, Sun, Shen · **Jahr:** 2024
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:239
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:239`
+- **Begriffe:** 
+
+### `tang2025convergence` — A Convergence Analysis of Adaptive Optimizers under Floating-point Quantization
+- **arXiv:** 2510.21314 · **Autoren:** Tang, Li, Zou · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:328
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:328`
+- **Begriffe:** 
 
 ### `tensorgpt2023` — TensorGPT
 - **arXiv:** 2307.00526 · **Autoren:** unvollständig · **Jahr:** 2023
@@ -2580,6 +4200,24 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Literaturkarte.
 - **Fundstellen:** `A/sources/literature_cards/tensor_networks.md:16`
 - **Begriffe:** tensornetz-kompression
+
+### `topollai2026understanding` — Understanding Quantization of Optimizer States in LLM Pre-training: Dynamics of State Staleness and Effectiveness of State Resets
+- **arXiv:** 2603.16731 · **Autoren:** Topollai, Choromanska · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:135
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:135`
+- **Begriffe:** 
+
+### `tseng2024qtip` — QTIP: Quantization with Trellises and Incoherence Processing
+- **arXiv:** 2406.11235 · **Autoren:** Tseng, Sun, Hou, Sa · **Jahr:** 2024
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/phase2/runde1/W6_ideen.md:26
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/phase2/runde1/W6_ideen.md:26`, `INSTITUT/recherche/zyklus/Z1_grenzen.md:76`, `INSTITUT/recherche/zyklus/Z1_literatur.md:58`
+- **Begriffe:** 
 
 ### `tseng2024quipsharp` — QuIP#: Even Better LLM Quantization with Hadamard Incoherence and Lattice Codebooks
 - **arXiv:** 2402.04396 · **Autoren:** Tseng, Chee, Sun, Kuleshov, De Sa · **Jahr:** 2024 · **Venue:** ICML 2024 (PMLR 235)
@@ -2626,6 +4264,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/NEUHEIT_BORN_MAGIE.md:35`, `INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:90`
 - **Begriffe:** unitaer, born-auslese
 
+### `velcicky2024deepncode` — DeepNcode: Encoding-Based Protection against Bit-Flip Attacks on Neural Networks
+- **arXiv:** 2405.13891 · **Autoren:** Velčický, Breier, Kovačević, Hou · **Jahr:** 2024 · **Venue:** IEEE Trans. Emerg. Topics Comput., vol. 14, no. 3, pp. 1181-1196, 2026; doi:10.1109/TETC.2026.3704626
+- **Lesestatus:** nur Titel
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/phase2/runde1/W5_ideen.md:33
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/phase2/runde1/W5_ideen.md:33`, `INSTITUT/phase2/runde1/W6_ideen.md:53`
+- **Begriffe:** 
+
 ### `viazovska2017` — The sphere packing problem in dimension 8
 - **arXiv:** 1603.04246 · **Autoren:** Viazovska · **Jahr:** 2017 · **Venue:** Annals of Mathematics 185(3) (2017)
 - **Lesestatus:** Abstract
@@ -2633,6 +4280,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **QIRE-Bezug:** Kap. 2.4/3.3 (E8-Codebuch in QuIP#)
 - **Neuheitsprüfung:** Mathematische Grundlage des E8-Codebuchs.
 - **Begriffe:** quantisierung-ternaer
+
+### `villumsen2026quadratic` — Quadratic Unconstrained Binary Optimisation for Training and Regularisation of Binary Neural Networks
+- **arXiv:** 2601.00449 · **Autoren:** Villumsen, Sugita · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:219
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:219`
+- **Begriffe:** 
 
 ### `vqa_eft2024` — Variational Quantum Algorithms in the era of Early Fault Tolerance
 - **arXiv:** unvollständig (keine ID) · **Autoren:** unvollständig · **Jahr:** 2024 · **Venue:** ACM/ISCA 2024 (DOI 10.1145/3695053.3731112)
@@ -2651,6 +4307,51 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:28`, `INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:112`
 - **Begriffe:** zustandspraeparation, hadamard-walsh
 
+### `wang2024mamba` — The Mamba in the Llama: Distilling and Accelerating Hybrid Models
+- **arXiv:** 2408.15237 · **Autoren:** Wang, Paliotta, May, Rush, Dao · **Jahr:** 2024
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:51
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:51`
+- **Begriffe:** 
+
+### `wang2024q` — Q-Sparse: All Large Language Models can be Fully Sparsely-Activated
+- **arXiv:** 2407.10969 · **Autoren:** Wang, Ma, Wang, Wei · **Jahr:** 2024
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:36
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:36`, `INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:84`
+- **Begriffe:** 
+
+### `wang2025bitnet` — BitNet v2: Native 4-bit Activations with Hadamard Transformation for 1-bit LLMs
+- **arXiv:** 2504.18415 · **Autoren:** Wang, Ma, Wei · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w8_bericht.md:107
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-27_welle/w8_bericht.md:107`, `INSTITUT/recherche/zyklus/Z1_kombinator.md:50`, `INSTITUT/recherche/zyklus/Z1_kombinator.md:164`
+- **Begriffe:** 
+
+### `wang2026beyond` — Beyond Dense Adam States: Adaptive Log-Space Quantization for Memory-Efficient Optimizers
+- **arXiv:** 2608.22322 · **Autoren:** Wang · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:138
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:138`
+- **Begriffe:** 
+
+### `wang2026lc` — LC-QAT: Data-Efficient 2-Bit QAT for LLMs via Linear-Constrained Vector Quantization
+- **arXiv:** 2606.10531 · **Autoren:** Wang, Yu, Zhao, Wang, Han · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:83
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:83`
+- **Begriffe:** 
+
 ### `wang2026lernbar_nicht_simulierbar` — Learnable yet not simulable: a quantum resource theory of learning models
 - **arXiv:** 2608.02325 · **Autoren:** Wang, Du, Tao · **Jahr:** 2026
 - **Lesestatus:** Auszug · **unvollständig:** Venue
@@ -2659,6 +4360,33 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Praezisest neue Form 'lernbar, aber nicht simulierbar'.
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/02_trainierbar_simulierbar.md:29`, `INSTITUT/recherche/2026-10-05_breit/02_trainierbar_simulierbar.md:114`, `INSTITUT/recherche/2026-10-05_breit/04_magie.md:107`, `INSTITUT/recherche/2026-10-05_breit/04_magie.md:268`
 - **Begriffe:** trainierbarkeit, dequantisierung, sre
+
+### `wang2026offq` — OffQ: Taming Structured Outliers in LLM Quantization by Offsetting
+- **arXiv:** 2606.07116 · **Autoren:** Wang, Mueller, Zhuang, Salzmann, Cavigelli · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:189
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:189`
+- **Begriffe:** 
+
+### `wang2026tron` — TRON: Trainable, architecture-reconfigurable random optical neural networks
+- **arXiv:** 2604.16228 · **Autoren:** Wang, Xia, Wright, Onodera, Stein, Hu, McMahon, Gigan · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-28_welle2/k4_ideen.md:10
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-28_welle2/k4_ideen.md:10`
+- **Begriffe:** 
+
+### `wei2024t` — T-MAC: CPU Renaissance via Table Lookup for Low-Bit LLM Deployment on Edge
+- **arXiv:** 2407.00088 · **Autoren:** Wei, Cao, Cao, Ma, Wang, Zhang, Yang · **Jahr:** 2024 · **Venue:** doi:10.1145/3689031.3696099
+- **Lesestatus:** nur Titel
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/phase2/runde1/W6_ideen.md:27
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/phase2/runde1/W6_ideen.md:27`, `INSTITUT/recherche/zyklus/STROM.md:310`
+- **Begriffe:** 
 
 ### `wellenfunktion_sprache2026` — Deep Sequence Modeling with Quantum Dynamics: Language as a Wave Function
 - **arXiv:** 2602.22255 · **Autoren:** unvollständig · **Jahr:** 2026
@@ -2687,6 +4415,69 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_neuheit_I-036-v2.md:36`
 - **Begriffe:** hadamard-walsh, strukturierte-schichten
 
+### `wilhelm2026beyond` — Beyond Test-Time Compute Strategies: Advocating Energy-per-Token in LLM Inference
+- **arXiv:** 2603.20224 · **Autoren:** Wilhelm, Wittkopp, Kao · **Jahr:** 2026 · **Venue:** EuroMLSys2025
+- **Lesestatus:** nur Titel
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:224
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:224`
+- **Begriffe:** 
+
+### `wolter2020neural` — Neural network compression via learnable wavelet transforms
+- **arXiv:** 2004.09569 · **Autoren:** Wolter, Lin, Yao · **Jahr:** 2020
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-28_welle2/k4_ideen.md:9
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-28_welle2/k4_ideen.md:9`
+- **Begriffe:** 
+
+### `wortsman2020supermasks` — Supermasks in Superposition
+- **arXiv:** 2006.14769 · **Autoren:** Wortsman, Ramanujan, Liu, Kembhavi, Rastegari, Yosinski, Farhadi · **Jahr:** 2020
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:104
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:104`
+- **Begriffe:** 
+
+### `wu2025bitnet` — BitNet Distillation
+- **arXiv:** 2510.13998 · **Autoren:** Wu, Huang, Wang, Song, Dong, Xia, Wei · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:49
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:49`, `INSTITUT/recherche/zyklus/Z1_kombinator.md:34`, `INSTITUT/recherche/zyklus/Z1_kombinator.md:167`
+- **Begriffe:** 
+
+### `xiang2024dfrot` — DFRot: Achieving Outlier-Free and Massive Activation-Free for Rotated LLMs with Refined Rotation
+- **arXiv:** 2412.00648 · **Autoren:** Xiang, Zhang · **Jahr:** 2024
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:104
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:104`
+- **Begriffe:** 
+
+### `xiao2025outlier` — Outlier Smoothing with Closed-Form Rotations for W4A4 Large Language Model Quantization
+- **arXiv:** 2511.22316 · **Autoren:** Xiao, Ji, Li, Liu, Jun, Wang, Li, Zhong et al. · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:257
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:257`
+- **Begriffe:** 
+
+### `xu2024onebit` — OneBit: Towards Extremely Low-bit Large Language Models
+- **arXiv:** 2402.11295 · **Autoren:** Xu, Han, Yang, Wang, Zhu, Liu, Liu, Che · **Jahr:** 2024
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/Z1_literatur.md:62
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/Z1_literatur.md:62`
+- **Begriffe:** 
+
 ### `xu2025butterflyquant` — ButterflyQuant
 - **arXiv:** 2509.09679 · **Autoren:** Xu u. a. · **Jahr:** 2025
 - **Lesestatus:** Volltext · **unvollständig:** Venue
@@ -2695,6 +4486,51 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Keine Clifford-/Magie-Betrachtung; Pflichtzitat (Volltext gelesen).
 - **Fundstellen:** `INSTITUT/NEUHEIT_BORN_MAGIE.md:67`, `INSTITUT/recherche/2026-10-07_volltext_2.md:123`
 - **Begriffe:** butterfly, quantisierung, hadamard-walsh
+
+### `xu2025mambaquant` — MambaQuant: Quantizing the Mamba Family with Variance Aligned Rotation Methods
+- **arXiv:** 2501.13484 · **Autoren:** Xu, Yue, Hu, Yuan, Jiang, Chen, Yu, Xu et al. · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:298
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:298`
+- **Begriffe:** 
+
+### `xu2025specee` — SpecEE: Accelerating Large Language Model Inference with Speculative Early Exiting
+- **arXiv:** 2504.08850 · **Autoren:** Xu, Pan, Zhou, Chen, Li, Lian, Wu, Dai · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:331
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:331`
+- **Begriffe:** 
+
+### `xu2026bit` — Bit-by-Bit: Progressive QAT Strategy with Outlier Channel Splitting for Stable Low-Bit LLMs
+- **arXiv:** 2604.07888 · **Autoren:** Xu, Gu, Li, Wang, Liu, Liu, Zhu, Yang et al. · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:327
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:327`
+- **Begriffe:** 
+
+### `xu2026kbvq` — KBVQ-MoE: KLT-guided SVD with Bias-Corrected Vector Quantization for MoE Large Language Models
+- **arXiv:** 2602.11184 · **Autoren:** Xu, Zhao, Hu, Chen, Yang · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:334
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:334`
+- **Begriffe:** 
+
+### `yamada2025ai` — The AI Scientist-v2: Workshop-Level Automated Scientific Discovery via Agentic Tree Search
+- **arXiv:** 2504.08066 · **Autoren:** Yamada, Lange, Lu, Hu, Lu, Foerster, Clune, Ha · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/Z1_kreativforschung.md:168
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/Z1_kreativforschung.md:168`
+- **Begriffe:** 
 
 ### `yang2015deepfried` — Deep Fried Convnets
 - **arXiv:** 1412.7149 · **Autoren:** Yang u. a. · **Jahr:** 2015 · **Venue:** ICCV 2015
@@ -2705,6 +4541,42 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/11_hardware_effizienz_klassisch.md:126`, `INSTITUT/recherche/2026-10-07_volltext_arxiv.md:4`, `INSTITUT/recherche/2026-10-07_volltext_arxiv.md:55`, `INSTITUT/recherche/zyklus/STROM.md:365`
 - **Begriffe:** strukturierte-schichten, hadamard-walsh, klassifikationskopf
 
+### `yang2024loretta` — LoRETTA: Low-Rank Economic Tensor-Train Adaptation for Ultra-Low-Parameter Fine-Tuning of Large Language Models
+- **arXiv:** 2402.11417 · **Autoren:** Yang, Zhou, Wong, Zhang · **Jahr:** 2024
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w8_bericht.md:122
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-27_welle/w8_bericht.md:122`
+- **Begriffe:** 
+
+### `yang2026fluxbin` — FluxBin: Flexible LUT-based Ultra-low-bit LLM Inference by Algorithm-Kernel Synergy
+- **arXiv:** 2608.15602 · **Autoren:** Yang, Yang, Xiao, Xu, Chen, Liu, Ding, Hu et al. · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:221
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:221`
+- **Begriffe:** 
+
+### `yao2026gamma` — GAMMA: Global Bit Allocation for Mixed-Precision Models under Arbitrary Budgets
+- **arXiv:** 2605.18475 · **Autoren:** Yao, Zhao, Wang, Han · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:133
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:133`
+- **Begriffe:** 
+
+### `yi2026manifoldflow` — ManifoldFlow: Spectrum-Learnable Stiefel Optimization via SPD Relaxation
+- **arXiv:** 2607.04535 · **Autoren:** Yi, Song · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:296
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:296`
+- **Begriffe:** 
+
 ### `yomo2025` — You Only Measure Once
 - **arXiv:** 2509.20090 · **Autoren:** unvollständig · **Jahr:** 2025
 - **Lesestatus:** Volltext · **unvollständig:** Autoren, Venue
@@ -2713,6 +4585,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Training auf Schussrauschen ist bekannt; H2 nicht als neu verkaufen.
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/01_holevo.md:41`, `INSTITUT/recherche/2026-10-05_breit/01_holevo.md:137`, `INSTITUT/recherche/2026-10-07_volltext_2.md:95`, `INSTITUT/recherche/2026-10-07_volltext_arxiv.md:58`
 - **Begriffe:** schusszahl, marge
+
+### `yoshihara2026different` — Different Layers, Different Manifolds: Module-Wise Weight-Space Geometry in Transformer Optimization
+- **arXiv:** 2606.13276 · **Autoren:** Yoshihara · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:295
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:295`
+- **Begriffe:** 
 
 ### `yu2016sorf` — Orthogonal Random Features
 - **arXiv:** 1610.09072 · **Autoren:** Yu, Suresh, Choromanski, Holtmann-Rice, Kumar · **Jahr:** 2016 · **Venue:** NeurIPS 2016 (NIPS 29)
@@ -2723,6 +4604,60 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:35`
 - **Begriffe:** zufallsmerkmale, hadamard-walsh, strukturierte-schichten
 
+### `yu2024kan` — KAN or MLP: A Fairer Comparison
+- **arXiv:** 2407.16674 · **Autoren:** Yu, Yu, Wang · **Jahr:** 2024
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:31
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:31`, `INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:91`
+- **Begriffe:** 
+
+### `yue2025pcdvq` — PCDVQ: Enhancing Vector Quantization for Large Language Models via Polar Coordinate Decoupling
+- **arXiv:** 2506.05432 · **Autoren:** Yue, Xu, Yuan, Yang, Wu, Nie · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/phase2/runde1/W6_ideen.md:17
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/phase2/runde1/W6_ideen.md:17`
+- **Begriffe:** 
+
+### `yun2026output` — Output-Aware Rotation for INT2 KV-Cache Quantization
+- **arXiv:** 2608.02691 · **Autoren:** Yun, Lim, Cheong, Lee, Annavaram, Karimireddy, Yoo · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:78
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:78`
+- **Begriffe:** 
+
+### `zeinali2026any` — Any Orthogonal Transform Will Do: Range Reduction Explains Rotation-Based Quantization for Super-Resolution
+- **arXiv:** 2601.21069 · **Autoren:** Zeinali, Wang, Zhang, Fu · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/phase2/runde1/W6_ideen.md:44
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/phase2/runde1/W6_ideen.md:44`, `INSTITUT/recherche/zyklus/STROM.md:66`
+- **Begriffe:** 
+
+### `zeng2024gqsa` — GQSA: Group Quantization and Sparsity for Accelerating Large Language Model Inference
+- **arXiv:** 2412.17560 · **Autoren:** Zeng, Liu, Yang, Chen, Fu, Mei · **Jahr:** 2024
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:237
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:237`
+- **Begriffe:** 
+
+### `zhan2026continuous` — Continuous-Time Quantum Walks based Graph Neural Network
+- **arXiv:** 2608.20738 · **Autoren:** Zhan, Gao, Li, Liu, sun · **Jahr:** 2026 · **Venue:** CIKM 2026
+- **Lesestatus:** nur Titel
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:66
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:66`, `INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:117`, `INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:119`
+- **Begriffe:** 
+
 ### `zhang2022gradient_skalierung` — (Anfangsvarianz ~ 1/L haelt Gradienten polynomial)
 - **arXiv:** 2203.09376 · **Autoren:** Zhang u. a. · **Jahr:** 2022 · **Venue:** NeurIPS 2022
 - **Lesestatus:** Auszug · **unvollständig:** Titel
@@ -2731,6 +4666,24 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Initialisierung, kein Gewinngesetz.
 - **Fundstellen:** `INSTITUT/recherche/2026-10-07_volltext_2.md:151`, `INSTITUT/recherche/2026-10-07_volltext_2.md:175`
 - **Begriffe:** trainierbarkeit, skalierung, initialisierung
+
+### `zhang2023lora` — LoRA-FA: Efficient and Effective Low Rank Representation Fine-tuning
+- **arXiv:** 2308.03303 · **Autoren:** Zhang, Zhang, Shi, Chu, Li · **Jahr:** 2023
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:105
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:105`
+- **Begriffe:** 
+
+### `zhang2024kv` — KV Cache is 1 Bit Per Channel: Efficient Large Language Model Inference with Coupled Quantization
+- **arXiv:** 2405.03917 · **Autoren:** Zhang, Yi, Xu, Shrivastava · **Jahr:** 2024
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/Z1_literatur.md:67
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/Z1_literatur.md:67`
+- **Begriffe:** 
 
 ### `zhang2024lernbarkeit_clifford` — (Lernbarkeit ueber Landschaftsfluktuation, per Clifford-Sampling schaetzbar)
 - **arXiv:** 2406.11805 · **Autoren:** Zhang, Zhu, Wang · **Jahr:** 2024
@@ -2750,6 +4703,96 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-10-07_volltext_2.md:173`
 - **Begriffe:** adapter-peft, skalierungsgesetze
 
+### `zhang2025learning` — Learning Grouped Lattice Vector Quantizers for Low-Bit LLM Compression
+- **arXiv:** 2510.20984 · **Autoren:** Zhang, Wu, Wang, Lin · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:345
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:345`
+- **Begriffe:** 
+
+### `zhang2025speculative` — Speculative Decoding Meets Quantization: Compatibility Evaluation and Hierarchical Framework Design
+- **arXiv:** 2505.22179 · **Autoren:** Zhang, Zhao, Han, Zhao, Xu, Cao, Zhu · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:315
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:315`
+- **Begriffe:** 
+
+### `zhang2025tensor` — Tensor Product Attention Is All You Need
+- **arXiv:** 2501.06425 · **Autoren:** Zhang, Liu, Yuan, Qin, Yuan, Gu, Yao · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w8_bericht.md:45
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-10-27_welle/w8_bericht.md:45`, `INSTITUT/recherche/2026-10-27_welle/w8_bericht.md:112`, `INSTITUT/recherche/zyklus/STROM.md:50`
+- **Begriffe:** 
+
+### `zhang2025ternaryclip` — TernaryCLIP: Efficiently Compressing Vision-Language Models with Ternary Weights and Distilled Knowledge
+- **arXiv:** 2510.21879 · **Autoren:** Zhang, Tang, Wu, Hu, Li, Zhang, Zhang, Zhang · **Jahr:** 2025
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:245
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:245`
+- **Begriffe:** 
+
+### `zhang2026attn` — Attn-QAT: 4-Bit Attention With Quantization-Aware Training
+- **arXiv:** 2603.00040 · **Autoren:** Zhang, Noto, Tan, Jiang, Lin, Zhou, Zhang · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:225
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:225`
+- **Begriffe:** 
+
+### `zhang2026beyond` — Beyond Outliers: A Data-Free Layer-wise Mixed-Precision Quantization Approach Driven by Numerical and Structural Dual-Sensitivity
+- **arXiv:** 2603.17354 · **Autoren:** Zhang, Chen, Su, Liang, Xiong, Xu, Xiao, Tao et al. · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:134
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:134`
+- **Begriffe:** 
+
+### `zhang2026pquant` — pQuant: Towards Effective Low-Bit Language Models via Decoupled Linear Quantization-Aware Training
+- **arXiv:** 2602.22592 · **Autoren:** Zhang, Liu, Hu, Bai, Zhang, Cui · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:164
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:164`
+- **Begriffe:** 
+
+### `zhang2026rdkv` — RDKV: Rate-Distortion Bit Allocation for Joint Eviction and Quantization of the KV Cache
+- **arXiv:** 2605.08317 · **Autoren:** Zhang, Guo, Benini, Li · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:269
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:269`
+- **Begriffe:** 
+
+### `zhang2026scaling` — Scaling Laws for Precision in High-Dimensional Linear Regression
+- **arXiv:** 2602.19241 · **Autoren:** Zhang, Tang, Liang, Zou · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:11
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:11`
+- **Begriffe:** 
+
+### `zhang2026sparse` — Sparse-BitNet: 1.58-bit LLMs are Naturally Friendly to Semi-Structured Sparsity
+- **arXiv:** 2603.05168 · **Autoren:** Zhang, Wu, Huang, Wang, Shao, Hao, Chi, Dong et al. · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:44
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:44`
+- **Begriffe:** 
+
 ### `zhang_yung_yuan` — (Tiefe/Ancilla-Tradeoff bei Zustandspraeparation)
 - **arXiv:** 2108.06150 · **Autoren:** Zhang, Yung, Yuan · **Jahr:** 2021
 - **Lesestatus:** Auszug · **unvollständig:** Titel, Venue
@@ -2758,6 +4801,33 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Auszug.
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:18`, `INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:104`
 - **Begriffe:** zustandspraeparation
+
+### `zhao2024qspec` — QSpec: Speculative Decoding with Complementary Quantization Schemes
+- **arXiv:** 2410.11305 · **Autoren:** Zhao, Lu, Wang, Kong, Wu · **Jahr:** 2024 · **Venue:** Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing (EMNLP 2025)
+- **Lesestatus:** nur Titel
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/Z1_kombinator.md:66
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/Z1_kombinator.md:66`, `INSTITUT/recherche/zyklus/Z1_kombinator.md:168`
+- **Begriffe:** 
+
+### `zhao2026twla` — TWLA: Achieving Ternary Weights and Low-Bit Activations for LLMs via Post-Training Quantization
+- **arXiv:** 2606.13054 · **Autoren:** Zhao, Xu, Chen, Hu, Jiang, Yang · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:117
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:117`
+- **Begriffe:** 
+
+### `zhu2026new` — A New Class of Geometric Analog Error Correction Codes for Crossbar Based In-Memory Computing
+- **arXiv:** 2603.03723 · **Autoren:** Zhu, Yuan, Roth, Siegel, Jiang · **Jahr:** 2026
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/phase2/runde1/W5_ideen.md:32
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/phase2/runde1/W5_ideen.md:32`
+- **Begriffe:** 
 
 ### `zustandspraep_cnot_unter2021` — (Untere CNOT-Schranke fuer Zustandspraeparation)
 - **arXiv:** 2111.03132 · **Autoren:** unvollständig · **Jahr:** 2021

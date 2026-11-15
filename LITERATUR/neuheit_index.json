@@ -2667,6 +2667,23 @@
    ],
    "fundstellen": []
   },
+  "aggarwal2026rethinking": {
+   "arxiv": "2603.08343",
+   "autoren": "Aggarwal, Kumar",
+   "jahr": 2026,
+   "titel": "Rethinking Attention Output Projection: Structured Hadamard Transforms for Efficient Transformers",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:268",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:268"
+   ]
+  },
   "aghajanyan2021": {
    "arxiv": "2012.13255",
    "autoren": "Aghajanyan et al.",
@@ -2688,6 +2705,74 @@
    "fundstellen": [
     "INSTITUT/recherche/2026-10-05_breit/05_parametereffizienz.md:18",
     "INSTITUT/recherche/2026-10-05_breit/05_parametereffizienz.md:97"
+   ]
+  },
+  "ai2025practical": {
+   "arxiv": "2505.02222",
+   "autoren": "AI, :, Shah, Polloreno, Stratos, Monk, Chaluvaraju, Hojel et al.",
+   "jahr": 2025,
+   "titel": "Practical Efficiency of Muon for Pretraining",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w8_bericht.md:169",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-27_welle/w8_bericht.md:169"
+   ]
+  },
+  "aizpurua2024quantum": {
+   "arxiv": "2410.17397",
+   "autoren": "Aizpurua, Loren, Jahromi, Singh, Orus",
+   "jahr": 2024,
+   "titel": "Quantum Large Language Models via Tensor Network Disentanglers",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/Z1_literatur.md:73",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/Z1_literatur.md:73"
+   ]
+  },
+  "albert2025randlora": {
+   "arxiv": "2502.00987",
+   "autoren": "Albert, Zhang, Saratchandran, Rodriguez-Opazo, Hengel, Abbasnejad",
+   "jahr": 2025,
+   "titel": "RandLoRA: Full-rank parameter-efficient fine-tuning of large models",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/Z1_literatur.md:77",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/Z1_literatur.md:77"
+   ]
+  },
+  "allenzhu2024physics": {
+   "arxiv": "2404.05405",
+   "autoren": "Allen-Zhu, Li",
+   "jahr": 2024,
+   "titel": "Physics of Language Models: Part 3.3, Knowledge Capacity Scaling Laws",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/Z1_grenzen.md:76",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/Z1_grenzen.md:76"
    ]
   },
   "almost_ft_qml2025": {
@@ -2782,6 +2867,23 @@
     "INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:117"
    ]
   },
+  "an2026rest": {
+   "arxiv": "2605.08840",
+   "autoren": "An, Lu, Zhu, Yu, Zhao, Wu, Tang, Wang",
+   "jahr": 2026,
+   "titel": "ReST-KV: Robust KV Cache Eviction with Layer-wise Output Reconstruction and Spatial-Temporal Smoothing",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:270",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:270"
+   ]
+  },
   "angrisani2025pauli": {
    "arxiv": "2409.01706",
    "autoren": "Angrisani et al.",
@@ -2801,6 +2903,23 @@
    "fundstellen": [
     "INSTITUT/recherche/2026-10-05_breit/02_trainierbar_simulierbar.md:35",
     "INSTITUT/recherche/2026-10-05_breit/02_trainierbar_simulierbar.md:116"
+   ]
+  },
+  "anjum2024tensor": {
+   "arxiv": "2408.01008",
+   "autoren": "Anjum, Eren, Boureima, Alexandrov, Bhattarai",
+   "jahr": 2024,
+   "titel": "Tensor Train Low-rank Approximation (TT-LoRA): Democratizing AI with Accelerated LLMs",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w8_bericht.md:117",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-27_welle/w8_bericht.md:117"
    ]
   },
   "anticoncentration2025": {
@@ -2843,6 +2962,55 @@
    ],
    "fundstellen": []
   },
+  "ardakani2025llmpi": {
+   "arxiv": "2504.02118",
+   "autoren": "Ardakani, Malekar, Zand",
+   "jahr": 2025,
+   "titel": "LLMPi: Optimizing LLMs for High-Throughput on Raspberry Pi",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:222",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:222"
+   ]
+  },
+  "ashkboos2025halo": {
+   "arxiv": "2501.02625",
+   "autoren": "Ashkboos, Nikdan, Tabesh, Castro, Hoefler, Alistarh",
+   "jahr": 2025,
+   "titel": "HALO: Hadamard-Assisted Lower-Precision Optimization for LLMs",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:29",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:29"
+   ]
+  },
+  "atallah2026layer": {
+   "arxiv": "2603.02958",
+   "autoren": "Atallah, Herrman",
+   "jahr": 2026,
+   "titel": "Layer-wise QUBO-Based Training of CNN Classifiers for Quantum Annealing",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:218",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:218"
+   ]
+  },
   "audenaert2007chernoff": {
    "arxiv": "quant-ph/0610027",
    "autoren": "Audenaert et al.",
@@ -2884,6 +3052,25 @@
     "INSTITUT/recherche/2026-10-07_volltext_2.md:49"
    ]
   },
+  "bacellar2026from": {
+   "arxiv": "2603.22770",
+   "autoren": "Bacellar, Chemudupati, Nag, Seigler, Lima, França, John",
+   "jahr": 2026,
+   "titel": "From Arithmetic to Logic: The Resilience of Logic and Lookup-Based Neural Networks Under Parameter Bit-Flips",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/phase2/runde1/W5_ideen.md:9",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/phase2/runde1/W5_ideen.md:9",
+    "INSTITUT/phase2/runde1/W5_ideen.md:41",
+    "INSTITUT/recherche/zyklus/STROM.md:62"
+   ]
+  },
   "banchi2021qib": {
    "arxiv": "2102.08991",
    "autoren": "Banchi, Pereira, Pirandola",
@@ -2902,6 +3089,23 @@
    ],
    "fundstellen": [
     "INSTITUT/recherche/2026-10-07_volltext_2.md:98"
+   ]
+  },
+  "bathula2026embeddings": {
+   "arxiv": "2610.22428",
+   "autoren": "Bathula",
+   "jahr": 2026,
+   "titel": "Embeddings Are Overpriced? A Frozen 16 MB Vocabulary for Small and Ternary Language Models",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:356",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:356"
    ]
   },
   "begusic2023clifford_perturbation": {
@@ -2929,6 +3133,23 @@
     "INSTITUT/recherche/2026-10-05_breit/04_magie.md:62"
    ]
   },
+  "benbasat2026quantizing": {
+   "arxiv": "2605.06014",
+   "autoren": "Ben-Basat, Kuszmaul, Mitzenmacher, Portnoy, Vargaftik",
+   "jahr": 2026,
+   "titel": "Quantizing With Randomized Hadamard Transforms: Efficient Heuristic Now Proven",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:65",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:65"
+   ]
+  },
   "bennett_wiesner_superdense": {
    "arxiv": "0708.3062",
    "autoren": "Bennett, Wiesner (1992)",
@@ -2947,6 +3168,23 @@
    "fundstellen": [
     "INSTITUT/recherche/2026-10-05_breit/01_holevo.md:31",
     "INSTITUT/recherche/2026-10-05_breit/01_holevo.md:125"
+   ]
+  },
+  "bergach2026training": {
+   "arxiv": "2604.04440",
+   "autoren": "Bergach",
+   "jahr": 2026,
+   "titel": "Training Transformers in Cosine Coefficient Space",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/phase2/runde1/W6_ideen.md:44",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/phase2/runde1/W6_ideen.md:44"
    ]
   },
   "bermejo2024qcnn": {
@@ -2987,6 +3225,41 @@
    "fundstellen": [
     "INSTITUT/recherche/2026-10-05_breit/06_skalierung.md:18",
     "INSTITUT/recherche/2026-10-05_breit/06_skalierung.md:128"
+   ]
+  },
+  "beuria2026lindblad": {
+   "arxiv": "2608.04028",
+   "autoren": "Beuria, Shukla",
+   "jahr": 2026,
+   "titel": "Lindblad-Inspired Multi-Timescale Reservoir Computing with Separable Rotation and Dissipation",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:117",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:117",
+    "INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:119"
+   ]
+  },
+  "bingham2026legolm": {
+   "arxiv": "2608.08652",
+   "autoren": "Bingham",
+   "jahr": 2026,
+   "titel": "LegoLM: Structured Weight Sharing for Large Language Models",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:139",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:139"
    ]
   },
   "bitnet158": {
@@ -3319,6 +3592,42 @@
     "INSTITUT/recherche/2026-09-29_clifford_klassifikatoren.md:28"
    ]
   },
+  "can2019kerdock": {
+   "arxiv": "1904.07842",
+   "autoren": "Can, Rengaswamy, Calderbank, Pfister",
+   "jahr": 2019,
+   "titel": "Kerdock Codes Determine Unitary 2-Designs",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/phase2/runde1/W6_ideen.md:10",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/phase2/runde1/W6_ideen.md:10",
+    "INSTITUT/phase2/runde1/W6_ideen.md:17",
+    "INSTITUT/phase2/runde1/W6_ideen.md:35",
+    "INSTITUT/phase2/runde1/W6_ideen.md:43"
+   ]
+  },
+  "cao2026shared": {
+   "arxiv": "2610.09342",
+   "autoren": "Cao, Shao, Qiu, Atarashi, Kashima, Zhao",
+   "jahr": 2026,
+   "titel": "Shared Low-rank Basis Factorization for Data-free Mixture-of-Experts Compression",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/Z1_kombinator.md:98",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/Z1_kombinator.md:98",
+    "INSTITUT/recherche/zyklus/Z1_kombinator.md:165"
+   ]
+  },
   "caro2022generalisierung": {
    "arxiv": "2111.05292",
    "autoren": "Caro et al.",
@@ -3338,6 +3647,23 @@
    "fundstellen": [
     "INSTITUT/recherche/2026-10-05_breit/06_skalierung.md:37",
     "INSTITUT/recherche/2026-10-05_breit/06_skalierung.md:140"
+   ]
+  },
+  "castro2025quartet": {
+   "arxiv": "2505.14669",
+   "autoren": "Castro, Panferov, Tabesh, Sieberling, Chen, Nikdan, Ashkboos, Alistarh",
+   "jahr": 2025,
+   "titel": "Quartet: Native FP4 Training Can Be Optimal for Large Language Models",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/Z1_literatur.md:79",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/Z1_literatur.md:79"
    ]
   },
   "cayley_adapter2026": {
@@ -3431,6 +3757,40 @@
     "INSTITUT/recherche/2026-10-05_breit/02_trainierbar_simulierbar.md:109"
    ]
   },
+  "chavan2026s2d": {
+   "arxiv": "2602.14432",
+   "autoren": "Chavan, Lele, Bamba, Dayal, Raghunathan, Gupta",
+   "jahr": 2026,
+   "titel": "S2D: Selective Spectral Decay for Quantization-Friendly Conditioning of Neural Activations",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:103",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:103"
+   ]
+  },
+  "chavlis2024dendrites": {
+   "arxiv": "2404.03708",
+   "autoren": "Chavlis, Poirazi",
+   "jahr": 2024,
+   "titel": "Dendrites endow artificial neural networks with accurate, robust and parameter-efficient learning",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-28_welle2/k4_ideen.md:8",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-28_welle2/k4_ideen.md:8"
+   ]
+  },
   "chee2023quip": {
    "arxiv": "2307.13304",
    "autoren": "Chee, Cai, Kuleshov, De Sa",
@@ -3467,6 +3827,21 @@
     "INSTITUT/recherche/2026-10-05_breit/05_parametereffizienz.md:20",
     "INSTITUT/recherche/2026-10-05_breit/05_parametereffizienz.md:100",
     "INSTITUT/recherche/zyklus/STROM.md:318"
+   ]
+  },
+  "chen2019symplectic": {
+   "arxiv": "1909.13334",
+   "autoren": "Chen, Zhang, Arjovsky, Bottou",
+   "jahr": 2019,
+   "titel": "Symplectic Recurrent Neural Networks",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:108",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:108"
    ]
   },
   "chen2022pixelfly": {
@@ -3508,6 +3883,73 @@
     "INSTITUT/recherche/2026-10-05_breit/01_holevo.md:122"
    ]
   },
+  "chen2024ternaryllm": {
+   "arxiv": "2406.07177",
+   "autoren": "Chen, Li, Xu, Zhu, Li, Tian, Barsoum, Wang et al.",
+   "jahr": 2024,
+   "titel": "TernaryLLM: Ternarized Large Language Model",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:243",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:243"
+   ]
+  },
+  "chen2025q": {
+   "arxiv": "2503.21970",
+   "autoren": "Chen, Qin, Zhang, Magno, Benini, Li",
+   "jahr": 2025,
+   "titel": "Q-MambaIR: Accurate Quantized Mamba for Efficient Image Restoration",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:242",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:242"
+   ]
+  },
+  "chen2025scaling": {
+   "arxiv": "2505.14302",
+   "autoren": "Chen, Zhang, Liu, Zeng, Xue, Liu, Li, Ma et al.",
+   "jahr": 2025,
+   "titel": "Scaling Law for Quantization-Aware Training",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:171",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:171",
+    "INSTITUT/recherche/zyklus/STROM.md:278"
+   ]
+  },
+  "chen2026bpdq": {
+   "arxiv": "2602.04163",
+   "autoren": "Chen, Li, Xiong, Wang, Yang, Xiao, Li, Wu et al.",
+   "jahr": 2026,
+   "titel": "BPDQ: Bit-Plane Decomposition Quantization on a Variable Grid for Large Language Models",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:203",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:203"
+   ]
+  },
   "cheng2022clifford_init": {
    "arxiv": "2207.01539",
    "autoren": "Cheng, Khosla, Self, Lin, Li, Medina, Kim",
@@ -3534,6 +3976,40 @@
     "INSTITUT/recherche/2026-09-29_clifford_klassifikatoren.md:125"
    ]
   },
+  "cheng2026predicting": {
+   "arxiv": "2608.12597",
+   "autoren": "Cheng, Eslamian, Cheng, Zargham, Cheng",
+   "jahr": 2026,
+   "titel": "Predicting When Random Low-Dimensional Reparameterizations Train Neural Networks",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:363",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:363"
+   ]
+  },
+  "cheung2019superposition": {
+   "arxiv": "1902.05522",
+   "autoren": "Cheung, Terekhov, Chen, Agrawal, Olshausen",
+   "jahr": 2019,
+   "titel": "Superposition of many models into one",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:103",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:103"
+   ]
+  },
   "chia2022sampling": {
    "arxiv": "1910.06151",
    "autoren": "Chia, Gilyen, Li, Lin, Tang, Wang",
@@ -3554,6 +4030,163 @@
     "INSTITUT/recherche/2026-10-05_breit/02_trainierbar_simulierbar.md:121",
     "INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:36",
     "INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:114"
+   ]
+  },
+  "chiang2024quamba": {
+   "arxiv": "2410.13229",
+   "autoren": "Chiang, Chang, Frumkin, Wu, Marculescu",
+   "jahr": 2024,
+   "titel": "Quamba: A Post-Training Quantization Recipe for Selective State Space Models",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:299",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:299",
+    "INSTITUT/recherche/zyklus/Z1_kombinator.md:114",
+    "INSTITUT/recherche/zyklus/Z1_kombinator.md:164"
+   ]
+  },
+  "chiang2025quamba2": {
+   "arxiv": "2503.22879",
+   "autoren": "Chiang, Chang, Frumkin, Wu, Abdelfattah, Marculescu",
+   "jahr": 2025,
+   "titel": "Quamba2: A Robust and Scalable Post-training Quantization Framework for Selective State Space Models",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:48",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:48",
+    "INSTITUT/recherche/zyklus/Z1_kombinator.md:114",
+    "INSTITUT/recherche/zyklus/Z1_kombinator.md:164"
+   ]
+  },
+  "chitsaz2024exploring": {
+   "arxiv": "2407.11722",
+   "autoren": "Chitsaz, Fournier, Mordido, Chandar",
+   "jahr": 2024,
+   "titel": "Exploring Quantization for Efficient Pre-Training of Transformer Language Models",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:209",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:209"
+   ]
+  },
+  "chmiel2025fp4": {
+   "arxiv": "2505.19115",
+   "autoren": "Chmiel, Fishman, Banner, Soudry",
+   "jahr": 2025,
+   "titel": "FP4 All the Way: Fully Quantized Training of LLMs",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:301",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:301"
+   ]
+  },
+  "choi2025rotate": {
+   "arxiv": "2502.15779",
+   "autoren": "Choi, Song, Lim, Yoo",
+   "jahr": 2025,
+   "titel": "Rotate, Clip, and Partition: Towards W2A4KV4 Quantization by Integrating Rotation and Learnable Non-uniform Quantizer",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:8",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:8"
+   ]
+  },
+  "chong2026nanoquant": {
+   "arxiv": "2602.06694",
+   "autoren": "Chong, Kim, Kim, Choi",
+   "jahr": 2026,
+   "titel": "NanoQuant: Efficient Sub-1-Bit Quantization of Large Language Models",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/Z1_grenzen.md:76",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/Z1_grenzen.md:76"
+   ]
+  },
+  "choromanski2016recycling": {
+   "arxiv": "1605.09049",
+   "autoren": "Choromanski, Sindhwani",
+   "jahr": 2016,
+   "titel": "Recycling Randomness with Structure for Sublinear time Kernel Expansions",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:35",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:35"
+   ]
+  },
+  "chung2026low": {
+   "arxiv": "2610.31646",
+   "autoren": "Chung, Du",
+   "jahr": 2026,
+   "titel": "Low-Bit N-Gram Embeddings for Language Models",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:357",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:357"
+   ]
+  },
+  "cim2026pretraining": {
+   "arxiv": "2605.09825",
+   "autoren": "Cim, Arora, Palangappa, Hodak, Dwivedula, Arunachalam, Kandemir",
+   "jahr": 2026,
+   "titel": "Pretraining large language models with MXFP4 on Native FP4 Hardware",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/phase2/runde3/W4_vortest.md:23",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/phase2/runde3/W4_vortest.md:23"
    ]
   },
   "clapton2024": {
@@ -3770,6 +4403,23 @@
     "INSTITUT/NEUHEIT_BORN_MAGIE.md:121"
    ]
   },
+  "dalberto2026statistical": {
+   "arxiv": "2605.08114",
+   "autoren": "D'Alberto",
+   "jahr": 2026,
+   "titel": "Statistical Inference and Quality Measures of KV Cache Quantisations Inspired by TurboQuant",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:86",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:86"
+   ]
+  },
   "dao2019butterfly": {
    "arxiv": "1903.05895",
    "autoren": "Dao u. a.",
@@ -3879,6 +4529,23 @@
     "INSTITUT/recherche/2026-10-06_literatur_struktur.md:35"
    ]
   },
+  "deng2025vim": {
+   "arxiv": "2503.09509",
+   "autoren": "Deng, Li, Wang, Xu, Gu, Huang",
+   "jahr": 2025,
+   "titel": "ViM-VQ: Efficient Post-Training Vector Quantization for Visual Mamba",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:241",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:241"
+   ]
+  },
   "dequant_stoc2022": {
    "arxiv": null,
    "autoren": "Gharibian, Le Gall",
@@ -3895,6 +4562,23 @@
     "arXiv-ID"
    ],
    "fundstellen": []
+  },
+  "dettmers20218": {
+   "arxiv": "2110.02861",
+   "autoren": "Dettmers, Lewis, Shleifer, Zettlemoyer",
+   "jahr": 2021,
+   "titel": "8-bit Optimizers via Block-wise Quantization",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:106",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:106"
+   ]
   },
   "dilip2022mps": {
    "arxiv": "2204.11170",
@@ -3915,6 +4599,107 @@
    "fundstellen": [
     "INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:25",
     "INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:110"
+   ]
+  },
+  "domb2026hyperquant": {
+   "arxiv": "2606.23406",
+   "autoren": "Domb, Sackstein, Solberg",
+   "jahr": 2026,
+   "titel": "HyperQuant: A Rate-Distortion-Optimal Quantization Pipeline for Large Language and Diffusion Models",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/phase2/runde1/W6_ideen.md:11",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/phase2/runde1/W6_ideen.md:11"
+   ]
+  },
+  "dong2026dissecting": {
+   "arxiv": "2602.02047",
+   "autoren": "Dong, Fan, Tao, Mou, Hu, Tang, Yu, Wang et al.",
+   "jahr": 2026,
+   "titel": "Dissecting Outlier Dynamics in LLM NVFP4 Pretraining",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:149",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:149"
+   ]
+  },
+  "dong2026hifa4": {
+   "arxiv": "2607.04302",
+   "autoren": "Dong, Li, Gao, Li, Zhang, Sun, Chen, Zou",
+   "jahr": 2026,
+   "titel": "HiFA4: Training-Free 4-bit FlashAttention on Ascend HIF4 NPUs for LLM Inference",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:228",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:228"
+   ]
+  },
+  "dremov2025compute": {
+   "arxiv": "2509.22935",
+   "autoren": "Dremov, Grangier, Katharopoulos, Hannun",
+   "jahr": 2025,
+   "titel": "Compute-Optimal Quantization-Aware Training",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:151",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:151"
+   ]
+  },
+  "du2024bitdistiller": {
+   "arxiv": "2402.10631",
+   "autoren": "Du, Zhang, Cao, Guo, Cao, Chu, Xu",
+   "jahr": 2024,
+   "titel": "BitDistiller: Unleashing the Potential of Sub-4-Bit LLMs via Self-Distillation",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/Z1_kombinator.md:34",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/Z1_kombinator.md:34",
+    "INSTITUT/recherche/zyklus/Z1_kombinator.md:167"
+   ]
+  },
+  "duan2026eva": {
+   "arxiv": "2605.24144",
+   "autoren": "Duan, Guo, Wei, Shan, Fu, Chen, Xu, Zhang et al.",
+   "jahr": 2026,
+   "titel": "EVA: Accelerating LLM Decoding via an Efficient Vector Quantization Architecture",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:85",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:85"
    ]
   },
   "duneau2024": {
@@ -3957,6 +4742,38 @@
     "A/sources/literature_cards/energy_aware_training.md:39"
    ]
   },
+  "egiazarian2024extreme": {
+   "arxiv": "2401.06118",
+   "autoren": "Egiazarian, Panferov, Kuznedelev, Frantar, Babenko, Alistarh",
+   "jahr": 2024,
+   "titel": "Extreme Compression of Large Language Models via Additive Quantization",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:96",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:96"
+   ]
+  },
+  "elhoushi2024layerskip": {
+   "arxiv": "2404.16710",
+   "autoren": "Elhoushi, Shrivastava, Liskovich, Hosmer, Wasti, Lai, Mahmoud, Acun et al.",
+   "jahr": 2024,
+   "titel": "LayerSkip: Enabling Early Exit Inference and Self-Speculative Decoding",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:332",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:332"
+   ]
+  },
   "elivagar2024": {
    "arxiv": "2401.09393",
    "autoren": null,
@@ -3997,6 +4814,24 @@
    "fundstellen": [
     "INSTITUT/recherche/2026-10-05_breit/02_trainierbar_simulierbar.md:88",
     "INSTITUT/recherche/2026-10-05_breit/02_trainierbar_simulierbar.md:125"
+   ]
+  },
+  "fan2021expressivity": {
+   "arxiv": "2110.06081",
+   "autoren": "Fan, Li, Wang, Lai, Wang",
+   "jahr": 2021,
+   "titel": "On Expressivity and Trainability of Quadratic Networks",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-28_welle3/f1_bericht.md:64",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-28_welle3/f1_bericht.md:64",
+    "INSTITUT/recherche/2026-10-28_welle3/f1_bericht.md:115"
    ]
   },
   "fano_2019": {
@@ -4146,6 +4981,40 @@
     "INSTITUT/recherche/2026-10-05_breit/05_parametereffizienz.md:99"
    ]
   },
+  "frankle2020training": {
+   "arxiv": "2003.00152",
+   "autoren": "Frankle, Schwab, Morcos",
+   "jahr": 2020,
+   "titel": "Training BatchNorm and Only BatchNorm: On the Expressive Power of Random Features in CNNs",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:113",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:113"
+   ]
+  },
+  "frantar2025compression": {
+   "arxiv": "2502.16440",
+   "autoren": "Frantar, Evci, Park, Houlsby, Alistarh",
+   "jahr": 2025,
+   "titel": "Compression Scaling Laws:Unifying Sparsity and Quantization",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:267",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:267"
+   ]
+  },
   "frqi_neqr_2025": {
    "arxiv": "2507.22039",
    "autoren": null,
@@ -4166,6 +5035,96 @@
    "fundstellen": [
     "INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:31",
     "INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:113"
+   ]
+  },
+  "fuengfusin2024harden": {
+   "arxiv": "2411.18993",
+   "autoren": "Fuengfusin, Tamukoh",
+   "jahr": 2024,
+   "titel": "Harden Deep Neural Networks Against Fault Injections Through Weight Scaling",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/phase2/runde1/W5_ideen.md:9",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/phase2/runde1/W5_ideen.md:9",
+    "INSTITUT/phase2/runde1/W5_ideen.md:23",
+    "INSTITUT/phase2/runde1/W6_ideen.md:54"
+   ]
+  },
+  "gadhikar2025optrot": {
+   "arxiv": "2512.24124",
+   "autoren": "Gadhikar, Grazzi, Hensman",
+   "jahr": 2025,
+   "titel": "OptRot: Mitigating Weight Outliers via Data-Free Rotations for Post-Training Quantization",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:190",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:190"
+   ]
+  },
+  "gao2026cubicquant": {
+   "arxiv": "2608.06763",
+   "autoren": "Gao",
+   "jahr": 2026,
+   "titel": "CubicQuant: Parametric Non-Uniform Codebooks for High-Throughput LLM Inference with 1-8-Bit Weights",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/phase2/runde1/W6_ideen.md:26",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/phase2/runde1/W6_ideen.md:26",
+    "INSTITUT/recherche/zyklus/STROM.md:204"
+   ]
+  },
+  "georganas2025ml": {
+   "arxiv": "2503.13565",
+   "autoren": "Georganas, Kalamkar, Kozlov, Heinecke",
+   "jahr": 2025,
+   "titel": "ML-SpecQD: Multi-Level Speculative Decoding with Quantized Drafts",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:313",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:313",
+    "INSTITUT/recherche/zyklus/Z1_kombinator.md:66",
+    "INSTITUT/recherche/zyklus/Z1_kombinator.md:168"
+   ]
+  },
+  "georganas2025pushing": {
+   "arxiv": "2508.06753",
+   "autoren": "Georganas, Kalamkar, Heinecke, Dubey",
+   "jahr": 2025,
+   "titel": "Pushing the Envelope of LLM Inference with Ultra-Low-Bit Quantized Models",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:26",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:26"
    ]
   },
   "ghorbani2021kernel": {
@@ -4313,6 +5272,21 @@
    ],
    "fundstellen": []
   },
+  "gonzalez2021learning": {
+   "arxiv": "2102.04394",
+   "autoren": "González, Gallego, Toledo-Cortés, Vargas-Calderón",
+   "jahr": 2021,
+   "titel": "Learning with Density Matrices and Random Features",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:115",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:115"
+   ]
+  },
   "gosset_kothari": {
    "arxiv": "2411.04790",
    "autoren": "Gosset, Kothari",
@@ -4353,6 +5327,21 @@
    "fundstellen": [
     "INSTITUT/recherche/2026-09-29_clifford_klassifikatoren.md:56",
     "INSTITUT/recherche/2026-09-29_clifford_klassifikatoren.md:132"
+   ]
+  },
+  "gottweis2025accelerating": {
+   "arxiv": "2502.18864",
+   "autoren": "Gottweis, Weng, Daryin, Tu, Sirkovic, Myaskovsky, Glowaty, Weissenberger et al.",
+   "jahr": 2025,
+   "titel": "Accelerating scientific discovery with Co-Scientist",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/Z1_kreativforschung.md:188",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/Z1_kreativforschung.md:188"
    ]
   },
   "gpu_sim2025": {
@@ -4418,6 +5407,23 @@
    ],
    "fundstellen": []
   },
+  "gu2023mamba": {
+   "arxiv": "2312.00752",
+   "autoren": "Gu, Dao",
+   "jahr": 2023,
+   "titel": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:89",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:89"
+   ]
+  },
   "gu2024pseudomagie": {
    "arxiv": "2308.16228",
    "autoren": "Gu, Leone, Ghosh, Eisert, Yelin, Quek",
@@ -4437,6 +5443,40 @@
    "fundstellen": [
     "INSTITUT/recherche/2026-10-05_breit/04_magie.md:133",
     "INSTITUT/recherche/2026-10-05_breit/04_magie.md:293"
+   ]
+  },
+  "guo2025optimal": {
+   "arxiv": "2509.11177",
+   "autoren": "Guo, Li, Benini",
+   "jahr": 2025,
+   "titel": "Optimal Brain Restoration for Joint Quantization and Sparsification of LLMs",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:46",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:46"
+   ]
+  },
+  "guo2026tfl": {
+   "arxiv": "2602.17837",
+   "autoren": "Guo, Chakrabarti, Fan",
+   "jahr": 2026,
+   "titel": "TFL: Targeted Bit-Flip Attack on Large Language Model",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:63",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:63"
    ]
   },
   "hadamard_adapter2024": {
@@ -4541,6 +5581,58 @@
     "A/sources/literature_cards/pruning.md:14"
    ]
   },
+  "han2025polarquant": {
+   "arxiv": "2502.02617",
+   "autoren": "Han, Kacham, Karbasi, Mirrokni, Zandieh",
+   "jahr": 2025,
+   "titel": "PolarQuant: Quantizing KV Caches with Polar Transformation",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/phase2/runde1/W6_ideen.md:35",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/phase2/runde1/W6_ideen.md:35"
+   ]
+  },
+  "han2026efq": {
+   "arxiv": "2609.09721",
+   "autoren": "Han, Wan, Wang, Xie, Yan, You, Zhang",
+   "jahr": 2026,
+   "titel": "EFQ-Softmax: Exp-Free Quantization for Softmax",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:226",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:226"
+   ]
+  },
+  "haziza2025accelerating": {
+   "arxiv": "2503.16672",
+   "autoren": "Haziza, Chou, Choudhary, Wehrstedt, Massa, Yu, Jeong, Rao et al.",
+   "jahr": 2025,
+   "titel": "Accelerating Transformer Inference and Training with 2:4 Activation Sparsity",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:36",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:36",
+    "INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:85"
+   ]
+  },
   "hein2003schmidt": {
    "arxiv": "quant-ph/0307130",
    "autoren": "Hein et al. (laut Recherche)",
@@ -4580,6 +5672,23 @@
     "arXiv-ID"
    ],
    "fundstellen": []
+  },
+  "hoang2025beyond": {
+   "arxiv": "2512.21651",
+   "autoren": "Hoang, Pham, Nguyen, le, Cai, Do",
+   "jahr": 2025,
+   "titel": "Beyond local reconstruction: Geometry-preserving output alignment for binary LLM quantization",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/Z1_literatur.md:65",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/Z1_literatur.md:65"
+   ]
   },
   "hoffmann2022chinchilla": {
    "arxiv": "2203.15556",
@@ -4647,6 +5756,23 @@
     "INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:111"
    ]
   },
+  "hou2023sequential": {
+   "arxiv": "2311.05050",
+   "autoren": "Hou, Li, You",
+   "jahr": 2023,
+   "titel": "Sequential learning on a Tensor Network Born machine with Trainable Token Embedding",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w8_bericht.md:158",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-27_welle/w8_bericht.md:158"
+   ]
+  },
   "hu2023eigentasks": {
    "arxiv": "2307.16083",
    "autoren": "Hu, Angelatos, Khan u. a.",
@@ -4667,6 +5793,40 @@
    "fundstellen": [
     "INSTITUT/recherche/2026-10-07_volltext_2.md:92",
     "INSTITUT/recherche/2026-10-07_volltext_arxiv.md:57"
+   ]
+  },
+  "hu2025elucidating": {
+   "arxiv": "2509.17791",
+   "autoren": "Hu, Luschi, Balanca",
+   "jahr": 2025,
+   "titel": "Elucidating the Design Space of FP4 training",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:150",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:150"
+   ]
+  },
+  "hu2026hardware": {
+   "arxiv": "2609.04105",
+   "autoren": "Hu",
+   "jahr": 2026,
+   "titel": "Hardware-Aware FP4 FlashAttention-4",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:227",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:227"
    ]
   },
   "huang2020shadows": {
@@ -4704,6 +5864,92 @@
    ],
    "unvollstaendig": [],
    "fundstellen": []
+  },
+  "huang2025convrot": {
+   "arxiv": "2512.03673",
+   "autoren": "Huang, Han, Zhou, Chen, Zhu, Wang",
+   "jahr": 2025,
+   "titel": "ConvRot: Rotation-Based Plug-and-Play 4-bit Quantization for Diffusion Transformers",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:67",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:67"
+   ]
+  },
+  "huang2026not": {
+   "arxiv": "2606.02430",
+   "autoren": "Huang, Di, Li",
+   "jahr": 2026,
+   "titel": "Not All Errors Are Equal: A Systematic Study of Error Propagation in Large Language Model Inference",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/phase2/runde1/W5_ideen.md:23",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/phase2/runde1/W5_ideen.md:23"
+   ]
+  },
+  "huang2026qift": {
+   "arxiv": "2606.02823",
+   "autoren": "Huang, Tsai",
+   "jahr": 2026,
+   "titel": "Qift: Shift-Friendly No-Zero W2 Post-Training Quantization for Rotated W2A4/KV4 LLM Inference",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/ARCHIV.md:25",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/ARCHIV.md:25",
+    "INSTITUT/recherche/zyklus/Z3_ideen.md:8"
+   ]
+  },
+  "huang2026quasar": {
+   "arxiv": "2603.01399",
+   "autoren": "Huang, Wen",
+   "jahr": 2026,
+   "titel": "Quasar: Quantized Self-Speculative Acceleration for Rapid Inference via Memory-Efficient Verification",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:314",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:314"
+   ]
+  },
+  "husom2025sustainable": {
+   "arxiv": "2504.03360",
+   "autoren": "Husom, Goknil, Astekin, Shar, Kåsen, Sen, Mithassel, Soylu",
+   "jahr": 2025,
+   "titel": "Sustainable LLM Inference for Edge AI: Evaluating Quantized LLMs for Energy Efficiency, Output Accuracy, and Inference Latency",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:223",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:223"
+   ]
   },
   "hw_2606_21686": {
    "arxiv": "2606.21686",
@@ -4913,6 +6159,40 @@
     "INSTITUT/recherche/2026-10-07_volltext_2.md:93"
    ]
   },
+  "islambouli2026aaac": {
+   "arxiv": "2605.08692",
+   "autoren": "IslamBouli, Jin",
+   "jahr": 2026,
+   "titel": "AAAC: Activation-Aware Adaptive Codebooks for 4-bit LLM Weight Quantization",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:316",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:316"
+   ]
+  },
+  "isogai2026winning": {
+   "arxiv": "2605.13979",
+   "autoren": "Isogai, Yamasaki, Sonoda, Murao",
+   "jahr": 2026,
+   "titel": "Winning Lottery Tickets in Neural Networks via a Quantum-Inspired Classical Algorithm",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:30",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:30"
+   ]
+  },
   "ivaki2025reservoir": {
    "arxiv": "2510.18623",
    "autoren": "Ivaki, Karjula, Ala-Nissila",
@@ -4937,6 +6217,40 @@
     "INSTITUT/recherche/2026-10-05_breit/04_magie.md:268"
    ]
   },
+  "iyengar2026bcjr": {
+   "arxiv": "2605.10655",
+   "autoren": "Iyengar",
+   "jahr": 2026,
+   "titel": "BCJR-QAT: A Differentiable Relaxation of Trellis-Coded Weight Quantization",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:81",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:81"
+   ]
+  },
+  "jang2025blockdialect": {
+   "arxiv": "2501.01144",
+   "autoren": "Jang, Tambe",
+   "jahr": 2025,
+   "titel": "BlockDialect: Block-wise Fine-grained Mixed Format Quantization for Energy-Efficient LLM Inference",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:119",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:119"
+   ]
+  },
   "jaques_rattew_qram": {
    "arxiv": "2305.10310",
    "autoren": "Jaques, Rattew",
@@ -4953,6 +6267,60 @@
    "fundstellen": [
     "INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:37",
     "INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:114"
+   ]
+  },
+  "javanmard2026compressing": {
+   "arxiv": "2603.28534",
+   "autoren": "Javanmard, Pandit, Mardani",
+   "jahr": 2026,
+   "titel": "Compressing Transformer Language Models via Matrix Product Operator Decomposition: A Case Study on PicoGPT",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/Z1_literatur.md:72",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/Z1_literatur.md:72"
+   ]
+  },
+  "jeong2024sdq": {
+   "arxiv": "2406.13868",
+   "autoren": "Jeong, Tsai, Keckler, Krishna",
+   "jahr": 2024,
+   "titel": "SDQ: Sparse Decomposed Quantization for LLM Inference",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:238",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:238"
+   ]
+  },
+  "jokar2026transforms": {
+   "arxiv": "2608.25188",
+   "autoren": "Jokar",
+   "jahr": 2026,
+   "titel": "Transforms for LLM Quantization: The Great Inversion and Format Co-Design",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/phase2/runde1/W6_ideen.md:8",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/phase2/runde1/W6_ideen.md:8",
+    "INSTITUT/phase2/runde1/W6_ideen.md:64",
+    "INSTITUT/recherche/zyklus/STROM.md:255",
+    "INSTITUT/recherche/zyklus/Z3_ideen.md:9"
    ]
   },
   "kaleidoscope2020": {
@@ -4992,6 +6360,136 @@
     "arXiv-ID"
    ],
    "fundstellen": []
+  },
+  "kaushal2024spectra": {
+   "arxiv": "2407.12327",
+   "autoren": "Kaushal, Vaidhya, Mondal, Pandey, Bhagat, Rish",
+   "jahr": 2024,
+   "titel": "Spectra: Surprising Effectiveness of Pretraining Ternary Language Models at Scale",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/Z1_literatur.md:81",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/Z1_literatur.md:81"
+   ]
+  },
+  "kim2023mixture": {
+   "arxiv": "2310.02410",
+   "autoren": "Kim, Fahim, Awadalla",
+   "jahr": 2023,
+   "titel": "Mixture of Quantized Experts (MoQE): Complementary Effect of Low-bit Quantization and Robustness",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:336",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:336"
+   ]
+  },
+  "kim2023token": {
+   "arxiv": "2308.06744",
+   "autoren": "Kim, Lee, Lee, Hong, Chang, Sung, Choi",
+   "jahr": 2023,
+   "titel": "Token-Scaled Logit Distillation for Ternary Weight Generative Language Models",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:244",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:244"
+   ]
+  },
+  "kim2025not": {
+   "arxiv": "2510.10964",
+   "autoren": "Kim, Ewer, Moon, Park, Papailiopoulos",
+   "jahr": 2025,
+   "titel": "Not All Bits Are Equal: Scale-Dependent Memory Optimization Strategies for Reasoning Models",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:32",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:32"
+   ]
+  },
+  "kim2026gyrot": {
+   "arxiv": "2607.27694",
+   "autoren": "Kim, Choi, Kim, Oh, Yoo",
+   "jahr": 2026,
+   "titel": "GyRot: Leveraging Hidden Synergy between Rotation and Fine-grained Group Quantization for Low-bit LLM Inference",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:60",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:60"
+   ]
+  },
+  "kim2026lightrot": {
+   "arxiv": "2607.27704",
+   "autoren": "Kim, Choi, Oh, Kim, Yoo",
+   "jahr": 2026,
+   "titel": "LightRot: A Light-Weighted Rotation Scheme and Architecture for Accurate Low-Bit Large Language Model Inference",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:24",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:24"
+   ]
+  },
+  "kim2026respinquant": {
+   "arxiv": "2604.11080",
+   "autoren": "Kim, Wee, Kim, Hwang, Lee, Kwak",
+   "jahr": 2026,
+   "titel": "ReSpinQuant: Efficient Layer-Wise LLM Quantization via Subspace Residual Rotation Approximation",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:187",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:187"
+   ]
+  },
+  "kim2026ssdi8": {
+   "arxiv": "2608.21952",
+   "autoren": "Kim, Ko, Kang, Kim, Lee, Lee, Yoon, Jung",
+   "jahr": 2026,
+   "titel": "SSDi8: Accurate and Efficient 8-bit Quantization for State Space Duality",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:47",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:47"
+   ]
   },
   "kissinger2020t_reduktion": {
    "arxiv": null,
@@ -5054,6 +6552,76 @@
     "INSTITUT/recherche/2026-10-05_breit/08_hardware.md:103"
    ]
   },
+  "koohpayegani2023nola": {
+   "arxiv": "2310.02556",
+   "autoren": "Koohpayegani, Navaneet, Nooralinejad, Kolouri, Pirsiavash",
+   "jahr": 2023,
+   "titel": "NOLA: Compressing LoRA using Linear Combination of Random Basis",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/Z1_literatur.md:75",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/Z1_literatur.md:75"
+   ]
+  },
+  "kopiczko2023vera": {
+   "arxiv": "2310.11454",
+   "autoren": "Kopiczko, Blankevoort, Asano",
+   "jahr": 2023,
+   "titel": "VeRA: Vector-based Random Matrix Adaptation",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/Z1_kombinator.md:90",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/Z1_kombinator.md:90",
+    "INSTITUT/recherche/zyklus/Z1_kombinator.md:165",
+    "INSTITUT/recherche/zyklus/Z1_literatur.md:76"
+   ]
+  },
+  "kozyrev2026why": {
+   "arxiv": "2609.04098",
+   "autoren": "Kozyrev, Maiboroda",
+   "jahr": 2026,
+   "titel": "Why Gated DeltaNet Survives 4-Bit Quantization: NVFP4 W4A4 for the Recurrent Half of a Hybrid 27B LLM",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:154",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:154"
+   ]
+  },
+  "krishnan2026stigmergic": {
+   "arxiv": "2601.04111",
+   "autoren": "Krishnan, Mahadevan",
+   "jahr": 2026,
+   "titel": "Stigmergic optimal transport",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-28_welle2/k4_ideen.md:13",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-28_welle2/k4_ideen.md:13"
+   ]
+  },
   "krona2022": {
    "arxiv": "2212.10650",
    "autoren": "Edalati et al.",
@@ -5101,6 +6669,21 @@
     "INSTITUT/recherche/2026-10-05_breit/10_red_team.md:206"
    ]
   },
+  "kubler2025proximal": {
+   "arxiv": "2501.18015",
+   "autoren": "Kübler, Wang, Sabach, Ansari, Kleindessner, Budhathoki, Cevher, Karypis",
+   "jahr": 2025,
+   "titel": "A Proximal Operator for Inducing 2:4-Sparsity",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:192",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:192"
+   ]
+  },
   "kulshrestha2024qadaprune": {
    "arxiv": "2408.13352",
    "autoren": "Kulshrestha et al.",
@@ -5120,6 +6703,24 @@
    "fundstellen": [
     "INSTITUT/NEUHEIT_BORN_MAGIE.md:61",
     "INSTITUT/NEUHEIT_BORN_MAGIE.md:103"
+   ]
+  },
+  "kumar2024scaling": {
+   "arxiv": "2411.04330",
+   "autoren": "Kumar, Ankner, Spector, Bordelon, Muennighoff, Paul, Pehlevan, Ré et al.",
+   "jahr": 2024,
+   "titel": "Scaling Laws for Precision",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:278",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:278",
+    "INSTITUT/recherche/zyklus/Z1_grenzen.md:76"
    ]
   },
   "kyriienko2025diskret": {
@@ -5183,6 +6784,23 @@
     "INSTITUT/recherche/2026-10-05_breit/07_quanten_sprachmodelle.md:117"
    ]
   },
+  "lan2019albert": {
+   "arxiv": "1909.11942",
+   "autoren": "Lan, Chen, Goodman, Gimpel, Sharma, Soricut",
+   "jahr": 2019,
+   "titel": "ALBERT: A Lite BERT for Self-supervised Learning of Language Representations",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:101",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:101"
+   ]
+  },
   "landman2023rff": {
    "arxiv": "2210.13200",
    "autoren": "Landman et al.",
@@ -5200,6 +6818,23 @@
    "fundstellen": [
     "INSTITUT/recherche/2026-09-29_clifford_klassifikatoren.md:45",
     "INSTITUT/recherche/2026-09-29_clifford_klassifikatoren.md:140"
+   ]
+  },
+  "lange2025shinkaevolve": {
+   "arxiv": "2509.19349",
+   "autoren": "Lange, Imajuku, Cetin",
+   "jahr": 2025,
+   "titel": "ShinkaEvolve: Towards Open-Ended And Sample-Efficient Program Evolution",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/Z1_kreativforschung.md:183",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/Z1_kreativforschung.md:183"
    ]
   },
   "larocca2021lie": {
@@ -5265,6 +6900,40 @@
     "INSTITUT/recherche/2026-10-07_volltext_arxiv.md:55"
    ]
   },
+  "lee2025littlebit": {
+   "arxiv": "2506.13771",
+   "autoren": "Lee, Kim, You, Kim",
+   "jahr": 2025,
+   "titel": "LittleBit: Ultra Low-Bit Quantization via Latent Factorization",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:140",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:140"
+   ]
+  },
+  "lei2026arkv": {
+   "arxiv": "2603.08727",
+   "autoren": "Lei, Ilager",
+   "jahr": 2026,
+   "titel": "ARKV: Adaptive and Resource-Efficient KV Cache Management under Limited Memory Budget for Long-Context Inference in LLMs",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:271",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:271"
+   ]
+  },
   "leone2022sre": {
    "arxiv": "2106.12587",
    "autoren": "Leone, Oliviero, Hamma",
@@ -5303,6 +6972,157 @@
    "fundstellen": [
     "INSTITUT/recherche/2026-10-05_breit/05_parametereffizienz.md:18",
     "INSTITUT/recherche/2026-10-05_breit/05_parametereffizienz.md:96"
+   ]
+  },
+  "li2023memory": {
+   "arxiv": "2309.01507",
+   "autoren": "Li, Chen, Zhu",
+   "jahr": 2023,
+   "titel": "Memory Efficient Optimizers with 4-bit States",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:107",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:107"
+   ]
+  },
+  "li2024eagle": {
+   "arxiv": "2401.15077",
+   "autoren": "Li, Wei, Zhang, Zhang",
+   "jahr": 2024,
+   "titel": "EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:100",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:100"
+   ]
+  },
+  "li2025icquant": {
+   "arxiv": "2505.00850",
+   "autoren": "Li, Hanna, Fragouli, Diggavi",
+   "jahr": 2025,
+   "titel": "ICQuant: Index Coding enables Low-bit LLM Quantization",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/Z1_literatur.md:63",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/Z1_literatur.md:63"
+   ]
+  },
+  "li2026interleaved": {
+   "arxiv": "2603.07975",
+   "autoren": "Li, Wu, Chen, Yang, Ozcan",
+   "jahr": 2026,
+   "titel": "Interleaved diffractive networks for information transfer through random diffusers",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-28_welle2/k4_ideen.md:10",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-28_welle2/k4_ideen.md:10"
+   ]
+  },
+  "li2026l20": {
+   "arxiv": "2606.22189",
+   "autoren": "Li",
+   "jahr": 2026,
+   "titel": "L20-Edu-135M: An Auditable Single-GPU Study of Data-Efficient Small Language Modeling",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:366",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:366"
+   ]
+  },
+  "li2026scalebits": {
+   "arxiv": "2602.17698",
+   "autoren": "Li, Chou, Fromm, Liu, Pan, Fragouli",
+   "jahr": 2026,
+   "titel": "ScaleBITS: Scalable Bitwidth Search for Hardware-Aligned Mixed-Precision LLMs",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:131",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:131"
+   ]
+  },
+  "li2026understanding": {
+   "arxiv": "2606.09012",
+   "autoren": "Li, Ma, Cui",
+   "jahr": 2026,
+   "titel": "Understanding Quantization-Aware Training: Gradients at Quantized Weights Bias to the Low-Loss Basin",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:360",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:360"
+   ]
+  },
+  "limisiewicz2026compute": {
+   "arxiv": "2605.01188",
+   "autoren": "Limisiewicz, Pagnoni, Iyer, Lewis, Mehta, Liu, Li, Ghosh et al.",
+   "jahr": 2026,
+   "titel": "Compute Optimal Tokenization",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:34",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:34"
+   ]
+  },
+  "lin2026duquant": {
+   "arxiv": "2604.17789",
+   "autoren": "Lin, Jia, Xu, Yao, Guo, Wu, Lu, Wei et al.",
+   "jahr": 2026,
+   "titel": "DuQuant++: Fine-grained Rotation Enhances Microscaling FP4 Quantization",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:188",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:188"
    ]
   },
   "lipardi2026magic_qas": {
@@ -5350,6 +7170,174 @@
     "INSTITUT/recherche/2026-09-29_hardware_demo.md:49"
    ]
   },
+  "liu2023deja": {
+   "arxiv": "2310.17157",
+   "autoren": "Liu, Wang, Dao, Zhou, Yuan, Song, Shrivastava, Zhang et al.",
+   "jahr": 2023,
+   "titel": "Deja Vu: Contextual Sparsity for Efficient LLMs at Inference Time",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:111",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:111"
+   ]
+  },
+  "liu2024kivi": {
+   "arxiv": "2402.02750",
+   "autoren": "Liu, Yuan, Jin, Zhong, Xu, Braverman, Chen, Hu",
+   "jahr": 2024,
+   "titel": "KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:98",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:98"
+   ]
+  },
+  "liu2024vptq": {
+   "arxiv": "2409.17066",
+   "autoren": "Liu, Wen, Wang, Ye, Zhang, Cao, Li, Yang",
+   "jahr": 2024,
+   "titel": "VPTQ: Extreme Low-bit Vector Post-Training Quantization for Large Language Models",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/Z1_literatur.md:60",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/Z1_literatur.md:60"
+   ]
+  },
+  "liu2025la": {
+   "arxiv": "2507.01299",
+   "autoren": "Liu, Xu, Wu, Chen, Zhou, Tao, Hu",
+   "jahr": 2025,
+   "titel": "La RoSA: Enhancing LLM Efficiency via Layerwise Rotated Sparse Activation",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:300",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:300"
+   ]
+  },
+  "liu2025muon": {
+   "arxiv": "2502.16982",
+   "autoren": "Liu, Su, Yao, Jiang, Lai, Du, Qin, Xu et al.",
+   "jahr": 2025,
+   "titel": "Muon is Scalable for LLM Training",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w8_bericht.md:163",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-27_welle/w8_bericht.md:163"
+   ]
+  },
+  "liu2025paretoq": {
+   "arxiv": "2502.02631",
+   "autoren": "Liu, Zhao, Huang, Chen, Zhang, Zhao, Roy, Jin et al.",
+   "jahr": 2025,
+   "titel": "ParetoQ: Improving Scaling Laws in Extremely Low-bit LLM Quantization",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:12",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:12"
+   ]
+  },
+  "liu2026position": {
+   "arxiv": "2605.11733",
+   "autoren": "Liu, Yuan, Tang, Dong, Zhao, Wang, Li, Chu",
+   "jahr": 2026,
+   "titel": "Position: LLM Inference Should Be Evaluated as Energy-to-Token Production",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:224",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:224"
+   ]
+  },
+  "liu2026prox": {
+   "arxiv": "2607.27591",
+   "autoren": "Liu, Chen, Chen, Yuan, Bai, Wu, Wei",
+   "jahr": 2026,
+   "titel": "Prox: Training-Free FFN Activation Sparsity via Approximate Intermediate-Channel Salience in LLMs",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:130",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:130"
+   ]
+  },
+  "liu2026rotated": {
+   "arxiv": "2603.16382",
+   "autoren": "Liu, Chen",
+   "jahr": 2026,
+   "titel": "Rotated Robustness: A Training-Free Defense against Bit-Flip Attacks on Large Language Models",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/phase2/runde1/W5_ideen.md:14",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/phase2/runde1/W5_ideen.md:14",
+    "INSTITUT/phase2/runde1/W6_ideen.md:53",
+    "INSTITUT/recherche/zyklus/STROM.md:61"
+   ]
+  },
+  "liu2026stquant": {
+   "arxiv": "2604.06836",
+   "autoren": "Liu, Hu, Xu, Tang, Wang, Yu",
+   "jahr": 2026,
+   "titel": "STQuant: Spatio-Temporal Adaptive Framework for Optimizer Quantization in Large Multimodal Model Training",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:137",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:137"
+   ]
+  },
   "livni2014": {
    "arxiv": null,
    "autoren": "Livni et al.",
@@ -5387,6 +7375,23 @@
    "fundstellen": [
     "INSTITUT/recherche/2026-10-05_breit/07_quanten_sprachmodelle.md:38",
     "INSTITUT/recherche/2026-10-05_breit/07_quanten_sprachmodelle.md:129"
+   ]
+  },
+  "lopezpiqueres2025metatt": {
+   "arxiv": "2506.09105",
+   "autoren": "Lopez-Piqueres, Deshpande, Ray, Villani, Pistoia, Kumar",
+   "jahr": 2025,
+   "titel": "MetaTT: A Global Tensor-Train Adapter for Parameter-Efficient Fine-Tuning",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w8_bericht.md:127",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-27_welle/w8_bericht.md:127"
    ]
   },
   "lora_miub2025": {
@@ -5429,6 +7434,40 @@
    ],
    "fundstellen": []
   },
+  "lu2024ai": {
+   "arxiv": "2408.06292",
+   "autoren": "Lu, Lu, Lange, Foerster, Clune, Ha",
+   "jahr": 2024,
+   "titel": "The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/Z1_kreativforschung.md:163",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/Z1_kreativforschung.md:163"
+   ]
+  },
+  "lu2026repair": {
+   "arxiv": "2602.00076",
+   "autoren": "Lu, Cho, Jin, Xu",
+   "jahr": 2026,
+   "titel": "Repair Brain Damage: Real-Numbered Error Correction Code for Neural Network",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/phase2/runde1/W5_ideen.md:32",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/phase2/runde1/W5_ideen.md:32"
+   ]
+  },
   "luo_li_sparse": {
    "arxiv": "2608.00414",
    "autoren": "Luo, Li",
@@ -5450,6 +7489,23 @@
     "INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:106"
    ]
   },
+  "ma2019tensorized": {
+   "arxiv": "1906.09777",
+   "autoren": "Ma, Zhang, Zhang, Duan, Hou, Song, Zhou",
+   "jahr": 2019,
+   "titel": "A Tensorized Transformer for Language Modeling",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/LABORBUCH.md:1832",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/LABORBUCH.md:1832"
+   ]
+  },
   "ma2023photonen": {
    "arxiv": "2307.15712",
    "autoren": "Ma, Wang, Laydevant, Wright, McMahon",
@@ -5468,6 +7524,26 @@
    ],
    "fundstellen": [
     "INSTITUT/recherche/2026-10-07_volltext_2.md:96"
+   ]
+  },
+  "ma2025bitnet": {
+   "arxiv": "2504.12285",
+   "autoren": "Ma, Wang, Huang, Zhang, Hu, Song, Xia, Wei",
+   "jahr": 2025,
+   "titel": "BitNet b1.58 2B4T Technical Report",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:15",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:15",
+    "INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:78",
+    "INSTITUT/recherche/2026-10-28_welle3/f1_bericht.md:63",
+    "INSTITUT/recherche/zyklus/Z1_literatur.md:80"
    ]
   },
   "magic_robustness_1807_10296": {
@@ -5536,6 +7612,40 @@
     "INSTITUT/recherche/2026-10-05_breit/04_magie.md:304"
    ]
   },
+  "malandrino2026unfolding": {
+   "arxiv": "2609.02652",
+   "autoren": "Malandrino",
+   "jahr": 2026,
+   "titel": "Unfolding the Leech Lattice: Fused Multi-Shell Decoding and VRAM Layouts for 2-Bit LLM Weights",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:84",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:84"
+   ]
+  },
+  "malinovskii2024pv": {
+   "arxiv": "2405.14852",
+   "autoren": "Malinovskii, Mazur, Ilin, Kuznedelev, Burlachenko, Yi, Alistarh, Richtarik",
+   "jahr": 2024,
+   "titel": "PV-Tuning: Beyond Straight-Through Estimation for Extreme LLM Compression",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/Z1_literatur.md:59",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/Z1_literatur.md:59"
+   ]
+  },
   "maronese2026expressibility": {
    "arxiv": "2506.13605",
    "autoren": "Maronese, Ferrari, Vandelli, Dragoni",
@@ -5575,6 +7685,23 @@
    "fundstellen": [
     "INSTITUT/recherche/2026-09-29_clifford_klassifikatoren.md:34",
     "INSTITUT/recherche/2026-09-29_clifford_klassifikatoren.md:130"
+   ]
+  },
+  "maskey20261": {
+   "arxiv": "2602.15563",
+   "autoren": "Maskey, Eichenberg, Messner, Orr",
+   "jahr": 2026,
+   "titel": "1-Bit Wonder: Improving QAT Performance in the Low-Bit Regime through K-Means Quantization",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:9",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:9"
    ]
   },
   "materialisierung2026": {
@@ -5769,6 +7896,42 @@
     "INSTITUT/recherche/2026-10-05_breit/01_holevo.md:134"
    ]
   },
+  "mehta2014exact": {
+   "arxiv": "1410.3831",
+   "autoren": "Mehta, Schwab",
+   "jahr": 2014,
+   "titel": "An exact mapping between the Variational Renormalization Group and Deep Learning",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/LABORBUCH.md:1875",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/LABORBUCH.md:1875",
+    "INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:96",
+    "INSTITUT/vorreg_entwurf/I-049.md:13"
+   ]
+  },
+  "meng2026sharq": {
+   "arxiv": "2606.26587",
+   "autoren": "Meng, Luo, Zhao, Liu, Zheng, Ma, Zhang",
+   "jahr": 2026,
+   "titel": "SharQ: Bridging Activation Sparsity and FP4 Quantization for LLM Inference",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:128",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:128"
+   ]
+  },
   "meyer2025lce": {
    "arxiv": "2507.06344",
    "autoren": "Meyer, Scala, Tacchino, Lucchi",
@@ -5794,6 +7957,58 @@
     "INSTITUT/recherche/2026-10-05_breit/04_magie.md:298"
    ]
   },
+  "mikolov2013distributed": {
+   "arxiv": "1310.4546",
+   "autoren": "Mikolov, Sutskever, Chen, Corrado, Dean",
+   "jahr": 2013,
+   "titel": "Distributed Representations of Words and Phrases and their Compositionality",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:110",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:110"
+   ]
+  },
+  "mirzadeh2023relu": {
+   "arxiv": "2310.04564",
+   "autoren": "Mirzadeh, Alizadeh, Mehta, Mundo, Tuzel, Samei, Rastegari, Farajtabar",
+   "jahr": 2023,
+   "titel": "ReLU Strikes Back: Exploiting Activation Sparsity in Large Language Models",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:36",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:36",
+    "INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:83"
+   ]
+  },
+  "mishra2025recipes": {
+   "arxiv": "2506.08027",
+   "autoren": "Mishra, Stosic, Layton, Micikevicius",
+   "jahr": 2025,
+   "titel": "Recipes for Pre-training LLMs with MXFP8",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:273",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:273"
+   ]
+  },
   "mnisq2026": {
    "arxiv": null,
    "autoren": null,
@@ -5811,6 +8026,21 @@
     "arXiv-ID"
    ],
    "fundstellen": []
+  },
+  "mo2024lut": {
+   "arxiv": "2408.06003",
+   "autoren": "Mo, Wang, Wei, Zeng, Cao, Ma, Jing, Cao et al.",
+   "jahr": 2024,
+   "titel": "LUT Tensor Core: A Software-Hardware Co-Design for LUT-Based Low-Bit LLM Inference",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:166",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:166"
+   ]
   },
   "moczulski2016acdc": {
    "arxiv": "1511.05946",
@@ -5847,6 +8077,42 @@
    ],
    "fundstellen": [
     "A/sources/literature_cards/mixture_of_experts.md:19"
+   ]
+  },
+  "mouret2015illuminating": {
+   "arxiv": "1504.04909",
+   "autoren": "Mouret, Clune",
+   "jahr": 2015,
+   "titel": "Illuminating search spaces by mapping elites",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/Z1_kreativforschung.md:193",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/Z1_kreativforschung.md:193"
+   ]
+  },
+  "mozaffari2024slim": {
+   "arxiv": "2410.09615",
+   "autoren": "Mozaffari, Yazdanbakhsh, Dehnavi",
+   "jahr": 2024,
+   "titel": "SLiM: One-shot Quantization and Sparsity with Low-rank Approximation for LLM Weight Compression",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:45",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:45",
+    "INSTITUT/recherche/zyklus/Z1_kombinator.md:146",
+    "INSTITUT/recherche/zyklus/Z1_kombinator.md:166"
    ]
   },
   "mps_adaptiv2024": {
@@ -5893,6 +8159,59 @@
     "INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:111"
    ]
   },
+  "nagar2026beyond": {
+   "arxiv": "2605.13383",
+   "autoren": "Nagar, Lin, Levie",
+   "jahr": 2026,
+   "titel": "Beyond Oversquashing: Understanding Signal Propagation in GNNs Via Observables",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:66",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:66",
+    "INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:117",
+    "INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:119"
+   ]
+  },
+  "nahid2026q": {
+   "arxiv": "2608.17288",
+   "autoren": "Nahid, Imu, Gu, Ma, Cai, Xu",
+   "jahr": 2026,
+   "titel": "Q-Interference: Memory-Efficient Phase-Aware Quantum-Inspired Attention",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:285",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:285"
+   ]
+  },
+  "nargund2026ternarylm": {
+   "arxiv": "2602.07374",
+   "autoren": "Nargund, Shukla",
+   "jahr": 2026,
+   "titel": "TernaryLM: Memory-Efficient Language Modeling via Native 1.5-Bit Quantization with Adaptive Layer-wise Scaling",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:115",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:115"
+   ]
+  },
   "natural_quantization2025": {
    "arxiv": "2503.15482",
    "autoren": null,
@@ -5911,6 +8230,24 @@
    ],
    "fundstellen": [
     "INSTITUT/recherche/2026-10-07_volltext_2.md:130"
+   ]
+  },
+  "nazri2025karipap": {
+   "arxiv": "2510.21844",
+   "autoren": "Nazri",
+   "jahr": 2025,
+   "titel": "KARIPAP: Quantum-Inspired Tensor Network Compression of Large Language Models Using Infinite Projected Entangled Pair States and Tensor Renormalization Group",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:220",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:220",
+    "INSTITUT/recherche/zyklus/STROM.md:278"
    ]
   },
   "ncc_phase_2022": {
@@ -5972,6 +8309,23 @@
    ],
    "fundstellen": []
   },
+  "nguyen2026muonssm": {
+   "arxiv": "2606.30461",
+   "autoren": "Nguyen, Vo, Vo, Nguyen, Pham",
+   "jahr": 2026,
+   "titel": "MuonSSM: Orthogonalizing State Space Models for Sequence Modeling",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:93",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:93"
+   ]
+  },
   "nielsenchuang2010": {
    "arxiv": null,
    "autoren": "Nielsen, Chuang",
@@ -5988,6 +8342,23 @@
     "arXiv-ID"
    ],
    "fundstellen": []
+  },
+  "nikdan2026eco": {
+   "arxiv": "2601.22101",
+   "autoren": "Nikdan, Zandieh, Alistarh, Mirrokni",
+   "jahr": 2026,
+   "titel": "ECO: Quantized Training without Full-Precision Master Weights",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:163",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:163"
+   ]
   },
   "nn_synthese2025": {
    "arxiv": "2504.15990",
@@ -6032,6 +8403,23 @@
     "INSTITUT/recherche/2026-09-28_neuheit_magie.md:195"
    ]
   },
+  "noh2025jack": {
+   "arxiv": "2507.04772",
+   "autoren": "Noh, Kim, Kim, Kim, Kung, Kim",
+   "jahr": 2025,
+   "titel": "Jack Unit: An Area- and Energy-Efficient Multiply-Accumulate (MAC) Unit Supporting Diverse Data Formats",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:176",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:176"
+   ]
+  },
   "nonstab_optimierung2025": {
    "arxiv": "2505.17185",
    "autoren": null,
@@ -6052,6 +8440,57 @@
     "INSTITUT/recherche/2026-10-05_breit/04_magie.md:120",
     "INSTITUT/recherche/2026-10-05_breit/04_magie.md:123",
     "INSTITUT/recherche/2026-10-05_breit/04_magie.md:296"
+   ]
+  },
+  "nooralinejad2022pranc": {
+   "arxiv": "2206.08464",
+   "autoren": "Nooralinejad, Abbasi, Koohpayegani, Meibodi, Khan, Kolouri, Pirsiavash",
+   "jahr": 2022,
+   "titel": "PRANC: Pseudo RAndom Networks for Compacting deep models",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/Z1_literatur.md:74",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/Z1_literatur.md:74"
+   ]
+  },
+  "novikov2015tensorizing": {
+   "arxiv": "1509.06569",
+   "autoren": "Novikov, Podoprikhin, Osokin, Vetrov",
+   "jahr": 2015,
+   "titel": "Tensorizing Neural Networks",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/LABORBUCH.md:1832",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/LABORBUCH.md:1832"
+   ]
+  },
+  "novikov2025alphaevolve": {
+   "arxiv": "2506.13131",
+   "autoren": "Novikov, Vũ, Eisenberger, Dupont, Huang, Wagner, Shirobokov, Kozlovskii et al.",
+   "jahr": 2025,
+   "titel": "AlphaEvolve: A coding agent for scientific and algorithmic discovery",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/Z1_kreativforschung.md:178",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/Z1_kreativforschung.md:178"
    ]
   },
   "nqs_magie2024": {
@@ -6121,6 +8560,24 @@
     "INSTITUT/NEUHEIT_BORN_MAGIE.md:64"
    ]
   },
+  "nvidia2025pretraining": {
+   "arxiv": "2509.25149",
+   "autoren": "NVIDIA, Abecassis, Agrusa, Ahn, Alben, Alborghetti, Andersch, Arayandi et al.",
+   "jahr": 2025,
+   "titel": "Pretraining Large Language Models with NVFP4",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/phase2/runde3/W4_vortest.md:24",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/phase2/runde3/W4_vortest.md:24",
+    "INSTITUT/recherche/zyklus/Z1_literatur.md:78"
+   ]
+  },
   "oft2023": {
    "arxiv": "2306.07280",
    "autoren": null,
@@ -6140,6 +8597,23 @@
    ],
    "fundstellen": [
     "INSTITUT/recherche/2026-10-07_volltext_2.md:172"
+   ]
+  },
+  "oh2025t": {
+   "arxiv": "2511.13676",
+   "autoren": "Oh, Nam, Bhattacharjya, Chen, Das, Yun, Jang, Ding et al.",
+   "jahr": 2025,
+   "titel": "T-SAR: A Full-Stack Co-design for CPU-Only Ternary LLM Inference via In-Place SIMD ALU Reorganization",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:312",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:312"
    ]
   },
   "ohana2020opu_kerne": {
@@ -6227,6 +8701,59 @@
     "INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:106"
    ]
   },
+  "orvieto2023resurrecting": {
+   "arxiv": "2303.06349",
+   "autoren": "Orvieto, Smith, Gu, Fernando, Gulcehre, Pascanu, De",
+   "jahr": 2023,
+   "titel": "Resurrecting Recurrent Neural Networks for Long Sequences",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:88",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:88"
+   ]
+  },
+  "ouderaa2026leech": {
+   "arxiv": "2603.11021",
+   "autoren": "Ouderaa, Baalen, Whatmough, Nagel",
+   "jahr": 2026,
+   "titel": "Leech Lattice Vector Quantization for Efficient LLM Compression",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/phase2/runde1/W6_ideen.md:18",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/phase2/runde1/W6_ideen.md:18"
+   ]
+  },
+  "ouyang2024low": {
+   "arxiv": "2411.17691",
+   "autoren": "Ouyang, Ge, Hartvigsen, Zhang, Mi, Yu",
+   "jahr": 2024,
+   "titel": "Low-Bit Quantization Favors Undertrained LLMs: Scaling Laws for Quantized LLMs with 100T Training Tokens",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:12",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:12",
+    "INSTITUT/recherche/zyklus/STROM.md:171",
+    "INSTITUT/recherche/zyklus/STROM.md:278"
+   ]
+  },
   "pan2021wht": {
    "arxiv": "2104.07085",
    "autoren": "Pan u. a.",
@@ -6249,6 +8776,40 @@
     "INSTITUT/recherche/2026-10-07_volltext_2.md:126"
    ]
   },
+  "panferov2025quest": {
+   "arxiv": "2502.05003",
+   "autoren": "Panferov, Chen, Tabesh, Castro, Nikdan, Alistarh",
+   "jahr": 2025,
+   "titel": "QuEST: Stable Training of LLMs with 1-Bit Weights and Activations",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:33",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:33"
+   ]
+  },
+  "panferov2026quartet": {
+   "arxiv": "2601.22813",
+   "autoren": "Panferov, Schultheis, Tabesh, Alistarh",
+   "jahr": 2026,
+   "titel": "Quartet II: Accurate LLM Pre-Training in NVFP4 by Improved Unbiased Gradient Estimation",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:28",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:28"
+   ]
+  },
   "pareto_nas2018": {
    "arxiv": "1808.09830",
    "autoren": null,
@@ -6268,6 +8829,92 @@
    ],
    "fundstellen": [
     "A/sources/literature_cards/pareto_optimization.md:18"
+   ]
+  },
+  "park2025figlut": {
+   "arxiv": "2503.06862",
+   "autoren": "Park, Kwon, Kim, Bae, Park, Lee, Lee",
+   "jahr": 2025,
+   "titel": "FIGLUT: An Energy-Efficient Accelerator Design for FP-INT GEMM Using Look-Up Tables",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:25",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:25"
+   ]
+  },
+  "park2025riemannian": {
+   "arxiv": "2508.17901",
+   "autoren": "Park, Kang, Lee, Lee, Kim, Lee",
+   "jahr": 2025,
+   "titel": "Riemannian Optimization for LoRA on the Stiefel Manifold",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:297",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:297"
+   ]
+  },
+  "patel2026turboangle": {
+   "arxiv": "2603.27467",
+   "autoren": "Patel",
+   "jahr": 2026,
+   "titel": "TurboAngle: Near-Lossless KV Cache Compression via Uniform Angle Quantization",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/phase2/runde1/W6_ideen.md:35",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/phase2/runde1/W6_ideen.md:35"
+   ]
+  },
+  "pavlov2026influence": {
+   "arxiv": "2605.25203",
+   "autoren": "Pavlov",
+   "jahr": 2026,
+   "titel": "Influence-Inspired Spectral Rotations for Extreme Low-Bit LLM Quantization",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:93",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:93"
+   ]
+  },
+  "peng2025rwkv": {
+   "arxiv": "2503.14456",
+   "autoren": "Peng, Zhang, Goldstein, Alcaide, Du, Hou, Lin, Liu et al.",
+   "jahr": 2025,
+   "titel": "RWKV-7 \"Goose\" with Expressive Dynamic State Evolution",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:21",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:21",
+    "INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:87"
    ]
   },
   "perezsalinas2020reupload": {
@@ -6310,6 +8957,21 @@
     "INSTITUT/FORSCHUNGSMETHODIK.md:56"
    ]
   },
+  "poeta2024benchmarking": {
+   "arxiv": "2406.14529",
+   "autoren": "Poeta, Giobergia, Pastor, Cerquitelli, Baralis",
+   "jahr": 2024,
+   "titel": "A Benchmarking Study of Kolmogorov-Arnold Networks on Tabular Data",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:31",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:31"
+   ]
+  },
   "polarquant2026": {
    "arxiv": "2603.29078",
    "autoren": null,
@@ -6330,6 +8992,23 @@
     "INSTITUT/IDEEN.md:29",
     "INSTITUT/phase2/runde1/W5_ideen.md:40",
     "INSTITUT/recherche/zyklus/STROM.md:202"
+   ]
+  },
+  "prejzner2026bielik": {
+   "arxiv": "2603.04162",
+   "autoren": "Prejzner",
+   "jahr": 2026,
+   "titel": "Bielik-Q2-Sharp: A Comparative Study of Extreme 2-bit Quantization Methods for a Polish 11B Language Model",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/Z1_literatur.md:64",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/Z1_literatur.md:64"
    ]
   },
   "qattention_survey2025": {
@@ -6831,6 +9510,25 @@
     "INSTITUT/recherche/2026-10-05_breit/07_quanten_sprachmodelle.md:115"
    ]
   },
+  "raji2025ecc": {
+   "arxiv": "2508.12347",
+   "autoren": "Raji, Zaree, Soroush",
+   "jahr": 2025,
+   "titel": "An ECC-based Fault Tolerance Approach for DNNs",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/phase2/runde1/W5_ideen.md:9",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/phase2/runde1/W5_ideen.md:9",
+    "INSTITUT/phase2/runde1/W5_ideen.md:24",
+    "INSTITUT/phase2/runde1/W5_ideen.md:33"
+   ]
+  },
   "ravi2022cafqa": {
    "arxiv": "2202.12924",
    "autoren": "Ravi, Gokhale et al. (weitere Autoren in der Recherche nicht verifiziert)",
@@ -7030,6 +9728,21 @@
     "INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:111"
    ]
   },
+  "reinhardt2024sinekan": {
+   "arxiv": "2407.04149",
+   "autoren": "Reinhardt, Dinesh, Gleyzer",
+   "jahr": 2024,
+   "titel": "SineKAN: Kolmogorov-Arnold Networks Using Sinusoidal Activation Functions",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:92",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:92"
+   ]
+  },
   "relu2_sparsitaet2024": {
    "arxiv": "2402.03804",
    "autoren": null,
@@ -7073,6 +9786,24 @@
    "fundstellen": [
     "INSTITUT/recherche/2026-10-05_breit/09_graphzustaende.md:82",
     "INSTITUT/recherche/2026-10-05_breit/09_graphzustaende.md:263"
+   ]
+  },
+  "rezazadeh2026liqss": {
+   "arxiv": "2601.12375",
+   "autoren": "Rezazadeh, Chergui, Gargari, Bennis, Song, Liu, Debbah",
+   "jahr": 2026,
+   "titel": "LiQSS: Post-Transformer Linear Quantum-Inspired State-Space Tensor Networks for Real-Time 6G",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:258",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:258",
+    "INSTITUT/recherche/zyklus/STROM.md:278"
    ]
   },
   "rff_kritik_quantum2025": {
@@ -7183,6 +9914,25 @@
     "INSTITUT/recherche/2026-10-05_breit/02_trainierbar_simulierbar.md:116"
    ]
   },
+  "rusch2019constructing": {
+   "arxiv": "1911.05035",
+   "autoren": "Rusch, Pearson, Zygalakis",
+   "jahr": 2019,
+   "titel": "Constructing Gradient Controllable Recurrent Neural Networks Using Hamiltonian Dynamics",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:43",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:43",
+    "INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:107",
+    "INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:119"
+   ]
+  },
   "rydberggpt2026": {
    "arxiv": "2609.20912",
    "autoren": null,
@@ -7281,6 +10031,57 @@
     "Venue"
    ],
    "fundstellen": []
+  },
+  "sander2026advancing": {
+   "arxiv": "2601.09865",
+   "autoren": "Sander, Jalaian, Dasari",
+   "jahr": 2026,
+   "titel": "Advancing Model Refinement: Muon-Optimized Distillation and Quantization for LLM Deployment",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:329",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:329"
+   ]
+  },
+  "sanjeet2026pushing": {
+   "arxiv": "2601.22347",
+   "autoren": "Sanjeet, Colbert, Monteagudo-Lago, Franco, Umuroglu, Fraser",
+   "jahr": 2026,
+   "titel": "Pushing the Limits of Block Rotations in Post-Training Quantization",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:67",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:67"
+   ]
+  },
+  "saxena2025kvlinc": {
+   "arxiv": "2510.05373",
+   "autoren": "Saxena, Roy",
+   "jahr": 2025,
+   "titel": "KVLinC : KV Cache Quantization with Hadamard Rotation and Linear Correction",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:80",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:80"
+   ]
   },
   "sbaiz2021singlephoton": {
    "arxiv": "2008.05859",
@@ -7437,6 +10238,25 @@
     "INSTITUT/recherche/2026-10-05_breit/01_holevo.md:120"
    ]
   },
+  "shafipour2024seedlm": {
+   "arxiv": "2410.10714",
+   "autoren": "Shafipour, Harrison, Horton, Marker, Bedayat, Mehta, Rastegari, Najibi et al.",
+   "jahr": 2024,
+   "titel": "SeedLM: Compressing LLM Weights into Seeds of Pseudo-Random Generators",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:97",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:97",
+    "INSTITUT/recherche/zyklus/Z1_grenzen.md:76",
+    "INSTITUT/recherche/zyklus/Z1_kombinator.md:42"
+   ]
+  },
   "shallow_magic_depth2025": {
    "arxiv": "2409.13809",
    "autoren": null,
@@ -7456,6 +10276,42 @@
    "fundstellen": [
     "INSTITUT/recherche/2026-10-05_breit/02_trainierbar_simulierbar.md:36",
     "INSTITUT/recherche/2026-10-05_breit/02_trainierbar_simulierbar.md:117"
+   ]
+  },
+  "sharify2026dirotq": {
+   "arxiv": "2605.16732",
+   "autoren": "Sharify, Salmani, Mostafa",
+   "jahr": 2026,
+   "titel": "DiRotQ: Rotation-Aware Quantization for 4-bit Diffusion Transformers",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:191",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:191"
+   ]
+  },
+  "sharma2026qam": {
+   "arxiv": "2605.26339",
+   "autoren": "Sharma, Dobek",
+   "jahr": 2026,
+   "titel": "QAM-W: Joint 2D Codebook Quantization for LLM Weights via Hadamard Rotation and Activation-Aware Scaling",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/phase2/runde1/W6_ideen.md:9",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/phase2/runde1/W6_ideen.md:9",
+    "INSTITUT/phase2/runde1/W6_ideen.md:35",
+    "INSTITUT/recherche/zyklus/STROM.md:6"
    ]
   },
   "shende2006": {
@@ -7545,6 +10401,57 @@
     "INSTITUT/recherche/2026-10-05_breit/08_hardware.md:103"
    ]
   },
+  "shutova2025cache": {
+   "arxiv": "2501.19392",
+   "autoren": "Shutova, Malinovskii, Egiazarian, Kuznedelev, Mazur, Surkov, Ermakov, Alistarh",
+   "jahr": 2025,
+   "titel": "Cache Me If You Must: Adaptive Key-Value Quantization for Large Language Models",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/Z1_literatur.md:66",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/Z1_literatur.md:66"
+   ]
+  },
+  "si2024can": {
+   "arxiv": "2409.04109",
+   "autoren": "Si, Yang, Hashimoto",
+   "jahr": 2024,
+   "titel": "Can LLMs Generate Novel Research Ideas? A Large-Scale Human Study with 100+ NLP Researchers",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/Z1_kreativforschung.md:158",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/Z1_kreativforschung.md:158"
+   ]
+  },
+  "sikdar2026layerroute": {
+   "arxiv": "2609.13682",
+   "autoren": "Sikdar",
+   "jahr": 2026,
+   "titel": "LayerRoute: Adaptive Layer-Skipping with LoRA-Preserved Quality for Efficient LLM Inference",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:333",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:333"
+   ]
+  },
   "sim_verrauschte_magie2026": {
    "arxiv": "2601.10111",
    "autoren": null,
@@ -7628,6 +10535,23 @@
     "INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:86",
     "INSTITUT/recherche/2026-10-28_welle3/f1_bericht.md:62",
     "INSTITUT/recherche/2026-10-28_welle3/f1_bericht.md:114"
+   ]
+  },
+  "son2025nsnquant": {
+   "arxiv": "2505.18231",
+   "autoren": "Son, Choi, Yoo",
+   "jahr": 2025,
+   "titel": "NSNQuant: A Double Normalization Approach for Calibration-Free Low-Bit Vector Quantization of KV Cache",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/phase2/runde1/W6_ideen.md:17",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/phase2/runde1/W6_ideen.md:17"
    ]
   },
   "spinquant2024": {
@@ -7915,6 +10839,97 @@
     "INSTITUT/recherche/2026-10-05_breit/05_parametereffizienz.md:102"
    ]
   },
+  "stutz2020bit": {
+   "arxiv": "2006.13977",
+   "autoren": "Stutz, Chandramoorthy, Hein, Schiele",
+   "jahr": 2020,
+   "titel": "Bit Error Robustness for Energy-Efficient DNN Accelerators",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/phase2/runde1/W5_ideen.md:9",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/phase2/runde1/W5_ideen.md:9",
+    "INSTITUT/phase2/runde1/W5_ideen.md:14",
+    "INSTITUT/phase2/runde1/W5_ideen.md:15",
+    "INSTITUT/phase2/runde1/W5_ideen.md:42",
+    "INSTITUT/phase2/runde1/W5_ideen.md:50",
+    "INSTITUT/phase2/runde1/W6_ideen.md:53"
+   ]
+  },
+  "stutz2021random": {
+   "arxiv": "2104.08323",
+   "autoren": "Stutz, Chandramoorthy, Hein, Schiele",
+   "jahr": 2021,
+   "titel": "Random and Adversarial Bit Error Robustness: Energy-Efficient and Secure DNN Accelerators",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/phase2/runde1/W5_ideen.md:9",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/phase2/runde1/W5_ideen.md:9",
+    "INSTITUT/phase2/runde1/W5_ideen.md:50"
+   ]
+  },
+  "su2025rotatekv": {
+   "arxiv": "2501.16383",
+   "autoren": "Su, Chen, Shen, Wei, Li, Yu, Yuan",
+   "jahr": 2025,
+   "titel": "RotateKV: Accurate and Robust 2-Bit KV Cache Quantization for LLMs via Outlier-Aware Adaptive Rotations",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:79",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:79"
+   ]
+  },
+  "su2026d": {
+   "arxiv": "2609.19880",
+   "autoren": "Su, Liu, Yu, Zhu",
+   "jahr": 2026,
+   "titel": "D-Quant: Driftable Entropy Coding for KV Cache Quantization",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:206",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:206"
+   ]
+  },
+  "su2026muonq": {
+   "arxiv": "2605.11396",
+   "autoren": "Su, Zhang, Liu, Zhao, Zhang",
+   "jahr": 2026,
+   "titel": "MuonQ: Enhancing Low-Bit Muon Quantization via Directional Fidelity Optimization",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:136",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:136"
+   ]
+  },
   "surrogat_skalierbar2025": {
    "arxiv": "2508.06131",
    "autoren": null,
@@ -7934,6 +10949,23 @@
    ],
    "fundstellen": [
     "INSTITUT/recherche/2026-10-05_breit/02_trainierbar_simulierbar.md:41"
+   ]
+  },
+  "szorc2025element": {
+   "arxiv": "2512.13480",
+   "autoren": "Szorc",
+   "jahr": 2025,
+   "titel": "Element-wise Modulation of Random Matrices for Efficient Neural Layers",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:364",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:364"
    ]
   },
   "t_count_numerisch2026": {
@@ -7956,6 +10988,21 @@
     "INSTITUT/NEUHEIT_BORN_MAGIE.md:63"
    ]
   },
+  "tang2018quantum": {
+   "arxiv": "1811.00414",
+   "autoren": "Tang",
+   "jahr": 2018,
+   "titel": "Quantum principal component analysis only achieves an exponential speedup because of its state preparation assumptions",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/Z1_grenzen.md:76",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/Z1_grenzen.md:76"
+   ]
+  },
   "tang2019": {
    "arxiv": "1807.04271",
    "autoren": "Tang",
@@ -7972,6 +11019,40 @@
    "unvollstaendig": [],
    "fundstellen": [
     "INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:100"
+   ]
+  },
+  "tang2024bi": {
+   "arxiv": "2411.11843",
+   "autoren": "Tang, Ma, Li, Sun, Shen",
+   "jahr": 2024,
+   "titel": "Bi-Mamba: Towards Accurate 1-Bit State Space Models",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:239",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:239"
+   ]
+  },
+  "tang2025convergence": {
+   "arxiv": "2510.21314",
+   "autoren": "Tang, Li, Zou",
+   "jahr": 2025,
+   "titel": "A Convergence Analysis of Adaptive Optimizers under Floating-point Quantization",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:328",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:328"
    ]
   },
   "tensorgpt2023": {
@@ -8059,6 +11140,42 @@
    ],
    "fundstellen": [
     "A/sources/literature_cards/tensor_networks.md:16"
+   ]
+  },
+  "topollai2026understanding": {
+   "arxiv": "2603.16731",
+   "autoren": "Topollai, Choromanska",
+   "jahr": 2026,
+   "titel": "Understanding Quantization of Optimizer States in LLM Pre-training: Dynamics of State Staleness and Effectiveness of State Resets",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:135",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:135"
+   ]
+  },
+  "tseng2024qtip": {
+   "arxiv": "2406.11235",
+   "autoren": "Tseng, Sun, Hou, Sa",
+   "jahr": 2024,
+   "titel": "QTIP: Quantization with Trellises and Incoherence Processing",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/phase2/runde1/W6_ideen.md:26",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/phase2/runde1/W6_ideen.md:26",
+    "INSTITUT/recherche/zyklus/Z1_grenzen.md:76",
+    "INSTITUT/recherche/zyklus/Z1_literatur.md:58"
    ]
   },
   "tseng2024quipsharp": {
@@ -8171,6 +11288,22 @@
     "INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:90"
    ]
   },
+  "velcicky2024deepncode": {
+   "arxiv": "2405.13891",
+   "autoren": "Velčický, Breier, Kovačević, Hou",
+   "jahr": 2024,
+   "titel": "DeepNcode: Encoding-Based Protection against Bit-Flip Attacks on Neural Networks",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/phase2/runde1/W5_ideen.md:33",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/phase2/runde1/W5_ideen.md:33",
+    "INSTITUT/phase2/runde1/W6_ideen.md:53"
+   ]
+  },
   "viazovska2017": {
    "arxiv": "1603.04246",
    "autoren": "Viazovska",
@@ -8185,6 +11318,23 @@
    ],
    "unvollstaendig": [],
    "fundstellen": []
+  },
+  "villumsen2026quadratic": {
+   "arxiv": "2601.00449",
+   "autoren": "Villumsen, Sugita",
+   "jahr": 2026,
+   "titel": "Quadratic Unconstrained Binary Optimisation for Training and Regularisation of Binary Neural Networks",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:219",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:219"
+   ]
   },
   "vqa_eft2024": {
    "arxiv": null,
@@ -8229,6 +11379,94 @@
     "INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:112"
    ]
   },
+  "wang2024mamba": {
+   "arxiv": "2408.15237",
+   "autoren": "Wang, Paliotta, May, Rush, Dao",
+   "jahr": 2024,
+   "titel": "The Mamba in the Llama: Distilling and Accelerating Hybrid Models",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:51",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:51"
+   ]
+  },
+  "wang2024q": {
+   "arxiv": "2407.10969",
+   "autoren": "Wang, Ma, Wang, Wei",
+   "jahr": 2024,
+   "titel": "Q-Sparse: All Large Language Models can be Fully Sparsely-Activated",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:36",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:36",
+    "INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:84"
+   ]
+  },
+  "wang2025bitnet": {
+   "arxiv": "2504.18415",
+   "autoren": "Wang, Ma, Wei",
+   "jahr": 2025,
+   "titel": "BitNet v2: Native 4-bit Activations with Hadamard Transformation for 1-bit LLMs",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w8_bericht.md:107",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-27_welle/w8_bericht.md:107",
+    "INSTITUT/recherche/zyklus/Z1_kombinator.md:50",
+    "INSTITUT/recherche/zyklus/Z1_kombinator.md:164"
+   ]
+  },
+  "wang2026beyond": {
+   "arxiv": "2608.22322",
+   "autoren": "Wang",
+   "jahr": 2026,
+   "titel": "Beyond Dense Adam States: Adaptive Log-Space Quantization for Memory-Efficient Optimizers",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:138",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:138"
+   ]
+  },
+  "wang2026lc": {
+   "arxiv": "2606.10531",
+   "autoren": "Wang, Yu, Zhao, Wang, Han",
+   "jahr": 2026,
+   "titel": "LC-QAT: Data-Efficient 2-Bit QAT for LLMs via Linear-Constrained Vector Quantization",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:83",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:83"
+   ]
+  },
   "wang2026lernbar_nicht_simulierbar": {
    "arxiv": "2608.02325",
    "autoren": "Wang, Du, Tao",
@@ -8251,6 +11489,56 @@
     "INSTITUT/recherche/2026-10-05_breit/02_trainierbar_simulierbar.md:114",
     "INSTITUT/recherche/2026-10-05_breit/04_magie.md:107",
     "INSTITUT/recherche/2026-10-05_breit/04_magie.md:268"
+   ]
+  },
+  "wang2026offq": {
+   "arxiv": "2606.07116",
+   "autoren": "Wang, Mueller, Zhuang, Salzmann, Cavigelli",
+   "jahr": 2026,
+   "titel": "OffQ: Taming Structured Outliers in LLM Quantization by Offsetting",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:189",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:189"
+   ]
+  },
+  "wang2026tron": {
+   "arxiv": "2604.16228",
+   "autoren": "Wang, Xia, Wright, Onodera, Stein, Hu, McMahon, Gigan",
+   "jahr": 2026,
+   "titel": "TRON: Trainable, architecture-reconfigurable random optical neural networks",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-28_welle2/k4_ideen.md:10",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-28_welle2/k4_ideen.md:10"
+   ]
+  },
+  "wei2024t": {
+   "arxiv": "2407.00088",
+   "autoren": "Wei, Cao, Cao, Ma, Wang, Zhang, Yang",
+   "jahr": 2024,
+   "titel": "T-MAC: CPU Renaissance via Table Lookup for Low-Bit LLM Deployment on Edge",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/phase2/runde1/W6_ideen.md:27",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/phase2/runde1/W6_ideen.md:27",
+    "INSTITUT/recherche/zyklus/STROM.md:310"
    ]
   },
   "wellenfunktion_sprache2026": {
@@ -8320,6 +11608,125 @@
     "INSTITUT/recherche/2026-10-05_neuheit_I-036-v2.md:36"
    ]
   },
+  "wilhelm2026beyond": {
+   "arxiv": "2603.20224",
+   "autoren": "Wilhelm, Wittkopp, Kao",
+   "jahr": 2026,
+   "titel": "Beyond Test-Time Compute Strategies: Advocating Energy-per-Token in LLM Inference",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:224",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:224"
+   ]
+  },
+  "wolter2020neural": {
+   "arxiv": "2004.09569",
+   "autoren": "Wolter, Lin, Yao",
+   "jahr": 2020,
+   "titel": "Neural network compression via learnable wavelet transforms",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-28_welle2/k4_ideen.md:9",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-28_welle2/k4_ideen.md:9"
+   ]
+  },
+  "wortsman2020supermasks": {
+   "arxiv": "2006.14769",
+   "autoren": "Wortsman, Ramanujan, Liu, Kembhavi, Rastegari, Yosinski, Farhadi",
+   "jahr": 2020,
+   "titel": "Supermasks in Superposition",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:104",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:104"
+   ]
+  },
+  "wu2025bitnet": {
+   "arxiv": "2510.13998",
+   "autoren": "Wu, Huang, Wang, Song, Dong, Xia, Wei",
+   "jahr": 2025,
+   "titel": "BitNet Distillation",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:49",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:49",
+    "INSTITUT/recherche/zyklus/Z1_kombinator.md:34",
+    "INSTITUT/recherche/zyklus/Z1_kombinator.md:167"
+   ]
+  },
+  "xiang2024dfrot": {
+   "arxiv": "2412.00648",
+   "autoren": "Xiang, Zhang",
+   "jahr": 2024,
+   "titel": "DFRot: Achieving Outlier-Free and Massive Activation-Free for Rotated LLMs with Refined Rotation",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:104",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:104"
+   ]
+  },
+  "xiao2025outlier": {
+   "arxiv": "2511.22316",
+   "autoren": "Xiao, Ji, Li, Liu, Jun, Wang, Li, Zhong et al.",
+   "jahr": 2025,
+   "titel": "Outlier Smoothing with Closed-Form Rotations for W4A4 Large Language Model Quantization",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:257",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:257"
+   ]
+  },
+  "xu2024onebit": {
+   "arxiv": "2402.11295",
+   "autoren": "Xu, Han, Yang, Wang, Zhu, Liu, Liu, Che",
+   "jahr": 2024,
+   "titel": "OneBit: Towards Extremely Low-bit Large Language Models",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/Z1_literatur.md:62",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/Z1_literatur.md:62"
+   ]
+  },
   "xu2025butterflyquant": {
    "arxiv": "2509.09679",
    "autoren": "Xu u. a.",
@@ -8342,6 +11749,91 @@
     "INSTITUT/recherche/2026-10-07_volltext_2.md:123"
    ]
   },
+  "xu2025mambaquant": {
+   "arxiv": "2501.13484",
+   "autoren": "Xu, Yue, Hu, Yuan, Jiang, Chen, Yu, Xu et al.",
+   "jahr": 2025,
+   "titel": "MambaQuant: Quantizing the Mamba Family with Variance Aligned Rotation Methods",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:298",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:298"
+   ]
+  },
+  "xu2025specee": {
+   "arxiv": "2504.08850",
+   "autoren": "Xu, Pan, Zhou, Chen, Li, Lian, Wu, Dai",
+   "jahr": 2025,
+   "titel": "SpecEE: Accelerating Large Language Model Inference with Speculative Early Exiting",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:331",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:331"
+   ]
+  },
+  "xu2026bit": {
+   "arxiv": "2604.07888",
+   "autoren": "Xu, Gu, Li, Wang, Liu, Liu, Zhu, Yang et al.",
+   "jahr": 2026,
+   "titel": "Bit-by-Bit: Progressive QAT Strategy with Outlier Channel Splitting for Stable Low-Bit LLMs",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:327",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:327"
+   ]
+  },
+  "xu2026kbvq": {
+   "arxiv": "2602.11184",
+   "autoren": "Xu, Zhao, Hu, Chen, Yang",
+   "jahr": 2026,
+   "titel": "KBVQ-MoE: KLT-guided SVD with Bias-Corrected Vector Quantization for MoE Large Language Models",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:334",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:334"
+   ]
+  },
+  "yamada2025ai": {
+   "arxiv": "2504.08066",
+   "autoren": "Yamada, Lange, Lu, Hu, Lu, Foerster, Clune, Ha",
+   "jahr": 2025,
+   "titel": "The AI Scientist-v2: Workshop-Level Automated Scientific Discovery via Agentic Tree Search",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/Z1_kreativforschung.md:168",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/Z1_kreativforschung.md:168"
+   ]
+  },
   "yang2015deepfried": {
    "arxiv": "1412.7149",
    "autoren": "Yang u. a.",
@@ -8362,6 +11854,74 @@
     "INSTITUT/recherche/2026-10-07_volltext_arxiv.md:4",
     "INSTITUT/recherche/2026-10-07_volltext_arxiv.md:55",
     "INSTITUT/recherche/zyklus/STROM.md:365"
+   ]
+  },
+  "yang2024loretta": {
+   "arxiv": "2402.11417",
+   "autoren": "Yang, Zhou, Wong, Zhang",
+   "jahr": 2024,
+   "titel": "LoRETTA: Low-Rank Economic Tensor-Train Adaptation for Ultra-Low-Parameter Fine-Tuning of Large Language Models",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w8_bericht.md:122",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-27_welle/w8_bericht.md:122"
+   ]
+  },
+  "yang2026fluxbin": {
+   "arxiv": "2608.15602",
+   "autoren": "Yang, Yang, Xiao, Xu, Chen, Liu, Ding, Hu et al.",
+   "jahr": 2026,
+   "titel": "FluxBin: Flexible LUT-based Ultra-low-bit LLM Inference by Algorithm-Kernel Synergy",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:221",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:221"
+   ]
+  },
+  "yao2026gamma": {
+   "arxiv": "2605.18475",
+   "autoren": "Yao, Zhao, Wang, Han",
+   "jahr": 2026,
+   "titel": "GAMMA: Global Bit Allocation for Mixed-Precision Models under Arbitrary Budgets",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:133",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:133"
+   ]
+  },
+  "yi2026manifoldflow": {
+   "arxiv": "2607.04535",
+   "autoren": "Yi, Song",
+   "jahr": 2026,
+   "titel": "ManifoldFlow: Spectrum-Learnable Stiefel Optimization via SPD Relaxation",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:296",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:296"
    ]
   },
   "yomo2025": {
@@ -8388,6 +11948,23 @@
     "INSTITUT/recherche/2026-10-07_volltext_arxiv.md:58"
    ]
   },
+  "yoshihara2026different": {
+   "arxiv": "2606.13276",
+   "autoren": "Yoshihara",
+   "jahr": 2026,
+   "titel": "Different Layers, Different Manifolds: Module-Wise Weight-Space Geometry in Transformer Optimization",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:295",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:295"
+   ]
+  },
   "yu2016sorf": {
    "arxiv": "1610.09072",
    "autoren": "Yu, Suresh, Choromanski, Holtmann-Rice, Kumar",
@@ -8405,6 +11982,110 @@
    "unvollstaendig": [],
    "fundstellen": [
     "INSTITUT/recherche/zyklus/STROM.md:35"
+   ]
+  },
+  "yu2024kan": {
+   "arxiv": "2407.16674",
+   "autoren": "Yu, Yu, Wang",
+   "jahr": 2024,
+   "titel": "KAN or MLP: A Fairer Comparison",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:31",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:31",
+    "INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:91"
+   ]
+  },
+  "yue2025pcdvq": {
+   "arxiv": "2506.05432",
+   "autoren": "Yue, Xu, Yuan, Yang, Wu, Nie",
+   "jahr": 2025,
+   "titel": "PCDVQ: Enhancing Vector Quantization for Large Language Models via Polar Coordinate Decoupling",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/phase2/runde1/W6_ideen.md:17",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/phase2/runde1/W6_ideen.md:17"
+   ]
+  },
+  "yun2026output": {
+   "arxiv": "2608.02691",
+   "autoren": "Yun, Lim, Cheong, Lee, Annavaram, Karimireddy, Yoo",
+   "jahr": 2026,
+   "titel": "Output-Aware Rotation for INT2 KV-Cache Quantization",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:78",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:78"
+   ]
+  },
+  "zeinali2026any": {
+   "arxiv": "2601.21069",
+   "autoren": "Zeinali, Wang, Zhang, Fu",
+   "jahr": 2026,
+   "titel": "Any Orthogonal Transform Will Do: Range Reduction Explains Rotation-Based Quantization for Super-Resolution",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/phase2/runde1/W6_ideen.md:44",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/phase2/runde1/W6_ideen.md:44",
+    "INSTITUT/recherche/zyklus/STROM.md:66"
+   ]
+  },
+  "zeng2024gqsa": {
+   "arxiv": "2412.17560",
+   "autoren": "Zeng, Liu, Yang, Chen, Fu, Mei",
+   "jahr": 2024,
+   "titel": "GQSA: Group Quantization and Sparsity for Accelerating Large Language Model Inference",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:237",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:237"
+   ]
+  },
+  "zhan2026continuous": {
+   "arxiv": "2608.20738",
+   "autoren": "Zhan, Gao, Li, Liu, sun",
+   "jahr": 2026,
+   "titel": "Continuous-Time Quantum Walks based Graph Neural Network",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:66",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:66",
+    "INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:117",
+    "INSTITUT/recherche/2026-10-27_welle/w10_bericht.md:119"
    ]
   },
   "zhang2022gradient_skalierung": {
@@ -8427,6 +12108,40 @@
    "fundstellen": [
     "INSTITUT/recherche/2026-10-07_volltext_2.md:151",
     "INSTITUT/recherche/2026-10-07_volltext_2.md:175"
+   ]
+  },
+  "zhang2023lora": {
+   "arxiv": "2308.03303",
+   "autoren": "Zhang, Zhang, Shi, Chu, Li",
+   "jahr": 2023,
+   "titel": "LoRA-FA: Efficient and Effective Low Rank Representation Fine-tuning",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:105",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:105"
+   ]
+  },
+  "zhang2024kv": {
+   "arxiv": "2405.03917",
+   "autoren": "Zhang, Yi, Xu, Shrivastava",
+   "jahr": 2024,
+   "titel": "KV Cache is 1 Bit Per Channel: Efficient Large Language Model Inference with Coupled Quantization",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/Z1_literatur.md:67",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/Z1_literatur.md:67"
    ]
   },
   "zhang2024lernbarkeit_clifford": {
@@ -8471,6 +12186,178 @@
     "INSTITUT/recherche/2026-10-07_volltext_2.md:173"
    ]
   },
+  "zhang2025learning": {
+   "arxiv": "2510.20984",
+   "autoren": "Zhang, Wu, Wang, Lin",
+   "jahr": 2025,
+   "titel": "Learning Grouped Lattice Vector Quantizers for Low-Bit LLM Compression",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:345",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:345"
+   ]
+  },
+  "zhang2025speculative": {
+   "arxiv": "2505.22179",
+   "autoren": "Zhang, Zhao, Han, Zhao, Xu, Cao, Zhu",
+   "jahr": 2025,
+   "titel": "Speculative Decoding Meets Quantization: Compatibility Evaluation and Hierarchical Framework Design",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:315",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:315"
+   ]
+  },
+  "zhang2025tensor": {
+   "arxiv": "2501.06425",
+   "autoren": "Zhang, Liu, Yuan, Qin, Yuan, Gu, Yao",
+   "jahr": 2025,
+   "titel": "Tensor Product Attention Is All You Need",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w8_bericht.md:45",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-10-27_welle/w8_bericht.md:45",
+    "INSTITUT/recherche/2026-10-27_welle/w8_bericht.md:112",
+    "INSTITUT/recherche/zyklus/STROM.md:50"
+   ]
+  },
+  "zhang2025ternaryclip": {
+   "arxiv": "2510.21879",
+   "autoren": "Zhang, Tang, Wu, Hu, Li, Zhang, Zhang, Zhang",
+   "jahr": 2025,
+   "titel": "TernaryCLIP: Efficiently Compressing Vision-Language Models with Ternary Weights and Distilled Knowledge",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:245",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:245"
+   ]
+  },
+  "zhang2026attn": {
+   "arxiv": "2603.00040",
+   "autoren": "Zhang, Noto, Tan, Jiang, Lin, Zhou, Zhang",
+   "jahr": 2026,
+   "titel": "Attn-QAT: 4-Bit Attention With Quantization-Aware Training",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:225",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:225"
+   ]
+  },
+  "zhang2026beyond": {
+   "arxiv": "2603.17354",
+   "autoren": "Zhang, Chen, Su, Liang, Xiong, Xu, Xiao, Tao et al.",
+   "jahr": 2026,
+   "titel": "Beyond Outliers: A Data-Free Layer-wise Mixed-Precision Quantization Approach Driven by Numerical and Structural Dual-Sensitivity",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:134",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:134"
+   ]
+  },
+  "zhang2026pquant": {
+   "arxiv": "2602.22592",
+   "autoren": "Zhang, Liu, Hu, Bai, Zhang, Cui",
+   "jahr": 2026,
+   "titel": "pQuant: Towards Effective Low-Bit Language Models via Decoupled Linear Quantization-Aware Training",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:164",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:164"
+   ]
+  },
+  "zhang2026rdkv": {
+   "arxiv": "2605.08317",
+   "autoren": "Zhang, Guo, Benini, Li",
+   "jahr": 2026,
+   "titel": "RDKV: Rate-Distortion Bit Allocation for Joint Eviction and Quantization of the KV Cache",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:269",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:269"
+   ]
+  },
+  "zhang2026scaling": {
+   "arxiv": "2602.19241",
+   "autoren": "Zhang, Tang, Liang, Zou",
+   "jahr": 2026,
+   "titel": "Scaling Laws for Precision in High-Dimensional Linear Regression",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:11",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:11"
+   ]
+  },
+  "zhang2026sparse": {
+   "arxiv": "2603.05168",
+   "autoren": "Zhang, Wu, Huang, Wang, Shao, Hao, Chi, Dong et al.",
+   "jahr": 2026,
+   "titel": "Sparse-BitNet: 1.58-bit LLMs are Naturally Friendly to Semi-Structured Sparsity",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:44",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:44"
+   ]
+  },
   "zhang_yung_yuan": {
    "arxiv": "2108.06150",
    "autoren": "Zhang, Yung, Yuan",
@@ -8490,6 +12377,56 @@
    "fundstellen": [
     "INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:18",
     "INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:104"
+   ]
+  },
+  "zhao2024qspec": {
+   "arxiv": "2410.11305",
+   "autoren": "Zhao, Lu, Wang, Kong, Wu",
+   "jahr": 2024,
+   "titel": "QSpec: Speculative Decoding with Complementary Quantization Schemes",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/Z1_kombinator.md:66",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/Z1_kombinator.md:66",
+    "INSTITUT/recherche/zyklus/Z1_kombinator.md:168"
+   ]
+  },
+  "zhao2026twla": {
+   "arxiv": "2606.13054",
+   "autoren": "Zhao, Xu, Chen, Hu, Jiang, Yang",
+   "jahr": 2026,
+   "titel": "TWLA: Achieving Ternary Weights and Low-Bit Activations for LLMs via Post-Training Quantization",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:117",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/zyklus/STROM.md:117"
+   ]
+  },
+  "zhu2026new": {
+   "arxiv": "2603.03723",
+   "autoren": "Zhu, Yuan, Roth, Siegel, Jiang",
+   "jahr": 2026,
+   "titel": "A New Class of Geometric Analog Error Correction Codes for Crossbar Based In-Memory Computing",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/phase2/runde1/W5_ideen.md:32",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/phase2/runde1/W5_ideen.md:32"
    ]
   },
   "zustandspraep_cnot_unter2021": {
