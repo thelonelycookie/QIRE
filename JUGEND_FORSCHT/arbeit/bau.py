@@ -23,6 +23,10 @@ figure { margin: .6em auto; width: 8cm; text-align: center; break-inside: avoid;
 figure img { width: 8cm; max-width: 100%; height: auto; }
 figcaption { font-size: 9.5pt; line-height: 1.3; text-align: left; margin-top: .2em; }
 img { max-width: 100%; }
+body, p, li, td { overflow-wrap: anywhere; }
+code { white-space: pre-wrap; word-break: break-all; }
+pre { white-space: pre-wrap; }
+math { max-width: 100%; }
 table { border-collapse: collapse; font-size: 9.5pt; line-height: 1.3; margin: .6em 0; width: 100%; break-inside: avoid; }
 th, td { border: .5pt solid #666; padding: 1.5pt 4pt; text-align: left; vertical-align: top; }
 th { background: #eee; }
