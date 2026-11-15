@@ -18,7 +18,7 @@ Eine Nebenlinie über „Magie“ (den Anteil nicht-Clifford-Gatter) lieferte ei
 ### 11.3 Grenzen
 - **Kleine Modelle:** Alle Aussagen gelten für Bildklassifikation bis 32×32 und Sprachmodelle mit wenigen Millionen Parametern auf einem Datensatz. Ob sie für große Modelle gelten, ist offen.
 - **Rechenzeit:** Zeiten sind auf der CPU gemessen (ein Thread), nicht auf Grafikkarten; Energie habe ich nicht direkt gemessen.
-- **Literatur:** Die Neuheitsprüfung stützt sich auf drei Volltexte und sonst auf Auszüge (Kapitel 3).
+- **Literatur:** Die Neuheitsprüfung stützt sich auf fünf Volltexte und sonst auf Auszüge (Kapitel 3). <!-- Q: neuheit_volltext.md (3 engste Arbeiten + Primer und Jafari im Volltext); kap03_literatur.md Kopfkommentar „fünf“; KORREKTUR 15.11.: vorher „drei“ -->
 - **Simulation:** Alle „Quanten“-Teile sind klassisch simuliert; Aussagen über echte Hardware sind Rechnungen, keine Messungen.
 
 ### 11.4 Fazit
