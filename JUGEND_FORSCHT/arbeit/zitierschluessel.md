@@ -15,6 +15,7 @@
 | Tang 2019 | ohne Venue und arXiv-ID (1807.04271) |
 | Aaronson, Gottesman 2004 | `aaronson2004chp` vorhanden, Angaben prüfen |
 | Lehrbuch zur Born-Regel (z. B. Nielsen und Chuang) | fehlt |
+| Rahimi, A.; Recht, B. (2007): Random Features for Large-Scale Kernel Machines. NIPS 20 (am Original prüfen) | fehlt in `literatur.bib` und `quellen.json`; in Kap. 3.1 zitiert, Eintrag nötig |
 
 ## Zitat → bib-Schlüssel (`LITERATUR/literatur.bib`, Stand 14.11.2026)
 | Zitat | bib-Schlüssel |
