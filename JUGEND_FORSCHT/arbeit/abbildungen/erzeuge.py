@@ -216,7 +216,9 @@ def abb04_effizienz():
     ax2.set_xlabel("Breite N der Schicht")
     ax2.set_ylabel("dicht ÷ Fastfood\n(> 1: Fastfood schneller)")
     ax2.yaxis.set_major_formatter(FuncFormatter(lambda v, _: komma(v, 0 if v >= 1 else 1)))
-    ax2.legend(loc="lower right", frameon=False, fontsize=7)
+    ax2.set_ylim(0.03, 2e5)
+    ax2.set_yticks([0.1, 1, 10, 100, 1000])
+    ax2.legend(loc="upper left", frameon=False, fontsize=7)
     ax2.set_title("(b) Rechenzeit (CPU, 1 Thread)")
     speichern(fig, "abb04_effizienz")
 
