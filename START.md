@@ -46,4 +46,6 @@ IDEEN_KI/start.cmd  /  IDEEN_KI/stopp.cmd [/hart]      # Ideen-KI (siehe IDEEN_K
 - `skalierung_n10.py` (`WT`) und `struktur_gross.py` (`netz`) enthalten je einen undefinierten Namen; die Laufzeitwirkung ist ungeprüft.
 - I-015-hybrid und I-024 teilen die MNIST-Seeds 100–109; I-015-hybrid war als „frisch“ vorregistriert.
 - Der `ternaer`-Vortest schlägt fehl, weil seine Seeds inzwischen anderweitig belegt sind (xfail).
+- `LITERATUR/test_literatur.py::test_keine_fehler_und_alle_repo_ids_abgedeckt` ist rot (seit 02.11.): 230 arXiv-IDs aus `INSTITUT/recherche/` und `phase2/` fehlen in `quellen_daten.py`. Nicht behoben, weil geprüfte Metadaten nötig sind.
+- Frische Umgebung: ohne `pip install qiskit` scheitern 5 Vortests und 2 Statistik-Tests (Importfehler, kein Codefehler); Details in `INSTITUT/TESTS_2026-11-15.md`.
 - Lint: 52 Warnungen in Altmodulen (`python werkzeuge/fehlerbuch_lint.py`).
