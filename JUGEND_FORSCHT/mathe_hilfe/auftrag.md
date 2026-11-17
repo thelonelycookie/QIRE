@@ -3,9 +3,40 @@ title: "Drei Mathe-Aufgaben zu meinem Projekt QIRE"
 subtitle: "Jugend forscht 2027"
 ---
 
-## Worum es geht
+## Kurzfassung
 
-Ich mache dieses Jahr bei Jugend forscht mit, Fachgebiet Mathematik/Informatik. Mein Projekt heißt QIRE. Ich teste, ob man zwei Bausteine aus der Quantenphysik nutzen kann, um neuronale Netze sparsamer zu machen: die Hadamard-Mischung und das Betragsquadrat aus der Born-Regel. Gerechnet wird alles auf normalen Computern, ein Quantencomputer kommt nicht vor.
+Große KI-Modelle brauchen sehr viel Speicher, Rechenzeit und Strom, und ein großer Teil davon steckt in ihren dichten Schichten. Ein Quantencomputer mischt Werte dagegen mit festen Gattern und liest sie am Ende als Quadrat aus, ohne dass dafür etwas gelernt werden muss. In meinem Projekt QIRE prüfe ich, ob diese beiden Bausteine, feste Mischung und Quadrat, als Vorbild für sparsamere Schichten auf ganz normalen Computern taugen. Dafür habe ich viele Versuche an Bildern und kleinen Sprachmodellen gerechnet, jeweils vorher festgelegt, mit vielen Wiederholungen und gegen faire klassische Gegner. Eine feste Schicht kann auf Bildern eine gelernte Schicht mit 16,8 Millionen Parametern ersetzen und ist bei großen Schichten mehrfach schneller. Bei gleicher Speichergröße gewinnt aber meistens ein kleines normales Modell, und das Quadrat selbst ist nicht besser als andere Nichtlinearitäten. Die Wirkung ist also klassisch erklärbar: ein quanten-inspirierter Ansatz, kein Quantenvorteil.
+
+## 1 Mein Ziel und mein Projekt
+
+### Ziel
+
+Ich möchte eine KI bauen, die mit weniger Ressourcen auskommt, also mit weniger Parametern, weniger Speicher und weniger Rechenschritten, und mir dabei Ideen aus der Quantenphysik zum Vorbild nehmen. Mir geht es nicht darum, etwas völlig Neues zu erfinden. Ich will ehrlich und fair messen, was diese Anleihe wirklich bringt und was davon man auch ohne Quantenphysik erklären kann.
+
+### Die Idee
+
+Eine normale Schicht in einem neuronalen Netz rechnet $Wx$ mit einer gelernten Matrix $W \in \mathbb{R}^{N\times N}$. Das sind $N^2$ Zahlen, die man speichern muss, und $N^2$ Rechenschritte.
+
+Ich ersetze $W$ durch eine feste Mischung
+$$V = H_N\, D_2\, H_N\, D_1 .$$
+$H_N$ ist die normierte Walsh-Hadamard-Matrix ($N = 2^n$, alle Einträge $\pm 1/\sqrt{N}$), $D_1$ und $D_2$ sind Diagonalmatrizen mit zufälligen Vorzeichen $\pm 1$. Danach quadriere ich jeden Eintrag: $p_k = (Vx)_k^2$. Ein Quantencomputer macht im Prinzip dasselbe: Er mischt einen Zustand mit Hadamard- und Vorzeichen-Gattern und misst dann, wobei Ergebnis $k$ mit Wahrscheinlichkeit $|c_k|^2$ herauskommt. Gelernt wird bei mir nur noch eine kleine Schicht dahinter.
+
+### Wie ich vorgehe
+
+Jeden Versuch lege ich vorher schriftlich fest: Was erwarte ich, womit vergleiche ich, wann gilt die Vermutung als widerlegt. Dann rechne ich ihn mit 8 bis 20 unabhängigen Wiederholungen und werte ihn statistisch aus. Der Gegner bekommt möglichst genauso viele Parameter oder Bytes wie meine Schicht, sonst wäre der Vergleich unfair; wo das nicht ging, sage ich es dazu. Gerechnet habe ich auf meinem PC und auf einem Großrechner.
+
+### Was bisher herausgekommen ist
+
+- Eine gelernte Quantenschaltung ist nicht besser als die feste Mischung. Was hilft, ist das Mischen, nicht die Quantenschaltung.
+- Mit nur 110 Parametern erreicht eine Schicht etwa 80 % auf handgeschriebenen Ziffern (MNIST, 16×16 Pixel).
+- Auf Kleidungsbildern (Fashion-MNIST) ersetzt die feste Schicht eine Schicht mit 16,8 Millionen Parametern ohne Verlust und ist bei großen Schichten auf dem Prozessor 3,6- bis 19-mal schneller.
+- Auf echten Farbfotos (CIFAR-10) klappt das nicht, dort fehlen etwa 6 Prozentpunkte.
+- Bei gleich viel Speicher in Bytes gewinnt meistens ein kleines normales Modell.
+- Das Quadrat ist eine gute Wahl, aber nicht besser als andere Nichtlinearitäten.
+
+Mein Beitrag ist also der ehrliche, kontrollierte Vergleich, der zeigt, wann die feste Struktur trägt und wann nicht. Die schriftliche Arbeit gebe ich im Januar 2027 ab.
+
+## 2 Worum ich dich bitte
 
 An drei Stellen in meiner Arbeit bin ich mir mathematisch nicht ganz sicher, und da hätte ich gern, dass jemand drüberschaut, der das besser kann als ich:
 
@@ -15,17 +46,7 @@ An drei Stellen in meiner Arbeit bin ich mir mathematisch nicht ganz sicher, und
 
 Du musst nichts für die Arbeit schreiben. Die Texte schreibe ich selbst, du sollst prüfen, erklären und mir sagen, wo etwas falsch ist. Bei Jugend forscht wird die Eigenleistung bewertet, deshalb nenne ich dich in der Arbeit unter „Unterstützungsleistungen“.
 
-## 1 Was mein Projekt macht
-
-Eine normale Schicht in einem neuronalen Netz rechnet $Wx$ mit einer gelernten Matrix $W \in \mathbb{R}^{N\times N}$. Das sind $N^2$ Zahlen, die man speichern muss, und $N^2$ Rechenschritte.
-
-Ich ersetze $W$ durch eine feste Mischung
-$$V = H_N\, D_2\, H_N\, D_1 .$$
-$H_N$ ist die normierte Walsh-Hadamard-Matrix ($N = 2^n$, alle Einträge $\pm 1/\sqrt{N}$), $D_1$ und $D_2$ sind Diagonalmatrizen mit zufälligen Vorzeichen $\pm 1$. Danach quadriere ich jeden Eintrag: $p_k = (Vx)_k^2$. Ein Quantencomputer macht im Prinzip dasselbe: Er mischt einen Zustand mit Hadamard- und Vorzeichen-Gattern und misst dann, wobei Ergebnis $k$ mit Wahrscheinlichkeit $|c_k|^2$ herauskommt.
-
-Bei meinen Messungen kam heraus, dass das auf einfachen Bilddaten genauso gut klappt wie eine gelernte Schicht, mit sehr viel weniger Parametern. Erklären lässt sich das aber komplett klassisch, einen echten Quantenvorteil gibt es also nicht.
-
-## 2 Was man dafür braucht
+## 3 Was man dafür braucht
 
 - Matrizenrechnung (Transponieren, Orthogonalität, Kronecker-Produkt), Logarithmen, etwas Wahrscheinlichkeitsrechnung
 - für A1 Teil 3 ein bisschen Informationstheorie (Entropie, gegenseitige Information); das Wichtigste steht unten
@@ -38,7 +59,7 @@ Kurz die Begriffe:
 - $I(Y;X)$ ist die gegenseitige Information zwischen Klasse $Y$ und Messergebnis $X$ (in Bit), $h_2(q) = -q\log_2 q - (1-q)\log_2(1-q)$ die binäre Entropie.
 - Fano-Ungleichung: Bei $K$ Klassen und Fehlerwahrscheinlichkeit $P_e$ gilt $H(Y\mid X) \le h_2(P_e) + P_e \log_2(K-1)$.
 
-## 3 Die Aufgaben
+## 4 Die Aufgaben
 
 ### A1: Ressourcenrechnung prüfen
 
@@ -131,7 +152,7 @@ Eine handschriftliche Skizze reicht, gern knapp.
 - Fastfood, also die Idee hinter meiner Mischung: Q. Le, T. Sarlós, A. Smola, „Fastfood – Approximating Kernel Expansions in Loglinear Time“, ICML 2013.
 - Zu (e), zufällige Vorzeichen und Hadamard verteilen die Energie: N. Ailon, B. Chazelle, „The Fast Johnson–Lindenstrauss Transform and Approximate Nearest Neighbors“, *SIAM Journal on Computing* 39(1), 2009.
 
-## 4 Wie es weitergeht
+## 5 Wie es weitergeht
 
 - Am besten zuerst A3, das hilft auch bei A1. Danach A1 und zum Schluss A2.
 - Ob auf Papier, als Foto oder als PDF, ist egal.
