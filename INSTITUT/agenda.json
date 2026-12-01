@@ -897,10 +897,10 @@
   {
    "id": "T-ternaer-mehr",
    "abteilung": "Clifford",
-   "status": "wartet",
+   "status": "verworfen_papier",
    "prioritaet": 1,
    "frage": "Wiederholung von T-ternaer mit 20 frischen Seeds (und ggf. n_train 10.000), damit das Nichtunterlegenheits-KI die 1-pp-Grenze aufloest.",
-   "notiz": "Freigeschaltet bei T-1:HU oder V-1:HU. Modul noch nicht gebaut.",
+   "notiz": "Freigeschaltet bei T-1:HU oder V-1:HU. Modul noch nicht gebaut. GESTRICHEN 02.12.2026 (Malte): Bedingung nie erfuellt. T-ternaer hat V-1 H1 und T-1 H0 (cliff0 - ternaer_quad = -4,37 pp, einseitiges 95-%-KI [-4,70; -4,05] pp, weit unter der 1-pp-Grenze); mehr Seeds aendern das Urteil nicht. Kein Lauf, keine Seeds vergeben.",
    "folgen": {},
    "wartet_auf": "niemand",
    "ort": ""
