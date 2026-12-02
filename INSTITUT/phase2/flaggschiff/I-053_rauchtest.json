@@ -98,6 +98,21 @@
       "instabil": false
      },
      "hochgerechnet_aus_klein_s": 33.88175361156463
+    },
+    "Kklein": {
+     "klein": {
+      "epoche_s": 1.0257503986358643,
+      "batches": 10,
+      "s_je_batch": 0.10257503986358643,
+      "acc": 0.173
+     },
+     "voll": {
+      "epoche_s": 33.40824055671692,
+      "batches": 287,
+      "acc": 0.8186462814996927,
+      "instabil": false
+     },
+     "hochgerechnet_aus_klein_s": 29.439036440849307
     }
    }
   }
