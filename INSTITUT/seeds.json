@@ -153,7 +153,9 @@
   {"id": "I-033-schnell", "datensatz": ["mnist"], "zweck": "rauchtest", "seeds": [[140, 141]], "modul": "lade_magie", "notiz": "ALTLAST: Rauchtest auf Mess-Seeds (vor der Regel 'Rauchtests nur auf Tuning-Seeds')"},
   {"id": "I-004-mnist-schnell", "datensatz": ["mnist"], "zweck": "rauchtest", "seeds": [[160, 161]], "modul": "geruest_mnist", "notiz": "ALTLAST: Rauchtest auf Mess-Seeds (vor der Regel 'Rauchtests nur auf Tuning-Seeds')"},
   {"id": "I-020-schnell", "datensatz": ["mnist"], "zweck": "rauchtest", "seeds": [[70, 70]], "modul": "gesamtbudget", "notiz": "ALTLAST: Rauchtest auf Mess-Seeds (vor der Regel 'Rauchtests nur auf Tuning-Seeds')"},
-  {"id": "V-kompass", "datensatz": ["mnist"], "zweck": "messung", "seeds": [[0, 7]], "modul": "kompass", "notiz": "8 Seeds, 16x16"}
+  {"id": "V-kompass", "datensatz": ["mnist"], "zweck": "messung", "seeds": [[0, 7]], "modul": "kompass", "notiz": "8 Seeds, 16x16"},
+  {"id": "I-050", "datensatz": ["ud_german_gsd"], "zweck": "messung", "seeds": [[3000, 3004]], "modul": "phase2/runde1/i050_lauf", "notiz": "Orbit-Codebuch gegen E8, Byte-LM, T 4000/8000; Tuning-Seed 950 (W6-Vortest)"},
+  {"id": "I-051", "datensatz": ["ud_german_gsd"], "zweck": "messung", "seeds": [[3100, 3104]], "modul": "phase2/runde2/i051_lauf", "notiz": "Byte-faire Rate-Guete-Reihe (W2), T 2000-16000; Tuning-Seed 950 (Rauchtest, LR-Wahl Mittelmodell, Wortpruefung)"}
  ],
  "ausnahmen": [
   {"art": "blockregel", "ids": ["I-046"], "seeds": [2479, 2479], "datensaetze": ["mnist"], "grund": "Tuning-Seed 2479 liegt nicht im Endziffern-Block 90-99 (Mess 2460-2469, Tuning 2479). Kollidiert mit keiner Messung."},

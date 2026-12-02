@@ -642,7 +642,7 @@
    "frage": "Strukturadapter auf LLaeMmlein-1B gegen LoRA: Ist ein quanten-inspirierter Strukturadapter (Fastfood/Hadamard-Mischung, trainierte Diagonalen, Born-Quadrat z², q_proj/v_proj, 574.464 Parameter) bei GLEICHER Parameterzahl besser als LoRA (r=4, 563.200) beim Feinabstimmen des 1-Mrd.-Modells auf deutschen Text (Wikipedia)? Arme L16 (LoRA r=16, 2,25 Mio, Referenz), L_budget, FF, FF_gelu. H1 FF < L_budget (Test-Verlust), H2 FF < FF_gelu (Born-Quadrat traegt), H3 beschreibend FF vs L16; Holm, gepaart einseitig t, n=5.",
    "notiz": "Vorregistrierung LABORBUCH.md 27.10.2026 (I-043-1B). Modul gebaut, Vortest (CPU, winziges Llama) bestanden; GPU-Rauchtest steht aus (direktor.py lauf I-043-1B --schnell auf Raven, nur Tuning-Seed 2692). Seeds Messung 2670-2674 (NK auf 2670/2671), Tuning/Rauchtest 2692. Daten: deutsche Wikipedia (wikimedia/wikipedia 20231101.de, CC BY-SA 3.0/GFDL), vorab auf dem Login-Knoten laden: bash MPI/daten_i043.sh. 24,58 Mio Tokens je Lauf (6000 Schritte x 8 x 512). Schaetzung ca. 22 GPU-Stunden (Annahme FF = 60 % des LoRA-Durchsatzes 13.400 Tokens/s), ca. 5-6 h Wandzeit auf 4 A100. Wiederaufnahme je Aufgabe in ergebnisse/_zwischen_I-043-1B.json, Checkpoint alle 500 Schritte in ergebnisse/_ckpt_I-043-1B/. Start auf Raven (Kette): MPI/slurm/starte.sh gpulauf I-043-1B --kette 3.",
    "folgen": {},
-   "wartet_auf": "Lauf auf MPCDF Raven GPU (Jobs 31632289-31632291, ab 29.10.)",
+   "wartet_auf": "Lauf auf MPCDF Raven GPU (Jobs 31678690-31678692, ab 30.10.)",
    "ort": "MPCDF Raven GPU"
   },
   {
@@ -946,6 +946,34 @@
    "wartet_auf": "niemand",
    "ort": "MPCDF Raven",
    "ergebnis": "Raven 28.10.: NK bestanden; H1a/b SZ_BESSER gegen Di_z2 bei ideal gleichen Operationen (+0,078/+0,108 bpc); H2a/b VORSPRUNG_VERSCHWUNDEN (Lernratenartefakt); H3 GROESSERE_LUECKE; H4 WAECHST_BEI_WENIGER_DATEN. Siehe LABORBUCH 28.10."
+  },
+  {
+   "id": "I-050",
+   "abteilung": "Kompression",
+   "status": "erledigt",
+   "modul": "phase2/runde1/i050_lauf",
+   "funktion": "einheit",
+   "prioritaet": 2,
+   "frage": "Clifford-Orbit-Codebuch (Orbit-Lloyd 8D, D8^3, |G|=1024) gegen E8-Gitter bei gleichen Bytes, PTQ Byte-LM d=128, T 4000/8000, 2 und 3 bpw. H1 TOST |A-B|<0,02 bei 2 bpw; H2 A,B besser als C,D,E (Holm); H3 Rotation allein (C-D).",
+   "notiz": "Vorregistrierung vorreg_entwurf/I-050.md (Freigabe Malte 03.11.). Seeds 3000-3004, Tuning 950.",
+   "folgen": {},
+   "wartet_auf": "malte",
+   "ort": "MPCDF Raven",
+   "ergebnis": "Raven 03.11.: H1 Gleichwertigkeit nicht nachgewiesen, A-B -0,0195 bpc (KI90 [-0,038;-0,001], zweiseitig p 0,08) -> nach Regel 'Orbit besser', aber knapp; H2 alle 6 Holm-signifikant; H3 C-D -0,131 bpc (2 bpw). Siehe LABORBUCH 03.11."
+  },
+  {
+   "id": "I-051",
+   "abteilung": "Kompression",
+   "status": "erledigt",
+   "modul": "phase2/runde2/i051_lauf",
+   "funktion": "einheit",
+   "prioritaet": 2,
+   "frage": "Byte-faire Rate-Guete-Reihe (W2): Arme A1-A11 (Lloyd, Hadamard, g16/g32 8- und 16-Bit-Skalen, GPTQ-artig, E8, MSB, Mittelmodell fp16/4 Bit, fp16) im Byte-LM, T 2000-16000, Zielbytes 2/3/4 bpw. H1 kein Rotationsarm besser als bester rotationsfreier bei 2 bpw; H2 Mittelmodell relativ besser mit T; H3 Rangfolge Wortvervollstaendigung weicht von bpc ab.",
+   "notiz": "Vorregistrierung vorreg_entwurf/I-051.md (Freigabe Malte 03.11.). Seeds 3100-3104, Tuning 950 (lr_wahl.json).",
+   "folgen": {},
+   "wartet_auf": "malte",
+   "ort": "MPCDF Raven",
+   "ergebnis": "Raven 03.11.: H1 ABGELEHNT (Rotation bei 2 bpw gesichert besser, 0,20-0,87 bpc); H2 nicht gesichert (2 bpw 5/5 Seeds fallend, p_Holm 0,094); H3 NEIN (rho Mittel 0,86). Bester Arm: Mittelmodell 4 Bit bei 2-3 bpw, GPTQ+Hadamard bei 4 bpw ab T 8000. Siehe LABORBUCH 03.11."
   }
  ]
 }
