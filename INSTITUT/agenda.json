@@ -635,7 +635,7 @@
   {
    "id": "I-043-1B",
    "abteilung": "Struktur",
-   "status": "offen",
+   "status": "erledigt",
    "modul": "abteilungen.struktur_adapter_1b",
    "funktion": "lauf",
    "prioritaet": 2,

@@ -291,3 +291,7 @@ Ruhezustand. Neue Module bekommen eine Sicherung je Seed + Wiederaufnahme
 - **H2|lm|b2**: HU (d +0,023 bpc, 90-%-KI [-0,054; +0,100], n 10, p_Holm 1)
 - **H3|lm|b2**: H0 (gleichmaessig sicher besser: d -0,099 bpc, 90-%-KI [-0,104; -0,093], n 10, p_Holm 1)
 - **Lehre:** Rotation vor dem Runden hilft bei 2 Bit stark (wie QuaRot/QuIP), Hadamard ist dabei nicht besser als eine zufällige Orthogonale. Bei gleichen Bytes bleibt ein kleines dichtes fp16-Modell gleich gut oder besser, im LM klar. 2 Bit sind für das Sprachmodell unbrauchbar. Details LABORBUCH 28.10.
+
+### 16.11.2026 22:25 — I-043-1B (automatisch)
+- **H1**: H0 (L_budget sicher besser als FF; d -0,0022 nats, 90-%-KI [-0,0030; -0,0014], n 5, p_Holm 0,998)
+- *Was lernen wir daraus? — vom Menschen/Claude nachzutragen.*
