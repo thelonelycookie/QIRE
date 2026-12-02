@@ -134,6 +134,46 @@ def _fashion_laden():
     return xs[:60_000], y[:60_000], xs[60_000:], y[60_000:]
 
 
+# ------------------------------------------------------------------ Lader CIFAR-100 und SVHN (I-053; Ergänzung, CIFAR-10-Lader unverändert)
+def _mischen_fest(xtr, ytr, xte, yte):
+    """Wie bei CIFAR-10: EINMAL fest mischen (Seed 0 Training, Seed 1 Test), damit Validierungs-/Rauchtest-Ausschnitte nicht einklassig sind."""
+    pt = np.random.default_rng(0).permutation(len(ytr))
+    pe = np.random.default_rng(1).permutation(len(yte))
+    return xtr[pt], np.asarray(ytr, dtype=np.int64)[pt], xte[pe], np.asarray(yte, dtype=np.int64)[pe]
+
+
+def _tv_laden(name, cache):
+    """Lädt per torchvision nach daten/tv (Download einmalig), speichert uint8 (N,32,32,3) + Labels als npz. Nur train/test (SVHN ohne „extra“)."""
+    if not cache.exists():
+        import torchvision
+        wurzel = WURZEL / "daten" / "tv"
+        wurzel.mkdir(parents=True, exist_ok=True)
+        if name == "cifar100":
+            tr, te = (torchvision.datasets.CIFAR100(wurzel, train=t, download=True) for t in (True, False))
+            xs = [np.asarray(d.data, dtype=np.uint8) for d in (tr, te)]                  # (N,32,32,3)
+            ys = [np.asarray(d.targets, dtype=np.int64) for d in (tr, te)]
+        else:
+            tr, te = (torchvision.datasets.SVHN(wurzel, split=t, download=True) for t in ("train", "test"))
+            xs = [np.ascontiguousarray(np.asarray(d.data, dtype=np.uint8).transpose(0, 2, 3, 1)) for d in (tr, te)]   # (N,3,32,32) -> (N,32,32,3)
+            ys = [np.asarray(d.labels, dtype=np.int64) for d in (tr, te)]                # Ziffer 0..9 (torchvision bildet 10 auf 0 ab)
+        np.savez_compressed(cache, x_train=xs[0], y_train=ys[0], x_test=xs[1], y_test=ys[1])
+    b = np.load(cache)
+    return _mischen_fest(b["x_train"], b["y_train"], b["x_test"], b["y_test"])
+
+
+def _cifar100_laden():
+    """uint8 (50000,32,32,3) / (10000,...), 100 Klassen; Cache daten/cifar100.npz."""
+    return _tv_laden("cifar100", WURZEL / "daten" / "cifar100.npz")
+
+
+def _svhn_laden():
+    """uint8 (73257,32,32,3) / (26032,...), 10 Klassen (Ziffern), ohne „extra“; Cache daten/svhn.npz."""
+    return _tv_laden("svhn", WURZEL / "daten" / "svhn.npz")
+
+
+_LADER_V5 = {"cifar100": _cifar100_laden, "svhn": _svhn_laden}
+
+
 _CACHE = {}
 
 
@@ -149,7 +189,7 @@ def daten(ds, klein=False):
 
 def _daten(ds, klein=False):
     if ds not in _CACHE:
-        xtr, ytr, xte, yte = _cifar_laden() if ds == "cifar10" else _fashion_laden()
+        xtr, ytr, xte, yte = _LADER_V5[ds]() if ds in _LADER_V5 else (_cifar_laden() if ds == "cifar10" else _fashion_laden())
         _CACHE[ds] = (xtr, torch.tensor(ytr), xte, torch.tensor(yte))
     xtr, ytr, xte, yte = _CACHE[ds]
     if klein:
