@@ -62,3 +62,9 @@ Geändert: struktur_kopf_fair.py (Profil lauf_v5), struktur_gross.py (Lader CIFA
 - Neuheit: Die Bausteine sind bekannt; neu sind die Kombination, das deutsche Modell, die MI-Reihenfolge, die Byte-Fairness und die Energiemessung.
 - Stufe 2 kann scheitern: Ein gut quantisiertes normales Modell ist ein harter Gegner (I-048: bei gleichen Bytes gewann oft das kleine dichte Modell). Dann bleibt Stufe 1 oder ein ehrliches Negativergebnis.
 - Abgabetermin: Liegt er vor dem 15.01., wird der Rechenschluss vorgezogen.
+
+## Entscheidungen Malte (02.12.2026)
+- **Weitergabe:** Eine komprimierte LLäMmlein-Fassung darf für Arbeit und Demo weitergegeben werden. Die RAIL-M-Lizenz (mit ihren Nutzungsbeschränkungen) wird jeder Weitergabe beigelegt.
+- **Energiemessung:** Malte besorgt ein Steckdosen-Messgerät (möglichst mit Energiezähler in Wh). I-056 misst damit absolut, RAPL nur relativ.
+- **Modellgröße (gilt für alle Vergleiche, vorab fest):** Größe = alle Gewichte einschließlich Einbettungen, Skalen, Nullpunkte, Vorzeichen und Codebücher, in Bytes. Die Tokenizer-Datei zählt nicht mit; ihre Größe wird je Modell in einer eigenen Spalte ausgewiesen (wichtig für GGUF, wo der Tokenizer in der Datei steckt).
+- **Downloads:** Für diese Session und die Desktop-Session erlaubt (Modelle und Datensätze aus dem Plan).
