@@ -3,11 +3,11 @@ KLASSE: vorregistrierung
 BETRIFFT: INSTITUT/PLAN_2026-12-02_flaggschiff.md, INSTITUT/vorreg_entwurf/I-05*.md, INSTITUT/abteilungen/quant_drehung.py, INSTITUT/abteilungen/tensornetz_lm.py, INSTITUT/abteilungen/destillation_lm.py, INSTITUT/abteilungen/energie_messung.py, INSTITUT/abteilungen/born_aufmerksamkeit.py, INSTITUT/abteilungen/struktur_kopf_fair.py, INSTITUT/abteilungen/struktur_gross.py, INSTITUT/tests_labor/**, INSTITUT/recherche/2026-12_flaggschiff/**, MPI/**
 VORREGISTRIERUNG: INSTITUT/vorreg_entwurf/I-052.md
 VORTEST: -
-FREIGABE: platzhalter
+FREIGABE: ja
 
 # Flaggschiff QIRE-LM: eine quanten-inspirierte deutsche Sprach-KI, besser als jede normale KI gleicher Größe
 
-*Entwurf 02.12.2026. Die FREIGABE-Zeile setzt nur Malte. Sie deckt Modulbau, Vortests, Recherche und Entwürfe. Jeder einzelne vorregistrierte Lauf braucht weiter Maltes eigene Zustimmung (CLAUDE.md). LABORBUCH, agenda.json und seeds.json sind bewusst nicht enthalten; sie werden je Lauf mit eigenem Vorhaben geändert.*
+*Entwurf 02.12.2026. FREIGABE: ja durch Malte persönlich bestätigt am 02.12.2026. Die FREIGABE-Zeile setzt nur Malte. Sie deckt Modulbau, Vortests, Recherche und Entwürfe. Jeder einzelne vorregistrierte Lauf braucht weiter Maltes eigene Zustimmung (CLAUDE.md). LABORBUCH, agenda.json und seeds.json sind bewusst nicht enthalten; sie werden je Lauf mit eigenem Vorhaben geändert.*
 
 ## Was geaendert wird
 Das Projekt bekommt eine Hauptlinie: QIRE-LM. LLäMmlein-1B wird quanten-inspiriert verkleinert: Tensornetz (MPO, Mathematik der Vielteilchen-Quantenphysik), Hadamard-Drehung und 2 Bit. Danach heilt Destillation den Verlust, und am Gerät wird die Energie gemessen. Ziel (Malte, 02.12.): besser als jede normale KI gleicher Größe.
