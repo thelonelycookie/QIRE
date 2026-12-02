@@ -6,6 +6,11 @@ Einordnung: Nachmessung bekannter Verfahren (QuIP, Chee 2023; QuIP#, Tseng 2024;
 ARME (je Rate 2/3/4 Bit, g64, fp16-Skala + fp16-Nullpunkt je Gruppe):
   G   GPTQ ohne Drehung            HG  Hadamard-Drehung + GPTQ        ZG  dichte Haar-Zufallsdrehung + GPTQ
   R   RTN (Runden) ohne Drehung    HR  Hadamard + RTN                  F   fp16 ungequantelt (Referenz, ohne Rate)
+  HV  Hadamard-Drehung + 8D-Vektorquantisierung (ergänzt 02.12.): Gruppenskala fp16 je 64 Gewichte (RMS), Blöcke zu 8 Gewichten.
+      2 Bit: Orbit-Lloyd-Buch 8D (D8^3 lokal, |G| = 1024, m = 64, 2^16 Punkte, Brute-Force-Kodierung); 3/4 Bit (2^24 Punkte nicht brute-force-
+      kodierbar) und bei projizierter Kodierzeit > 2 h je Seed: E8-Nachbau (Regel + Heuristik-Kodierer, Skala D fp16). Code aus
+      phase2/runde1/w6_vortest.py (orbit_lloyd, gen_group, E8Book) wiederverwendet. Bytes: Indizes + Skalen (2 B/Gruppe) + Vorzeichen
+      + Codebuch (Orbit: 64 x 8 fp16 = 1024 B je Modell, E8: 2 B). Kein Hessian, kein Nullpunkt (Gruppen sind nach der Drehung mittelwertfrei).
   ID  (nur Vortest, NK) Identitätsdrehung + GPTQ über denselben Drehungs-Codepfad; muss bitgleich G sein.
 DREHUNG je Matrix W (o x i):  W' = U W V,  U = S_L H_o,  V = H_i S_R  (H orthonormal, S Vorzeichendiagonalen aus dem Seed).
   Vorhersage:  y = U^T (W' (V^T x)), also Laufzeit-Drehung mit schneller Walsh-Hadamard-Transformation.  Breite n = k * 2^m:
@@ -31,6 +36,7 @@ HYPOTHESEN (n = 10 Seeds, gepaart, einseitiger t-Test, Holm über H1 und H2, alp
       H0 (einseitig sicher in Gegenrichtung, p < 0,025) | HU.
   H2: HG ~ ZG, TOST +-0,02 (p_TOST geht in Holm):  GLEICHWERTIG | ZG_BESSER (ZG um > 0,02 signifikant besser) | HG_BESSER | HU.
       (ZG_BESSER/HG_BESSER: einseitiger t-Test gegen +-0,02 bei p < 0,025, Bonferroni über die zwei Richtungen; nicht in Holm.)
+  H4: NLL(HG) - NLL(HV) > 0 (VQ besser als skalares GPTQ nach Drehung), Urteile wie H1 (BESSER/KLEIN/H0/HU), Holm jetzt über H1, H2, H4.
   H3 (beschreibend): Spearman-rho zwischen Wortvervollständigung und -NLL über die Arme (Permutations-p); nur wenn F >= 10 % schafft.
   PK: bei 4 Bit liegt jeder GPTQ-Arm (G, HG, ZG) im Mittel innerhalb 0,05 nats/Token von F; sonst sind ALLE Urteile HU.
   NK/Vortest: Identitätsdrehung bitgleich G; Drehung ohne Quantisierung |Delta NLL| < 1e-3.  B: Kurven NLL gegen Bytes, Zeiten.
@@ -62,7 +68,9 @@ from scipy import stats
 KARTE = "I-052"
 MESS_SEEDS = tuple(range(3200, 3210))
 TUNING_SEED = 3290
-ARME_Q = ("G", "HG", "ZG", "R", "HR")
+ARME_Q = ("G", "HG", "ZG", "R", "HR", "HV")
+HV_RATEN = (2, 3)               # 4 Bit nur beschreibend, falls Kodierzeit es erlaubt
+HV_KODIERZEIT_MAX_S = 7200      # > 2 h je Seed -> E8-Nachbau statt Orbit-8D
 GPTQ_ARME = ("G", "HG", "ZG", "ID")
 RATEN = (2, 3, 4)
 GRUPPE = 64
@@ -89,6 +97,7 @@ LIBS = {"torch": "2.15.0", "transformers": "5.25.1", "numpy": "2.5.3", "scipy": 
 HYPOTHESEN = {
     "H1": "NLL(G) - NLL(HG) > 0 am Entscheidungspunkt. BESSER | KLEIN | H0 | HU (Holm über H1, H2; Relevanzgrenze 0,02 nats/Token).",
     "H2": "HG und ZG gleichwertig (TOST +-0,02). GLEICHWERTIG | ZG_BESSER | HG_BESSER | HU.",
+    "H4": "NLL(HG) - NLL(HV) > 0 am Entscheidungspunkt (Holm über H1, H2, H4). BESSER | KLEIN | H0 | HU.",
     "H3": "beschreibend: Spearman-rho Wortvervollständigung gegen -NLL über die Arme.",
     "PK": "bei 4 Bit liegt jeder GPTQ-Arm innerhalb 0,05 nats/Token von F; sonst alles HU.",
     "NK": "Identitätsdrehung + GPTQ bitgleich G (nur Vortest).",
@@ -409,19 +418,19 @@ def lineare(model):
     return aus
 
 
-def bytes_zaehlung(formen, anzahl_gesamt, anzahl_linear, arm, bits, g=GRUPPE, vorz=None):
+def bytes_zaehlung(formen, anzahl_gesamt, anzahl_linear, arm, bits, g=GRUPPE, vorz=None, buch_bytes=0):
     """Alle Bytes. formen: [(o, i)] der quantisierten Matrizen; anzahl_gesamt/-linear: Parameter des Modells bzw. der Matrizen.
-    vorz: Vorzeichenbytes je Matrix (Liste) oder None (rechnet aus dem Arm)."""
+    vorz: Vorzeichenbytes je Matrix (Liste) oder None (rechnet aus dem Arm). HV: Skala 2 B je Gruppe (kein Nullpunkt) + buch_bytes."""
     rest = 2 * (anzahl_gesamt - anzahl_linear)
     if arm == "F":
-        return {"indizes": 0, "skalen_nullpunkte": 0, "vorzeichen": 0, "rest_fp16": rest, "linear_fp16": 2 * anzahl_linear,
-                "gesamt": 2 * anzahl_gesamt}
+        return {"indizes": 0, "skalen_nullpunkte": 0, "vorzeichen": 0, "codebuch": 0, "rest_fp16": rest,
+                "linear_fp16": 2 * anzahl_linear, "gesamt": 2 * anzahl_gesamt}
     ind = sum(-(-bits * o * i // 8) for o, i in formen)
-    gr = sum(o * -(-i // g) * 4 for o, i in formen)
+    gr = sum(o * -(-i // g) * (2 if arm == "HV" else 4) for o, i in formen)
     if vorz is None:
-        vorz = [-(-(o + i) // 8) if arm in ("HG", "HR", "ZG") else 0 for o, i in formen]
-    return {"indizes": ind, "skalen_nullpunkte": gr, "vorzeichen": int(sum(vorz)), "rest_fp16": rest, "linear_fp16": 0,
-            "gesamt": ind + gr + int(sum(vorz)) + rest}
+        vorz = [-(-(o + i) // 8) if arm in ("HG", "HR", "ZG", "HV") else 0 for o, i in formen]
+    return {"indizes": ind, "skalen_nullpunkte": gr, "vorzeichen": int(sum(vorz)), "codebuch": int(buch_bytes), "rest_fp16": rest,
+            "linear_fp16": 0, "gesamt": ind + gr + int(sum(vorz)) + int(buch_bytes) + rest}
 
 
 def parameterzahlen(model):
@@ -489,6 +498,110 @@ def quantisiere(model, orig: dict, arm: str, bits: int, hess: dict, seed: int, g
     gesamt, lin = parameterzahlen(model)
     info = {"bytes": bytes_zaehlung(formen, gesamt, lin, arm, bits, g, vorz), "quant_zeit_s": time.time() - t0,
             "proxy_fehler_rel": float(np.mean(fehler)) if fehler else None, "hadamard_voll": bool(voll)}
+    if behalte_rot:
+        info["rot"] = rot
+    return info
+
+
+# ============================================================================ HV: Hadamard + 8D-Vektorquantisierung
+def _w6():
+    """Lädt w6_vortest (orbit_lloyd, gen_group, group_sets, E8Book) aus phase2/runde1."""
+    for pf in (WURZEL / "phase2" / "runde1", WURZEL / "erkundung"):
+        if str(pf) not in sys.path:
+            sys.path.insert(0, str(pf))
+    import w6_vortest
+    return w6_vortest
+
+
+def hv_modus(rate: int, projektion_s: float = 0.0) -> str:
+    """'orbit8' nur bei 2 Bit und projizierter Kodierzeit <= 2 h je Seed, sonst E8-Nachbau (Vorregistrierung)."""
+    return "orbit8" if rate == 2 and projektion_s <= HV_KODIERZEIT_MAX_S else "e8"
+
+
+def _argmin_torch(X: torch.Tensor, C: torch.Tensor, chunk=65536):
+    h = 0.5 * (C * C).sum(1)
+    out = torch.empty(len(X), dtype=torch.long, device=X.device)
+    CT = C.T.contiguous()
+    for a in range(0, len(X), chunk):
+        out[a:a + chunk] = (X[a:a + chunk] @ CT - h).argmax(1)
+    return out
+
+
+@torch.no_grad()
+def quantisiere_hv(model, orig, bits, seed, g=GRUPPE, geraet="cpu", n_train=20000, iter_orbit=15, modus=None, behalte_rot=False):
+    """HV: Hadamard-Drehung + 8D-VQ. Alle Matrizen des Modells teilen EIN Codebuch (Orbit: 64x8 fp16; E8: Skala D fp16).
+    Rückgabe wie quantisiere(); info['hv'] enthält Modus, Kodierzeit, Projektion, Codebuchbytes."""
+    W6 = _w6()
+    t0 = time.time()
+    mats, Ds, scs, Zs, formen = [], [], [], [], []
+    for li, kurz, hs, mod in lineare(model):
+        W = orig[(li, kurz)].to(geraet).float()
+        o, i = W.shape
+        D = DrehungHadamard(o, i, seed * 100003 + li * 10 + [x[0] for x in LIN].index(kurz), geraet)
+        Wr = D.vorw(W)
+        Wg = Wr.reshape(o * (i // g), g)
+        sc = (Wg.pow(2).mean(1, keepdim=True).sqrt() + 1e-12).half().float()
+        Zs.append((Wg / sc).reshape(-1, 8)); scs.append(sc); Ds.append(D); formen.append((o, i))
+    B = torch.cat(Zs)
+    rng = np.random.default_rng([seed, 8])
+    tr = B[torch.tensor(rng.choice(len(B), min(n_train, len(B)), replace=False))].cpu().numpy().astype(np.float64)
+    t_fit0 = time.time()
+    # Kodierzeit projizieren: 20000 Blöcke gegen die Tabelle messen (nur Orbit)
+    modus = modus or hv_modus(bits)
+    proj = 0.0
+    if modus == "orbit8":
+        Gm = W6.gen_group(W6.group_sets(3)["D8^n lokal (H,X,Z je Qubit)"])
+        m_ = 2 ** (8 * bits) // len(Gm)
+        V, _ = W6.orbit_lloyd(Gm, m_, tr, rng, iter_orbit)
+        V = V.astype(np.float16).astype(np.float32)
+        C = torch.tensor(np.einsum("gij,mj->mgi", Gm, V).reshape(m_ * len(Gm), 8), dtype=torch.float32, device=geraet)
+        t_fit = time.time() - t_fit0
+        t1 = time.time()
+        _argmin_torch(B[:20000], C)
+        proj = (time.time() - t1) * len(B) / min(20000, len(B))
+        if proj > HV_KODIERZEIT_MAX_S:                       # Fallback laut Vorregistrierung
+            modus = "e8"
+    if modus == "orbit8":
+        t1 = time.time()
+        idx = _argmin_torch(B, C)
+        Bq = C[idx]
+        t_enc = time.time() - t1
+        buch = 2 * V.size
+    else:
+        bk = W6.E8Book(8 * bits)
+        sub = tr[:20000]
+        t1 = time.time()
+        gr_ = (math.sqrt(5) - 1) / 2
+        a_, b_ = 0.15, 1.2
+        c_, d_ = b_ - gr_ * (b_ - a_), a_ + gr_ * (b_ - a_)
+        fc, fd = bk.mse(sub, c_), bk.mse(sub, d_)
+        for _ in range(9):
+            if fc < fd:
+                b_, d_, fd = d_, c_, fc; c_ = b_ - gr_ * (b_ - a_); fc = bk.mse(sub, c_)
+            else:
+                a_, c_, fc = c_, d_, fd; d_ = a_ + gr_ * (b_ - a_); fd = bk.mse(sub, d_)
+        Dsk = float(np.float16((a_ + b_) / 2))
+        t_fit = time.time() - t1
+        t1 = time.time()
+        Bn = B.cpu().numpy().astype(np.float64)
+        Bq = torch.tensor(np.concatenate([bk.enc(Bn[s:s + 20000], Dsk) for s in range(0, len(Bn), 20000)]), dtype=torch.float32, device=geraet) * 1.0
+        Bq = Bq if Bq.shape == B.shape else Bq
+        t_enc = time.time() - t1
+        buch = 2
+    # E8: bk.enc liefert bereits D*q (Rekonstruktion in Zs-Einheiten)
+    pos, rot = 0, {}
+    for (li, kurz, hs, mod), D, sc, (o, i) in zip(lineare(model), Ds, scs, formen):
+        n_ = o * i // 8
+        Q = (Bq[pos:pos + n_].reshape(o * (i // g), g) * sc).reshape(o, i)
+        pos += n_
+        mod.weight.copy_(D.rueck(Q))
+        if behalte_rot:
+            rot[(li, kurz)] = (D, Q)
+    gesamt, lin = parameterzahlen(model)
+    info = {"bytes": bytes_zaehlung(formen, gesamt, lin, "HV", bits, g, None, buch), "quant_zeit_s": time.time() - t0,
+            "proxy_fehler_rel": None, "hadamard_voll": all(D.hadamard_voll for D in Ds),
+            "hv": {"modus": modus, "buch_fit_s": t_fit, "kodier_s": t_enc, "projektion_orbit_s": proj, "buch_bytes": buch,
+                   "n_bloecke": int(len(B))}}
     if behalte_rot:
         info["rot"] = rot
     return info
@@ -675,6 +788,8 @@ def rechne_zeile(env: Umgebung, arm: str, rate: int, seed: int, mit_wort=True) -
     if arm == "F":
         info = {"bytes": bytes_zaehlung([], *parameterzahlen(env.model), "F", 16), "quant_zeit_s": 0.0, "proxy_fehler_rel": None,
                 "hadamard_voll": True}
+    elif arm == "HV":
+        info = quantisiere_hv(env.model, env.orig, rate, seed, geraet=env.geraet)
     else:
         hess = env.hess(seed) if arm in GPTQ_ARME else None
         info = quantisiere(env.model, env.orig, arm, rate, hess, seed, geraet=env.geraet)
@@ -685,7 +800,7 @@ def rechne_zeile(env: Umgebung, arm: str, rate: int, seed: int, mit_wort=True) -
     env.zuruecksetzen()
     return {"arm": arm, "rate": rate, "seed": seed, "nll": nll, "ppl": math.exp(nll), "wort": wort, "n_woerter": len(env.woerter),
             "bytes": info["bytes"], "mb": info["bytes"]["gesamt"] / 1e6, "quant_zeit_s": info["quant_zeit_s"], "eval_zeit_s": t_eval,
-            "proxy_fehler_rel": info["proxy_fehler_rel"], "hadamard_voll": info["hadamard_voll"]}
+            "proxy_fehler_rel": info["proxy_fehler_rel"], "hadamard_voll": info["hadamard_voll"], "hv": info.get("hv")}
 
 
 # ============================================================================ Wiederaufnahme
@@ -736,7 +851,7 @@ def aufgabenliste(seeds, raten=RATEN, arme=ARME_Q):
     """F ohne Rate und ohne Zufall (einmal, unter dem ersten Seed); je Seed alle Arme, damit der Hessian-Cache nur einmal je Seed rechnet."""
     liste = [("F", 16, seeds[0])]
     for s in seeds:
-        liste += [(a, r, s) for r in raten for a in arme]
+        liste += [(a, r, s) for r in raten for a in arme if a != "HV" or r in HV_RATEN]
     return liste
 
 
@@ -857,7 +972,7 @@ def lauf(schnell=False, seeds=MESS_SEEDS, zwischen=None, geraet=None, n_woerter=
     env = lade_umgebung(geraet, n_woerter=n_woerter)
     ent = entscheide(env)
     kennung = {"karte": KARTE, "modell": MODELL_NAME, "g": GRUPPE, "n_kal": N_KAL, "n_test": len(env.test), "n_woerter": len(env.woerter),
-               "arme": list(ARME_Q), "raten": list(RATEN), "libs": LIBS}
+               "arme": list(ARME_Q), "raten": list(RATEN), "hv_raten": list(HV_RATEN), "libs": LIBS}
     pfad = Path(zwischen) if zwischen else ZWISCHEN
     zeilen = rechne_alle(env, aufgabenliste(seeds), pfad, kennung)
     erg = auswertung(zeilen, seeds, ent)

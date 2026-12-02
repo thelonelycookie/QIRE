@@ -115,6 +115,29 @@
      "hochgerechnet_aus_klein_s": 29.439036440849307
     }
    }
+  },
+  "cifar10": {
+   "n_train": 50000,
+   "n_test": 10000,
+   "K": 10,
+   "laden_sekunden": 4.4,
+   "arme": {
+    "Ks": {
+     "klein": {
+      "epoche_s": 1.47259521484375,
+      "batches": 10,
+      "s_je_batch": 0.147259521484375,
+      "acc": 0.23
+     },
+     "voll": {
+      "epoche_s": 26.43446111679077,
+      "batches": 196,
+      "acc": 0.6347,
+      "instabil": false
+     },
+     "hochgerechnet_aus_klein_s": 28.862866210937497
+    }
+   }
   }
  }
 }
