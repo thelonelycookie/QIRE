@@ -2135,3 +2135,20 @@ Test-bpc bei ≈ 2 bpw (Mittel über 5 Seeds):
 - **H3 NEIN:** Die Rangfolge nach Wortvervollständigung stimmt bei 2 bpw mit der nach bpc weitgehend überein (Spearman ρ 0,84/0,94/0,90/0,76, Mittel 0,86 ≥ 0,8). S-009 („Aufgabe ordnet anders als bpc“) zeigt sich im Kleinmodell nicht.
 - **Nebenbefund:** Der PTQ-Schaden bei 2 bpw wächst mit der Trainingslänge (Had+E8 2,599 bei T = 8000, 2,702 bei T = 16000, obwohl das fp-Modell besser wird), wie in der Erkundung Z1_ptq_laenge.
 - **Vorbehalte:** Lernrate des Mittelmodells bei d = 48/64/80 am oberen Gitterrand (4e-3; Gitter vorab fest, nicht erweitert), Mittelmodell eher benachteiligt. Mittelmodell fp16 bei 2 und 3 bpw dieselbe Breite d = 48 (263 KB statt bis 407 KB erlaubt; d = 56 passt nicht zur Kopfzahl). MSB nach Volltext, aber ohne lokale Suche WGM-LO. GPTQ-artig mit Eingaben aus dem fp-Modell (nicht sequentiell). A8 Orbit-8D nur Anschluss an I-050 (andere Seeds), nicht gepaart getestet. Ein Modell, ein Datensatz, Kleinmodell. Wirkung klassisch (I-038).
+
+
+## 16.11.2026 – I-043-1B ERGEBNIS (Strukturadapter auf LLäMmlein-1B gegen LoRA bei gleicher Parameterzahl, Seeds 2670–2674; nachgetragen 02.12.2026)
+Vorregistrierung siehe Eintrag 27.10.2026. Gerechnet auf MPCDF Raven GPU (4× A100, 12,6 GPU-Stunden, 3,7 h Wandzeit), Rohdaten und Auswertung `ergebnisse/I-043-1B__20261116_222534.json`. Tuning-Seed 2692 (Lernrate je Arm, keiner am Gitterrand).
+- **NK BESTANDEN:** permutierte Trainingstokens 7,027 nats gegen Basis 2,685 (Schwelle 0,9×).
+- **PK (vorregistriert, im JSON nicht als eigenes Urteil):** L16 2,2808 gegen Basis 2,6846 nats, also deutlich mehr als 0,02 → erfüllt.
+- **H1 H0:** LoRA mit gleichem Budget (L_budget, 563.200 Parameter) ist sicher besser als der Strukturadapter FF (574.464): d = −0,0022 nats [−0,0030; −0,0014], n = 5, p_Holm 0,998. Der Unterschied ist sehr klein (≈ 0,1 %).
+- **H2 BORN_TRAEGT:** FF (z²) schlägt FF_gelu: d = +0,0025 nats [+0,0016; +0,0033], p_Holm 0,00345.
+- **H3 (beschreibend):** FF gegen L16 (≈ 4× mehr Parameter): −0,0056 nats.
+- **B:** Test-Verlust basis 2,6846, L16 2,2808, L_budget 2,2841, FF 2,2864, FF_gelu 2,2888 nats/Token.
+- **Deutung:** Beim Feinabstimmen eines 1-Mrd.-Modells ist der quanten-inspirierte Adapter bei gleicher Parameterzahl knapp schlechter als LoRA; innerhalb der Strukturfamilie trägt das Born-Quadrat messbar, aber klein. Ein Modell, ein Datensatz, n = 5. Wirkung klassisch (I-038).
+
+## 02.12.2026 – I-053 „Replikation Strukturkopf bei gleichem Budget (CIFAR-100, SVHN, 96 Epochen)“: VORREGISTRIERUNG (vor jeder Zahl auf Mess-Seeds)
+Vollständige Vorregistrierung in `vorreg_entwurf/I-053.md` (Entwurf 02.12. samt Nachtrag nach Modulbau und Vortest: Breite w = 48 bei K = 10 mit Toleranz 1,1 %, zusätzlicher Tuning-Schlüssel `cifar10|Ks@12`). Freigabe Malte 02.12.2026 („auf Raven“). Vorhaben `VORHABEN/FLAGGSCHIFF_QIRE-LM.md` (Spur 2).
+- Modul `abteilungen/struktur_kopf_fair.py`, Profil `lauf_v5` (Kriterien im Code), Lader in `abteilungen/struktur_gross.py`. Vortest `_vortest_v5` bestanden (alle Urteilszweige erzwungen). Rauchtest nur auf Tuning-Seed 3390 (`phase2/flaggschiff/I-053_rauchtest.md`, kein Befund).
+- Hypothesen H1a, H1b (Ks − Kklein > 0 auf CIFAR-100 bzw. SVHN), H2a, H2b (Ks − Klin > 0), Holm über diese vier, n = 10, gepaart einseitig t; Gesamturteil REPLIZIERT | TEILWEISE | NICHT_REPLIZIERT; H3 CIFAR-10 bei 96 Epochen außerhalb Holm; NK permutierte Labels, Kollaps-Regel, PK im Vortest.
+- **Seeds:** Messung 3300–3309 (CIFAR-100), 3310–3319 (SVHN), 3320–3329 (CIFAR-10); Tuning 3390. Ort MPCDF Raven (CPU), Glieder ≤ 8 h mit Wiederaufnahme.

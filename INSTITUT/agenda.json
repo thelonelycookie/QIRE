@@ -974,6 +974,19 @@
    "wartet_auf": "malte",
    "ort": "MPCDF Raven",
    "ergebnis": "Raven 03.11.: H1 ABGELEHNT (Rotation bei 2 bpw gesichert besser, 0,20-0,87 bpc); H2 nicht gesichert (2 bpw 5/5 Seeds fallend, p_Holm 0,094); H3 NEIN (rho Mittel 0,86). Bester Arm: Mittelmodell 4 Bit bei 2-3 bpw, GPTQ+Hadamard bei 4 bpw ab T 8000. Siehe LABORBUCH 03.11."
+  },
+  {
+   "id": "I-053",
+   "abteilung": "Struktur",
+   "status": "offen",
+   "modul": "abteilungen.struktur_kopf_fair",
+   "funktion": "lauf_v5",
+   "prioritaet": 1,
+   "frage": "Replikation I-044-v4 H2: Ist der Strukturkopf Ks bei gleichem Kopfbudget besser als der dichte Kopf Kklein auf CIFAR-100 (H1a) und SVHN (H1b), Epochen 12/24/48/96 mit Ratensuche je Epochenzahl? H2a/b Ks>Klin, H3 CIFAR-10 bei 96 Epochen; Holm H1a,H1b,H2a,H2b, n=10; Gesamturteil REPLIZIERT|TEILWEISE|NICHT_REPLIZIERT.",
+   "notiz": "Vorregistrierung vorreg_entwurf/I-053.md und LABORBUCH 02.12.2026 (Freigabe Malte 02.12., Raven). Seeds 3300-3309 CIFAR-100, 3310-3319 SVHN, 3320-3329 CIFAR-10, Tuning 3390. Rauchtest-Hochrechnung ca. 160-170 Kernstunden.",
+   "folgen": {},
+   "wartet_auf": "niemand",
+   "ort": "MPCDF Raven"
   }
  ]
 }
