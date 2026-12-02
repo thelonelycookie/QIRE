@@ -5,7 +5,7 @@
 | Ressource | Antwort | Ergebnis | Belege |
 |---|---|---|---|
 | Parameter | ja, aber nicht überall | Auf Fashion-MNIST 32×32 ersetzt eine feste Schicht eine dichte mit 16,8 Mio. Parametern ($+0{,}23$ pp) <!-- Q: I-042-r H1-Fashion --> und ist als CNN-Kopf gleich gut ($+0{,}59$ pp) <!-- Q: I-044-v4 H2 -->; auf CIFAR-10-Rohpixeln versagt sie ($-6{,}33$ pp) <!-- Q: I-042-r H1-CIFAR --> | I-042-r, I-044-v4 |
-| Bytes | nein | Bei gleichen Bytes gewinnt meist ein kleines dichtes Modell (Fashion $-2{,}758$ pp, Sprachmodell $-1{,}686$ bpc; MNIST unentschieden) <!-- Q: I-048 H1; befunde.md §3 --> | I-048 |
+| Bytes | nein | Bei gleichen Bytes gewinnt meist ein kleines dichtes Modell (Fashion $-2{,}758$ pp, Sprachmodell $-1{,}686$ bpc; MNIST unentschieden) <!-- Q: I-048 H1; befunde.md §3 -->. Rotation hilft bei 2 Bit gegen rotationsfreies Runden, aber bei langem Training schlägt das kleinere 4-Bit-Modell das gerundete (I-051, 7.5) | I-048, I-051 |
 | Rechenzeit | teils | Bilder: ab $N \ge 4096$ ja, 3,6- bis 19-mal schneller (CPU, ein Thread) <!-- Q: I-042 H4-Fashion -->; Sprachmodell: bei gleichen Rechenoperationen nein ($-0{,}0808$ bpc) <!-- Q: I-045-v4 H1 --> | I-042, I-045-v4 |
 | Quanten-Anleihe | nein, nicht nötig | Zelle gleichwertig zur festen Mischung ($\pm 0{,}5$ pp) <!-- Q: I-038 H-A/H-B/H-C -->; gegen die beste klassische Nichtlinearität nur $+0{,}35$ pp (MNIST), $0{,}00$ pp (Fashion) <!-- Q: I-038 H-G, I-039-v2 --> | I-038, I-039-v2, I-041 |
 | Messung | teils | Dichte Mischung verbessert die exakte Auslese ($+3{,}5$ pp), liefert aber pro Schuss weniger Information <!-- Q: I-040-v2 H1/H4 -->; echte Hardware lohnt nur bei Daten, die schon als Quantenzustand vorliegen (Kapitel 9.4) | I-040-v2 |
@@ -26,7 +26,7 @@ Eine Nebenlinie zur „Magie“ ergab auf MNIST, dass nur 2,25 % der Hardware-T-
 ### 11.4 Fazit
 Die Struktur, die ein Quantenchip „gratis“ mitbringt – feste Mischung und Quadrat am Ende – lässt sich schon heute klassisch nutzen. Sie spart in passenden Aufgaben sehr viele Parameter. Rechenzeit spart sie nur bei großen Einzelschichten auf der CPU, Speicher bei gleicher Byte-Zahl gar nicht. Ihre Wirkung ist aber vollständig klassisch erklärbar: Es ist ein quanten-inspirierter Ansatz, kein Quantenvorteil. Mein wichtigster Beitrag ist kein neues Verfahren, sondern ein strenger, vorregistrierter, fairer Vergleich, der zeigt, wann die Struktur trägt und wann ein kleines Modell genauso gut ist.
 
-[PLATZHALTER I-050/I-051: ein Satz zur byte-fairen Messreihe und zum Clifford-Orbit-Codebuch nach Push von Raven]
+Die byte-faire Messreihe zeigt: Rotation hilft bei 2 Bit klar gegen rotationsfreies Runden, doch bei langem Training gewinnt das kleinere 4-Bit-Modell (Kapitel 7.5). <!-- Q: I-051, E/I-051/auswertung.json H1; LABORBUCH 03.11.2026 I-051 ERGEBNIS (T = 16000: 2,251 gegen 2,702 bpc) --> Das Clifford-Orbit-Codebuch liegt etwa gleichauf mit E8, der Gewinn stammt wohl aus der 8D-Packung. <!-- Q: I-050, E/I-050/auswertung.json H1; LABORBUCH 03.11.2026 I-050 ERGEBNIS -->
 
 ### 11.5 Ausblick
-Offen sind der Fastfood-Lauf im großen Sprachmodell (I-043-1B), weitere Datensätze und eine direkte Energiemessung (W1).
+Offen sind weitere Modelle und Datensätze und eine direkte Energiemessung (W1).

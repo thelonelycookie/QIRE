@@ -33,7 +33,7 @@ Jeder Lauf speichert nach jedem Seed einen Zwischenstand und setzt nach Abbruch 
 **Offenlegungen.** I-039: Der Rauchtest lief einmal auf Mess-Seed 2020. I-038: Die Clifford-Suche lief gepaart nur auf 10 Seeds, und der einseitige Wilcoxon-p-Wert in Gegenrichtung ist zu klein berechnet (in Datenrichtung korrekt). MNIST und Fashion-MNIST sind auf 16×16 verkleinert oder auf 32×32 umgerechnet; CIFAR-10 hat 32×32, die Ziffern in Kap. 9 8×8.
 
 ### 4.7 Rechenumgebung und Eigenanteil
-Gerechnet wurde im Cloud-Container (4 Kerne), auf dem privaten PC (Ryzen 5 3600) und ab Oktober 2026 für längere Läufe auf dem Cluster Raven des MPCDF (bis 4 A100-GPUs je Knoten): I-044-v4, I-045-v3 bis v5, I-046-v2, I-047 bis I-049, T-ternaer-butterfly sowie I-050 und I-051 (noch ohne Ergebnisse, nicht verwendet); der GPU-Lauf I-043-1B (etwa 1 Mrd. Parameter) startete dort am 29.10.2026. [PLATZHALTER Malte: wer den Zugang zu Raven ermöglicht hat.]
+Gerechnet wurde im Cloud-Container (4 Kerne), auf dem privaten PC (Ryzen 5 3600) und ab Oktober 2026 für längere Läufe auf dem Cluster Raven des MPCDF (bis 4 A100-GPUs je Knoten): I-044-v4, I-045-v3 bis v5, I-046-v2, I-047 bis I-049, T-ternaer-butterfly sowie I-050 und I-051 und der GPU-Lauf I-043-1B (etwa 1 Mrd. Parameter). [PLATZHALTER Malte: wer den Zugang zu Raven ermöglicht hat.]
 
 **Was ich selbst gemacht habe.** Die Fragestellung und die Regeln in 4.1 bis 4.5 stammen von mir [PLATZHALTER Malte: Anlass der Fragestellung]. Konkret:
 - [PLATZHALTER Malte: eine eigene Idee]

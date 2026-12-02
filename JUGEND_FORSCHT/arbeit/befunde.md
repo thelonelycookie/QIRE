@@ -10,7 +10,7 @@
 
 ## 1. Zählung
 
-- Agenda: 64 Punkte, davon **56 erledigt** (alle 56 haben eine Ergebnis-JSON), 4 idee, 2 wartet, 1 verworfen_papier, 1 offen (I-043-1B).
+- Agenda (Stand 02.12.2026): 66 Punkte, davon **59 erledigt** (darunter I-043-1B, I-050, I-051), 4 idee, 1 wartet, 2 verworfen_papier.
 - Zusätzlich in `E/`, aber nicht in der Agenda als eigene ID: `C-kodierung`, `C-diagnose-kopf` (explorativ), drei Rauchtests (`I-038-schnell`, `I-041-schnell`, `I-045-schnell`, **keine Befunde**; NK/PK durchgefallen bzw. „zu wenige gepaarte Seeds“).
 - `I-004-mnist` hat zwei Ergebnis-JSONs (`…_172251`, `…_230020`) mit identischen Urteilen und Seeds (LB 25.09.2026 17:22: „zweiter Start, keine zweite Stichprobe“).
 - Projekt A: T-006 (Kern fertig, Auswertung im Projekttagebuch, optionaler Arm 1/8).
@@ -37,8 +37,9 @@
 | T-ternaer / T-ternaer-butterfly | 7 | T-1/T-2 H0; B-1/B-2 H0 (Trainingsversagen) |
 | T-006 (Projekt A) | 10 | K1 STRENG_MONOTON; K2 LORA_BESSER; K3 SAETTIGT_UNTER_WURZEL |
 | Magie-/Clifford-Linie (C-*, I-001…I-036-v3, I-008, I-015…I-035) | 11 | siehe §3.7 |
-| I-050, I-051 | 7/Anhang | gerechnet auf Raven, Ergebnisse noch nicht im Repo |
-| I-043-1B | 10 | gestartet 29.10. auf Raven, Ergebnisse nicht im Repo |
+| I-050 | 7.5 | Orbit-8D ≈ E8 (A−B −0,0195 bpc, nicht gleichwertig nachgewiesen); Gewinn aus 8D-Packung |
+| I-051 | 7.5 | H1 abgelehnt (Rotation hilft bei 2 bpw, 0,20–0,87 bpc); kleineres 4-Bit-Modell gewinnt bei langem Training; H2 nicht gesichert; H3 NEIN |
+| I-043-1B | 10.3 | H1 H0 (LoRA r=4 besser um 0,0022 nats); H2 BORN_TRAEGT (+0,0025 nats) |
 
 ---
 
@@ -111,8 +112,19 @@
 - **Zahlen:** `urteil["B-1"]` bfly_tern_quad − cliff0 = −0.5854; `["B-3"]` bfly_real_quad − voll = −0.0063. LB 28.10.: bfly_tern_quad 33,06 %, unter identitaet (89,65 %); bfly_real_quad 93,40 %.
 - **Einschränkungen:** Kein Geometriebefund, sondern Optimierungsversagen des ternären Arms (LB 28.10.); Frage bleibt für den ternären Arm offen.
 
-#### I-050 und I-051 (Kap. 7 / Anhang)
-**Gerechnet auf Raven, Ergebnisse noch nicht im Repo.** Es gibt keine Ergebnis-JSON `E/I-050*` oder `E/I-051*`, keinen LABORBUCH-Abschnitt und keinen Agenda-Eintrag. Vorhanden sind nur die Vorregistrierungen `INSTITUT/vorreg_entwurf/I-050.md` (Clifford-Orbit-Codebuch gegen E8, Seeds 3000–3004, Test-bpc, Äquivalenz ±0,02 bpc) und `I-051.md` (byte-faire Rate-Güte-Reihe, Seeds 3100–3104). `PLAN_2026-11-15_wochenende.md` §Lage nennt nur eine Aussage aus zweiter Hand („I-051 fertig, H1 abgelehnt, bei 2 bpw liegen Hadamard+Lloyd/E8 vorn; I-050-Stand unbekannt; Commits nur auf Raven“). Als Platzhalter behandeln, **keine Zahl zitieren**, bis die Commits gepusht sind.
+#### I-050 „Clifford-Orbit-Codebuch gegen E8 bei gleichen Bytes“ (Kap. 7.5, Raven)
+- **Frage:** Schlägt ein Codebuch aus der Clifford-Orbit-Struktur (8D) einen E8-Nachbau bei gleichen Bytes?
+- **Aufbau:** Byte-LM, Seeds 3000–3004 × T 4000/8000 (10 Einheiten), Arme A Hadamard + Orbit-8D (3 bpw: Orbit-4D), B Hadamard + E8-Nachbau, C Hadamard + Lloyd-1D, D Lloyd-1D, E g16 + 8-Bit-Skalen; Raven Job 31842111; LABORBUCH 03.11.2026 „I-050 ERGEBNIS“.
+- **Urteil** (`ergebnisse/I-050/auswertung.json`): H1 (TOST A−B, ±0,02): Gleichwertigkeit nicht nachgewiesen, „Orbit besser als E8“; H2 (2 bpw, Holm über 6): A und B gesichert besser als C, D, E (10/10).
+- **Zahlen:** `mittel` 2 bpw A 2,603 ± 0,055 (2,109 bpw), B 2,623 ± 0,077 (2,098), C 2,753, D 2,884, E 3,256; 3 bpw A 2,389, B 2,388. `H1`: diff_mittel −0,0195 bpc, 90-%-KI [−0,0377; −0,0013], p_TOST 0,48, p_zweiseitig 0,08, n 10. H3 (C−D) −0,131 bpc [−0,180; −0,082] (2 bpw).
+- **Einschränkungen:** Unterschied zweiseitig nicht signifikant, stark von einer Einheit getragen (s3004/T4000 −0,090); A hat 0,5 % mehr Bytes; 3 bpw Arm A = Orbit-4D; E8 ist Nachbau mit Heuristik-Kodierer, nicht E8P; langweiligste Erklärung (8D-Packung statt Quantenstruktur) vereinbar; Kleinmodell, ein Datensatz.
+
+#### I-051 „byte-faire Rate-Güte-Messreihe“ (Kap. 7.5, Raven)
+- **Frage:** Wie verhalten sich Rundungsverfahren (mit/ohne Rotation) und ein kleineres Mittelmodell bei gleichen Gesamtbytes (2/3/4 bpw) über die Trainingslänge?
+- **Aufbau:** Byte-LM, Seeds 3100–3104 × T 2000/4000/8000/16000 (20 Einheiten); Raven Jobs 31848313/31848314; Tuning-Seed 950; LABORBUCH 03.11.2026 „I-051 ERGEBNIS“.
+- **Urteil** (`ergebnisse/I-051/auswertung.json`): H1 ABGELEHNT (Rotationsarme bei ≈ 2 bpw gesichert besser als bester rotationsfreier Arm); H2 nicht gesichert; H3 NEIN.
+- **Zahlen:** `H1` diff 0,20–0,87 bpc (p_Holm ≤ 0,005; z. B. had_e8<msb@T16000 −0,8665). Test-bpc ≈ 2 bpw, T = 16000: Had+E8 2,702, Mittelmodell 4 Bit 2,251 (`zielpunkte["z2_T16000"]`: mittel_q4 2,2515). `H2` z2: Differenz Mittel − bester PTQ +0,042 / −0,137 / −0,244 / −0,451 (T 2000…16000), 5/5 Steigungen < 0, p_Vorzeichen 0,031, p_Holm 0,094. 4 bpw ab T = 8000 GPTQ-artig mit Hadamard vorn (2,2194; 2,1160). `H3` Spearman ρ 0,84/0,94/0,90/0,76, Mittel 0,86.
+- **Einschränkungen:** GPTQ ohne Rotation (A6, 2,25 bpw) außerhalb der 5-%-Toleranz, fehlt im H1-Vergleich; Lernrate des Mittelmodells am oberen Gitterrand (4e-3); MSB ohne lokale Suche; GPTQ nicht sequentiell; Orbit-8D nur als Anschluss an I-050; n = 5; ein Modell, ein Datensatz.
 
 ### 3.3 Kap. 8: Grenzen der Struktur
 
@@ -206,8 +218,12 @@ Gemeinsamer Aufbau: Byte-Sprachmodell (UD_German-GSD), Test-bpc (kleiner = besse
 - **Zahlen:** Val-Verlust (nats/Token) basis 2,5616, qire_L10 2,4111, qire_L20 2,4061, qire_L40 2,3931, lora_r1 2,2886 (PT; Rohdaten `UEBERARBEITUNG_2026-09-23/A/results/experiments/T-006__20261006_225435.json`, `records[].val_verlust`; Mittelwerte stimmen). K2: qire_L40 − lora_r1 = +0,1045 (0/8 Seeds besser, Holm-p 0,0078). K3: b = 0,081 [0,078; 0,084] gegen 0,5. Anteil am LoRA-Gewinn: L10 55 %, L20 57 %, L40 62 %.
 - **Einschränkungen:** Rohdaten-JSON hat leeres Feld `analysis` (Auswertung nur im Tagebuch); `qire_L10_600` nur 1/8 (`results/t006_zwischenstand/T-006_wiederaufnahme.json`, Wert 2,3999), keine Aussage zu Budget- gegen Strukturgrenze; Lernrate L20/L40 am untersten Gitterwert; Verlust ≠ Chatqualität; ein Modell, ein Datensatz.
 
-#### I-043-1B (Kap. 10, offen)
-Vorregistriert 27.10. (LB), Volllauf auf Raven GPU **gestartet 29.10.** (Jobs 31632289–31632291). Agenda-Status `offen`, **keine Ergebnisse im Repo**.
+#### I-043-1B (Kap. 10.3, Raven GPU)
+- **Frage:** Ist ein Fastfood-Adapter mit Born-Quadrat (FF) bei gleicher Parameterzahl besser als LoRA beim Feinabstimmen von LLäMmlein 1B (q_proj, v_proj)?
+- **Aufbau:** Vorregistriert 27.10. (LABORBUCH), Volllauf Raven GPU ab 29.10., Seeds 2670–2674, 6000 Schritte (24,58 Mio Tokens), deutsche Wikipedia; Arme basis, L16 (2.252.800), L_budget (LoRA r=4, 563.200), FF (574.464, +2,0 %), FF_gelu; 12,6 GPU-Stunden (`gpu_stunden`).
+- **Urteil** (`E/I-043-1B__20261116_222534.json`): NK BESTANDEN; H1 H0 (L_budget sicher besser als FF); H2 BORN_TRAEGT.
+- **Zahlen:** `urteil["H1"]` d −0,0022 nats [−0,0030; −0,0014], n 5, p_Holm 0,998; `["H2"]` d +0,0025 [+0,0016; +0,0033], p_Holm 0,00345; `["H3"]` FF gegen L16 −0,0056 [−0,0059; −0,0052] (L16 besser); `["B"]` Test-Verlust basis 2,6846, L16 2,2808, L_budget 2,2841, FF 2,2864, FF_gelu 2,2888.
+- **Einschränkungen:** Winzige Effekte (Größenordnung 0,002 nats); FF hat 68× mehr Adapter-FLOPs; ein Modell, ein Datensatz, ein Tuning-Seed, Rate bei ¼ der Schritte gesucht; Wikipedia teils im Vortraining; Wirkung klassisch (I-038). Das FEHLERBUCH (16.11., automatisch) enthält nur H1, „Was lernen wir daraus“ offen.
 
 ### 3.6 Weitere: Magie-/Clifford-Linie (Kap. 11, Absatz; Ressourcenaussage T-Gatter)
 
@@ -273,8 +289,6 @@ Alle nur Tuning-Seeds (900/901, 950), ein Seed oder wenige, keine Vorregistrieru
 
 | ID | Stand |
 |---|---|
-| I-050, I-051 | gerechnet auf Raven, Ergebnisse noch nicht im Repo (siehe §3.2) |
-| I-043-1B | Raven GPU gestartet 29.10., keine Ergebnisse im Repo |
 | T-ternaer-mehr | `wartet`, Modul nicht gebaut |
 | T-006 `qire_L10_600` | 1/8 Seeds |
 | I-003-v2, I-010, I-037, B-paritaet | Agenda `idee` |
@@ -304,7 +318,7 @@ Alle nur Tuning-Seeds (900/901, 950), ein Seed oder wenige, keine Vorregistrieru
 1. **KERNAUSSAGE §1/§2 und GLIEDERUNG Kap. 6/10** nennen I-045-v2 („Sz 3,403 gegen D_gelu 3,520 bpc; Wechselwirkung Struktur × Quadrat“) als Ausnahme-Hinweis. I-045-v3 (H1a/H1b H0), I-045-v4 (H1/H2 H0) und I-045-v5 relativieren das stark (Frühregime; bei FLOP-gleich unterlegen).
 2. **GLIEDERUNG Kap. 8** nennt I-044-v3 H1 H0 („Vorsprung ist Effekt knappen Trainings“) als letzten Stand. I-044-v4 (Seeds 2710–2719) sagt STRUKTUR_HAELT (+0,96 pp) und stuft v3 als Raten-/Überanpassungsartefakt ein.
 3. **KERNAUSSAGE §4, START.md §4, GLIEDERUNG Kap. 10** führen T-006 als „Auswertung offen“; die Kernauswertung steht seit 7. Oktober im Projekttagebuch (nur `qire_L10_600` offen, 1/8). Das Rohdaten-JSON hat `analysis = {}`.
-4. **KERNAUSSAGE/GLIEDERUNG** nennen I-043 „nicht vorregistriert“; seit 27.10. vorregistriert als **I-043-1B** (Raven GPU, gestartet 29.10., keine Ergebnisse im Repo).
+4. **KERNAUSSAGE/GLIEDERUNG** nennen I-043 „nicht vorregistriert“; seit 27.10. vorregistriert als **I-043-1B** (Raven GPU, Ergebnis seit 16.11. im Repo, §3.5).
 5. **GLIEDERUNG Kap. 9** (I-046 „Kandidat für eigenen Befund“) kennt I-046-v2 nicht: bei 384 Parametern H0 in H1–H3.
 6. **KERNAUSSAGE §3 / GLIEDERUNG:** „I-045 … Sz gegen D_z2 −0,075 bpc“ ist die Differenz Sz − D_z2; das JSON (`urteil["H2"]`) führt D_z2 − Sz = +0,0752 (Vorzeichenkonvention beachten).
 
@@ -323,4 +337,4 @@ Alle nur Tuning-Seeds (900/901, 950), ein Seed oder wenige, keine Vorregistrieru
 16. **I-048:** NK-Zeile Fashion `had2 6,23 %` liegt unter der Zufallsrate 10 %; die NK prüft nur eine obere Schwelle (14 %). Außerdem zählt `quant_rows(bits=2)` nur 3 Stufen (LB-Vorbehalt), die Bitbuchhaltung ist also zu Ungunsten der Quantisierungsarme schief.
 17. **T-ternaer-butterfly:** Differenzen im JSON als Bruchteile (−0.5854 = −58,5 pp); bfly_tern_quad liegt 56,6 pp unter der Identität (Trainingsversagen), daher kein Geometriebefund.
 18. **T-006 (Projekttagebuch):** Lernrate L20/L40 = 0,0003 am untersten Gitterwert; Rohdaten „Rand innen“, `q_summary` „unten“ (ungeklärt); Messzeit 13,5 h gegen vorregistrierte 8,2–9,0 h (Ursache nicht geprüft).
-19. **I-050/I-051:** Nur Vorregistrierungsentwürfe und eine Aussage aus zweiter Hand (PLAN 15.11.); weder Ergebnis-JSON noch LABORBUCH-Eintrag noch Agenda-Punkt im Repo.
+19. **I-050/I-051 (erledigt):** Ergebnisse liegen im Repo (`ergebnisse/I-050`, `I-051`, LABORBUCH 03.11.2026). kap04_methode.md nennt sie noch „ohne Ergebnisse, nicht verwendet“ und kap09_10/audit.md §10.3 „offen“; anpassen.

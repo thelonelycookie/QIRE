@@ -1,0 +1,105 @@
+{
+ "hinweis": "Rauchtest, kein Befund. Seed 3390 (Tuning). Genauigkeiten ohne Aussagekraft.",
+ "seed": 3390,
+ "lr": 0.003,
+ "threads": 1,
+ "torch": "2.15.0+cu132",
+ "last_start": [
+  2.29833984375,
+  2.439453125,
+  2.021484375
+ ],
+ "je": {
+  "cifar100": {
+   "n_train": 50000,
+   "n_test": 10000,
+   "K": 100,
+   "laden_sekunden": 4.6,
+   "arme": {
+    "Ks": {
+     "klein": {
+      "epoche_s": 1.45169997215271,
+      "batches": 10,
+      "s_je_batch": 0.145169997215271,
+      "acc": 0.062
+     },
+     "voll": {
+      "epoche_s": 27.172911405563354,
+      "batches": 196,
+      "acc": 0.3119,
+      "instabil": false
+     },
+     "hochgerechnet_aus_klein_s": 28.453319454193114
+    },
+    "Klin": {
+     "klein": {
+      "epoche_s": 1.0660929679870605,
+      "batches": 10,
+      "s_je_batch": 0.10660929679870605,
+      "acc": 0.058
+     },
+     "voll": {
+      "epoche_s": 23.62821912765503,
+      "batches": 196,
+      "acc": 0.3244,
+      "instabil": false
+     },
+     "hochgerechnet_aus_klein_s": 20.895422172546386
+    },
+    "Kklein": {
+     "klein": {
+      "epoche_s": 1.2756540775299072,
+      "batches": 10,
+      "s_je_batch": 0.12756540775299072,
+      "acc": 0.028
+     },
+     "voll": {
+      "epoche_s": 24.641014099121094,
+      "batches": 196,
+      "acc": 0.2428,
+      "instabil": false
+     },
+     "hochgerechnet_aus_klein_s": 25.00281991958618
+    }
+   }
+  },
+  "svhn": {
+   "n_train": 73257,
+   "n_test": 26032,
+   "K": 10,
+   "laden_sekunden": 7.2,
+   "arme": {
+    "Ks": {
+     "klein": {
+      "epoche_s": 1.431560754776001,
+      "batches": 10,
+      "s_je_batch": 0.1431560754776001,
+      "acc": 0.146
+     },
+     "voll": {
+      "epoche_s": 38.44880700111389,
+      "batches": 287,
+      "acc": 0.8604025814382299,
+      "instabil": false
+     },
+     "hochgerechnet_aus_klein_s": 41.085793662071225
+    },
+    "Klin": {
+     "klein": {
+      "epoche_s": 1.180548906326294,
+      "batches": 10,
+      "s_je_batch": 0.11805489063262939,
+      "acc": 0.162
+     },
+     "voll": {
+      "epoche_s": 34.33349967002869,
+      "batches": 287,
+      "acc": 0.8535648432698217,
+      "instabil": false
+     },
+     "hochgerechnet_aus_klein_s": 33.88175361156463
+    }
+   }
+  }
+ }
+}

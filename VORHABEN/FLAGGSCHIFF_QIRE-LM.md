@@ -68,3 +68,5 @@ Geändert: struktur_kopf_fair.py (Profil lauf_v5), struktur_gross.py (Lader CIFA
 - **Energiemessung:** Malte besorgt ein Steckdosen-Messgerät (möglichst mit Energiezähler in Wh). I-056 misst damit absolut, RAPL nur relativ.
 - **Modellgröße (gilt für alle Vergleiche, vorab fest):** Größe = alle Gewichte einschließlich Einbettungen, Skalen, Nullpunkte, Vorzeichen und Codebücher, in Bytes. Die Tokenizer-Datei zählt nicht mit; ihre Größe wird je Modell in einer eigenen Spalte ausgewiesen (wichtig für GGUF, wo der Tokenizer in der Datei steckt).
 - **Downloads:** Für diese Session und die Desktop-Session erlaubt (Modelle und Datensätze aus dem Plan).
+- **Pflichtgegner (Malte, 02.12., nach I-051):** In I-055 steht „LLäMmlein-120M mit 4 Bit (GPTQ g64)“ fest in der Vergleichsliste. Tor 2 und Stufe 1 gelten nur als erreicht, wenn QIRE-LM bei gleichen Bytes auch diesen Arm schlägt.
+- **I-052 erhält einen Vektorquantisierungs-Arm (Malte, 02.12., nach I-050):** „Hadamard + Orbit-8D bzw. E8“ (Code aus `phase2/runde1/i050_lauf.py`), siehe Entwurf I-052.

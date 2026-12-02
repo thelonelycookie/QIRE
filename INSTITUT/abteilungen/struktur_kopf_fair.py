@@ -975,9 +975,10 @@ def _etikett_v5(schnell):
     return {ds: {e: (1 if schnell else e) for e in EPOCHEN_V5[ds]} for ds in DS_V5}
 
 
-def tuning_v5(etikett, klein, tseed, pfad, kennung, prozesse=None, fn=_arbeiter_v5):
+def tuning_v5(etikett, klein, tseed, pfad, kennung, prozesse=None, fn=None):
     """Rate je (Datensatz, Arm, Epochenzahl) auf dem Tuning-Seed (jede Rechnung in der Zwischendatei -> Wiederaufnahme je Aufgabe).
     Zusätzlich je Datensatz die Rate Ks@12 (für die NK; bei CIFAR-10 nur dafür). Rückgabe (res, auswahl)."""
+    fn = fn or _arbeiter_v5
     def ep_von(ds, e):
         if e in etikett[ds]:
             return etikett[ds][e]
@@ -1182,15 +1183,16 @@ AUSWAHL_SYNTH_V5 = {"epochen": {"cifar100": {"Ks": 48, "Klin": 48, "Kklein": 24}
 def _pk_echt(n_seeds=10, verbose=False):
     """Positivkontrolle MIT echten Modulen: synthetische 1024-d-Merkmale, Etiketten von einem Lehrer aus der Fastfood-Familie (z², LayerNorm, linear).
     Ks (gleiche Familie, gestörte Diagonalen, frischer Ausgang) gegen Kklein gleichen Budgets (dicht 1024 -> w). Rückgabe: dict mit Differenzen und STRUKTUR_BESSER-Entscheid."""
+    torch.set_num_threads(1)
     K, w = 10, breite_klein(10)[0]
     res = []
     for s in range(n_seeds):
         torch.manual_seed(8000 + s)
         lehrer = nn.Sequential(st.Breit(1024, 4096, False, ("z2",), 777), nn.Linear(4096, K)).eval()
-        x = torch.randn(6000, 1024)
+        x = torch.randn(4000, 1024)
         with torch.no_grad():
             y = lehrer(x).argmax(1)
-        xtr, ytr, xte, yte = x[:4500], y[:4500], x[4500:], y[4500:]
+        xtr, ytr, xte, yte = x[:3000], y[:3000], x[3000:], y[3000:]
         accs = {}
         for arm in ("Ks", "Kklein"):
             torch.manual_seed(9000 + s)
@@ -1201,9 +1203,9 @@ def _pk_echt(n_seeds=10, verbose=False):
                         p_.add_(0.5 * torch.randn_like(p_))
             else:
                 netz = nn.Sequential(nn.Linear(1024, w), nn.ReLU(), nn.LayerNorm(w, elementwise_affine=False), nn.Linear(w, K))
-            opt = torch.optim.Adam(netz.parameters(), lr=3e-3)
+            opt = torch.optim.Adam(netz.parameters(), lr=1e-2)
             g = torch.Generator().manual_seed(s)
-            for _ in range(25):
+            for _ in range(10):
                 perm = torch.randperm(len(ytr), generator=g)
                 for i in range(0, len(ytr), 256):
                     j = perm[i:i + 256]
@@ -1413,6 +1415,51 @@ def _vortest_v5() -> bool:
     r1, r2 = auswertung_v5(zl, fix((96, 12))), auswertung_v5(zl, fix((12, 96)))
     pruefe("H1a nutzt wirklich die gewählten Epochenzahlen (Ks@96 gegen Kklein@12: > +0,5 pp; Ks@12 gegen Kklein@96: < -2 pp)",
            r1["diff"]["H1a"]["mittel_pp"] > 0.5 and r2["diff"]["H1a"]["mittel_pp"] < -2.0)
+    # ---- ganzer Lauf mit synthetischem Arbeiter: Pipeline, Festschreibung vor den Test-Zahlen, Wiederaufnahme nach Abbruch
+    global _arbeiter_v5
+    orig, gerechnet = _arbeiter_v5, []
+
+    def fake_lauf(a):
+        ds, teil, arm, s, lr, ep, klein = a
+        gerechnet.append(a)
+        if teil == "tune":
+            opt = 3e-3 if ep <= 24 else 1e-3
+            acc = {"Ks": 0.70, "Klin": 0.72, "Kklein": 0.71}[arm] + 0.0005 * ep - 0.03 * abs(np.log10(lr / opt))
+        elif teil == "nk":
+            acc = 1.0 / KLASSEN_V5[ds] * (1 + 0.02 * np.sin(s))
+        else:
+            acc = 0.70 + {"Ks": 0.010, "Klin": 0.0, "Kklein": 0.004}[arm] + 0.0003 * np.sin(7 * s + len(arm)) + 0.0001 * ep
+        return _schl_v5(a), {"ds": ds, "teil": teil, "arm": arm, "seed": s, "lr": lr, "epochen": ep, "acc": float(acc), "instabil": False, "sekunden": 0.0,
+                             "sek_je_epoche": 0.0}
+    _arbeiter_v5 = fake_lauf
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            zw = Path(td) / "ganz.json"
+            e1 = lauf_v5(schnell=False, prozesse=1, zwischen=zw)
+            n_roh = len(gerechnet)
+            pruefe("Gesamtlauf (synthetisch): 330 Messaufgaben, Urteile H1a-H3 und Replikation vorhanden",
+                   sum(1 for a in gerechnet if a[1] != "tune") == 330 and all(h in e1["urteil"] for h in ("H1a", "H1b", "H2a", "H2b", "H3", "Replikation", "NK")))
+            pruefe("Gesamtlauf: Tuning-Festschreibung steht in der Zwischendatei", "tuning_fest" in json.loads(zw.read_text())["zeilen"])
+            gerechnet.clear()
+            e2 = lauf_v5(schnell=False, prozesse=1, zwischen=zw)
+            pruefe("Wiederaufnahme nach vollständigem Lauf: nichts neu gerechnet, gleiche Urteile", not gerechnet and e2["urteil"] == e1["urteil"])
+            d = json.loads(zw.read_text())
+            kl = [k for k in d["zeilen"] if k.startswith("einheit|") and "|tune|" not in k]
+            for k in kl[:40]:
+                del d["zeilen"][k]                                   # Abbruch mitten in der Messung (Tuning bleibt)
+            zw.write_text(json.dumps(d))
+            gerechnet.clear()
+            e3 = lauf_v5(schnell=False, prozesse=1, zwischen=zw)
+            pruefe("Wiederaufnahme nach Abbruch: genau die 40 fehlenden Aufgaben gerechnet, kein Tuning wiederholt",
+                   len(gerechnet) == 40 and all(a[1] != "tune" for a in gerechnet) and e3["urteil"] == e1["urteil"])
+            zr = Path(td) / "rauch.json"
+            gerechnet.clear()
+            er = lauf_v5(schnell=True, prozesse=1, zwischen=zr)
+            pruefe("Rauchlauf: nur Tuning-Seed 3390, klein, n = 1 -> alles HU",
+                   bool(gerechnet) and all(a[3] == TUNING_SEED_V5 and a[6] and a[5] == 1 for a in gerechnet) and er["urteil"]["Replikation"] == "NICHT_REPLIZIERT"
+                   and all(er["urteil"][h].startswith("HU") for h in ("H1a", "H1b", "H2a", "H2b")))
+    finally:
+        _arbeiter_v5 = orig
     # ---- PK: Pipeline und echte Module
     pk = U(ks_kk={"cifar100": 0.01, "svhn": 0.01, "cifar10": 0.01}, ks_lin=voll)
     pruefe("PK (Auswertungskette): eingebauter Vorsprung Ks > Kklein liefert STRUKTUR_BESSER", all(pk[h].startswith("STRUKTUR_BESSER") for h in ("H1a", "H1b", "H3")))

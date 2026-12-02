@@ -1,0 +1,181 @@
+{
+ "hinweis": "Rauchtest Tuning-Seed, kein Befund",
+ "seed": 3290,
+ "geraet": "cpu",
+ "rate": 2,
+ "n_test_abschnitte": 20,
+ "n_test_tokens": 10240,
+ "n_kalibrierabschnitte": 128,
+ "n_woerter": 100,
+ "libs": {
+  "torch": "2.15.0",
+  "transformers": "5.25.1",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "datasets": "5.2.0"
+ },
+ "threads": 2,
+ "zeit_laden_s": 2.404812812805176,
+ "zeit_hessian_s": 97.51084470748901,
+ "zeilen": {
+  "F": {
+   "arm": "F",
+   "rate": 16,
+   "seed": 3290,
+   "nll": 3.1628516389432484,
+   "ppl": 23.637906685709115,
+   "wort": 0.09,
+   "n_woerter": 100,
+   "bytes": {
+    "indizes": 0,
+    "skalen_nullpunkte": 0,
+    "vorzeichen": 0,
+    "rest_fp16": 98539008,
+    "linear_fp16": 150994944,
+    "gesamt": 249533952
+   },
+   "mb": 249.533952,
+   "quant_zeit_s": 0.0,
+   "eval_zeit_s": 10.50664234161377,
+   "proxy_fehler_rel": null,
+   "hadamard_voll": true,
+   "gesamtzeit_s": 10.50664234161377
+  },
+  "G": {
+   "arm": "G",
+   "rate": 2,
+   "seed": 3290,
+   "nll": 11.540039444716243,
+   "ppl": 102748.49085584292,
+   "wort": 0.0,
+   "n_woerter": 100,
+   "bytes": {
+    "indizes": 18874368,
+    "skalen_nullpunkte": 4718592,
+    "vorzeichen": 0,
+    "rest_fp16": 98539008,
+    "linear_fp16": 0,
+    "gesamt": 122131968
+   },
+   "mb": 122.131968,
+   "quant_zeit_s": 15.986560583114624,
+   "eval_zeit_s": 10.502792835235596,
+   "proxy_fehler_rel": 0.06979070332766112,
+   "hadamard_voll": true,
+   "gesamtzeit_s": 26.48935341835022
+  },
+  "HG": {
+   "arm": "HG",
+   "rate": 2,
+   "seed": 3290,
+   "nll": 10.361152496636498,
+   "ppl": 31607.587978032385,
+   "wort": 0.0,
+   "n_woerter": 100,
+   "bytes": {
+    "indizes": 18874368,
+    "skalen_nullpunkte": 4718592,
+    "vorzeichen": 20352,
+    "rest_fp16": 98539008,
+    "linear_fp16": 0,
+    "gesamt": 122152320
+   },
+   "mb": 122.15232,
+   "quant_zeit_s": 19.778133153915405,
+   "eval_zeit_s": 10.514650106430054,
+   "proxy_fehler_rel": 0.06385165186172041,
+   "hadamard_voll": true,
+   "gesamtzeit_s": 30.29278326034546
+  },
+  "ZG": {
+   "arm": "ZG",
+   "rate": 2,
+   "seed": 3290,
+   "nll": 9.87546248165362,
+   "ppl": 19447.279769446915,
+   "wort": 0.0,
+   "n_woerter": 100,
+   "bytes": {
+    "indizes": 18874368,
+    "skalen_nullpunkte": 4718592,
+    "vorzeichen": 20352,
+    "rest_fp16": 98539008,
+    "linear_fp16": 0,
+    "gesamt": 122152320
+   },
+   "mb": 122.15232,
+   "quant_zeit_s": 55.02539944648743,
+   "eval_zeit_s": 10.248090267181396,
+   "proxy_fehler_rel": 0.06406063955814932,
+   "hadamard_voll": true,
+   "gesamtzeit_s": 65.27348971366882
+  },
+  "R": {
+   "arm": "R",
+   "rate": 2,
+   "seed": 3290,
+   "nll": 11.752156655149218,
+   "ppl": 127027.21770911149,
+   "wort": 0.0,
+   "n_woerter": 100,
+   "bytes": {
+    "indizes": 18874368,
+    "skalen_nullpunkte": 4718592,
+    "vorzeichen": 0,
+    "rest_fp16": 98539008,
+    "linear_fp16": 0,
+    "gesamt": 122131968
+   },
+   "mb": 122.131968,
+   "quant_zeit_s": 0.4234485626220703,
+   "eval_zeit_s": 10.464930534362793,
+   "proxy_fehler_rel": null,
+   "hadamard_voll": true,
+   "gesamtzeit_s": 10.888379096984863
+  },
+  "HR": {
+   "arm": "HR",
+   "rate": 2,
+   "seed": 3290,
+   "nll": 9.682115146465264,
+   "ppl": 16028.363434359895,
+   "wort": 0.0,
+   "n_woerter": 100,
+   "bytes": {
+    "indizes": 18874368,
+    "skalen_nullpunkte": 4718592,
+    "vorzeichen": 20352,
+    "rest_fp16": 98539008,
+    "linear_fp16": 0,
+    "gesamt": 122152320
+   },
+   "mb": 122.15232,
+   "quant_zeit_s": 2.5980844497680664,
+   "eval_zeit_s": 11.20894479751587,
+   "proxy_fehler_rel": null,
+   "hadamard_voll": true,
+   "gesamtzeit_s": 13.807029247283936
+  }
+ },
+ "laufzeit_drehung": {
+  "HG": {
+   "gefaltet_s": 1.941425085067749,
+   "laufzeit_drehung_s": 5.110949993133545,
+   "max_abw_logits": 0.0002002716064453125
+  },
+  "ZG": {
+   "gefaltet_s": 1.644613265991211,
+   "laufzeit_drehung_s": 4.573402404785156,
+   "max_abw_logits": 0.00026798248291015625
+  }
+ },
+ "kollapsregel_probe": {
+  "rate": 3,
+  "kollaps": true,
+  "ppl_G_2bit": 102748.49085584292,
+  "ppl_F": 23.637906685709115,
+  "faktor": 4346.767766790537,
+  "regel": "G@2 Bit > 3.0-fache Perplexität von F -> Hauptvergleich bei 3 Bit"
+ },
+ "datum": "2026-12-02 18:16:32"
+}
