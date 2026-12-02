@@ -518,7 +518,7 @@ def hv_modus(rate: int, projektion_s: float = 0.0) -> str:
     return "orbit8" if rate == 2 and projektion_s <= HV_KODIERZEIT_MAX_S else "e8"
 
 
-def _argmin_torch(X: torch.Tensor, C: torch.Tensor, chunk=65536):
+def _argmin_torch(X: torch.Tensor, C: torch.Tensor, chunk=2048):
     h = 0.5 * (C * C).sum(1)
     out = torch.empty(len(X), dtype=torch.long, device=X.device)
     CT = C.T.contiguous()
@@ -585,7 +585,6 @@ def quantisiere_hv(model, orig, bits, seed, g=GRUPPE, geraet="cpu", n_train=2000
         t1 = time.time()
         Bn = B.cpu().numpy().astype(np.float64)
         Bq = torch.tensor(np.concatenate([bk.enc(Bn[s:s + 20000], Dsk) for s in range(0, len(Bn), 20000)]), dtype=torch.float32, device=geraet) * 1.0
-        Bq = Bq if Bq.shape == B.shape else Bq
         t_enc = time.time() - t1
         buch = 2
     # E8: bk.enc liefert bereits D*q (Rekonstruktion in Zs-Einheiten)
@@ -914,7 +913,15 @@ def auswertung(zeilen: dict, seeds, entscheidung: dict) -> dict:
     d1, d2 = nG - nHG, nHG - nZG
     p_h1, p_gegen = _t_einseitig(d1, 0.0, "groesser"), _t_einseitig(d1, 0.0, "kleiner")
     p_tost = tost_t(d2, RELEVANZ)
-    holm = holm_adjustiert({"H1": p_h1, "H2": p_tost})
+    # --- H4: HG gegen HV (nur wenn HV-Zeilen am Entscheidungspunkt vorliegen)
+    hat_hv = all(schluessel("HV", r, s) in zeilen for s in seeds)
+    if hat_hv:
+        d4 = nHG - _reihe(zeilen, "HV", r, seeds)
+        p_h4, p_h4_gegen = _t_einseitig(d4, 0.0, "groesser"), _t_einseitig(d4, 0.0, "kleiner")
+    familie = {"H1": p_h1, "H2": p_tost}
+    if hat_hv:
+        familie["H4"] = p_h4
+    holm = holm_adjustiert(familie)
     m1 = float(d1.mean())
     if holm["H1"] < ALPHA and m1 >= RELEVANZ:
         u1 = "BESSER"
@@ -933,10 +940,25 @@ def auswertung(zeilen: dict, seeds, entscheidung: dict) -> dict:
         u2 = "HG_BESSER"
     else:
         u2 = "HU"
+    if hat_hv:
+        m4 = float(d4.mean())
+        if holm["H4"] < ALPHA and m4 >= RELEVANZ:
+            u4 = "BESSER"
+        elif holm["H4"] < ALPHA:
+            u4 = "KLEIN"
+        elif p_h4_gegen < ALPHA / 2:
+            u4 = "H0"
+        else:
+            u4 = "HU"
+        h4 = {"urteil": u4, "mittel_diff": m4, "p": p_h4, "p_gegen": p_h4_gegen, "p_holm": holm["H4"]}
+    else:
+        u4, h4 = "HU (keine HV-Daten)", {"urteil": "HU (keine HV-Daten)"}
     if not pk_ok:
         u1 = u2 = "HU (PK durchgefallen)"
+        if hat_hv:
+            u4 = h4["urteil"] = "HU (PK durchgefallen)"
     # --- H3 (beschreibend)
-    arme3 = [a for a in ("G", "HG", "ZG", "R", "HR") if all(schluessel(a, r, s) in zeilen for s in seeds)]
+    arme3 = [a for a in ("G", "HG", "ZG", "R", "HR", "HV") if all(schluessel(a, r, s) in zeilen for s in seeds)]
     wort = {a: float(np.mean(_reihe(zeilen, a, r, seeds, "wort"))) for a in arme3 if zeilen[schluessel(a, r, seeds[0])]["wort"] is not None}
     nllm = {a: float(np.mean(_reihe(zeilen, a, r, seeds))) for a in arme3}
     wort["F"], nllm["F"] = f_zeile["wort"], f_nll
@@ -954,11 +976,11 @@ def auswertung(zeilen: dict, seeds, entscheidung: dict) -> dict:
                           "mb": float(np.mean([z["mb"] for z in sel])), "bytes_gesamt": sel[0]["bytes"]["gesamt"],
                           "quant_zeit_s": float(np.mean([z["quant_zeit_s"] for z in sel])), "n": len(sel)}
     text = (f"H1 {u1} (Rate {r} Bit; mittl. Diff {m1:+.4f} nats, p_Holm {holm['H1']:.4f}); H2 {u2} (p_TOST,Holm {holm['H2']:.4f}); "
-            f"PK {'bestanden' if pk_ok else 'DURCHGEFALLEN'}")
+            f"H4 {u4}; PK {'bestanden' if pk_ok else 'DURCHGEFALLEN'}")
     return {"urteil": text, "H1": {"urteil": u1, "mittel_diff": m1, "p": p_h1, "p_gegen": p_gegen, "p_holm": holm["H1"], "n": len(seeds)},
             "H2": {"urteil": u2, "mittel_diff_HG_minus_ZG": float(d2.mean()), "p_tost": p_tost, "p_holm": holm["H2"],
                    "p_ZG_besser": p_zg, "p_HG_besser": p_hg},
-            "H3": h3, "PK": {"bestanden": bool(pk_ok), "diff_zu_F_4bit": pk, "grenze": PK_GRENZE}, "B": b, "entscheidung": entscheidung}
+            "H4": h4, "H3": h3, "PK": {"bestanden": bool(pk_ok), "diff_zu_F_4bit": pk, "grenze": PK_GRENZE}, "B": b, "entscheidung": entscheidung}
 
 
 # ============================================================================ Lauf
@@ -992,7 +1014,7 @@ def rauchtest(geraet=None, n_test=20, n_woerter=100, rate=2, ausgabe=FLAGG / "I-
     env.hess(TUNING_SEED)
     t_hess = time.time() - t0
     zeilen = {}
-    for arm, r in (("F", 16), ("G", rate), ("HG", rate), ("ZG", rate), ("R", rate), ("HR", rate)):
+    for arm, r in (("F", 16), ("G", rate), ("HG", rate), ("ZG", rate), ("R", rate), ("HR", rate), ("HV", rate)):
         z = rechne_zeile(env, arm, r, TUNING_SEED)
         z["gesamtzeit_s"] = z["quant_zeit_s"] + z["eval_zeit_s"]
         zeilen[arm] = z
@@ -1072,6 +1094,8 @@ def _synth_zeilen(seeds, nll_f, mu, sd=0.003, rate=2, wort_f=0.4, seed=TUNING_SE
                                        "mb": 1.0, "bytes": {"gesamt": 1}, "quant_zeit_s": 0.0}}
     bytes_ = 1000
     for r, deltas in ((rate, mu), (4, {a: nll_f + 0.02 for a in ("G", "HG", "ZG", "R", "HR")})):
+        if r == 4 and rate == 4:
+            continue
         gemeinsam = g.normal(0, 0.01, len(seeds))                 # gemeinsame Seed-Schwankung aller Arme (Paarung)
         for a, m in deltas.items():
             for k, s in enumerate(seeds):
@@ -1187,9 +1211,37 @@ def _vortest_bytes():
             if info["bytes"]["gesamt"] != e:
                 ok = False
                 print(f"  FEHLER Bytes {arm} {b} Bit: {info['bytes']['gesamt']} != {e}", flush=True)
+    # HV (Handrechnung): Skalen 4.608 Gruppen x 2 B = 9.216; Vorzeichen 512; Codebuch Orbit 64 x 8 x 2 = 1.024, E8 2 B
+    hv2 = quantisiere_hv(env.model, env.orig, 2, TUNING_SEED, n_train=3000, iter_orbit=4)
+    hv3 = quantisiere_hv(env.model, env.orig, 3, TUNING_SEED, n_train=3000)
+    e2 = 73728 + 9216 + 512 + 1024 + 132352
+    e3 = 110592 + 9216 + 512 + 2 + 132352
+    hvok = hv2["bytes"]["gesamt"] == e2 and hv3["bytes"]["gesamt"] == e3 and hv2["hv"]["modus"] == "orbit8" and hv3["hv"]["modus"] == "e8"
+    if not hvok:
+        print(f"  FEHLER HV-Bytes: {hv2['bytes']['gesamt']} (erw. {e2}), {hv3['bytes']['gesamt']} (erw. {e3})", flush=True)
+    ok &= hvok
+    for rate_, hv_ in ((2, hv2), (3, hv3)):                  # Qualität: relativer MSE der Gewichte (Orbit ~ -10,6 dB, E8-3-Bit besser)
+        rel = []
+        for li, kurz, _, mod in lineare(env.model):
+            W0 = env.orig[(li, kurz)]
+            rel.append(float((mod.weight.detach() - W0).pow(2).sum() / W0.pow(2).sum()))
+        # nach dem zweiten Aufruf stehen die 3-Bit-Gewichte im Modell; 2 Bit nur für den letzten Aufruf prüfbar
+        break
+    rel3 = float(np.mean(rel))
+    gut = rel3 < 0.1                                         # 3 Bit E8: < 10 % relativer Fehler (erwartet ~ 3 %)
+    ok &= gut
+    print(f"  HV E8 3 Bit relativer Gewichtsfehler {rel3:.3f}: {'ok' if gut else 'FEHLER'}", flush=True)
+    env.zuruecksetzen()
+    quantisiere_hv(env.model, env.orig, 2, TUNING_SEED, n_train=3000, iter_orbit=4)
+    rel2 = float(np.mean([float((mod.weight.detach() - env.orig[(li, kurz)]).pow(2).sum() / env.orig[(li, kurz)].pow(2).sum())
+                          for li, kurz, _, mod in lineare(env.model)]))
+    gut = rel2 < 0.2                                         # 2 Bit Orbit-8D: ~ 0,09 erwartet
+    ok &= gut
+    print(f"  HV Orbit-8D 2 Bit relativer Gewichtsfehler {rel2:.3f}: {'ok' if gut else 'FEHLER'}", flush=True)
+    env.zuruecksetzen()
     bf = bytes_zaehlung([], *parameterzahlen(env.model), "F", 16)["gesamt"]
     ok &= bf == 2 * (294912 + 66176)
-    print(f"  Bytezählung gegen Handrechnung (z.B. G 2 Bit = 224.512, HG 2 Bit = 225.024, F = {bf}): {'ok' if ok else 'FEHLER'}", flush=True)
+    print(f"  Bytezählung gegen Handrechnung (z.B. G 2 Bit = 224.512, HG 2 Bit = 225.024, HV 2 Bit = 216.832, F = {bf}): {'ok' if ok else 'FEHLER'}", flush=True)
     return bool(ok)
 
 
@@ -1279,8 +1331,10 @@ def _vortest_urteile():
     f = 3.0
     basis = {"R": f + 1.0, "HR": f + 0.8}
 
-    def fall(g_minus_hg=0.05, hg_minus_zg=0.0, sd=0.003, sd2=None, pk_stoer=0.0, rate=2, mu_g=f + 0.4):
+    def fall(g_minus_hg=0.05, hg_minus_zg=0.0, sd=0.003, sd2=None, pk_stoer=0.0, rate=2, mu_g=f + 0.4, hg_minus_hv=None):
         mu = {"G": mu_g, "HG": mu_g - g_minus_hg, "ZG": mu_g - g_minus_hg - hg_minus_zg, **basis}
+        if hg_minus_hv is not None:
+            mu["HV"] = mu["HG"] - hg_minus_hv
         z = _synth_zeilen(seeds, f, mu, sd, rate)
         if pk_stoer:
             for s in seeds:
@@ -1296,6 +1350,17 @@ def _vortest_urteile():
         if soll != ist:
             ok = False
             print(f"  FEHLER Urteil: erwartet {soll}, erhalten {ist}", flush=True)
+    for soll, kw in (("BESSER", dict(hg_minus_hv=0.05)), ("KLEIN", dict(hg_minus_hv=0.008, sd=0.0008)),
+                     ("H0", dict(hg_minus_hv=-0.05)), ("HU", dict(hg_minus_hv=0.002, sd=0.03))):
+        ist = fall(0.05, **kw)["H4"]["urteil"]
+        if ist != soll:
+            ok = False
+            print(f"  FEHLER H4-Urteil: erwartet {soll}, erhalten {ist}", flush=True)
+    ok &= fall(0.05)["H4"]["urteil"].startswith("HU (keine HV")
+    h = fall(0.05, hg_minus_hv=0.05)                       # Holm über drei Hypothesen: adjustiertes p >= rohes p
+    ok &= h["H4"]["p_holm"] >= h["H4"]["p"] and h["H1"]["p_holm"] >= h["H1"]["p"]
+    ok &= fall(0.05, pk_stoer=0.2, hg_minus_hv=0.05)["H4"]["urteil"].startswith("HU (PK")
+    ok &= hv_modus(2) == "orbit8" and hv_modus(3) == "e8" and hv_modus(2, 7201.0) == "e8"       # Fallback-Regel
     pk = fall(0.05, pk_stoer=0.2)
     ok &= not pk["PK"]["bestanden"] and pk["H1"]["urteil"].startswith("HU") and pk["H2"]["urteil"].startswith("HU")
     drei = fall(0.05, rate=3)
@@ -1304,7 +1369,7 @@ def _vortest_urteile():
     # Kollapsregel 2 -> 3
     k1, k2, k3 = kollapsregel(31.0, 10.0), kollapsregel(29.0, 10.0), kollapsregel(30.0001, 10.0)
     ok &= k1["rate"] == 3 and k1["kollaps"] and k2["rate"] == 2 and not k2["kollaps"] and k3["rate"] == 3
-    print(f"  Urteilszweige H1 BESSER/KLEIN/H0/HU, H2 GLEICHWERTIG/ZG_BESSER/HG_BESSER/HU, PK fällt -> alles HU, Kollapsregel 2->3: "
+    print(f"  Urteilszweige H1 und H4 BESSER/KLEIN/H0/HU, Holm über 3, HV-Fallback, H2 GLEICHWERTIG/ZG_BESSER/HG_BESSER/HU, PK fällt -> alles HU, Kollapsregel 2->3: "
           f"{'ok' if ok else 'FEHLER'}", flush=True)
     return bool(ok)
 

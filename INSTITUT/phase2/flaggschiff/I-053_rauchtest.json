@@ -136,8 +136,102 @@
       "instabil": false
      },
      "hochgerechnet_aus_klein_s": 28.862866210937497
+    },
+    "Klin": {
+     "klein": {
+      "epoche_s": 1.3847870826721191,
+      "batches": 10,
+      "s_je_batch": 0.13847870826721193,
+      "acc": 0.228
+     },
+     "voll": {
+      "epoche_s": 23.177924394607544,
+      "batches": 196,
+      "acc": 0.6336,
+      "instabil": false
+     },
+     "hochgerechnet_aus_klein_s": 27.141826820373538
+    },
+    "Kklein": {
+     "klein": {
+      "epoche_s": 1.3803606033325195,
+      "batches": 10,
+      "s_je_batch": 0.13803606033325194,
+      "acc": 0.23
+     },
+     "voll": {
+      "epoche_s": 23.392317533493042,
+      "batches": 196,
+      "acc": 0.5439,
+      "instabil": false
+     },
+     "hochgerechnet_aus_klein_s": 27.05506782531738
     }
    }
   }
+ },
+ "last_ende": [
+  2.44921875,
+  2.443359375,
+  2.1826171875
+ ],
+ "hochrechnung": {
+  "voll": {
+   "je_datensatz": {
+    "cifar100": {
+     "messung_h": 37.72107231616974,
+     "nk_h": 0.9057637135187785,
+     "tuning_h_unten": 10.18468952536583,
+     "tuning_h_oben": 15.277034288048744
+    },
+    "svhn": {
+     "messung_h": 53.09527361392975,
+     "nk_h": 1.2816269000371296,
+     "tuning_h_unten": 14.335723875761031,
+     "tuning_h_oben": 21.50358581364155
+    },
+    "cifar10": {
+     "messung_h": 29.201881217956544,
+     "nk_h": 0.8811487038930257,
+     "tuning_h_unten": 8.122418078899384,
+     "tuning_h_oben": 12.183627118349076
+    }
+   },
+   "messung_h": 120.01822714805603,
+   "nk_h": 3.0685393174489337,
+   "tuning_h_unten": 32.642831480026246,
+   "tuning_h_oben": 48.96424722003936,
+   "gesamt_h_unten": 155.7295979455312,
+   "gesamt_h_oben": 172.05101368554435
+  },
+  "klein_hochgerechnet": {
+   "je_datensatz": {
+    "cifar100": {
+     "messung_h": 37.17578077316284,
+     "nk_h": 0.9484439818064372,
+     "tuning_h_unten": 10.037460808753968,
+     "tuning_h_oben": 15.05619121313095
+    },
+    "svhn": {
+     "messung_h": 52.20329185724258,
+     "nk_h": 1.3695264554023743,
+     "tuning_h_unten": 14.094888801455498,
+     "tuning_h_oben": 21.142333202183245
+    },
+    "cifar10": {
+     "messung_h": 33.223904342651366,
+     "nk_h": 0.9620955403645832,
+     "tuning_h_unten": 9.230219968414307,
+     "tuning_h_oben": 13.84532995262146
+    }
+   },
+   "messung_h": 122.6029769730568,
+   "nk_h": 3.2800659775733947,
+   "tuning_h_unten": 33.36256957862378,
+   "tuning_h_oben": 50.04385436793565,
+   "gesamt_h_unten": 159.24561252925398,
+   "gesamt_h_oben": 175.92689731856584
+  },
+  "entwurf_h": 370
  }
 }
