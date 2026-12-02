@@ -8,7 +8,7 @@
 ## Dateien
 | Datei | Inhalt |
 |---|---|
-| `literatur.bib` | BibTeX aller 510 Arbeiten (Key = `nachname+jahr+kurz`), `note`-Feld mit Lesestatus, Lücken, QIRE-Bezug |
+| `literatur.bib` | BibTeX aller 521 Arbeiten (Key = `nachname+jahr+kurz`), `note`-Feld mit Lesestatus, Lücken, QIRE-Bezug |
 | `notizen.md` | diese Datei: Prüfungsübersicht, Begriffe, alle Arbeiten (alphabetisch nach Key) |
 | `neuheit_index.json` | maschinenlesbarer Index für die Ideen-KI (Format unten) |
 | `quellen_daten.py` / `erzeuge.py` | Datenquelle und Generator (`python LITERATUR/erzeuge.py [--pruefen]`) |
@@ -650,6 +650,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Gleicher Name, andere Konstruktion.
 - **Begriffe:** born-auslese
 
+### `bouza2023carbon` — How to estimate carbon footprint when training deep learning models? A guide and review
+- **arXiv:** 2306.08323 · **Autoren:** Bouza Heguerte, Bugeau, Lannelongue · **Jahr:** 2023
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-12_flaggschiff/energiemessung.md:23
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-12_flaggschiff/energiemessung.md:23`
+- **Begriffe:** 
+
 ### `bowles2024better` — Better than classical? The subtle art of benchmarking quantum machine learning models \*
 - **arXiv:** 2403.07059 · **Autoren:** Bowles, Ahmed, Schuld · **Jahr:** 2024
 - **Lesestatus:** Abstract · **unvollständig:** Titel unverifiziert, Venue
@@ -1069,7 +1078,7 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Kernaussage:** MPO-Zerlegung; LLaMA-2 7B auf 30 % der Groesse, > 90 % Genauigkeit (Firmenangaben teils Marketing).
 - **QIRE-Bezug:** T-Linie
 - **Neuheitsprüfung:** Auszug.
-- **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/07_quanten_sprachmodelle.md:35`, `INSTITUT/recherche/2026-10-05_breit/07_quanten_sprachmodelle.md:128`, `INSTITUT/recherche/2026-10-27_welle/w8_bericht.md:143`, `INSTITUT/recherche/zyklus/Z1_literatur.md:71`
+- **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/07_quanten_sprachmodelle.md:35`, `INSTITUT/recherche/2026-10-05_breit/07_quanten_sprachmodelle.md:128`, `INSTITUT/recherche/2026-10-27_welle/w8_bericht.md:143`, `INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:6`, `INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:33` …
 - **Begriffe:** tensornetz-kompression, sprachmodell
 
 ### `compositional_text2024` — Quantum Algorithms for Compositional Text Processing
@@ -1421,6 +1430,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:190`
 - **Begriffe:** 
 
+### `gao2019compressing` — Compressing deep neural networks by matrix product operators
+- **arXiv:** 1904.06194 · **Autoren:** Gao, Cheng, He, Xie, Zhao, Ma, Xiang · **Jahr:** 2019 · **Venue:** Phys. Rev. Research 2, 023300 (2020)
+- **Lesestatus:** nur Titel
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:7
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:7`, `INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:40`, `INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:41`
+- **Begriffe:** 
+
 ### `gao2026cubicquant` — CubicQuant: Parametric Non-Uniform Codebooks for High-Throughput LLM Inference with 1-8-Bit Weights
 - **arXiv:** 2608.06763 · **Autoren:** Gao · **Jahr:** 2026
 - **Lesestatus:** nur Titel · **unvollständig:** Venue
@@ -1581,6 +1599,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:89`
 - **Begriffe:** 
 
+### `gu2023minillm` — MiniLLM: On-Policy Distillation of Large Language Models
+- **arXiv:** 2306.08543 · **Autoren:** Gu, Dong, Wei, Huang · **Jahr:** 2023
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:23
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:23`, `INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:79`, `INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:80`
+- **Begriffe:** 
+
 ### `gu2024pseudomagie` — Pseudomagic quantum states \*
 - **arXiv:** 2308.16228 · **Autoren:** Gu, Leone, Ghosh, Eisert, Yelin, Quek · **Jahr:** 2024 · **Venue:** Phys. Rev. Lett. 132, 210602 (2024)
 - **Lesestatus:** Auszug · **unvollständig:** Titel unverifiziert
@@ -1695,6 +1722,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **QIRE-Bezug:** Magie-Dosis/Trainierbarkeit
 - **Neuheitsprüfung:** Hintergrund.
 - **Begriffe:** trainierbarkeit, clifford-naehe
+
+### `hinton2015distilling` — Distilling the Knowledge in a Neural Network
+- **arXiv:** 1503.02531 · **Autoren:** Hinton, Vinyals, Dean · **Jahr:** 2015
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:25
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:25`, `INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:117`, `INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:118`
+- **Begriffe:** 
 
 ### `hoang2025beyond` — Beyond local reconstruction: Geometry-preserving output alignment for binary LLM quantization
 - **arXiv:** 2512.21651 · **Autoren:** Hoang, Pham, Nguyen, le, Cai, Do · **Jahr:** 2025
@@ -2876,6 +2912,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:27`, `INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:111`
 - **Begriffe:** zustandspraeparation
 
+### `muralidharan2024compact` — Compact Language Models via Pruning and Knowledge Distillation
+- **arXiv:** 2407.14679 · **Autoren:** Muralidharan, Turuvekere Sreenivas, Joshi et al. · **Jahr:** 2024
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:24
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:24`, `INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:85`, `INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:86`, `INSTITUT/recherche/2026-12_flaggschiff/vergleichsmodelle.md:66`
+- **Begriffe:** 
+
 ### `nagar2026beyond` — Beyond Oversquashing: Understanding Signal Propagation in GNNs Via Observables
 - **arXiv:** 2605.13383 · **Autoren:** Nagar, Lin, Levie · **Jahr:** 2026
 - **Lesestatus:** nur Titel · **unvollständig:** Venue
@@ -2953,6 +2998,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:93
 - **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
 - **Fundstellen:** `INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:93`
+- **Begriffe:** 
+
+### `nielsen2024bitnet` — BitNet b1.58 Reloaded: State-of-the-art Performance Also on Smaller Networks
+- **arXiv:** 2407.09527 · **Autoren:** Nielsen, Schneider-Kamp · **Jahr:** 2024
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:19
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:19`, `INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:66`, `INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:67`
 - **Begriffe:** 
 
 ### `nielsenchuang2010` — Quantum Computation and Quantum Information (10th Anniversary Edition)
@@ -3242,6 +3296,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:43`, `INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:115`
 - **Begriffe:** datenkodierung
 
+### `pfister2024llammlein` — LLäMmlein: Transparent, Compact and Competitive German-Only Language Models from Scratch
+- **arXiv:** 2411.11171 · **Autoren:** Pfister, Wunderle, Hotho · **Jahr:** 2024
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/daten/modelle/LLaMmlein_120M/README.md:27
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/daten/modelle/LLaMmlein_120M/README.md:27`, `INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:91`, `INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:92`, `INSTITUT/recherche/2026-12_flaggschiff/testsaetze.md:6`, `INSTITUT/recherche/2026-12_flaggschiff/testsaetze.md:31` …
+- **Begriffe:** 
+
 ### `pitfalls_ml2020` — Pitfalls in Machine Learning Research (laut FORSCHUNGSMETHODIK 'Pitfalls in ML Research')
 - **arXiv:** 2011.02832 · **Autoren:** unvollständig · **Jahr:** 2020
 - **Lesestatus:** nur Titel · **unvollständig:** Autoren, Venue
@@ -3463,7 +3526,7 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Kernaussage:** Rotation vor Quantisierung.
 - **QIRE-Bezug:** T-ternaer
 - **Neuheitsprüfung:** Aus 11_hardware_effizienz_klassisch (mit [?]).
-- **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/11_hardware_effizienz_klassisch.md:128`
+- **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/11_hardware_effizienz_klassisch.md:128`, `INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:14`, `INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:53`, `INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:54`
 - **Begriffe:** quantisierung-ternaer, hadamard-walsh
 
 ### `quic2025` — QuIC
@@ -3716,6 +3779,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/zyklus/STROM.md:329`
 - **Begriffe:** 
 
+### `sanh2019distilbert` — DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter
+- **arXiv:** 1910.01108 · **Autoren:** Sanh, Debut, Chaumond, Wolf · **Jahr:** 2019
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:22
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:22`, `INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:72`, `INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:73`
+- **Begriffe:** 
+
 ### `sanjeet2026pushing` — Pushing the Limits of Block Rotations in Post-Training Quantization
 - **arXiv:** 2601.22347 · **Autoren:** Sanjeet, Colbert, Monteagudo-Lago, Franco, Umuroglu, Fraser · **Jahr:** 2026
 - **Lesestatus:** nur Titel · **unvollständig:** Venue
@@ -3760,6 +3832,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Hintergrund.
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/09_graphzustaende.md:38`, `INSTITUT/recherche/2026-10-05_breit/09_graphzustaende.md:255`
 - **Begriffe:** schmidt-rang
+
+### `schoene2021energy` — Energy Efficiency Aspects of the AMD Zen 2 Architecture
+- **arXiv:** 2108.00808 · **Autoren:** Schöne, Ilsche, Bielert et al. · **Jahr:** 2021
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:98
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:98`, `INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:99`, `INSTITUT/recherche/2026-12_flaggschiff/energiemessung.md:14`
+- **Begriffe:** 
 
 ### `schreiber2023surrogat` — Classical surrogates for quantum learning models \*
 - **arXiv:** 2206.11740 · **Autoren:** Schreiber, Eisert, Meyer · **Jahr:** 2023 · **Venue:** PRL 2023
@@ -4192,6 +4273,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/07_quanten_sprachmodelle.md:38`, `INSTITUT/recherche/2026-10-05_breit/07_quanten_sprachmodelle.md:129`
 - **Begriffe:** tensornetz-kompression, sprachmodell
 
+### `thellmann2024multilingual` — Towards Multilingual LLM Evaluation for European Languages
+- **arXiv:** 2410.08928 · **Autoren:** Thellmann, Stadler, Fromm et al. · **Jahr:** 2024
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-12_flaggschiff/testsaetze.md:30
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-12_flaggschiff/testsaetze.md:30`
+- **Begriffe:** 
+
 ### `tn_review_2023` — Tensor Decomposition for Model Reduction in Neural Networks: A Review
 - **arXiv:** 2304.13539 · **Autoren:** unvollständig · **Jahr:** 2023
 - **Lesestatus:** nur Titel · **unvollständig:** Autoren, Venue
@@ -4225,7 +4315,7 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Kernaussage:** Randomisierte Hadamard-Transformation plus E8-Gitter-Codebuch; Gruppenskalen kosten Bits.
 - **QIRE-Bezug:** Kap. 2.4/3.3, I-048
 - **Neuheitsprüfung:** Naechster Nachbar der Rotation vor dem Runden.
-- **Fundstellen:** `INSTITUT/phase2/runde1/W6_ideen.md:9`, `INSTITUT/phase2/runde1/W6_ideen.md:17`, `INSTITUT/phase2/runde1/W6_ideen.md:26`
+- **Fundstellen:** `INSTITUT/phase2/runde1/W6_ideen.md:9`, `INSTITUT/phase2/runde1/W6_ideen.md:17`, `INSTITUT/phase2/runde1/W6_ideen.md:26`, `INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:10`, `INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:47` …
 - **Begriffe:** quantisierung-ternaer, hadamard-walsh
 
 ### `tsetlin_2025` — (Tsetlin-Maschine, Literale/Klausel mit Pruning)
@@ -4540,6 +4630,15 @@ Felder: arXiv · Autoren · Jahr · Lesestatus · Kernaussage · Bezug zu QIRE-I
 - **Neuheitsprüfung:** Volltext: kein linearer, kein budgetgleicher Gegner; Weight Decay nicht berichtet; Nichtlinearitaet nicht spezifiziert, kein Quadrat. 'Fastfood statt FC-Kopf' ist bekannt: Replikation.
 - **Fundstellen:** `INSTITUT/recherche/2026-10-05_breit/11_hardware_effizienz_klassisch.md:126`, `INSTITUT/recherche/2026-10-07_volltext_arxiv.md:4`, `INSTITUT/recherche/2026-10-07_volltext_arxiv.md:55`, `INSTITUT/recherche/zyklus/STROM.md:365`
 - **Begriffe:** strukturierte-schichten, hadamard-walsh, klassifikationskopf
+
+### `yang2023part` — Part-time Power Measurements: nvidia-smi's Lack of Attention
+- **arXiv:** 2312.02741 · **Autoren:** Yang, Adamek, Armour · **Jahr:** 2023
+- **Lesestatus:** nur Titel · **unvollständig:** Venue
+- **Kernaussage:** aus Repo-Verweis, nicht gelesen
+- **QIRE-Bezug:** Repo-Verweis: INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:104
+- **Neuheitsprüfung:** keine eigene Neuheitsbewertung.
+- **Fundstellen:** `INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:104`, `INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:105`, `INSTITUT/recherche/2026-12_flaggschiff/energiemessung.md:42`
+- **Begriffe:** 
 
 ### `yang2024loretta` — LoRETTA: Low-Rank Economic Tensor-Train Adaptation for Ultra-Low-Parameter Fine-Tuning of Large Language Models
 - **arXiv:** 2402.11417 · **Autoren:** Yang, Zhou, Wong, Zhang · **Jahr:** 2024

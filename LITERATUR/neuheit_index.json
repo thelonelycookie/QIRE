@@ -3395,6 +3395,23 @@
    ],
    "fundstellen": []
   },
+  "bouza2023carbon": {
+   "arxiv": "2306.08323",
+   "autoren": "Bouza Heguerte, Bugeau, Lannelongue",
+   "jahr": 2023,
+   "titel": "How to estimate carbon footprint when training deep learning models? A guide and review",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-12_flaggschiff/energiemessung.md:23",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-12_flaggschiff/energiemessung.md:23"
+   ]
+  },
   "bowles2024better": {
    "arxiv": "2403.07059",
    "autoren": "Bowles, Ahmed, Schuld",
@@ -4318,7 +4335,9 @@
     "INSTITUT/recherche/2026-10-05_breit/07_quanten_sprachmodelle.md:35",
     "INSTITUT/recherche/2026-10-05_breit/07_quanten_sprachmodelle.md:128",
     "INSTITUT/recherche/2026-10-27_welle/w8_bericht.md:143",
-    "INSTITUT/recherche/zyklus/Z1_literatur.md:71"
+    "INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:6",
+    "INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:33",
+    "INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:34"
    ]
   },
   "compositional_text2024": {
@@ -5073,6 +5092,23 @@
     "INSTITUT/recherche/zyklus/STROM.md:190"
    ]
   },
+  "gao2019compressing": {
+   "arxiv": "1904.06194",
+   "autoren": "Gao, Cheng, He, Xie, Zhao, Ma, Xiang",
+   "jahr": 2019,
+   "titel": "Compressing deep neural networks by matrix product operators",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:7",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:7",
+    "INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:40",
+    "INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:41"
+   ]
+  },
   "gao2026cubicquant": {
    "arxiv": "2608.06763",
    "autoren": "Gao",
@@ -5424,6 +5460,25 @@
     "INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:89"
    ]
   },
+  "gu2023minillm": {
+   "arxiv": "2306.08543",
+   "autoren": "Gu, Dong, Wei, Huang",
+   "jahr": 2023,
+   "titel": "MiniLLM: On-Policy Distillation of Large Language Models",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:23",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:23",
+    "INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:79",
+    "INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:80"
+   ]
+  },
   "gu2024pseudomagie": {
    "arxiv": "2308.16228",
    "autoren": "Gu, Leone, Ghosh, Eisert, Yelin, Quek",
@@ -5672,6 +5727,25 @@
     "arXiv-ID"
    ],
    "fundstellen": []
+  },
+  "hinton2015distilling": {
+   "arxiv": "1503.02531",
+   "autoren": "Hinton, Vinyals, Dean",
+   "jahr": 2015,
+   "titel": "Distilling the Knowledge in a Neural Network",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:25",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:25",
+    "INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:117",
+    "INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:118"
+   ]
   },
   "hoang2025beyond": {
    "arxiv": "2512.21651",
@@ -8159,6 +8233,26 @@
     "INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:111"
    ]
   },
+  "muralidharan2024compact": {
+   "arxiv": "2407.14679",
+   "autoren": "Muralidharan, Turuvekere Sreenivas, Joshi et al.",
+   "jahr": 2024,
+   "titel": "Compact Language Models via Pruning and Knowledge Distillation",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:24",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:24",
+    "INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:85",
+    "INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:86",
+    "INSTITUT/recherche/2026-12_flaggschiff/vergleichsmodelle.md:66"
+   ]
+  },
   "nagar2026beyond": {
    "arxiv": "2605.13383",
    "autoren": "Nagar, Lin, Levie",
@@ -8324,6 +8418,25 @@
    ],
    "fundstellen": [
     "INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:93"
+   ]
+  },
+  "nielsen2024bitnet": {
+   "arxiv": "2407.09527",
+   "autoren": "Nielsen, Schneider-Kamp",
+   "jahr": 2024,
+   "titel": "BitNet b1.58 Reloaded: State-of-the-art Performance Also on Smaller Networks",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:19",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:19",
+    "INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:66",
+    "INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:67"
    ]
   },
   "nielsenchuang2010": {
@@ -8937,6 +9050,28 @@
     "INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:115"
    ]
   },
+  "pfister2024llammlein": {
+   "arxiv": "2411.11171",
+   "autoren": "Pfister, Wunderle, Hotho",
+   "jahr": 2024,
+   "titel": "LLäMmlein: Transparent, Compact and Competitive German-Only Language Models from Scratch",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/daten/modelle/LLaMmlein_120M/README.md:27",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/daten/modelle/LLaMmlein_120M/README.md:27",
+    "INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:91",
+    "INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:92",
+    "INSTITUT/recherche/2026-12_flaggschiff/testsaetze.md:6",
+    "INSTITUT/recherche/2026-12_flaggschiff/testsaetze.md:31",
+    "INSTITUT/recherche/2026-12_flaggschiff/vergleichsmodelle.md:9"
+   ]
+  },
   "pitfalls_ml2020": {
    "arxiv": "2011.02832",
    "autoren": null,
@@ -9464,7 +9599,10 @@
    ],
    "unvollstaendig": [],
    "fundstellen": [
-    "INSTITUT/recherche/2026-10-05_breit/11_hardware_effizienz_klassisch.md:128"
+    "INSTITUT/recherche/2026-10-05_breit/11_hardware_effizienz_klassisch.md:128",
+    "INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:14",
+    "INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:53",
+    "INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:54"
    ]
   },
   "quic2025": {
@@ -10049,6 +10187,25 @@
     "INSTITUT/recherche/zyklus/STROM.md:329"
    ]
   },
+  "sanh2019distilbert": {
+   "arxiv": "1910.01108",
+   "autoren": "Sanh, Debut, Chaumond, Wolf",
+   "jahr": 2019,
+   "titel": "DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:22",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:22",
+    "INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:72",
+    "INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:73"
+   ]
+  },
   "sanjeet2026pushing": {
    "arxiv": "2601.22347",
    "autoren": "Sanjeet, Colbert, Monteagudo-Lago, Franco, Umuroglu, Fraser",
@@ -10145,6 +10302,25 @@
    "fundstellen": [
     "INSTITUT/recherche/2026-10-05_breit/09_graphzustaende.md:38",
     "INSTITUT/recherche/2026-10-05_breit/09_graphzustaende.md:255"
+   ]
+  },
+  "schoene2021energy": {
+   "arxiv": "2108.00808",
+   "autoren": "Schöne, Ilsche, Bielert et al.",
+   "jahr": 2021,
+   "titel": "Energy Efficiency Aspects of the AMD Zen 2 Architecture",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:98",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:98",
+    "INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:99",
+    "INSTITUT/recherche/2026-12_flaggschiff/energiemessung.md:14"
    ]
   },
   "schreiber2023surrogat": {
@@ -11122,6 +11298,23 @@
     "INSTITUT/recherche/2026-10-05_breit/07_quanten_sprachmodelle.md:129"
    ]
   },
+  "thellmann2024multilingual": {
+   "arxiv": "2410.08928",
+   "autoren": "Thellmann, Stadler, Fromm et al.",
+   "jahr": 2024,
+   "titel": "Towards Multilingual LLM Evaluation for European Languages",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-12_flaggschiff/testsaetze.md:30",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-12_flaggschiff/testsaetze.md:30"
+   ]
+  },
   "tn_review_2023": {
    "arxiv": "2304.13539",
    "autoren": null,
@@ -11195,7 +11388,10 @@
    "fundstellen": [
     "INSTITUT/phase2/runde1/W6_ideen.md:9",
     "INSTITUT/phase2/runde1/W6_ideen.md:17",
-    "INSTITUT/phase2/runde1/W6_ideen.md:26"
+    "INSTITUT/phase2/runde1/W6_ideen.md:26",
+    "INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:10",
+    "INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:47",
+    "INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:48"
    ]
   },
   "tsetlin_2025": {
@@ -11854,6 +12050,25 @@
     "INSTITUT/recherche/2026-10-07_volltext_arxiv.md:4",
     "INSTITUT/recherche/2026-10-07_volltext_arxiv.md:55",
     "INSTITUT/recherche/zyklus/STROM.md:365"
+   ]
+  },
+  "yang2023part": {
+   "arxiv": "2312.02741",
+   "autoren": "Yang, Adamek, Armour",
+   "jahr": 2023,
+   "titel": "Part-time Power Measurements: nvidia-smi's Lack of Attention",
+   "status": "nur Titel",
+   "kernaussage": "aus Repo-Verweis, nicht gelesen",
+   "qire_bezug": "Repo-Verweis: INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:104",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "Venue"
+   ],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:104",
+    "INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:105",
+    "INSTITUT/recherche/2026-12_flaggschiff/energiemessung.md:42"
    ]
   },
   "yang2024loretta": {

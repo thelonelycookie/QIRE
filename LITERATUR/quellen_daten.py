@@ -990,6 +990,29 @@ A("bathula2026embeddings", "2610.22428", "Bathula", 2026, "Embeddings Are Overpr
 A("chung2026low", "2610.31646", "Chung, Du", 2026, "Low-Bit N-Gram Embeddings for Language Models", None,
   "aus Repo-Verweis, nicht gelesen", "Repo-Verweis: INSTITUT/recherche/zyklus/STROM.md:357", "keine eigene Neuheitsbewertung.", "nur Titel", [])
 
+A("hinton2015distilling", "1503.02531", "Hinton, Vinyals, Dean", 2015, "Distilling the Knowledge in a Neural Network", None,
+  "aus Repo-Verweis, nicht gelesen", "Repo-Verweis: INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:25", "keine eigene Neuheitsbewertung.", "nur Titel", [])
+A("gao2019compressing", "1904.06194", "Gao, Cheng, He, Xie, Zhao, Ma, Xiang", 2019, "Compressing deep neural networks by matrix product operators", "Phys. Rev. Research 2, 023300 (2020)",
+  "aus Repo-Verweis, nicht gelesen", "Repo-Verweis: INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:7", "keine eigene Neuheitsbewertung.", "nur Titel", [])
+A("sanh2019distilbert", "1910.01108", "Sanh, Debut, Chaumond, Wolf", 2019, "DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter", None,
+  "aus Repo-Verweis, nicht gelesen", "Repo-Verweis: INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:22", "keine eigene Neuheitsbewertung.", "nur Titel", [])
+A("schoene2021energy", "2108.00808", "Schöne, Ilsche, Bielert et al.", 2021, "Energy Efficiency Aspects of the AMD Zen 2 Architecture", None,
+  "aus Repo-Verweis, nicht gelesen", "Repo-Verweis: INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:98", "keine eigene Neuheitsbewertung.", "nur Titel", [])
+A("bouza2023carbon", "2306.08323", "Bouza Heguerte, Bugeau, Lannelongue", 2023, "How to estimate carbon footprint when training deep learning models? A guide and review", None,
+  "aus Repo-Verweis, nicht gelesen", "Repo-Verweis: INSTITUT/recherche/2026-12_flaggschiff/energiemessung.md:23", "keine eigene Neuheitsbewertung.", "nur Titel", [])
+A("gu2023minillm", "2306.08543", "Gu, Dong, Wei, Huang", 2023, "MiniLLM: On-Policy Distillation of Large Language Models", None,
+  "aus Repo-Verweis, nicht gelesen", "Repo-Verweis: INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:23", "keine eigene Neuheitsbewertung.", "nur Titel", [])
+A("yang2023part", "2312.02741", "Yang, Adamek, Armour", 2023, "Part-time Power Measurements: nvidia-smi's Lack of Attention", None,
+  "aus Repo-Verweis, nicht gelesen", "Repo-Verweis: INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:104", "keine eigene Neuheitsbewertung.", "nur Titel", [])
+A("nielsen2024bitnet", "2407.09527", "Nielsen, Schneider-Kamp", 2024, "BitNet b1.58 Reloaded: State-of-the-art Performance Also on Smaller Networks", None,
+  "aus Repo-Verweis, nicht gelesen", "Repo-Verweis: INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:19", "keine eigene Neuheitsbewertung.", "nur Titel", [])
+A("muralidharan2024compact", "2407.14679", "Muralidharan, Turuvekere Sreenivas, Joshi et al.", 2024, "Compact Language Models via Pruning and Knowledge Distillation", None,
+  "aus Repo-Verweis, nicht gelesen", "Repo-Verweis: INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:24", "keine eigene Neuheitsbewertung.", "nur Titel", [])
+A("thellmann2024multilingual", "2410.08928", "Thellmann, Stadler, Fromm et al.", 2024, "Towards Multilingual LLM Evaluation for European Languages", None,
+  "aus Repo-Verweis, nicht gelesen", "Repo-Verweis: INSTITUT/recherche/2026-12_flaggschiff/testsaetze.md:30", "keine eigene Neuheitsbewertung.", "nur Titel", [])
+A("pfister2024llammlein", "2411.11171", "Pfister, Wunderle, Hotho", 2024, "LLäMmlein: Transparent, Compact and Competitive German-Only Language Models from Scratch", None,
+  "aus Repo-Verweis, nicht gelesen", "Repo-Verweis: INSTITUT/daten/modelle/LLaMmlein_120M/README.md:27", "keine eigene Neuheitsbewertung.", "nur Titel", [])
+
 ALLE = _E
 
 
