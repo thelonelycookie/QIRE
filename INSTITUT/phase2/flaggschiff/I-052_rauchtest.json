@@ -177,5 +177,65 @@
   "faktor": 4346.767766790537,
   "regel": "G@2 Bit > 3.0-fache Perplexität von F -> Hauptvergleich bei 3 Bit"
  },
- "datum": "2026-12-02 18:16:32"
+ "datum": "2026-12-02 18:16:32",
+ "zusatz_3_und_4_bit": {
+  "hinweis": "zusätzlich, gleiche 20 Abschnitte, Tuning-Seed 3290; R/HR nur NLL",
+  "zeilen": {
+   "G|3": {
+    "nll": 3.878138043129281,
+    "ppl": 48.33413515986366,
+    "wort": 0.05,
+    "mb": 131.569152,
+    "quant_zeit_s": 15.193567514419556,
+    "eval_zeit_s": 10.070366859436035,
+    "proxy_fehler_rel": 0.01205157439385186
+   },
+   "HG|3": {
+    "nll": 4.103556713246086,
+    "ppl": 60.555282809046304,
+    "wort": 0.06,
+    "mb": 131.589504,
+    "quant_zeit_s": 18.82818341255188,
+    "eval_zeit_s": 9.65260910987854,
+    "proxy_fehler_rel": 0.010937849361046878
+   },
+   "R|3": {
+    "nll": 4.442818634570695,
+    "ppl": 85.014228327554,
+    "wort": 0.04,
+    "mb": 131.569152,
+    "quant_zeit_s": 0.40953516960144043,
+    "eval_zeit_s": 10.209718465805054,
+    "proxy_fehler_rel": null
+   },
+   "G|4": {
+    "nll": 3.2801883943860077,
+    "ppl": 26.58077989790362,
+    "wort": 0.07,
+    "mb": 141.006336,
+    "quant_zeit_s": 15.142105340957642,
+    "eval_zeit_s": 10.340569257736206,
+    "proxy_fehler_rel": 0.002596416703974163
+   },
+   "HG|4": {
+    "nll": 3.305585947055406,
+    "ppl": 27.264512470097646,
+    "wort": 0.07,
+    "mb": 141.026688,
+    "quant_zeit_s": 18.830820322036743,
+    "eval_zeit_s": 10.366962432861328,
+    "proxy_fehler_rel": 0.002353567953854335
+   },
+   "R|4": {
+    "nll": 3.3651
+   },
+   "HR|4": {
+    "nll": 3.4023
+   },
+   "HR|3": {
+    "nll": 4.5617
+   }
+  }
+ },
+ "zeit_wortvervollstaendigung_100_woerter_s": 45.4
 }
