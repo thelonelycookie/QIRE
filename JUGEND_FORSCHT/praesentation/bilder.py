@@ -424,8 +424,8 @@ def f11_cifar():
                     color="white")
             ax.text(x0 + dx, -4, lab, ha="center", va="top", fontsize=22)
         ax.text(x0, -17, name, ha="center", va="top", fontsize=22, fontweight="bold")
-    ax.text(0.0, 80, f"{vz(diffs[0], 1)} pp".replace("+", "+"), ha="center", va="center", fontsize=40, fontweight="bold", color=ROT)
-    ax.text(4.4, 115, f"{vz(diffs[1], 1)} pp", ha="center", va="center", fontsize=40, fontweight="bold", color=DUNKEL)
+    ax.text(0.0, 80, f"{vz(diffs[0], 2)} pp", ha="center", va="center", fontsize=40, fontweight="bold", color=ROT)
+    ax.text(4.4, 115, f"{vz(diffs[1], 2)} pp", ha="center", va="center", fontsize=40, fontweight="bold", color=DUNKEL)
     ax.text(4.4, 101, "gleichauf", ha="center", va="center", fontsize=22, color=DUNKEL)
     ax.set_ylim(0, 126)
     ax.set_xlim(-1.9, 6.3)
@@ -498,7 +498,7 @@ def f13_arbeitsweise():
              "auch Fehlschläge\nstehen drin"]
     for x, t in zip(xs, unter):
         ax.text(x, 2.85, t, ha="center", va="top", fontsize=19, color=DUNKEL, linespacing=1.15)
-    ax.text(6.0, 1.05, f"{n_erledigt} Läufe abgeschlossen", ha="center", va="center", fontsize=40, fontweight="bold")
+    ax.text(6.0, 1.05, f"{n_erledigt} Versuche abgeschlossen", ha="center", va="center", fontsize=40, fontweight="bold")
     speichern(fig, "f13_arbeitsweise")
     return n_erledigt
 
@@ -565,7 +565,7 @@ BILDER: list[tuple[str, str, str]] = [
     ("f03_inspiration.png", "Die Inspiration: mischen, dann messen", "nach Pérez-Salinas et al. 2020, arXiv:1907.02085"),
     ("f04_idee.png", "Die Idee: festes Muster statt gelernter Zahlen", ""),
     ("f05_aequivalenz.png", "Gelernt oder fest: kein Unterschied", "Daten: eigene Läufe I-038, 20 Seeds, 90-%-KI"),
-    ("f06_struktur.png", "Der Gewinn kommt aus der Mischung", "Daten: eigene Läufe I-038, 20 Seeds, 90-%-KI"),
+    ("f06_struktur.png", "Der Gewinn kommt aus Mischung plus Nichtlinearität", "Daten: eigene Läufe I-038, 20 Seeds, 90-%-KI"),
     ("f07_fashion.png", "16,8 Mio. Parameter ersetzt", "Daten: eigene Läufe I-042 und I-042-r, 15 Seeds, 90-%-KI"),
     ("f08_zeit.png", "Ab N = 4.096 auch schneller", "Daten: eigene Messung I-041 (CPU, 1 Thread)"),
     ("f09_sprache.png", "Sprachmodell: kleiner, aber nicht besser", "Daten: eigene Läufe I-045-v5, 8 Seeds, 90-%-KI"),
