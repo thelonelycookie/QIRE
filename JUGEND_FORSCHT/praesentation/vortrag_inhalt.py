@@ -73,7 +73,7 @@ STICHPUNKTE: dict[str, list[str]] = {
         "Übertragung auf ein kleines Sprachmodell (Zeichen für Zeichen).",
         "Fehler in Bit je Zeichen: dicht 2,08, dicht mit gleichem Rechenaufwand 2,09, Fastfood 2,14.",
         "FFN-Parameter: dicht 8,40 Mio., dicht (gleicher Rechenaufwand) 2,38 Mio., Fastfood 43 k.",
-        "Fastfood ist etwa 0,06 Bit schlechter, braucht aber rund 200× weniger Parameter als das dichte Modell.",
+        "Fastfood ist 0,065 Bit schlechter (2,144 gegen 2,079), braucht aber rund 200× weniger Parameter als das dichte Modell.",
         "Ehrlich: kompakter, nicht besser (Lauf I-045-v5, 8 Seeds).",
     ],
     "f10_kein_quanten.png": [
@@ -93,7 +93,7 @@ STICHPUNKTE: dict[str, list[str]] = {
         "Problem 3: Ein früher Vorsprung im Sprachmodell war eine Täuschung.",
         "Bei 1.000 Trainingsschritten liegt Fastfood vorn; bei 4.000 und 16.000 liegt das dichte Modell vorn.",
         "Der 1.000-Schritte-Punkt stammt aus einem anderen Lauf (I-045-v2, 10 Seeds); 4.000 und 16.000 aus I-045-v5 (8 Seeds).",
-        "Bei 16.000 Schritten: dicht rund 2,07, Fastfood rund 2,18 Bit je Zeichen (gelesen aus dem Bild).",
+        "Bei 16.000 Schritten: dicht 2,07, Fastfood 2,18 Bit je Zeichen (I-045-v5: 2,070 gegen 2,176).",
         "Gelernt: Nicht zu früh freuen; erst bei vollem Training vergleichen und dem Vergleich nicht den Lauf wechseln lassen.",
     ],
     "f13_arbeitsweise.png": [
