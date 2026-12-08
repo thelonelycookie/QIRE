@@ -521,7 +521,7 @@ def f14_offen():
 
 def f15_zeitstrahl():
     fig, ax = leinwand()
-    ereignisse = [("heute", "07.12.", True), ("Rechenstopp", "12.12.", True), ("Abgabe\nArbeit", "Januar ?", False),
+    ereignisse = [("heute", "07.12.", True), ("Rechen-\nschluss", "03.01.", True), ("Abgabe\nArbeit", "Januar ?", False),
                   ("Regional-\nwettbewerb", "Februar ?", False), ("Landes-\nwettbewerb", "April ?", False),
                   ("Bundes-\nfinale", "27.–30.05.", True)]
     xs = np.linspace(1.0, 11.0, len(ereignisse))

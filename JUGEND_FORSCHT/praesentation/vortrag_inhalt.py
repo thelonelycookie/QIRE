@@ -111,7 +111,7 @@ STICHPUNKTE: dict[str, list[str]] = {
         "Alle drei sind vorregistriert; was herauskommt, schreibe ich so auf, wie es ist.",
     ],
     "f15_zeitstrahl.png": [
-        "Heute ist der 07.12.; Rechenstopp ist am 12.12.",
+        "Heute ist der 07.12.; gerechnet wird bis zum Rechenschluss am 03.01., auch über Weihnachten (Raven).",
         "Danach nur noch schreiben: Abgabe der Arbeit im Januar, Datum noch offen.",
         "Regionalwettbewerb im Februar, Landeswettbewerb im April (Termine noch offen).",
         "Bundesfinale 27.–30.05.",
@@ -214,7 +214,7 @@ BEGRIFFE: dict[str, list[tuple[str, str]]] = {
         ("Komprimieren (2 Bit)", "Die Zahlen eines Modells mit weniger Speicher ablegen: nur 2 Bit je Zahl statt 16. Das Modell wird klein, soll aber fast gleich gut bleiben."),
     ],
     "f15_zeitstrahl.png": [
-        ("Rechenstopp", "Der Tag, ab dem ich keine neuen Läufe mehr starte, damit genug Zeit zum Schreiben bleibt."),
+        ("Rechenschluss", "Der Tag, ab dem ich keine neuen Läufe mehr starte, damit genug Zeit zum Schreiben bleibt."),
         ("Jugend-forscht-Stufen", "Regionalwettbewerb, Landeswettbewerb und Bundesfinale sind die drei Runden des Wettbewerbs. Nur die Sieger kommen weiter."),
     ],
     "f16_kernsatz.png": [],
@@ -247,6 +247,6 @@ FRAGEN: list[tuple[str, list[str]]] = [
         "59 Versuche abgeschlossen, auch die negativen zählen.",
     ]),
     ("Was kommt bis Januar?", [
-        "I-053 ist offen, Rechenstopp 12.12.; danach Schreiben, Abgabe im Januar, Regionalwettbewerb im Februar (Termine offen).",
+        "I-053 und neue Erkundungen laufen, Rechenschluss 03.01.; danach Schreiben, Abgabe im Januar, Regionalwettbewerb im Februar (Termine offen).",
     ]),
 ]
