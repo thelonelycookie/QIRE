@@ -35,6 +35,14 @@ Je Kandidat ein Skript `INSTITUT/erkundung/Wxx.py` nach den Regeln aus `00_AUFTR
 | W10 | Tensornetz-Born-Maschine als Sprachmodell (verrückt) | MPS-Zustand, Wahrscheinlichkeit = |Amplitude|² | MPS-Born-Maschine über Byte-Kontext 8 gegen Byte-LM (Transformer) gleicher Parameter und gegen n-Gramm; bpc | Byte-Text (wie I-045) | 10 % |
 | W11 | Haar-Interferenz-Pooling im CNN | 2×2-Hadamard = Interferenz | 2×2-Walsh-Pooling (Summen- und Differenzkanäle) gegen Max-Pooling und Strided-Conv gleicher Parameter | CIFAR-10, kleines CNN, 12 Epochen | 30 % |
 
+## 2b. Nachtrag 08.12. (Ideenwelle hier, zweite Runde)
+| ID | Idee | Quanten-Bild | Hauptvergleich (Idee gegen härteste Kontrolle) | Daten | P (vorab) |
+|---|---|---|---|---|---|
+| W12 | Unitäre Fastfood-Rekurrenz: Zustand h ← σ(H·D·h + W·x), D gelernte Diagonale (O(d log d), Norm erhalten) | unitäre Zeitentwicklung | bpc gegen LRU/GRU gleicher Parameter und gegen dieselbe Rekurrenz mit dichter Matrix | Byte-LM, Kontext 256 | 25 % |
+| W13 | Verschränkte Einbettung (Kronecker, word2ket, Panahi et al. 2020): e(t) = a(t₁) ⊗ b(t₂) | Tensorprodukt-Zustand | Bytes der Einbettung gegen bpc: Kronecker gegen niedrigen Rang gleicher Parameter und gegen kleinere dichte Einbettung | Byte-LM mit Byte-Paar-Vokabular 4096 | 40 % |
+| W14 | Born-Wichtigkeit fürs Ausdünnen: Neuronen nach mittlerem z² (Messwahrscheinlichkeit) entfernen | Messstatistik | Genauigkeit nach 50 %/75 % Ausdünnung ohne Nachtraining gegen Betrags-Ausdünnung und Zufall | MNIST/Fashion-MLP, Byte-LM-FFN | 35 % |
+| W15 | Training auf Walsh-komprimierten Eingaben: nur die k stärksten Walsh-Koeffizienten (vorab aus Trainingsdaten) | Tomografie mit wenigen Messungen | Genauigkeit gegen Trainings-FLOPs: Walsh-Top-k gegen PCA-Top-k und gegen herunterskalierte Pixel gleicher Dimension | MNIST, Fashion, CIFAR-Merkmale | 35 % |
+
 ## 3. Ablauf
 1. Module bauen (Sonnet-Agenten, je Kandidat eine Datei, kein git durch Agenten), `--schnell` im Container auf Seed 959.
 2. `lauf_alle.py` um das Muster `W[0-9][0-9].py` erweitern; `auswertung.py` um die W-Vergleiche (SPEC).
