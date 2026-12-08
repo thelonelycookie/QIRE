@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Auswertung des Erkundungspakets Welle 2 (K01-K20, E01-E09) -- Erkundung, kein Befund, nicht in LABORBUCH.
+"""Auswertung des Erkundungspakets Welle 2 (K01-K20, E01-E09) und Welle 3 (W01-W15) -- Erkundung, kein Befund, nicht in LABORBUCH.
 
 Liest roh/<KID>_s95x.json (je Tuning-Seed eine Datei), berechnet je Kandidat
   1. den HAUPTVERGLEICH: Idee gegen die HAERTESTE Kontrolle, gepaart ueber Seeds
@@ -31,6 +31,8 @@ HAUPTVERGLEICHS-SCHLUESSEL: Tabelle SPEC weiter unten (je KID: Idee, Kontrollen,
 Aufruf (aus INSTITUT/erkundung/):
   python3 auswertung.py                      # alle Kandidaten, roh/<KID>_s95?.json
   python3 auswertung.py --nur K01,K05 --out auswertung.md
+  python3 auswertung.py --nur W              # Welle 3: Ampel-Tabelle aller W-Kandidaten (Hauptvergleich steht im JSON-Feld `haupt`:
+                                             #   idee, kontrollen{}, kleiner_besser, schwelle, einheit; Nebenvergleiche = Felder `haupt_<x>`)
   python3 auswertung.py --schnell --min-n 1  # NUR FORMATTEST mit den Schnell-JSONs (nicht aussagekraeftig)
 """
 from __future__ import annotations
@@ -69,10 +71,58 @@ def zelle(name, praefix, idee, kontrollen, metrik):
     return (name, tuple(praefix) + (idee,) + tuple(metrik), [(c, tuple(praefix) + (c,) + tuple(metrik)) for c in kontrollen])
 
 
-def V(idee, kontrolle, zellen, richtung, einheit, schwelle=None):
+def V(idee, kontrolle, zellen, richtung, einheit, schwelle=None, skala=None):
     """Ein Vergleich. richtung 'min' (kleiner ist besser, bpc) oder 'max' (Genauigkeit, Akzeptanz); einheit 'bpc' oder 'pp'."""
-    return dict(idee=idee, kontrolle=kontrolle, zellen=zellen, richtung=richtung, einheit=einheit,
+    return dict(idee=idee, kontrolle=kontrolle, zellen=zellen, richtung=richtung, einheit=einheit, skala=skala,
                 schwelle=schwelle if schwelle is not None else (SCHWELLE_BPC if einheit == "bpc" else SCHWELLE_PP))
+
+
+# ------------------------------------------------------------------ Welle 3 (W01-W15): Hauptvergleich steht im JSON selbst (Feld `haupt`, `haupt_<x>` = Nebenvergleiche)
+def _w_zellen(schluessel):
+    def f(d):
+        h = d.get(schluessel) if isinstance(d, dict) else None
+        if not isinstance(h, dict):
+            return []
+        return [("-", (schluessel, "idee"), [(k, (schluessel, "kontrollen", k)) for k in schl(d, schluessel, "kontrollen")])]
+    return f
+
+
+def _w_vergleich(roh: Path, datei: str, schluessel: str, schnell: bool):
+    """V aus dem ersten lesbaren JSON des Kandidaten: Richtung (kleiner_besser), Einheit, Schwelle aus haupt/haupt_<x>. Werte stehen schon in der Einheit (skala 1)."""
+    for p in dateien(roh, datei, schnell).values():
+        h = lade(p)
+        h = h.get(schluessel) if isinstance(h, dict) else None
+        if isinstance(h, dict) and "idee" in h:
+            e = h.get("einheit", "pp")
+            sw = h.get("schwelle", SCHWELLE_BPC if e == "bpc" else SCHWELLE_PP)
+            return V(schluessel if schluessel != "haupt" else "Idee", ", ".join(h.get("kontrollen", {})) or "-", _w_zellen(schluessel),
+                     "min" if h.get("kleiner_besser") else "max", e, sw, skala=1.0)
+    return None
+
+
+def w_kandidaten(roh: Path, schnell: bool):
+    """Alle W-Kandidaten mit Dateien in roh/ (W01.py ... aus dem Ordner, auch ohne Dateien als grau) -> SPEC ergaenzen (haupt + Nebenvergleiche haupt_*)."""
+    ids = sorted({re.match(r"(W\d\d)", p.name).group(1) for p in list(HIER.glob("W[0-9][0-9].py")) + list(roh.glob("W[0-9][0-9]_s*.json"))}, key=kid_sortierschluessel)
+    for kid in ids:
+        if kid in SPEC:
+            continue
+        dat = dateien(roh, kid, schnell)
+        schluessel = set()
+        for p in dat.values():
+            d = lade(p)
+            if isinstance(d, dict):
+                schluessel |= {k for k, x in d.items() if (k == "haupt" or k.startswith("haupt_")) and isinstance(x, dict) and "idee" in x}
+        titel = ""
+        try:
+            titel = re.sub(r"^W\d\d\s+", "", re.sub(r"\s*\([^()]*Erkundung.*$|;\s*Erkundung.*$", "", (HIER / f"{kid}.py").read_text(encoding="utf-8").split("\n", 1)[0].lstrip('"').strip()))[:70]
+        except Exception:
+            pass
+        haupt = _w_vergleich(roh, kid, "haupt", schnell) or V("Idee", "-", _w_zellen("haupt"), "max", "pp", skala=1.0)
+        haupt["idee"] = titel or "Idee"
+        neben = [v for v in (_w_vergleich(roh, kid, k, schnell) for k in sorted(schluessel - {"haupt"})) if v]
+        for k, v in zip(sorted(schluessel - {"haupt"}), neben):
+            v["idee"] = k
+        SPEC[kid] = dict(titel=titel, haupt=haupt, neben=neben)
 
 
 # ------------------------------------------------------------------ SPEC: Hauptvergleichs-Schluessel je KID
@@ -355,7 +405,7 @@ def lade(pfad):
 # ------------------------------------------------------------------ Rechnen
 def gewinn_seed(d, v):
     """(Gewinn, haerteste_Kontrolle(n), Zellenzahl) fuer einen Seed. Gewinn in bpc bzw. Prozentpunkten, positiv = Idee besser."""
-    skala = 100.0 if v["einheit"] == "pp" else 1.0
+    skala = v["skala"] if v.get("skala") is not None else (100.0 if v["einheit"] == "pp" else 1.0)
     gs, namen = [], []
     for zelle_ in v["zellen"](d):
         name, ip, kontrollen = zelle_
@@ -434,6 +484,23 @@ def lese_konv(pfad: Path):
     return out
 
 
+def lese_w3_plan(pfad: Path):
+    """Vorab-P der W-Kandidaten aus WELLE3_PLAN.md (Zeilen '| W01 | ... | 45 % |', letzte Spalte); gleiche Form wie lese_konv (ohne Denkwerkzeug)."""
+    out = {}
+    if not pfad.exists():
+        return out
+    for z in pfad.read_text(encoding="utf-8").splitlines():
+        if not z.startswith("|"):
+            continue
+        c = [x.strip() for x in z.strip().strip("|").split("|")]
+        if len(c) < 5 or not re.fullmatch(r"W\d\d", c[0]):
+            continue
+        ps = [int(x) for x in re.findall(r"(\d+)\s*%", c[-1])]
+        if ps:
+            out[c[0]] = dict(p_lead=ps[0] / 100, p_min=min(ps) / 100, herkunft=[], titel=c[1][:60], pzelle=c[-1])
+    return out
+
+
 # ------------------------------------------------------------------ Ausgabe
 def fmt(x, nd=3, vz=True):
     if x is None:
@@ -447,8 +514,8 @@ AMPEL_ZEICHEN = {"gruen": "GRUEN", "gelb": "GELB", "rot": "ROT", "grau": "grau"}
 
 
 def zeile_vgl(kid, r, v, extra=""):
-    e = "bpc" if r["einheit"] == "bpc" else "pp"
-    nd = 3 if e == "bpc" else 2
+    e = r["einheit"] if r["einheit"] in ("bpc", "rho") else "pp"
+    nd = 3 if e in ("bpc", "rho") else 2
     return (f"| {kid} | {v['idee']} | {v['kontrolle']} | {e} | {r['n']} | {fmt(r['mittel'], nd)} | {fmt(r['sd'], nd, False)} | "
             f"{r['plus']}/{r['n']} | {fmt(r['t'], 1)} | {r['haerteste']} | {AMPEL_ZEICHEN[r['ampel']]}{extra} |")
 
@@ -461,16 +528,19 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--roh", default=str(HIER / "roh"))
     ap.add_argument("--konv", default=str(HIER / "konv_kandidaten.md"))
-    ap.add_argument("--nur", default="", help="Komma-Liste, z. B. K01,K05,E2")
+    ap.add_argument("--nur", default="", help="Komma-Liste, z. B. K01,K05,E2; ein Buchstabe (K, E, W) waehlt alle Kandidaten mit diesem Anfangsbuchstaben (--nur W = Welle 3)")
     ap.add_argument("--schnell", action="store_true", help="Schnell-JSONs lesen (NUR Formattest)")
     ap.add_argument("--min-n", type=int, default=MIN_N, help="Mindestzahl Seeds fuer eine Ampel (Standard 3)")
     ap.add_argument("--out", default="")
     o = ap.parse_args()
     roh = Path(o.roh)
     konv = lese_konv(Path(o.konv)) if Path(o.konv).exists() else {}
-    wahl = [k.strip() for k in o.nur.split(",") if k.strip()] or sorted(SPEC, key=kid_sortierschluessel)
+    w_kandidaten(roh, o.schnell)
+    konv.update(lese_w3_plan(HIER / "WELLE3_PLAN.md"))
+    wahl = [k.strip() for k in o.nur.split(",") if k.strip()]
+    wahl = [x for k in wahl for x in (sorted((x for x in SPEC if x[0] == k), key=kid_sortierschluessel) if len(k) == 1 else [k])] if wahl else sorted(SPEC, key=kid_sortierschluessel)
 
-    L = ["# Auswertung Erkundungspaket Welle 2" + (" -- FORMATTEST mit Schnell-JSONs, nicht aussagekraeftig" if o.schnell else ""), ""]
+    L = ["# Auswertung Erkundungspaket " + ("Welle 3 (W-Kandidaten)" if wahl and all(k.startswith("W") for k in wahl) else "Welle 2/3") + (" -- FORMATTEST mit Schnell-JSONs, nicht aussagekraeftig" if o.schnell else ""), ""]
     L += ["Erkundung auf Tuning-Seeds, kein Befund. Gewinn = Idee besser als die haerteste Kontrolle (je Seed und Zelle die beste Kontrolle), "
           "gepaart ueber Seeds; bpc (kleiner ist besser) bzw. Prozentpunkte. "
           f"Ampel: gruen = Mittel > Schwelle (0,010 bpc / 0,5 pp), plus >= 80 % der Seeds, t >= 2; gelb = Mittel > 0 und plus >= 60 %; rot sonst; "

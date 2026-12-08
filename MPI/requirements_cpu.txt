@@ -7,4 +7,5 @@ torch>=2.2            # CPU-Rad reicht: pip install torch --index-url https://do
 qiskit>=1.0           # nur fuer hardware/T-Zahl-Synthese (Abteilung hardware); sonst weglassen
 psutil>=5.9
 pillow>=10.0         # torchvision-CIFAR (I-044-v4)
+torchvision>=0.17     # Erkundung Welle 3: ResNet-18-Merkmale, CIFAR-100, SVHN (MPI/daten_welle3.sh)
 pytest>=8.0
