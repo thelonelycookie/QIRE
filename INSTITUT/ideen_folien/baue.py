@@ -19,7 +19,7 @@ from ideen import IDEEN, STATI  # noqa: E402
 SCHWARZ, GRAU, HELL = RGBColor(0, 0, 0), RGBColor(0x80, 0x80, 0x80), RGBColor(0xF2, 0xF2, 0xF2)
 MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]
 BEDEUTUNG = {
-    "geplant": "Skript noch nicht gebaut", "gebaut": "Skript fertig, noch nicht gelaufen", "läuft": "Lauf aktiv",
+    "Idee": "noch nicht geplant, nicht gebaut",     "geplant": "Skript noch nicht gebaut", "gebaut": "Skript fertig, noch nicht gelaufen", "läuft": "Lauf aktiv",
     "grün": "besser als härteste Kontrolle", "gelb": "gleichauf / unklar", "rot": "besser als Kontrolle nicht belegt",
     "gestrichen": "verworfen (mit Verweis)", "in Welle 2": "in Welle 2, Ergebnis offen", "im Flaggschiff": "Teil einer großen Linie (I-0xx)",
 }

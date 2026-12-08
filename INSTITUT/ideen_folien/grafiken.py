@@ -561,6 +561,148 @@ def z_hill(ax):
     txt(ax, 3.8, 0.35, "Eingang z", color=SG)
 
 
+# ===================================================================== Welle 4 (Ideen 08.12.)
+def z_fwht(ax):
+    box(ax, 1.5, 3.6, 2.4, 1.2, "Zahlen\n(ganz)", "ein")
+    for k in range(3):
+        box(ax, 4.4 + k * 1.9, 3.6, 1.5, 1.2, "+  −", "neu")
+        if k: pf(ax, 4.4 + (k - 1) * 1.9 + 0.8, 3.6, 4.4 + k * 1.9 - 0.8, 3.6)
+    pf(ax, 2.75, 3.6, 3.6, 3.6)
+    pf(ax, 9.0, 3.6, 9.9, 3.6)
+    box(ax, 11.0, 3.6, 1.9, 1.2, "Ausgabe", "aus", fs=18)
+    txt(ax, 6.3, 2.5, "nur Additionen, keine Multiplikation", bold=True)
+    box(ax, 3.0, 1.0, 4.6, 1.0, "dichte Matrix: n² Mult.", "blau", fs=19)
+    box(ax, 9.0, 1.0, 4.6, 1.0, "Zeit + Energie messen", "aus", fs=19)
+
+
+def z_z2_standard(ax):
+    x = np.linspace(-2, 2, 200)
+    ax.plot([0.8, 0.8, 5.8], [4.5, 1.0, 1.0], color=DUNKEL, lw=2)
+    xs = 0.8 + (x + 2) * 1.2
+    gelu = x * 0.5 * (1 + np.tanh(0.79788 * (x + 0.044715 * x ** 3)))
+    ax.plot(xs, 1.0 + gelu * 0.85, color=BLAU, lw=4)
+    ax.plot(xs, 1.0 + x ** 2 * 0.7, color=ORANGE, lw=5)
+    txt(ax, 1.0, 4.7, "z²", color=ORANGE, ha="left", bold=True)
+    txt(ax, 2.4, 4.7, "GELU", color=BLAU, ha="left", bold=True)
+    box(ax, 9.3, 3.8, 5.0, 1.0, "3× knapp vorn", "neu", fs=19)
+    box(ax, 9.3, 2.4, 5.0, 1.0, "gilt es auch bei d ≥ 1024?", "weiss", fs=19)
+    box(ax, 9.3, 1.0, 5.0, 1.0, "mehrere Trainingslängen", "blau", fs=19)
+
+
+def z_jpeg(ax):
+    BI.raster(ax, 0.5, 1.0, 3.2, np.ones((4, 4)) * 0.0, "white")
+    ax.add_patch(Rectangle((0.5, 2.6), 1.6, 1.6, fc=P_NEU, ec=ORANGE, lw=3, zorder=3))
+    txt(ax, 2.1, 0.5, "Bild in 8×8-Blöcken", color=SG)
+    pf(ax, 3.9, 2.6, 4.9, 2.6)
+    cos = np.cos(np.outer(np.arange(4), np.arange(4)) * 0.0 + np.add.outer(np.arange(4), np.arange(4)) * 0.0)
+    m = np.array([[1, .8, .5, .2], [.8, .6, .3, .1], [.5, .3, .15, 0], [.2, .1, 0, 0]])
+    BI.raster(ax, 5.1, 1.8, 1.6, m, ORANGE)
+    txt(ax, 5.9, 1.3, "DCT je Block", bold=True)
+    pf(ax, 6.9, 2.6, 7.7, 2.6)
+    box(ax, 8.5, 2.6, 1.3, 1.2, "z²", "neu")
+    pf(ax, 9.2, 2.6, 9.9, 2.6)
+    box(ax, 11.0, 2.6, 1.9, 1.2, "Kopf", "aus")
+    txt(ax, 8.5, 4.4, "lokal statt global", bold=True)
+
+
+def z_pyramide(ax):
+    for lag, (n, z, x0, y0) in enumerate([(8, 0.4, 0.3, 1.3), (4, 0.8, 3.6, 1.3), (2, 1.6, 6.9, 1.3)]):
+        for i in range(n):
+            for j in range(n):
+                ax.add_patch(Rectangle((x0 + i * z, y0 + j * z), z, z, fc="white", ec=GRAU, lw=0.8))
+        for i in range(0, n, 2):
+            for j in range(0, n, 2):
+                ax.add_patch(Rectangle((x0 + i * z, y0 + j * z), 2 * z, 2 * z, fc="none", ec=ORANGE, lw=2.5, zorder=3))
+        txt(ax, x0 + n * z / 2, 0.7, f"Lage {lag + 1}", color=SG)
+    pf(ax, 3.55, 2.9, 3.85, 2.9); pf(ax, 6.85, 2.9, 7.15, 2.9)
+    txt(ax, 6.0, 4.7, "2×2-Hadamard-Blöcke, Lage für Lage gröber", bold=True)
+    pf(ax, 10.2, 2.9, 10.6, 2.9)
+    box(ax, 11.3, 2.9, 1.2, 1.2, "Kopf", "aus", fs=18)
+
+
+def z_llm_kopf(ax):
+    xs, bw = fluss(ax, 3.4, [("Text", "ein"), ("LLäMmlein", "blau"), ("Mischung\nH·D", "neu"), ("z²", "neu"), ("Klasse", "aus")], h=1.4)
+    txt(ax, xs[1], 2.35, "eingefroren", color=SG)
+    txt(ax, (xs[2] + xs[3]) / 2, 2.35, "fester Strukturkopf", bold=True)
+    box(ax, (xs[2] + xs[3]) / 2, 1.0, 3.6, 0.9, "gegen: dichter Kopf", "blau", fs=19)
+
+
+def z_destill(ax):
+    box(ax, 2.2, 3.7, 3.4, 1.4, "großer dichter\nKopf (Lehrer)", "blau")
+    box(ax, 2.2, 1.2, 3.4, 1.2, "kleiner QIRE-Kopf", "neu")
+    pf(ax, 3.95, 3.7, 7.0, 3.7)
+    txt(ax, 5.5, 4.2, "weiche Ausgaben", color=SG)
+    box(ax, 7.9, 3.7, 1.8, 1.2, "Ziel", "grau")
+    pf(ax, 7.9, 3.05, 4.0, 1.5)
+    box(ax, 10.7, 1.2, 2.6, 1.2, "erbt Wissen", "aus", fs=19)
+    pf(ax, 3.95, 1.2, 9.4, 1.2)
+
+
+def z_sinkhorn(ax):
+    pf(ax, 0.3, 3.7, 0.7, 3.7)
+    for i in range(4):
+        box(ax, 1.2, 4.3 - i * 0.9, 0.9, 0.7, "xyzw"[i], "ein", fs=18)
+    m = np.array([[0, 0, 1, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 1, 0, 0]], float)
+    BI.raster(ax, 2.6, 1.8, 2.6, m, ORANGE)
+    txt(ax, 3.9, 1.3, "lernbare\nPermutation", bold=True)
+    pf(ax, 5.5, 2.9, 6.5, 2.9)
+    box(ax, 7.6, 2.9, 2.0, 1.4, "feste\nMischung", "neu")
+    pf(ax, 8.65, 2.9, 9.7, 2.9)
+    box(ax, 10.9, 2.9, 2.0, 1.4, "Kopf", "aus")
+    box(ax, 7.6, 0.9, 4.6, 0.8, "gegen feste / zufällige Folge", "blau", fs=18)
+
+
+def z_lern_vorzeichen(ax):
+    n = 12
+    v = RNG.choice([-1, 1], n)
+    txt(ax, 3.0, 4.5, "Diagonale D: nur ±1", bold=True)
+    balken(ax, 0.5, 2.9, v, 5.0, 1.0, ORANGE)
+    txt(ax, 3.0, 1.6, "Vorzeichen kippen beim Lernen", color=SG)
+    txt(ax, 3.0, 1.0, "(Straight-Through)", color=SG)
+    for k in (2, 7):
+        ax.add_patch(Circle((0.5 + (k + 0.5) * 5.0 / n, 2.9 + v[k] * 0.5), 0.35, fc="none", ec=ROT, lw=3, zorder=5))
+    pf(ax, 6.2, 2.9, 7.2, 2.9)
+    box(ax, 9.3, 3.8, 3.8, 1.0, "gelernt, 1 Bit", "neu", fs=19)
+    box(ax, 9.3, 2.5, 3.8, 1.0, "keine Multiplikation", "aus", fs=19)
+    box(ax, 9.3, 1.2, 3.8, 1.0, "gegen fp-Diagonale", "blau", fs=19)
+
+
+def z_abkuehlen(ax):
+    t = np.linspace(0, 1, 100)
+    ax.plot([0.8, 0.8, 7.0], [4.5, 1.0, 1.0], color=DUNKEL, lw=2)
+    ax.plot(0.8 + t * 6.0, 1.0 + (1 - t) * 3.2, color=BLAU, lw=5)
+    ax.plot(0.8 + t * 6.0, 1.0 + t * 3.2, color=ORANGE, lw=5)
+    txt(ax, 1.2, 4.7, "dicht", color=BLAU, ha="left", bold=True)
+    txt(ax, 6.3, 4.7, "Struktur", color=ORANGE, ha="right", bold=True)
+    txt(ax, 3.8, 0.4, "Training (Zeit)", color=SG)
+    pf(ax, 7.5, 2.6, 8.4, 2.6)
+    box(ax, 10.3, 2.6, 3.4, 1.4, "feste Struktur\nam Ende", "neu", fs=19)
+
+
+def z_pi(ax):
+    box(ax, 2.0, 3.6, 3.0, 1.4, "Raspberry Pi\nInteger-FWHT", "neu", fs=19)
+    box(ax, 6.2, 3.6, 2.6, 1.4, "USB-\nMessgerät", "grau", fs=19)
+    pf(ax, 3.55, 3.6, 4.85, 3.6)
+    pf(ax, 7.55, 3.6, 8.6, 3.6)
+    box(ax, 10.2, 3.6, 3.0, 1.4, "mW und\nJoule je Bild", "aus", fs=19)
+    box(ax, 4.0, 1.2, 6.4, 1.0, "gegen dichtes Netz, gleiche Genauigkeit", "blau", fs=19)
+
+
+def z_ensemble(ax):
+    box(ax, 1.2, 2.5, 1.6, 1.2, "Bild", "ein")
+    for k in range(3):
+        y = 4.0 - k * 1.3
+        box(ax, 4.0, y, 2.0, 0.9, f"Mischung {k + 1}", "neu", fs=18)
+        pf(ax, 5.05, y, 6.0, y)
+        box(ax, 6.9, y, 1.6, 0.9, "kleiner\nKopf", "blau", fs=16)
+        pf(ax, 7.75, y, 8.4, 2.8 if k == 0 else (2.5 if k == 1 else 2.2))
+        pf(ax, 2.0, 2.5, 2.95, y)
+    box(ax, 9.3, 2.5, 1.7, 1.2, "Mittel", "aus")
+    pf(ax, 10.2, 2.5, 10.7, 2.5)
+    box(ax, 11.3, 2.5, 1.1, 1.0, "Klasse", "ein", fs=16)
+    txt(ax, 6.0, 0.4, "Mischungen fest, nur Köpfe gelernt", color=SG)
+
+
 FUNKTIONEN = {k: v for k, v in globals().items() if k.startswith("z_")}
 
 

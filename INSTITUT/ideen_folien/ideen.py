@@ -2,13 +2,13 @@
 
 Felder: id, titel, welle, quanten_bild, erklaerung (2-3 kurze Sätze; der erste steht als "Idee:" auf der Folie),
 test (1 Satz), status, p_vorab, zeichne (Name der Funktion in grafiken.py).
-Status: geplant | gebaut | läuft | grün | gelb | rot | gestrichen | in Welle 2 | im Flaggschiff
+Status: Idee | geplant | gebaut | läuft | grün | gelb | rot | gestrichen | in Welle 2 | im Flaggschiff
 Für W-Ideen gilt automatisch "gebaut", sobald INSTITUT/erkundung/Wxx.py existiert (Status "geplant" im Eintrag).
 """
 from pathlib import Path
 
 ERK = Path(__file__).resolve().parents[1] / "erkundung"
-STATI = ["geplant", "gebaut", "läuft", "grün", "gelb", "rot", "gestrichen", "in Welle 2", "im Flaggschiff"]
+STATI = ["Idee", "geplant", "gebaut", "läuft", "grün", "gelb", "rot", "gestrichen", "in Welle 2", "im Flaggschiff"]
 
 
 def _e(id, titel, welle, qb, erkl, test, status, p, z):
@@ -63,6 +63,40 @@ IDEEN = [
     _e("W15", "Training auf Walsh-komprimierten Eingaben", "Welle 3", "Tomografie mit wenigen Messungen",
        "Von jeder Eingabe bleiben nur die k stärksten Walsh-Koeffizienten. Das Netz trainiert auf dieser kleinen Eingabe viel schneller.",
        "Genauigkeit gegen Trainings-FLOPs: Walsh-Top-k gegen PCA-Top-k und kleinere Pixelbilder.", "geplant", "35 %", "z_walsh_top"),
+    # ---------------- Welle 4 (Ideen 08.12.)
+    _e("W16", "Schnelle Hadamard-Routine", "Welle 4 (Ideen 08.12.)", "Hadamard-Gatter auf allen Qubits",
+       "Die Hadamard-Mischung läuft als ganzzahlige schnelle Transformation (FWHT) nur mit Additionen. Keine Multiplikation nötig.",
+       "Zeit und Energie gegen dichte Matrixmultiplikation gleicher Größe.", "Idee", "—", "z_fwht"),
+    _e("W17", "z² als Standard-Aktivierung", "Welle 4 (Ideen 08.12.)", "Born-Regel",
+       "z² schlug GELU dreimal knapp (I-047 H3, I-043-1B H2, I-045-v2 H3). Jetzt wird der kleine Vorteil im größeren Netz geprüft.",
+       "Dichte FFN mit d ≥ 1024, mehrere Trainingslängen, z² gegen GELU.", "Idee", "—", "z_z2_standard"),
+    _e("W18", "JPEG-Messbasis (8×8-DCT + z²)", "Welle 4 (Ideen 08.12.)", "Messung in lokaler Frequenzbasis",
+       "Statt einer globalen Hadamard-Mischung wird jeder 8×8-Block des Bildes cosinus-transformiert wie bei JPEG, danach z².",
+       "CIFAR-Rohpixel: DCT-Block-Kopf gegen Fastfood und gegen dichten Kopf.", "Idee", "—", "z_jpeg"),
+    _e("W19", "Walsh-Pyramide", "Welle 4 (Ideen 08.12.)", "lokale Gatter-Lagen wie ein Schaltkreis",
+       "Viele kleine 2×2-Hadamard-Blöcke werden lagenweise gestapelt, jede Lage gröber. I-036 zeigte: schon der 2×2-Block trägt viel.",
+       "CIFAR-Rohpixel: Walsh-Pyramide gegen globale Mischung.", "Idee", "—", "z_pyramide"),
+    _e("W20", "QIRE-Kopf hinter einem Sprachmodell", "Welle 4 (Ideen 08.12.)", "Messung nach Mischung",
+       "Ein eingefrorenes LLäMmlein liefert Textmerkmale. Darauf sitzt statt eines dichten Kopfes der feste Strukturkopf.",
+       "Textklassifikation: Strukturkopf gegen dichten Kopf gleicher Parameterzahl.", "Idee", "—", "z_llm_kopf"),
+    _e("W21", "Destillation in den Strukturkopf", "Welle 4 (Ideen 08.12.)", "Lehrer gibt die Messwerte vor",
+       "Ein kleiner QIRE-Kopf lernt von den weichen Ausgaben eines großen dichten Kopfes. So erbt er dessen Wissen.",
+       "Gegen gleich großen Strukturkopf ohne Lehrer.", "Idee", "—", "z_destill"),
+    _e("W22", "Gelernte Reihenfolge vor fester Mischung", "Welle 4 (Ideen 08.12.)", "Qubit-Anordnung",
+       "Eine lernbare Permutation (Sinkhorn) sortiert die Eingaben, bevor die feste Mischung sie verbindet.",
+       "Gegen feste und gegen zufällige Reihenfolge.", "Idee", "—", "z_sinkhorn"),
+    _e("W23", "Gelernte 1-Bit-Diagonalen", "Welle 4 (Ideen 08.12.)", "Clifford-Vorzeichen",
+       "Die Diagonalen sind nur ±1, werden aber gelernt (Straight-Through). Jede Schicht bleibt ohne Multiplikation.",
+       "Gegen feste ±1 (W04) und gegen Diagonalen in voller Genauigkeit.", "Idee", "—", "z_lern_vorzeichen"),
+    _e("W24", "Vom Dichten zur Struktur abkühlen", "Welle 4 (Ideen 08.12.)", "adiabatischer Übergang",
+       "Das Training startet mit einer dichten Schicht und wird Schritt für Schritt in die feste Struktur gezogen.",
+       "Gegen Struktur von Anfang an.", "Idee", "—", "z_abkuehlen"),
+    _e("W25", "QIRE auf dem Raspberry Pi", "Welle 4 (Ideen 08.12.)", "Messung auf echter Hardware",
+       "Das Netz läuft mit Integer-Hadamard auf einem Raspberry Pi. Der Strom wird mit einem USB-Messgerät gemessen.",
+       "mW und Joule je Vorhersage gegen dichtes Netz gleicher Genauigkeit.", "Idee", "—", "z_pi"),
+    _e("W26", "Basen-Ensemble", "Welle 4 (Ideen 08.12.)", "Messung in mehreren Basen",
+       "Mehrere zufällige feste Mischungen, nur kleine Köpfe werden gelernt, am Ende wird gemittelt.",
+       "Gegen einen Kopf gleicher Gesamtparameterzahl.", "Idee", "—", "z_ensemble"),
     # ---------------- Flaggschiff, gestrichen, Abgleich
     _e("I-052", "Hadamard-KV-Cache (Flaggschiff)", "Flaggschiff", "Drehen vor dem Messen",
        "Der Gedächtnisspeicher des Sprachmodells wird vor dem Ablegen gedreht und grob gerundet. Siehe auch K05.",
