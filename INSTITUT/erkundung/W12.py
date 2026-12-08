@@ -14,7 +14,7 @@ Arme (alle mit gleicher Gesamtparameterzahl wie `ff`, ausgeglichen über die Bre
   dicht    h_t = tanh(W_h h_{t-1} + W x_t) mit dichter gelernter Matrix W_h (orthogonal initialisiert)  <- Kontrolle 3 (dieselbe Rekurrenz, dicht)
 Ausgewiesen: Parameter, FLOPs je Token (Matmuls 2·MAC; FWHT d·log2 d), Sekunden je Schritt.
 Hauptvergleich: ff gegen die beste der drei Kontrollen (Val-bpc, kleiner besser). Schwelle 0,010 bpc. Vorab-P 25 %. Wirkung klassisch (I-038), formuliert wird „quanten-inspiriert“.
-Rechenzeit je Seed auf 1 Kern: ZEIT_PLATZHALTER Minuten (fünf Arme mit je 3 Lernraten x 300 Schritten Wahl + 4000 Schritte Endlauf).
+Rechenzeit je Seed auf 1 Kern: ca. 43 Minuten (im Container gemessen, Raven vermutlich schneller) (fünf Arme mit je 2 Lernraten x 150 Schritten Wahl + 4000 Schritte Endlauf).
 Optional d = 256: Umgebungsvariable W12_D=256 (dann die Zeit grob verdoppelt bis vervierfacht).
 Aufruf: python3 erkundung/W12.py --seed 950 [--schnell]   ->   erkundung/roh/W12_s<seed>.json"""
 import functools
@@ -34,7 +34,7 @@ import _w3lm2 as W  # noqa: E402
 KID = "W12"
 ARME = ("ff", "ff_unit", "lru", "gru", "dicht")
 LAGEN = 2
-LRS = (1.5e-3, 4e-3, 1e-2)
+LRS = (2.5e-3, 7e-3)
 
 
 class VorzeichenSTE(torch.autograd.Function):
@@ -47,17 +47,8 @@ class VorzeichenSTE(torch.autograd.Function):
         return g
 
 
-def rekurrenz(u, D, H):
-    """h_t = tanh((h_{t-1} * D) @ H + u_t); H symmetrisch, also entspricht (h*D) @ H genau H (D h)."""
-    h = torch.zeros_like(u[:, 0])
-    aus = []
-    for t in range(u.shape[1]):
-        h = torch.tanh(torch.addmm(u[:, t], h * D, H))
-        aus.append(h)
-    return torch.stack(aus, 1)
-
-
 def rekurrenz_dicht(u, Wh):
+    """h_t = tanh(h_{t-1} @ Wh + u_t) (Zeilenvektoren). Für Fastfood ist Wh = diag(D) H, denn (h*D) @ H = H (D h) mit symmetrischem H."""
     h = torch.zeros_like(u[:, 0])
     aus = []
     for t in range(u.shape[1]):
@@ -98,7 +89,7 @@ class Mischer(nn.Module):
             h = rekurrenz_dicht(u, self.wh)
         else:
             D = VorzeichenSTE.apply(self.a) if self.art == "ff_unit" else self.a
-            h = rekurrenz(u, D, self.H)
+            h = rekurrenz_dicht(u, D[:, None] * self.H)          # (h*D) @ H = h @ diag(D) H, einmal je Vorwärtslauf gebildet
         return self.out(h)
 
 
@@ -157,7 +148,7 @@ def bauer(d, art, h, seed):
 
 def main(seed: int, schnell: bool = False) -> dict:
     d = int(os.environ.get("W12_D", "128")) if not schnell else 64
-    tt, tf = (30, 60) if schnell else (300, 4000)
+    tt, tf = (30, 60) if schnell else (150, 4000)
     ziel = param(d, "ff", 4 * d)
     hs = {a: (4 * d if a == "ff" else ffn_breite(d, a, ziel)) for a in ARME}
     strom = W.byte_strom(schnell, ctx=256, batch=8)
