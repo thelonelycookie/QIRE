@@ -118,6 +118,8 @@ def main(seed: int, schnell: bool = False) -> dict:
         res[f"{ds}_16"] = mass(stichprobe(W.bild16(ds, seed, schnell)[0], n, seed), seed)
     for ds, key, kan in (("fashion32", "fashion32_roh", 1), ("cifar10", "cifar10_roh", 3), ("cifar100", "cifar100_roh", 3), ("svhn", "svhn_roh", 3)):
         try:
+            if ds in ("cifar100", "svhn") and not (W.DATEN / f"{ds}.npz").exists():
+                raise FileNotFoundError(f"daten/{ds}.npz fehlt (Download nötig: W01-Vorbereitung); übersprungen")
             x = W.sg.daten(ds, schnell)[0]
             res[key] = kanalmittel(x, n, seed, kan)
         except Exception as e:
