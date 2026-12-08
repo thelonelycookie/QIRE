@@ -13,7 +13,7 @@ Ehrlichkeit: Ausgesetzte Lagen werden in der Auswertung dennoch gerechnet (Schl�
 echtes Aussteigen müsste Zustände kopieren. Wird als `kv_hinweis` ausgewiesen.
 Hauptwert: bpc bei 30 % FLOP-Ersparnis (Anteil 0,70, linear interpoliert). idee = kask_born, Kontrollen = kask_softmax und klein_interp (Modell gleicher FLOPs).
 Schwelle 0,010 bpc. Vorab-P 35 %. Wirkung klassisch (I-038).
-Rechenzeit je Seed auf 1 Kern: ca. 40 Minuten (zwei Kaskaden je ca. 9, drei Kontrollen zusammen ca. 14; Lernratenwahl eingeschlossen).
+Rechenzeit je Seed auf 1 Kern: ca. 25 Minuten (zwei Kaskaden je ca. 6, drei Kontrollen zusammen ca. 11; Lernratenwahl eingeschlossen).
 Aufruf: python3 erkundung/W06.py --seed 950 [--schnell]   ->   erkundung/roh/W06_s<seed>.json"""
 import functools
 import math
