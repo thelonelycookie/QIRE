@@ -234,7 +234,7 @@ def z_rekurrenz(ax):
 
 def z_kronecker(ax):
     box(ax, 1.2, 3.5, 1.0, 1.0, "a", "neu", fs=24); box(ax, 1.2, 1.7, 1.0, 1.0, "b", "neu", fs=24)
-    txt(ax, 2.6, 2.6, "⊗", fs=44)
+    txt(ax, 2.6, 2.6, "×", fs=44)
     pf(ax, 3.2, 2.6, 4.2, 2.6)
     BI.raster(ax, 4.5, 0.6, 3.6, np.outer([1, 0, 1, 1], [1, 1, 0, 1]).astype(float), ORANGE, gitter=GRAU, lw=1)
     txt(ax, 6.3, 4.6, "großer Vektor aus zwei kleinen", bold=True)
@@ -439,7 +439,7 @@ def z_stichprobe(ax):
     a = np.array([0.2, 2.0, 0.4, 1.6, 0.1, 2.4, 0.3, 1.2])
     txt(ax, 3.0, 4.7, "Aktivierung z²", bold=True)
     balken(ax, 0.5, 1.3, a, 5.0, 3.0, ORANGE)
-    txt(ax, 3.0, 0.65, "Würfel: Chance ∝ z²")
+    txt(ax, 3.0, 0.65, "Würfel: Chance ~ z²")
     z = 5.0 / 8
     for i in [1, 3, 5]:
         ax.add_patch(Rectangle((0.5 + i * z, 1.3), z, a[i] / 2.4 * 3.0, fc="none", ec="black", lw=3, zorder=4))
@@ -529,7 +529,7 @@ def z_entwurf(ax):
     pf(ax, 4.1, 1.2, 6.3, 1.2)
     box(ax, 8.3, 1.2, 3.6, 1.2, "großes Modell\nprüft alle", "blau", fs=19)
     pf(ax, 8.3, 1.85, 8.3, 3.2)
-    box(ax, 8.3, 3.8, 3.6, 1.0, "✓ ✓ ✓ ✗", "aus", fs=24)
+    box(ax, 8.3, 3.8, 3.6, 1.0, "ja ja ja nein", "aus", fs=20)
 
 
 def z_zkurve(ax):
