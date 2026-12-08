@@ -13,7 +13,7 @@ Gleiche Epochenzahl (30); Lernrate je Arm aus (3e-4,1e-3,3e-3,1e-2) auf Validier
 Daten: je Datensatz die ersten 20000 (gemischten) Trainingsbilder, davon 2000 Validierung, und die ersten 5000 Testbilder. Merkmale: Bilder 32x32 -> 224x224 bilinear, ImageNet-Normierung,
   Gewichte aus $QIRE_RESNET18 (state_dict-Datei; Rechenknoten offline) sonst Download (IMAGENET1K_V1, resnet18-f37072fd.pth, ~45 MB, https://download.pytorch.org/models/resnet18-f37072fd.pth).
   Cache vorab: python3 erkundung/W01.py --merkmale   (alle Datensätze; $QIRE_FEAT_THREADS = Threads, $QIRE_W01_RES = Auflösung, Standard 224).
-Rechenzeit: Merkmale einmalig ca. 25000 Bilder x 3 Datensätze, auf 1 Kern gemessen ca. 45 Bilder/s, also ca. 30 Minuten; besser vorab mit allen Kernen (QIRE_FEAT_THREADS). Je Seed danach ca. 8 Minuten.
+Rechenzeit: Merkmale einmalig ca. 25000 Bilder x 3 Datensätze, auf 1 Kern gemessen ca. 35-45 Bilder/s, also ca. 30-40 Minuten; besser vorab mit allen Kernen (QIRE_FEAT_THREADS). Je Seed danach ca. 8 Minuten.
 --schnell: nur CIFAR-10, 600 Trainings-/300 Testbilder (Cache *_klein), 3 Epochen.
 Aufruf: python3 erkundung/W01.py --seed 950 [--schnell]   ->   erkundung/roh/W01_s<seed>.json"""
 import sys
