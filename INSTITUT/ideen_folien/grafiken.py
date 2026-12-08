@@ -134,11 +134,11 @@ def z_spektrum(ax):
     mx = max(flach.max(), spitz.max()) * 1.05
     for k, (nm, v, c) in enumerate([("flach", flach, ORANGE), ("spitz", spitz, BLAU)]):
         x0 = 0.4 + k * 4.3
-        balken(ax, x0, 1.5, v, 3.8, 2.6, c, mx=mx, bw=0.8)
+        balken(ax, x0, 1.5, v, 3.8, 2.6, c, mx=(1.3 if k == 0 else mx), bw=0.8)
         txt(ax, x0 + 1.9, 0.9, "Walsh-Spektrum", color=SG)
         txt(ax, x0 + 1.9, 4.6, nm, bold=True)
-    box(ax, 10.6, 3.6, 2.4, 1.2, "Struktur\nhilft?", "neu"); pf(ax, 4.3, 4.0, 9.3, 3.8, farbe=GRAU)
-    box(ax, 10.6, 1.5, 2.4, 1.2, "dicht\nreicht?", "blau"); pf(ax, 8.6, 2.0, 9.3, 1.6, farbe=GRAU)
+    box(ax, 10.7, 3.6, 2.4, 1.2, "flach: Struktur\nhilft?", "neu", fs=19)
+    box(ax, 10.7, 1.5, 2.4, 1.2, "spitz: dicht\nreicht?", "blau", fs=19)
 
 
 def z_kaskade(ax):
@@ -185,7 +185,7 @@ def z_norm(ax):
     ax.add_patch(Circle((2.6, 2.5), 1.6, fc="white", ec=GRAU, lw=2))
     pf(ax, 2.6, 2.5, 5.0, 4.4, farbe=BLAU)
     pf(ax, 2.6, 2.5, 3.7, 3.55, farbe=ORANGE)
-    txt(ax, 5.3, 4.5, "x", fs=24, color=BLAU); txt(ax, 3.2, 4.0, "x/|x|", fs=22, color=ORANGE)
+    txt(ax, 5.3, 4.5, "x", fs=24, color=BLAU); txt(ax, 2.0, 3.6, "x/|x|", fs=22, color=ORANGE)
     txt(ax, 2.6, 0.5, "Länge 1", color=SG)
     pf(ax, 5.6, 2.5, 6.6, 2.5)
     box(ax, 7.9, 2.5, 2.2, 1.4, "Mischung", "neu")
@@ -263,9 +263,9 @@ def z_walsh_top(ax):
     ax.plot([0.4, 5.4], [1.3, 1.3], color=DUNKEL, lw=1.5)
     txt(ax, 1.5, 0.7, "behalte nur k", color=ORANGE, bold=True)
     pf(ax, 5.9, 2.6, 7.0, 2.6)
-    box(ax, 8.4, 2.6, 2.0, 1.4, "kleines\nNetz", "neu")
-    pf(ax, 9.45, 2.6, 10.3, 2.6)
-    box(ax, 11.3, 2.6, 1.4, 1.4, "schnell", "aus", fs=18)
+    box(ax, 8.2, 2.6, 2.0, 1.4, "kleines\nNetz", "neu")
+    pf(ax, 9.25, 2.6, 10.45, 2.6)
+    box(ax, 11.2, 2.6, 1.3, 1.4, "schnell", "aus", fs=18)
 
 
 # ===================================================================== Flaggschiff / gestrichen / Abgleich
@@ -391,8 +391,8 @@ def z_seed_w(ax):
     txt(ax, 4.9, 4.6, "Zufallsmatrix: 0 Bytes", bold=True)
     pf(ax, 7.0, 2.6, 8.0, 2.6)
     box(ax, 9.3, 2.6, 2.3, 1.3, "Skalen\ngelernt", "neu")
-    pf(ax, 10.5, 2.6, 11.2, 2.6)
-    box(ax, 11.7, 2.6, 0.6, 1.3, "", "aus")
+    pf(ax, 10.5, 2.6, 10.85, 2.6)
+    box(ax, 11.4, 2.6, 1.0, 1.3, "Netz", "aus", fs=18)
 
 
 def z_haar_bits(ax):
@@ -414,8 +414,8 @@ def z_adam_bits(ax):
     box(ax, 5.0, 2.6, 1.5, 1.2, "H", "neu", fs=26, bold=True)
     pf(ax, 5.8, 2.6, 6.7, 2.6)
     box(ax, 7.7, 2.6, 1.9, 1.2, "4 Bit", "neu")
-    pf(ax, 8.7, 2.6, 9.6, 2.6)
-    box(ax, 10.9, 2.6, 2.2, 1.4, "Speicher\nklein", "aus")
+    pf(ax, 8.7, 2.6, 9.8, 2.6)
+    box(ax, 10.9, 2.6, 2.0, 1.4, "Speicher\nklein", "aus", fs=19)
 
 
 def z_adam_dreh(ax):
@@ -432,7 +432,7 @@ def z_born_norm(ax):
     txt(ax, 7.0, 4.6, "z² / Σz²", bold=True)
     balken(ax, 5.8, 1.0, z ** 2 / (z ** 2).sum(), 2.5, 3.0, ORANGE, mx=0.55)
     txt(ax, 7.1, 0.5, "Summe = 1", color=SG)
-    box(ax, 10.7, 2.5, 2.6, 1.4, "Lernrate\nunkritisch?", "aus", fs=19)
+    box(ax, 10.8, 2.5, 2.2, 1.4, "Lernrate\nunkritisch?", "aus", fs=18)
 
 
 def z_stichprobe(ax):
@@ -460,7 +460,7 @@ def z_fliege(ax):
         ax.add_patch(Rectangle((3.3 + i * z + z * 0.1, 1.3), z * 0.8, v[i] / v.max() * 2.6, fc=ORANGE, ec="none", zorder=3))
     txt(ax, 5.55, 0.7, "nur die stärksten bleiben", color=ORANGE, bold=True)
     pf(ax, 8.2, 2.6, 9.0, 2.6)
-    box(ax, 10.5, 2.6, 2.6, 1.4, "gelernter\nAusgang", "aus", fs=19)
+    box(ax, 10.6, 2.6, 2.2, 1.4, "gelernter\nAusgang", "aus", fs=19)
 
 
 def z_bitbaum(ax):
@@ -485,7 +485,7 @@ def z_curriculum(ax):
     ax.plot([1, 11], [3.8, 3.8], color=BLAU, lw=4)
     ax.step([1, 4, 7, 11], [1.6, 2.6, 3.8, 3.8], where="post", color=ORANGE, lw=5)
     txt(ax, 9.6, 4.2, "gleich lang", color=BLAU, bold=True)
-    txt(ax, 3.4, 2.1, "kurz → lang", color=ORANGE, bold=True)
+    txt(ax, 2.5, 2.1, "kurz → lang", color=ORANGE, bold=True)
 
 
 def z_wachsen(ax):
@@ -534,15 +534,15 @@ def z_entwurf(ax):
 
 def z_zkurve(ax):
     n = 8
-    z = 4.2 / n
+    z = 3.9 / n
     for i in range(n):
         for j in range(n):
-            ax.add_patch(Rectangle((0.6 + i * z, 0.4 + j * z), z, z, fc="white", ec=GRAU, lw=0.8))
+            ax.add_patch(Rectangle((0.6 + i * z, 0.3 + j * z), z, z, fc="white", ec=GRAU, lw=0.8))
     p = np.array([(sum(((k >> (2 * b)) & 1) << b for b in range(3)), sum(((k >> (2 * b + 1)) & 1) << b for b in range(3))) for k in range(64)])
-    ax.plot(0.6 + (p[:, 0] + 0.5) * z, 0.4 + (p[:, 1] + 0.5) * z, color=ORANGE, lw=2.5, zorder=3)
+    ax.plot(0.6 + (p[:, 0] + 0.5) * z, 0.3 + (p[:, 1] + 0.5) * z, color=ORANGE, lw=2.5, zorder=3)
     for q in range(2):
         for r in range(2):
-            ax.add_patch(Rectangle((0.6 + q * 2.1, 0.4 + r * 2.1), 2.1, 2.1, fc="none", ec=BLAU, lw=3.5, zorder=4))
+            ax.add_patch(Rectangle((0.6 + q * 1.95, 0.3 + r * 1.95), 1.95, 1.95, fc="none", ec=BLAU, lw=3.5, zorder=4))
     txt(ax, 2.7, 4.7, "Z-Kurve: Nachbarn bleiben Nachbarn", bold=True)
     pf(ax, 5.2, 2.5, 6.2, 2.5)
     box(ax, 9.0, 3.5, 5.0, 1.0, "mischen nur im Block", "neu", fs=19)
@@ -557,7 +557,7 @@ def z_hill(ax):
     ax.plot(xs, 0.8 + x ** 2 / (x ** 2 + 1) * 3.5, color=ORANGE, lw=5)
     txt(ax, 1.3, 4.7, "z²: wächst ohne Grenze", color=BLAU, ha="left")
     txt(ax, 3.4, 3.2, "Hill: bleibt unter 1", color=ORANGE, ha="left", bold=True)
-    box(ax, 10.2, 2.6, 3.0, 1.4, "wenige Bit\nreichen", "aus", fs=19)
+    box(ax, 10.4, 2.6, 2.6, 1.4, "wenige Bit\nreichen", "aus", fs=19)
     txt(ax, 3.8, 0.35, "Eingang z", color=SG)
 
 
