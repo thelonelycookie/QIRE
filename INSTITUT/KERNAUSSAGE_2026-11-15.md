@@ -1,6 +1,6 @@
 # Kernaussage für die Jugend-forscht-Arbeit (Stand 15.11.2026)
 
-*Ersetzt `KERNAUSSAGE_2026-10-07.md`. Grundlage: `JUGEND_FORSCHT/arbeit/befunde.md` §6 und §7 (Stand 14.11.2026), `LABORBUCH.md`, `ergebnisse/*.json`. Keine Zahl ist neu gerechnet; Zahlen stehen mit Quelle in `befunde.md` §3. Literaturangaben teils nur aus Suchauszügen (siehe `JUGEND_FORSCHT/arbeit/neuheit_volltext.md`).*
+*Statuszeilen in §4 am 09.12.2026 nachgezogen (I-050, I-051, I-043-1B, I-053), sonst Stand 15.11.2026. Ersetzt `KERNAUSSAGE_2026-10-07.md`. Grundlage: `JUGEND_FORSCHT/arbeit/befunde.md` §6 und §7 (Stand 14.11.2026), `LABORBUCH.md`, `ergebnisse/*.json`. Keine Zahl ist neu gerechnet; Zahlen stehen mit Quelle in `befunde.md` §3. Literaturangaben teils nur aus Suchauszügen (siehe `JUGEND_FORSCHT/arbeit/neuheit_volltext.md`).*
 
 ## 1. Kernaussage in 3 Sätzen
 1. Eine feste, billige Mischung (Hadamard/Fastfood, O(N log N), 0 gelernte Mischparameter) mit quadratischer Auslese ersetzt die gelernte QIRE-Zelle ohne messbaren Verlust und auf Fashion-MNIST sogar eine 16,8-Mio-Parameter-Schicht. Das ist ein **quanten-inspirierter Vorteil bei Parametern und Speicher, kein Quantenvorteil**: Die Wirkung ist klassisch erklärbar (I-038).
@@ -38,8 +38,9 @@
 ## 4. Offene Punkte
 | Punkt | Stand | Wirkung auf die Aussage |
 |---|---|---|
-| **I-050, I-051** (Raven: Clifford-Orbit-Codebuch gegen E8; byte-faire Rate-Güte-Reihe) | gerechnet auf Raven, 8 Commits nur dort; **Push vom PC fehlt**; nach Aussage aus zweiter Hand I-051 H1 abgelehnt (bei 2 bpw Hadamard+Lloyd/E8 vorn), I-050 unbekannt. Weder JSON noch LABORBUCH noch Agenda im Repo | erst nach Push als Befund zitierbar; bis dahin Platzhalter |
-| **I-043-1B** (Fastfood in FFN/Adapter von LLäMmlein-120M) | vorregistriert 27.10., Raven GPU gestartet 29.10., Agenda `offen`, keine Ergebnisse im Repo | entscheidet, ob Aussage 6 auf ein vortrainiertes Sprachmodell übertragbar ist |
+| **I-050, I-051** (Raven: Clifford-Orbit-Codebuch gegen E8; byte-faire Rate-Güte-Reihe) | **erledigt, Ergebnis im Repo** (LABORBUCH 03.11.2026, `ergebnisse/I-050`, `I-051`). I-050 H1: Gleichwertigkeit nicht nachgewiesen, A − B −0,0195 bpc, zweiseitig p = 0,08, von einer Einheit getragen; Gewinn aus der 8D-Packung. I-051: H1 abgelehnt (Rotation hilft bei 2 bpw, 0,20–0,87 bpc), H2 nicht gesichert (n = 5, p_Holm 0,094), H3 NEIN; kleineres 4-Bit-Modell gewinnt bei 2 bpw ab T = 4000 | als Befund zitierbar, mit den Vorbehalten aus `befunde.md` §3.2 |
+| **I-043-1B** (Fastfood-Adapter auf LLäMmlein-1B gegen LoRA) | **erledigt, Ergebnis im Repo** (LABORBUCH 16.11.2026, 12,6 GPU-Stunden, n = 5): H1 H0 (LoRA r = 4 besser um 0,0022 nats), H2 BORN_TRAEGT (+0,0025 nats) | Aussage 6 überträgt sich nicht auf Adapter bei gleicher Parameterzahl; Effekte winzig |
+| **I-053** (Replikation Strukturkopf: CIFAR-100, SVHN, 96 Epochen) | vorregistriert 02.12.2026, läuft auf Raven (Agenda `offen`), kein Ergebnis im Repo | entscheidet, ob Aussage 5 repliziert (siehe `RUECKSCHAU_2026-12-08.md` §4) |
 | T-006 `qire_L10_600` | 1/8 Seeds | Budget- gegen Strukturgrenze offen |
 | T-ternaer-mehr | `wartet`, Modul nicht gebaut | Pareto-Befund cliff0 bleibt n = 10 |
 | Neuheitsprüfung per Volltext, fairer Bitvergleich auf weiteren Aufgaben | siehe `neuheit_volltext.md` | Formulierung „kein erstmals“ bleibt |

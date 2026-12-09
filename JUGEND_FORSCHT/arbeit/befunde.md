@@ -1,6 +1,6 @@
 # Befundtabelle QIRE (Grundlage der schriftlichen Arbeit)
 
-*Stand 14.11.2026. Erstellt aus `INSTITUT/agenda.json` (Status erledigt), `INSTITUT/ergebnisse/*.json`, `INSTITUT/LABORBUCH.md`, `UEBERARBEITUNG_2026-09-23/A/` (T-006), `INSTITUT/phase2/*`. **Keine Zahl ist neu gerechnet**: Jede Zahl steht wörtlich in der genannten Quelle. Urteilswörter sind die Rohlabels aus dem Ergebnis-JSON (`urteil`) bzw. dem Laborbuch.*
+*Stand 14.11.2026 (Statuszeilen zu I-050, I-051, I-043-1B, I-053 am 09.12.2026 nachgezogen). Erstellt aus `INSTITUT/agenda.json` (Status erledigt), `INSTITUT/ergebnisse/*.json`, `INSTITUT/LABORBUCH.md`, `UEBERARBEITUNG_2026-09-23/A/` (T-006), `INSTITUT/phase2/*`. **Keine Zahl ist neu gerechnet**: Jede Zahl steht wörtlich in der genannten Quelle. Urteilswörter sind die Rohlabels aus dem Ergebnis-JSON (`urteil`) bzw. dem Laborbuch.*
 *Leitlinie: ehrlich „quanten-inspiriert“. Die Wirkung der QIRE-Zelle ist klassisch erklärbar (I-038). Kein Quantenvorteil.*
 
 **Quellenkürzel.** `E/` = `INSTITUT/ergebnisse/`. `LB` = `INSTITUT/LABORBUCH.md` (Abschnitt = Datum und Titel der Überschrift). `PT` = `UEBERARBEITUNG_2026-09-23/A/PROJEKTTAGEBUCH.md`. JSON-Schlüssel stehen als `urteil["…"]`. Kapitel = `JUGEND_FORSCHT/GLIEDERUNG.md` §4 (Kap. 5–10; die Magie-/Clifford-Linie läuft nach GLIEDERUNG als Absatz in Kap. 11).
@@ -290,6 +290,7 @@ Alle nur Tuning-Seeds (900/901, 950), ein Seed oder wenige, keine Vorregistrieru
 | ID | Stand |
 |---|---|
 | T-ternaer-mehr | `wartet`, Modul nicht gebaut |
+| I-053 (Strukturkopf-Replikation, CIFAR-100/SVHN/96 Epochen) | vorregistriert 02.12.2026, läuft auf Raven, kein Ergebnis im Repo |
 | T-006 `qire_L10_600` | 1/8 Seeds |
 | I-003-v2, I-010, I-037, B-paritaet | Agenda `idee` |
 | V-fashion | Agenda `wartet` |
@@ -337,4 +338,4 @@ Alle nur Tuning-Seeds (900/901, 950), ein Seed oder wenige, keine Vorregistrieru
 16. **I-048:** NK-Zeile Fashion `had2 6,23 %` liegt unter der Zufallsrate 10 %; die NK prüft nur eine obere Schwelle (14 %). Außerdem zählt `quant_rows(bits=2)` nur 3 Stufen (LB-Vorbehalt), die Bitbuchhaltung ist also zu Ungunsten der Quantisierungsarme schief.
 17. **T-ternaer-butterfly:** Differenzen im JSON als Bruchteile (−0.5854 = −58,5 pp); bfly_tern_quad liegt 56,6 pp unter der Identität (Trainingsversagen), daher kein Geometriebefund.
 18. **T-006 (Projekttagebuch):** Lernrate L20/L40 = 0,0003 am untersten Gitterwert; Rohdaten „Rand innen“, `q_summary` „unten“ (ungeklärt); Messzeit 13,5 h gegen vorregistrierte 8,2–9,0 h (Ursache nicht geprüft).
-19. **I-050/I-051 (erledigt):** Ergebnisse liegen im Repo (`ergebnisse/I-050`, `I-051`, LABORBUCH 03.11.2026). kap04_methode.md nennt sie noch „ohne Ergebnisse, nicht verwendet“ und kap09_10/audit.md §10.3 „offen“; anpassen.
+19. **I-050/I-051/I-043-1B (erledigt):** Ergebnisse liegen im Repo (`ergebnisse/I-050`, `I-051`, LABORBUCH 03.11.2026). kap04_methode.md nennt sie noch „ohne Ergebnisse, nicht verwendet“ und kap09_10/audit.md §10.3 „offen“; anpassen.
