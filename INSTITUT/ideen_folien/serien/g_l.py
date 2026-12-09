@@ -24,10 +24,10 @@ def z_l_born_dekod(ax):
     pf(ax, 4.2, 2.8, 5.4, 2.8)
     txt(ax, 6.9, 4.6, "softmax", bold=True, color=BLAU)
     q = np.exp(np.log(p) * 1.3); q /= q.sum()
-    balken(ax, 5.6, 1.4, q, 2.6, 2.8, BLAU, mx=0.6)
+    balken(ax, 5.6, 1.4, q, 2.6, 2.8, BLAU, mx=0.9)
     txt(ax, 10.6, 4.6, "z² (Born)", bold=True, color=ORANGE)
     r = p ** 2; r /= r.sum()
-    balken(ax, 9.0, 1.4, r, 2.6, 2.8, ORANGE, mx=0.6)
+    balken(ax, 9.0, 1.4, r, 2.6, 2.8, ORANGE, mx=0.9)
     txt(ax, 7.0, 0.7, "anderer Rand der Verteilung", color=SG, fs=18)
 
 
@@ -58,7 +58,7 @@ def z_l_walsh_emb(ax):
     txt(ax, 7.6, 2.5, "×", fs=34)
     box(ax, 9.0, 2.5, 2.0, 1.2, "kleine\nDiagonale", "neu", fs=18)
     txt(ax, 9.0, 1.4, "gelernt", color=SG, fs=18)
-    txt(ax, 11.3, 2.5, "=", fs=34)
+    txt(ax, 11.2, 2.5, "= Vektor", fs=18)
 
 
 def z_l_koepfe(ax):
@@ -96,8 +96,8 @@ def z_l_logits(ax):
     box(ax, 5.1, 3.3, 2.2, 1.2, "Hadamard", "neu", fs=18)
     pf(ax, 6.2, 3.3, 7.3, 3.3)
     box(ax, 8.6, 3.3, 2.4, 1.2, "wenige\nKoeffizienten", "aus", fs=18)
-    pf(ax, 9.8, 3.3, 10.6, 3.3)
-    box(ax, 11.3, 3.3, 1.4, 1.2, "Schüler", "ein", fs=17)
+    pf(ax, 9.8, 3.3, 10.4, 3.3)
+    box(ax, 11.2, 3.3, 1.3, 1.2, "Schüler", "ein", fs=17)
     box(ax, 6.0, 1.2, 9.4, 0.9, "gespeichert: wenige Zahlen je Wort statt V", "blau", fs=19)
 
 
@@ -133,10 +133,10 @@ def z_l_grad4(ax):
         pf(ax, 2.5, y, 3.7, y)
         box(ax, 4.6, y, 1.6, 1.1, "H", "neu", bold=True)
         pf(ax, 5.5, y, 6.7, y)
-        box(ax, 8.1, y, 2.6, 1.1, "4 Bit", "neu", fs=19)
-        pf(ax, 9.4, y, 10.2, y)
-    box(ax, 11.2, 3.6, 1.7, 1.1, "Matmul", "weiss", fs=17)
-    box(ax, 11.2, 1.4, 1.7, 1.1, "Matmul", "weiss", fs=17)
+        box(ax, 8.0, y, 2.2, 1.1, "4 Bit", "neu", fs=19)
+        pf(ax, 9.2, y, 9.9, y)
+    box(ax, 10.9, 3.6, 1.7, 1.1, "Matmul", "weiss", fs=17)
+    box(ax, 10.9, 1.4, 1.7, 1.1, "Matmul", "weiss", fs=17)
 
 
 def z_l_slice(ax):
@@ -178,8 +178,8 @@ def z_l_selbstspek(ax):
     for i in range(5):
         box(ax, 1.0 + i * 1.1, 3.9, 0.9, 0.8, f"L{i + 1}", "neu" if i < 2 else "ein", fs=17)
     txt(ax, 3.6, 4.7, "ein Modell, alle Lagen", color=SG, fs=18)
-    pf(ax, 1.6, 3.4, 1.6, 2.7)
-    pf(ax, 2.6, 3.4, 2.6, 2.7)
+    pf(ax, 1.0, 3.45, 1.0, 2.65)
+    pf(ax, 2.1, 3.45, 2.1, 2.65)
     box(ax, 2.1, 2.1, 3.6, 1.0, "Frühkopf rät 3 Wörter", "neu", fs=18)
     pf(ax, 4.0, 2.1, 6.4, 2.1)
     box(ax, 8.4, 2.1, 3.6, 1.0, "alle Lagen prüfen", "aus", fs=18)
@@ -201,8 +201,8 @@ def z_l_zipf(ax):
 def z_l_walsh_pos(ax):
     n = 8
     mat = (BI.hadamard(n) > 0).astype(float)
-    BI.raster(ax, 0.6, 0.9, 3.6, mat, ORANGE, gitter=GRAU, lw=0.8)
-    txt(ax, 2.4, 4.6, "Walsh-Zeilen = Positionen", bold=True, fs=18)
+    BI.raster(ax, 0.6, 0.6, 3.4, mat, ORANGE, gitter=GRAU, lw=0.8)
+    txt(ax, 2.3, 4.55, "Walsh-Zeilen = Positionen", bold=True, fs=18)
     pf(ax, 4.6, 2.7, 5.6, 2.7)
     box(ax, 7.0, 2.7, 2.6, 1.4, "Position\ncodiert", "neu", fs=18)
     pf(ax, 8.3, 2.7, 9.2, 2.7)

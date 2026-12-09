@@ -5,7 +5,6 @@ def z_tr_gradkomp(ax):
     fluss(ax, 3.4, [("Gradient g", "blau"), ("H·D\ndrehen", "neu"), ("ziehen\np ~ g²", "neu"), ("wenige\nWerte", "aus")], h=1.4)
     txt(ax, 6.0, 1.5, "Gewicht 1/p macht es erwartungstreu", bold=True)
     txt(ax, 6.0, 0.7, "Drehen glättet Ausreißer, Varianz sinkt", color=SG)
-    balken(ax, 0.6, 4.5, [0.1, 0.1, 3, 0.1, 0.1, 0.1, 0.1, 0.1], 2.4, 0.01, GRAU)
 
 
 def z_tr_beispiele(ax):
@@ -51,7 +50,7 @@ def z_tr_tiefe(ax):
     box(ax, 10.6, 3.2, 2.4, 1.4, "gleiche\nFunktion", "aus", fs=19)
     pf(ax, 8.3, 3.2, 9.4, 3.2)
     txt(ax, 3.2, 4.5, "flach beginnen", color=SG)
-    txt(ax, 3.2, 1.2, "danach in die Mitte einfügen", color=SG, fs=18)
+    txt(ax, 3.0, 2.0, "danach in die Mitte einfügen", color=SG, fs=18)
 
 
 def z_tr_spektrum_curr(ax):
@@ -69,8 +68,8 @@ def z_tr_vorwaerts(ax):
     pf(ax, 2.8, 3.2, 3.9, 3.2)
     box(ax, 5.5, 3.2, 2.8, 1.4, "1 Durchlauf\nmit Tangente", "blau", fs=19)
     pf(ax, 6.9, 3.2, 8.0, 3.2)
-    box(ax, 9.6, 3.2, 3.0, 1.4, "∇L·v\n(eine Zahl)", "aus")
-    txt(ax, 6.0, 1.5, "Update: (∇L·v)·v, kein Rückwärtslauf", bold=True)
+    box(ax, 9.6, 3.2, 3.0, 1.4, "g·v\n(eine Zahl)", "aus")
+    txt(ax, 6.0, 1.5, "Update: (g·v)·v, kein Rückwärtslauf", bold=True)
     txt(ax, 6.0, 0.7, "orthogonale Richtungen: weniger Streuung", color=SG, fs=18)
 
 
@@ -90,9 +89,9 @@ def z_tr_projektion(ax):
     pf(ax, 2.5, 3.2, 3.5, 3.2)
     box(ax, 5.0, 3.2, 2.4, 1.6, "feste Hadamard-\nZeilen", "neu", fs=18)
     pf(ax, 6.2, 3.2, 7.2, 3.2)
-    box(ax, 8.6, 3.2, 2.2, 1.6, "klein\nr×n", "aus")
-    box(ax, 11.4, 3.2, 1.2, 1.2, "Adam", "grau", fs=17)
-    pf(ax, 9.7, 3.2, 10.8, 3.2)
+    box(ax, 8.5, 3.2, 2.0, 1.6, "klein\nr×n", "aus")
+    box(ax, 11.2, 3.2, 1.2, 1.2, "Adam", "grau", fs=17)
+    pf(ax, 9.7, 3.2, 10.6, 3.2)
     txt(ax, 6.0, 1.4, "kein SVD, Projektor passt in einen Seed", bold=True)
     txt(ax, 6.0, 0.65, "Zustand r×n statt m×n", color=SG, fs=18)
 
@@ -149,7 +148,7 @@ def z_tr_token(ax):
     txt(ax, 3.4, 4.6, "Token nach Länge z²", bold=True)
     pf(ax, 6.5, 3.65, 7.5, 3.65)
     box(ax, 9.4, 3.65, 3.4, 1.2, "nur gezogene\ndurch mittlere Lagen", "neu", fs=17)
-    txt(ax, 6.0, 1.9, "mittlere Lagen rechnen mit ~40 % der Token", bold=True, fs=19)
+    txt(ax, 6.0, 1.9, "mittlere Lagen rechnen nur die gezogenen Token", bold=True, fs=19)
     txt(ax, 6.0, 1.1, "Rest läuft über die Abkürzung", color=SG, fs=18)
 
 
@@ -184,11 +183,10 @@ def z_tr_rueck_sampling(ax):
 
 
 def z_tr_sam(ax):
-    x = np.linspace(0.8, 11.2, 100)
-    y = 1.2 + 2.6 * np.exp(-((x - 4) ** 2) / 1.2) * -1 + 3.0
-    ax.plot(x, y - 1.8 + 0.6 * np.sin(x * 2) * 0, color=BLAU, lw=3)
-    ax.plot([6.3, 6.3], [0.9, 1.8], color=DUNKEL, lw=1)
-    txt(ax, 6.0, 4.6, "Flaches Minimum bevorzugen", bold=True)
-    box(ax, 2.2, 1.4, 3.6, 1.0, "1 Zufallsschritt", "neu", fs=18)
-    box(ax, 9.6, 1.4, 3.6, 1.0, "statt 2. Backprop", "blau", fs=18)
-    pf(ax, 4.1, 1.4, 7.8, 1.4)
+    x = np.linspace(0.8, 11.2, 200)
+    y = 3.9 - 1.9 * np.exp(-((x - 3.3) ** 2) / 0.05) - 1.6 * np.exp(-((x - 8.2) ** 2) / 3.0)
+    ax.plot(x, y, color=BLAU, lw=3.5)
+    txt(ax, 3.3, 1.55, "scharf", color=BLAU, bold=True)
+    txt(ax, 8.2, 1.55, "flach: bevorzugt", color=ORANGE, bold=True)
+    box(ax, 3.0, 0.7, 3.4, 0.8, "1 Zufallsschritt", "neu", fs=18)
+    box(ax, 9.0, 0.7, 3.4, 0.8, "statt 2. Backprop", "blau", fs=18)
