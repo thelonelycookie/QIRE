@@ -924,6 +924,98 @@ def z_lehrer(ax):
     box(ax, 6.0, 1.0, 9.0, 0.9, "Magie-Teil klein: wenige Zahlen (D9)", "aus", fs=19)
 
 
+def z_born_tabelle(ax):
+    box(ax, 1.6, 3.5, 2.4, 1.2, "z\n(8 Bit)", "ein")
+    pf(ax, 2.85, 3.5, 4.2, 3.5)
+    for i in range(5):
+        ax.add_patch(Rectangle((4.4, 4.2 - i * 0.35), 2.2, 0.3, fc="#FDE9D9" if i != 2 else ORANGE, ec=DUNKEL, lw=1.2, zorder=3))
+    txt(ax, 5.5, 2.25, "Tabelle: 256 Einträge", bold=True, fs=18)
+    pf(ax, 6.8, 3.5, 8.2, 3.5)
+    box(ax, 9.3, 3.5, 2.0, 1.2, "z²\n(16 Bit)", "aus")
+    box(ax, 6.0, 1.0, 9.0, 0.9, "kein Multiplizierer, auch beim Auslesen", "blau", fs=19)
+
+
+def z_ein_seed(ax):
+    box(ax, 1.8, 3.5, 2.6, 1.2, "Seed\n(32 Bit)", "neu")
+    pf(ax, 3.2, 3.5, 4.5, 3.5)
+    box(ax, 6.0, 3.5, 3.0, 1.2, "Vorzeichen,\nPermutationen", "ein", fs=19)
+    txt(ax, 6.0, 4.55, "wird bei Bedarf erzeugt", color=SG, fs=17)
+    txt(ax, 8.1, 3.5, "+", bold=True, fs=28)
+    box(ax, 10.2, 3.5, 3.4, 1.2, "lernbare Teile\n(gespeichert)", "aus", fs=19)
+    box(ax, 6.0, 1.3, 9.0, 0.9, "gespeichert: Seed plus wenige Zahlen", "blau", fs=19)
+
+
+def z_im_cache(ax):
+    ax.plot([1.2, 1.2, 11.2], [4.4, 0.9, 0.9], color=DUNKEL, lw=1.5, zorder=2)
+    xs = np.linspace(1.4, 11.0, 50)
+    ys = np.where(xs < 6.0, 1.3 + 0.12 * (xs - 1.4), 2.6 + 0.3 * (xs - 6.0))
+    ax.plot(xs, ys, color=BLAU, lw=3, zorder=3)
+    ax.plot([6.0, 6.0], [0.9, 4.4], color=ORANGE, lw=3, ls="--", zorder=3)
+    txt(ax, 6.0, 4.75, "L2-Cache (etwa 1 MB)", color=ORANGE, bold=True, fs=18)
+    txt(ax, 3.6, 3.3, "alles im Cache", fs=18)
+    txt(ax, 9.0, 1.6, "Zugriffe auf RAM", fs=18)
+    txt(ax, 6.2, 0.4, "Modellgröße", fs=18)
+    txt(ax, 0.55, 2.7, "Energie", fs=18, rot=90)
+
+
+def z_bitebenen(ax):
+    for i, (t, k) in enumerate([("Bit 7", "neu"), ("Bit 6", "neu"), ("Bit 5", "ein"), ("…", "grau")]):
+        box(ax, 1.5, 4.4 - i * 0.85, 2.4, 0.7, t, k, fs=18)
+    pf(ax, 2.9, 3.1, 4.3, 3.1)
+    box(ax, 5.6, 3.1, 2.2, 1.4, "Bit-\nHadamard", "neu", fs=19)
+    pf(ax, 6.7, 3.1, 7.7, 3.1)
+    box(ax, 9.0, 3.1, 2.4, 1.4, "Born sicher?\nja: Stopp", "aus", fs=18)
+    box(ax, 6.0, 0.5, 9.0, 0.7, "wichtigste Bits zuerst, progressive Genauigkeit", "blau", fs=18)
+
+
+def z_waechter(ax):
+    box(ax, 1.7, 3.5, 2.6, 1.2, "winziges\nQIRE-Netz", "neu", fs=19)
+    txt(ax, 1.7, 2.6, "wacht ständig", color=SG, fs=17)
+    pf(ax, 3.1, 3.5, 4.4, 3.5)
+    box(ax, 5.6, 3.5, 2.2, 1.2, "Born\nunsicher?", "weiss", fs=19)
+    pf(ax, 6.7, 3.5, 7.8, 3.5)
+    txt(ax, 7.25, 3.9, "ja", fs=17)
+    box(ax, 9.3, 3.5, 3.0, 1.2, "großes Modell\nwecken", "blau", fs=19)
+    box(ax, 6.0, 1.3, 9.0, 0.9, "sicher: Antwort sofort, große Rechnung gespart", "aus", fs=19)
+
+
+def z_schwarm(ax):
+    pos = [(1.6, 3.9), (1.6, 1.4), (6.6, 2.65)]
+    for k, (x, y) in enumerate(pos):
+        box(ax, x, y, 2.4, 1.0, f"Pi {k + 1}", "ein", fs=19)
+    pf(ax, 2.9, 3.6, 5.3, 2.9)
+    pf(ax, 2.9, 1.7, 5.3, 2.4)
+    box(ax, 10.2, 3.9, 3.2, 1.0, "Born-Stichproben", "neu", fs=19)
+    box(ax, 10.2, 1.4, 3.2, 1.0, "Bitströme (D11)", "neu", fs=19)
+    pf(ax, 7.8, 3.0, 8.6, 3.7)
+    pf(ax, 7.8, 2.3, 8.6, 1.6)
+    txt(ax, 6.0, 0.4, "statt ganzer Gewichte", bold=True, fs=18)
+
+
+def z_mikrocontroller(ax):
+    box(ax, 2.4, 3.6, 4.0, 1.4, "RP2040 / Pico\n264 KB RAM", "ein", fs=19)
+    box(ax, 2.4, 1.7, 4.0, 1.0, "keine Gleitkommaeinheit", "grau", fs=18)
+    pf(ax, 4.6, 3.6, 6.6, 3.6)
+    box(ax, 8.6, 3.6, 3.6, 1.4, "Hadamard:\n+ und − genügt", "neu", fs=19)
+    box(ax, 8.6, 1.7, 3.6, 1.0, "Netz passt in RAM", "aus", fs=18)
+
+
+def z_pareto(ax):
+    ax.plot([1.2, 1.2, 11.4], [4.5, 0.9, 0.9], color=DUNKEL, lw=1.5, zorder=2)
+    xd = np.array([6.5, 8.0, 9.5, 11.0]); yd = np.array([2.3, 3.1, 3.6, 3.9])
+    xq = np.array([2.5, 4.0, 5.5, 7.0]); yq = np.array([1.9, 3.0, 3.6, 3.9])
+    xb = np.array([2.0, 3.2, 4.4]); yb = np.array([1.4, 1.9, 2.3])
+    ax.plot(xd, yd, "-o", color=BLAU, lw=2.5, ms=8, zorder=4)
+    ax.plot(xb, yb, "-o", color=SG, lw=2.5, ms=8, zorder=4)
+    ax.plot(xq, yq, "-o", color=ORANGE, lw=3.5, ms=9, zorder=5)
+    txt(ax, 3.4, 4.1, "QIRE", color=ORANGE, bold=True, fs=19)
+    txt(ax, 10.0, 2.7, "dicht", color=BLAU, bold=True, fs=19)
+    txt(ax, 3.4, 1.1 + 0.0, "", fs=1)
+    txt(ax, 5.9, 1.45, "1 Bit", color=SG, bold=True, fs=19)
+    txt(ax, 6.3, 0.4, "Energie (Joule)", fs=18)
+    txt(ax, 0.55, 2.7, "Genauigkeit", fs=18, rot=90)
+
+
 FUNKTIONEN = {k: v for k, v in globals().items() if k.startswith("z_")}
 
 
