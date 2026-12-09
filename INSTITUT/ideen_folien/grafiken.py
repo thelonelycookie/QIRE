@@ -840,6 +840,90 @@ def z_naturgrad(ax):
     box(ax, 9.9, 3.2, 3.4, 1.2, "Fubini-Study-\nMetrik", "neu", fs=19)
     box(ax, 9.9, 1.6, 3.4, 1.0, "weniger Schritte", "aus", fs=19)
 
+
+def z_popcount(ax):
+    fluss(ax, 3.4, [("Eingang\n(Bits)", "ein"), ("XOR", "neu"), ("Popcount", "neu"), ("Ausgang", "aus")], x0=0.4, x1=11.6, h=1.4)
+    txt(ax, 6.0, 4.7, "statt Multiplikation: Bitzählung", bold=True)
+    box(ax, 6.0, 1.3, 9.0, 0.9, "Zeit und Energie auf dem Pi gegen int8", "blau", fs=19)
+
+
+def z_fruehausstieg(ax):
+    fluss(ax, 3.4, [("Schicht 1", "ein"), ("Schicht 2", "ein"), ("Schicht 3", "ein"), ("Schicht 4", "ein")], x0=0.4, x1=8.4, h=1.1, fs=17)
+    ax.plot([4.6, 4.6], [2.4, 4.4], color=ORANGE, lw=4, zorder=7)
+    txt(ax, 4.6, 4.75, "scharf genug: Stopp", color=ORANGE, bold=True, fs=18)
+    box(ax, 10.3, 3.4, 2.8, 1.2, "Ausgabe", "aus")
+    pf(ax, 4.8, 4.4, 9.3, 4.0)
+    box(ax, 6.0, 1.3, 9.0, 0.9, "leichte Eingabe: wenig Energie", "neu", fs=19)
+
+
+def z_born_bits(ax):
+    rng = np.random.default_rng(5)
+    for y, p in [(4.0, 0.8), (2.9, 0.4)]:
+        for i in range(14):
+            if rng.random() < p:
+                ax.add_patch(Rectangle((0.6 + i * 0.3, y - 0.3), 0.2, 0.6, fc=ORANGE, ec="none", zorder=3))
+            else:
+                ax.add_patch(Rectangle((0.6 + i * 0.3, y - 0.05), 0.2, 0.1, fc=SG, ec="none", zorder=3))
+    txt(ax, 2.7, 4.75, "Werte als Bitströme", bold=True, fs=18)
+    pf(ax, 5.1, 3.45, 6.3, 3.45)
+    box(ax, 7.4, 3.45, 2.0, 1.2, "UND", "neu", fs=22, bold=True)
+    pf(ax, 8.5, 3.45, 9.4, 3.45)
+    box(ax, 10.5, 3.45, 2.0, 1.2, "Netz", "aus")
+    box(ax, 6.0, 1.2, 9.0, 0.9, "ganzes Netz ohne Multiplizierer", "blau", fs=19)
+
+
+def z_delta(ax):
+    for i in range(10):
+        ch = i in (3, 7)
+        ax.add_patch(Rectangle((0.6 + i * 0.5, 3.1), 0.4, 0.8, fc=ORANGE if ch else "#EEEEEE", ec=DUNKEL, lw=1.2, zorder=3))
+    txt(ax, 3.1, 4.5, "nur 2 von 10 Werten ändern sich", bold=True, fs=18)
+    pf(ax, 5.9, 3.5, 6.9, 3.5)
+    box(ax, 8.2, 3.5, 2.4, 1.2, "Δ mischen", "neu")
+    pf(ax, 9.45, 3.5, 10.2, 3.5)
+    box(ax, 11.0, 3.5, 1.4, 1.2, "+ alt", "aus", fs=18)
+    box(ax, 6.0, 1.3, 9.0, 0.9, "Linearität: H(x+Δ) = Hx + HΔ", "blau", fs=19)
+
+
+def z_viele_koepfe(ax):
+    box(ax, 2.0, 2.5, 3.0, 1.4, "fester\nHadamard-Kern", "neu")
+    for k, y in enumerate([4.0, 2.5, 1.0]):
+        box(ax, 8.0, y, 2.4, 0.9, f"Kopf {k + 1}", "blau", fs=19)
+        pf(ax, 3.6, 2.5, 6.7, y)
+        box(ax, 10.9, y, 1.7, 0.9, f"Aufgabe {k + 1}", "aus", fs=16)
+        pf(ax, 9.2, y, 10.05, y)
+    txt(ax, 2.0, 0.7, "einmal gespeichert", color=SG, fs=18)
+
+
+def z_nur_k(ax):
+    z = np.array([0.4, 1.0, 0.5, 2.6, 0.3, 1.8, 0.6, 0.2])
+    balken(ax, 0.5, 1.2, z, 4.8, 2.8, GRAU)
+    for i in (3, 5):
+        ax.add_patch(Rectangle((0.5 + i * 0.6 + 0.04, 1.2), 0.6 * 0.7, z[i] / 2.6 * 2.8, fc=ORANGE, ec="none", zorder=3))
+    txt(ax, 2.9, 4.6, "viele mögliche Ausgaben", bold=True, fs=18)
+    pf(ax, 5.6, 2.5, 6.6, 2.5)
+    box(ax, 8.4, 3.4, 3.2, 1.2, "k Kandidaten\nper Stichprobe", "neu", fs=19)
+    box(ax, 8.4, 1.6, 3.2, 1.0, "weniger Operationen", "aus", fs=19)
+
+
+def z_energie_verlust(ax):
+    box(ax, 2.2, 3.4, 3.4, 1.1, "Verlust Aufgabe", "blau")
+    txt(ax, 4.5, 3.4, "+", bold=True, fs=28)
+    box(ax, 7.0, 3.4, 4.0, 1.1, "λ · (Mult. + Bitwechsel)", "neu", fs=18)
+    pf(ax, 9.1, 3.4, 10.0, 3.4)
+    box(ax, 11.0, 3.4, 1.8, 1.1, "billiges\nNetz", "aus", fs=17)
+    box(ax, 6.0, 1.3, 9.0, 0.9, "Pareto: Genauigkeit gegen Energie", "grau", fs=19)
+
+
+def z_lehrer(ax):
+    box(ax, 2.0, 3.5, 3.2, 1.3, "Lehrer\n(Cloud)", "blau")
+    pf(ax, 3.7, 3.5, 5.7, 3.5)
+    box(ax, 7.2, 3.5, 3.0, 1.3, "fester Kern\n(Bit)", "ein")
+    pf(ax, 8.8, 3.5, 9.7, 3.5)
+    box(ax, 10.8, 3.5, 2.0, 1.3, "Skalen\n(Pi)", "neu")
+    txt(ax, 10.8, 2.5, "nur das wird gelernt", color=ORANGE, bold=True, fs=17)
+    box(ax, 6.0, 1.0, 9.0, 0.9, "Magie-Teil klein: wenige Zahlen (D9)", "aus", fs=19)
+
+
 FUNKTIONEN = {k: v for k, v in globals().items() if k.startswith("z_")}
 
 
