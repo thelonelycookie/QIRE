@@ -7,7 +7,7 @@
 0. **`START.md`** (Einstieg, Ordnerübersicht, Offenes). Gearbeitet wird nur auf `main`.
 1. Das neueste `INSTITUT/HANDOVER_*.md`: Stand, laufende Läufe, offene Entscheidungen.
 2. `INSTITUT/UEBERGABE.md` §0–3: Maltes Vorgaben und Protokollregeln (verbindlich).
-3. Das neueste `INSTITUT/PLAN_*_gesamt.md`: der gültige Plan.
+3. Das neueste `INSTITUT/PLAN_*_gesamt.md`: der gültige Plan. **Vorrang haben `INSTITUT/ENTSCHEIDUNGEN_2026-12-09.md`** (keine Termine, keine Läufe bis Maltes Startsignal), `INSTITUT/METHODIK.md` und `VORHABEN/QIRE_EDGE.md` (QIRE = Framework, QIRE AI/Edge = Anwendung).
 4. Nur für den Chatbot-Adapter (Projekt A): `UEBERARBEITUNG_2026-09-23/A/CLAUDE.md`.
 
 ## Arbeitsweise
