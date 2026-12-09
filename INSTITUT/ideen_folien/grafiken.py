@@ -1016,6 +1016,91 @@ def z_pareto(ax):
     txt(ax, 0.55, 2.7, "Genauigkeit", fs=18, rot=90)
 
 
+def z_born_sampling(ax):
+    box(ax, 1.5, 3.5, 2.4, 1.2, "Zeilen\nmit Norm", "ein", fs=19)
+    pf(ax, 2.8, 3.5, 4.0, 3.5)
+    for i, hh in enumerate([0.2, 1.1, 0.35, 0.8, 0.15, 0.5]):
+        ax.add_patch(Rectangle((4.3 + i * 0.5, 2.9), 0.38, hh, fc=ORANGE if hh > 0.6 else "#FDE9D9", ec=DUNKEL, lw=1.2, zorder=3))
+    txt(ax, 5.55, 4.4, "p ~ ‖Zeile‖²", color=ORANGE, bold=True, fs=19)
+    pf(ax, 7.6, 3.5, 8.6, 3.5)
+    box(ax, 10.2, 3.5, 3.0, 1.2, "nur k Zeilen\nrechnen", "neu", fs=19)
+    box(ax, 6.0, 1.3, 11.0, 0.9, "gegen uniform und Top-k bei gleichem k", "blau", fs=19)
+
+
+def z_schatten_attention(ax):
+    box(ax, 1.5, 3.5, 2.2, 1.2, "Q, K", "ein")
+    pf(ax, 2.7, 3.5, 3.9, 3.5)
+    box(ax, 5.3, 3.5, 2.6, 1.2, "Hadamard-\nSkizze", "neu", fs=19)
+    pf(ax, 6.7, 3.5, 7.9, 3.5)
+    box(ax, 9.6, 3.5, 3.2, 1.2, "viele Scores\ngeschätzt", "aus", fs=19)
+    box(ax, 6.0, 1.3, 11.0, 0.9, "gegen Performer / Linformer, gleiches Budget", "blau", fs=19)
+
+
+def z_verschraenkungsbudget(ax):
+    box(ax, 1.7, 3.5, 2.6, 1.2, "Entropie\nmessen", "neu", fs=19)
+    pf(ax, 3.0, 3.5, 4.3, 3.5)
+    box(ax, 5.6, 3.5, 2.4, 1.2, "Budget\nvergeben", "ein", fs=19)
+    pf(ax, 6.8, 3.5, 8.1, 3.5)
+    for i, hh in enumerate([0.4, 1.3, 0.8, 1.6, 0.6]):
+        ax.add_patch(Rectangle((8.6 + i * 0.6, 2.8), 0.45, hh, fc=ORANGE, ec=DUNKEL, lw=1.2, zorder=3))
+    txt(ax, 10.2, 2.35, "Rang je Schicht", fs=17, color=SG)
+    box(ax, 6.0, 1.0, 11.0, 0.8, "gegen festen Rang, gleiche Gesamt-FLOPs", "blau", fs=19)
+
+
+def z_mera(ax):
+    for x in (1.5, 3.2, 4.9, 6.6):
+        box(ax, x, 4.2, 1.2, 0.6, "Dis.", "neu", fs=15)
+    for x in (2.35, 5.75):
+        box(ax, x, 3.1, 1.6, 0.6, "Iso", "ein", fs=16)
+    box(ax, 4.05, 2.0, 1.6, 0.6, "Iso", "ein", fs=16)
+    for a, b in [(1.5, 2.35), (3.2, 2.35), (4.9, 5.75), (6.6, 5.75)]:
+        pf(ax, a, 3.85, b, 3.45)
+    pf(ax, 2.35, 2.75, 3.8, 2.35)
+    pf(ax, 5.75, 2.75, 4.3, 2.35)
+    txt(ax, 10.0, 3.6, "Tiefe ~ log(Kontext)", bold=True, fs=18, color=ORANGE)
+    txt(ax, 10.0, 3.0, "Dis. = Disentangler\nIso = Isometrie", fs=17, color=SG)
+    box(ax, 10.0, 1.5, 3.8, 0.9, "gegen Pooling ohne\nDisentangler", "blau", fs=17)
+
+
+def z_dmrg(ax):
+    for i in range(4):
+        box(ax, 1.4 + i * 1.7, 3.6, 1.1, 1.0, f"L{i + 1}", "ein" if i != 1 else "neu", fs=19)
+    for i in range(3):
+        pf(ax, 1.95 + i * 1.7 + 0.05, 3.6, 1.4 + (i + 1) * 1.7 - 0.6, 3.6)
+    txt(ax, 3.1, 2.75, "diese Lage lokal lösen (kleinste Quadrate)", fs=17, color=ORANGE, bold=True)
+    pf(ax, 7.9, 3.6, 9.0, 3.6)
+    txt(ax, 10.4, 3.6, "hin und her\nsweepen", fs=19, bold=True)
+    box(ax, 6.0, 1.3, 11.0, 0.9, "keine globale Rückpropagation; gegen Adam", "blau", fs=19)
+
+
+def z_interferenz(ax):
+    xs = np.linspace(0.7, 4.7, 200)
+    ax.plot(xs, 3.9 + 0.5 * np.sin(5 * xs), color=BLAU, lw=2.5, zorder=3)
+    ax.plot(xs, 3.9 - 0.5 * np.sin(5 * xs), color=ORANGE, lw=2.5, zorder=3)
+    ax.plot([0.7, 4.7], [3.9, 3.9], color=DUNKEL, lw=1.5, ls="--", zorder=2)
+    txt(ax, 2.7, 2.95, "Summe: löscht aus", fs=18)
+    pf(ax, 5.1, 3.9, 6.2, 3.9)
+    box(ax, 7.4, 3.9, 2.2, 1.2, "Betrag²\n(Born)", "neu", fs=19)
+    box(ax, 10.5, 3.9, 2.8, 1.2, "p", "aus", fs=19)
+    pf(ax, 8.5, 3.9, 9.1, 3.9)
+    box(ax, 6.0, 1.3, 11.0, 0.9, "gegen reelle Vorzeichen-Variante, gleiche Parameter", "blau", fs=19)
+
+
+def z_lindblad(ax):
+    box(ax, 1.9, 3.6, 2.8, 1.2, "Unitär\n(Drehung)", "ein", fs=19)
+    txt(ax, 3.9, 3.6, "+", bold=True, fs=28)
+    box(ax, 5.9, 3.6, 3.0, 1.2, "Dissipation\n(Dämpfung)", "neu", fs=19)
+    pf(ax, 7.5, 3.6, 8.6, 3.6)
+    box(ax, 10.2, 3.6, 3.0, 1.2, "kontraktive\nRekurrenz", "aus", fs=19)
+    box(ax, 6.0, 1.3, 11.0, 0.9, "W12 rein unitär; Kontrolle: LRU / Diagonal-Rekurrenz", "blau", fs=19)
+
+
+def z_dequantisierung(ax):
+    fluss(ax, 3.4, [("Quanten-\nalgorithmus", "ein"), ("Dequanti-\nsierung", "grau"), ("klassischer\nAlgorithmus", "blau"), ("QIRE-\nBaustein", "neu")], h=1.6, fs=19)
+    txt(ax, 6.0, 1.7, "Idee aus der Quantenphysik, Ausführung klassisch", bold=True, fs=19)
+    txt(ax, 6.0, 0.9, "quanten-inspirierter Vorteil, kein Quantenvorteil", fs=18, color=SG)
+
+
 FUNKTIONEN = {k: v for k, v in globals().items() if k.startswith("z_")}
 
 
