@@ -20,7 +20,7 @@ def z_f_lagen(ax):
     _kv(ax, 1.3, 1.2, 5.0, 3.0, lambda t: 0 * t + 0.04, BLAU, ls="--")
     txt(ax, 5.2, 3.2, "QIRE-Stapel", color=ORANGE, bold=True, fs=17)
     txt(ax, 5.2, 1.75, "dicht (n² Zahlen)", color=BLAU, fs=17)
-    box(ax, 9.3, 3.7, 4.4 - 0.6, 1.1, "Lagen: n Zahlen\njede", "neu", fs=17)
+    box(ax, 9.3, 3.7, 4.4 - 0.6, 1.1, "je Lage nur\nn Zahlen", "neu", fs=17)
     box(ax, 9.3, 2.3, 3.8, 1.1, "gesucht: k(Fehler, n)", "aus", fs=18)
     box(ax, 9.3, 0.9, 3.8, 0.9, "Fastfood, ACDC bekannt", "blau", fs=15)
 
@@ -40,7 +40,7 @@ def z_f_varianz(ax):
     _achsen(ax, 1.3, 1.2, 5.2, 3.0, "Stichproben s", "Fehler")
     _kv(ax, 1.3, 1.2, 5.2, 3.0, lambda t: 0.9 / np.sqrt(1 + 9 * t), ORANGE)
     _kv(ax, 1.3, 1.2, 5.2, 3.0, lambda t: 1.0 / np.sqrt(1 + 9 * t), SG, ls="--", lw=2.5)
-    txt(ax, 5.6, 3.7, "Schranke ~ 1/√s", color=SG, fs=17)
+    txt(ax, 5.2, 3.9, "Schranke ~ 1/√s", color=SG, fs=17)
     txt(ax, 5.6, 2.1, "gemessen", color=ORANGE, fs=17, bold=True)
     box(ax, 9.6, 3.6, 4.0 - 0.8, 1.2, "p ~ z²\nziehen", "neu", fs=19)
     box(ax, 9.6, 2.0, 3.2, 1.1, "Vormischung:\nflaches Spektrum", "aus", fs=16)
@@ -65,8 +65,8 @@ def z_f_skalierung(ax):
     _kv(ax, 1.3, 1.2, 6.0, 3.2, lambda t: 0.9 - 0.65 * t, BLAU)
     ax.plot([1.3 + 6.0 * x for x in (0.1, 0.3, 0.55, 0.85)], [1.2 + 3.2 * y for y in (0.78, 0.66, 0.58, 0.40)], "o", color=ORANGE, ms=11, zorder=5)
     _kv(ax, 1.3, 1.2, 6.0, 3.2, lambda t: 0.84 - 0.55 * t + 0.0, ORANGE, lw=2.5, ls="--")
-    txt(ax, 6.2, 3.9, "dicht", color=BLAU, bold=True, fs=17)
-    txt(ax, 6.3, 2.55, "Struktur", color=ORANGE, bold=True, fs=17)
+    txt(ax, 6.0, 3.6, "dicht", color=BLAU, bold=True, fs=17)
+    txt(ax, 5.0, 1.9, "Struktur", color=ORANGE, bold=True, fs=17)
     box(ax, 10.3, 3.6, 3.0 - 0.5, 1.1, "L = a·N^(−α)", "aus", fs=19)
     box(ax, 10.3, 2.2, 3.0 - 0.5, 1.1, "Exponent α\nVorfaktor a", "neu", fs=16)
     box(ax, 10.3, 0.8, 3.0 - 0.5, 0.9, "4 Größen", "blau", fs=16)
@@ -244,3 +244,16 @@ def z_f_suche(ax):
     box(ax, 3.4, 1.8, 5.0 - 0.4, 0.9, "Abstand = Popcount", "aus", fs=17)
     box(ax, 9.8, 1.8, 4.2 - 0.4, 0.9, "gegen SimHash dicht", "blau", fs=15)
     txt(ax, 6.0, 0.6, "Messgröße: Recall@10 gegen Bytes je Vektor", fs=16, color=SG)
+
+
+def _breit(f, b=13.6):
+    def g(ax):
+        ax.set_xlim(0, b)
+        f(ax)
+    g.__name__ = f.__name__
+    return g
+
+
+for _n in ["z_f_kern", "z_f_audio", "z_f_kompression", "z_f_operator", "z_f_empfehler", "z_f_graph",
+           "z_f_decoder", "z_f_privat", "z_f_suche"]:
+    globals()[_n] = _breit(globals()[_n])

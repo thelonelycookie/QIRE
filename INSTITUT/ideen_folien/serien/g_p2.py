@@ -18,10 +18,10 @@ def z_p_skizze_regression(ax):
 
 def z_p_qsvt(ax):
     xs = np.linspace(0, 1, 100)
-    ax.plot(0.7 + 3.0 * xs, 1.4 + 2.8 * np.polynomial.chebyshev.chebval(2 * xs - 1, [0, 0, 0, 1]) * 0.5 + 1.4 * 0, color=ORANGE, lw=3)
+    ax.plot(0.7 + 3.0 * xs, 2.8 + 1.1 * np.polynomial.chebyshev.chebval(2 * xs - 1, [0, 0, 0, 1]), color=ORANGE, lw=3)
     ax.plot([0.7, 3.7], [2.8, 2.8], color=DUNKEL, lw=1, ls="--")
     txt(ax, 2.2, 4.6, "Polynom p(σ)", bold=True, fs=19)
-    txt(ax, 2.2, 1.0, "Singulärwert σ", fs=18, color=SG)
+    txt(ax, 2.2, 0.9, "Singulärwert σ", fs=18, color=SG)
     pf(ax, 4.1, 3.0, 5.0, 3.0)
     box(ax, 6.7, 3.0, 3.2, 1.3, "T_k(H·D)·x\nRekursion", "neu", fs=18)
     pf(ax, 8.4, 3.0, 9.3, 3.0)
@@ -31,13 +31,13 @@ def z_p_qsvt(ax):
 
 def z_p_qpca(ax):
     th = np.linspace(0, 2 * np.pi, 200)
-    ax.plot(2.3 + 1.6 * np.cos(th), 2.9 + 0.5 * np.sin(th) * 1.0 + 0.0 * th, color=BLAU, lw=2)
+    ax.plot(2.3 + 1.6 * np.cos(th), 2.9 + 0.5 * np.sin(th), color=BLAU, lw=2)
     p = RNG.standard_normal((40, 2)) * [0.9, 0.3]
     ax.scatter(2.3 + p[:, 0], 2.9 + p[:, 1], s=22, color=GRAU, zorder=4)
-    pf(ax, 0.5, 2.9, 4.1, 2.9)
+    ax.plot([0.7, 3.9], [2.9, 2.9], color=ORANGE, lw=2.5, zorder=5)
     txt(ax, 2.3, 4.4, "wenige Zeilen ziehen", fs=18)
     txt(ax, 2.3, 1.5, "dominante Richtung", fs=18, color=SG)
-    pf(ax, 4.7, 2.9, 5.6, 2.9)
+    pf(ax, 4.3, 2.9, 5.5, 2.9)
     box(ax, 7.2, 2.9, 3.0, 1.3, "Projektion\nauf Rang r", "neu", fs=18)
     pf(ax, 8.8, 2.9, 9.7, 2.9)
     box(ax, 10.8, 2.9, 2.0, 1.3, "Block\nklein", "aus", fs=18)
@@ -60,10 +60,12 @@ def z_p_adiabatisch(ax):
     ax.plot([0.7, 5.3], [1.2, 4.1], color=BLAU, lw=2, ls="--")
     txt(ax, 3.0, 4.6, "Überblendung s(t)", bold=True, fs=19)
     txt(ax, 3.0, 0.7, "Zeit", fs=18, color=SG)
-    txt(ax, 1.5, 3.7, "orange:\nlangsam bei\nkleiner Lücke", fs=17, ha="left", color=ORANGE)
+    txt(ax, 3.6, 2.0, "langsam bei kleiner Lücke", fs=17, color=ORANGE)
     xg = np.linspace(0, 1, 100)
-    ax.plot(6.9 + 4.6 * xg, 1.4 + 0.45 * 6 * xg * (1 - xg) + 0.2, color=GRAU, lw=3)
-    ax.plot(6.9 + 4.6 * xg, 2.6 + 1.5 * (xg - 0.5) ** 2 * 3, color=DUNKEL, lw=1.5, ls=":")
+    ax.plot(6.9 + 4.6 * xg, 3.1 + 1.0 * (xg - 0.5) ** 2 * 4, color=DUNKEL, lw=3)
+    ax.plot(6.9 + 4.6 * xg, 2.3 - 1.0 * (xg - 0.5) ** 2 * 4, color=GRAU, lw=3)
+    ax.plot([9.2, 9.2], [2.3, 3.1], color=ROT, lw=2.5)
+    txt(ax, 9.2, 1.5, "kleinste Lücke: Schritt klein", fs=17, color=ROT)
     txt(ax, 9.2, 4.6, "Lücke der Hesse", bold=True, fs=19)
     txt(ax, 9.2, 0.7, "Position im Plan", fs=18, color=SG)
 
