@@ -7,7 +7,7 @@ CODEBÜCHER (alle aus Seed bzw. Formel, 0 Bytes; je auf RMS 1 pro Koordinate nor
   rm       Reed-Muller-Ebenen: p1 aus dem Gerade-Gewicht-Code RM(2,3) (128 Vorzeichenwörter) + r·p2 (alle 256 Vorzeichenwörter), r in {0,5; 0,75} = 7+8+1 = 16 Bit
   e8       die 65 536 kürzesten Gitterpunkte des E8-Gitters (Ränder der letzten Schale per Seed ausgelost)
   hex      A2-Sechseckgitter je Koordinatenpaar, 16 Punkte (4 Bit je Paar = 2 Bit/Gewicht), 4 Paare je Block unabhängig
-KONTROLLEN (gleiche Bytes, bytes_q_linear(2 Bit, Rotation)): skalar4_had (echte 4 Stufen {-1,5;-0,5;0,5;1,5}·s mit Zeilenskala per MSE-Suche), skalar2_had (= I-048-Arm = quant_rows(…,2) = TERNÄR {-1,0,1}·s, 
+KONTROLLEN (gleiche Bytes, bytes_q_linear(2 Bit, Rotation)): skalar4_had (echte 4 Stufen {-1,5;-0,5;0,5;1,5}·s mit Zeilenskala per MSE-Suche), skalar2_had (= I-048-Arm; bis 08.12.2026 TERNÄR {-1,0,1}·s, seit der Korrektur 4 Stufen; Altverhalten: kb.quant_rows(…,2,alt=True); 
   kb.quant_rows), jeweils auch ohne Rotation (roh); zufall/e8 ebenfalls ohne Rotation.
 DATEN/TRAINING: MNIST 55 000 Train / 5 000 Val, 30 Epochen Adam lr 1e-3 (kb-Muster), fp32-Referenz mit. Gemessen: Val-Genauigkeit, relativer Gewichtsfehler (gewichtet) und relativer Logit-Fehler.
 BYTES: 2 Bit/Gewicht + Zeilenskala fp16 + Bias fp16 + Vorzeichendiagonale (n/8 B) bei Rotation, MNIST-Eingang für Rotation auf 1024 aufgefüllt (kb.bytes_q_linear). fp16-Referenz des Modells ausgewiesen. FLOPs: gleiche MACs wie dicht (+ schnelle Hadamard bei Rotation).
@@ -138,7 +138,7 @@ class QE(nn.Module):
         if modus == "skalar4":
             Wq = quant_skalar4(Wr)
         elif modus == "skalar2":
-            Wq = kb.quant_rows(Wr, 2)
+            Wq = kb.quant_rows(Wr, 2, alt=True)
         else:
             Wq, g = quant_codebuch(Wr, codebuch, hexp)
         self.W, self.b, self.g, self.shape = Wq, lin.bias.data.clone(), g, tuple(W.shape)

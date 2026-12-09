@@ -264,14 +264,23 @@ def orth_matrix(n: int, seed: int):
     return q * torch.sign(torch.diagonal(r))[None, :]
 
 
-def quant_rows(W, bits: int):
-    """Symmetrisch je Zeile, Rundung zum Naechsten, Skala je Zeile per MSE-Gittersuche (13 Werte 0,4..1,0 x max) = „Clip“."""
-    qmax = 2 ** (bits - 1) - 1
+def quant_rows(W, bits: int, alt: bool = False):
+    """Symmetrisch je Zeile, Skala je Zeile per MSE-Gittersuche (13 Werte 0,4..1,0 x max) = „Clip“.
+    KORREKTUR (09.12.2026): bits Bit = 2**bits echte Stufen. Mittelpunkt-Raster {+-0,5; +-1,5; ...}*s (bei 2 Bit: 4 Stufen
+    {-1,5; -0,5; 0,5; 1,5}*s). Vorher (alt=True) gab es nur 2**bits - 1 Stufen (bei 2 Bit ternaer {-1,0,1}*s):
+    die Bit-Arme waren gegen ihr Bytebudget benachteiligt. alt=True nur zur Reproduktion frueherer Laeufe."""
+    if alt:
+        qmax = 2 ** (bits - 1) - 1
+    else:
+        qmax = 2 ** (bits - 1) - 0.5
     amax = W.abs().amax(1, keepdim=True).clamp_min(1e-12)
     best, bs = None, None
     for f in np.linspace(0.4, 1.0, 13):
         s = amax * float(f) / qmax
-        Wq = (W / s).round().clamp(-qmax, qmax) * s
+        if alt:
+            Wq = (W / s).round().clamp(-qmax, qmax) * s
+        else:
+            Wq = ((torch.floor(W / s) + 0.5).clamp(-qmax, qmax)) * s
         e = ((W - Wq) ** 2).sum(1, keepdim=True)
         if best is None:
             best, bs = e, Wq
@@ -1235,7 +1244,8 @@ def _vortest_bausteine() -> bool:
     W = torch.randn(16, 64)
     for b in (4, 3, 2):
         q = quant_rows(W, b)
-        pruefe(f"{b} Bit: hoechstens {2 ** b - 1} Stufen je Zeile", all(len(torch.unique(q[i])) <= 2 ** b - 1 for i in range(16)))
+        pruefe(f"{b} Bit: hoechstens {2 ** b} Stufen je Zeile", all(len(torch.unique(q[i])) <= 2 ** b for i in range(16)))
+    pruefe("2 Bit: genau 4 Stufen je Zeile (keine ternaere Rundung)", all(len(torch.unique(quant_rows(W, 2)[i])) == 4 for i in range(16)))
     pruefe("Fehler sinkt mit Bitzahl", float(((quant_rows(W, 4) - W) ** 2).mean()) < float(((quant_rows(W, 3) - W) ** 2).mean()) < float(((quant_rows(W, 2) - W) ** 2).mean()))
     lin = nn.Linear(64, 16)
     x = torch.randn(32, 64)
