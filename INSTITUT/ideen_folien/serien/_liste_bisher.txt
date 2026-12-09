@@ -1,0 +1,89 @@
+W01 Strukturkopf auf vortrainierten Merkmalen
+W02 Zwei Messbasen (Z und X)
+W03 Born-Softmax: p ∝ z² statt exp
+W04 1-Bit-Fastfood
+W05 Walsh-Spektrum sagt Nutzen voraus
+W06 Born-Kaskade: frühes Aussteigen
+W07 Mischung aus Basen (MoE aus Drehungen)
+W08 Quantenspaziergang als lokale Mischung
+W09 Amplituden-Normierung vor der Mischung
+W10 Tensornetz-Born-Maschine als Sprachmodell
+W11 Haar-Interferenz-Pooling im CNN
+W12 Unitäre Fastfood-Rekurrenz
+W13 Verschränkte Einbettung (Kronecker)
+W14 Born-Wichtigkeit fürs Ausdünnen
+W15 Training auf Walsh-komprimierten Eingaben
+W16 Schnelle Hadamard-Routine
+W17 z² als Standard-Aktivierung
+W18 JPEG-Messbasis (8×8-DCT + z²)
+W19 Walsh-Pyramide
+W20 QIRE-Kopf hinter einem Sprachmodell
+W21 Destillation in den Strukturkopf
+W22 Gelernte Reihenfolge vor fester Mischung
+W23 Gelernte 1-Bit-Diagonalen
+W24 Vom Dichten zur Struktur abkühlen
+W25 QIRE auf dem Raspberry Pi
+W26 Basen-Ensemble
+I-052 Hadamard-KV-Cache (Flaggschiff)
+I-053 Strukturkopf-Replikation
+I-054 MPO-Kompression
+I-058 Born-Aufmerksamkeit
+X01 Phasen-Fastfood (→ Welle 27.10.)
+X02 QIRE-Adapter + LoRA (→ T-005)
+E3 Abkühlen zur Quantisierung (→ E3)
+K01 Schlüssel-Superposition über Lagen
+K02 Aufgaben-Superposition
+K03 Codebuch ohne Speicher
+K04 Eingefrorene Seed-Aufwärtsschicht
+K05 Cache-Bytes: Rotation, 1-Bit-Skizze
+K06 Haar/Walsh-Basis für Gewichte
+K07 Optimiererzustand rotiert, 2–4 Bit
+K08 Adam in gedrehter Basis
+K09 Born-Normierung der FFN-Mitte
+K10 Born-Stichprobe der FFN-Spalten
+K11 Fliegen-Hash-Kopf
+K12 Bit-Baum / Hadamard-Code als Ausgabe
+K13 Grob-zu-fein-Curriculum
+K14 Wachsendes Modell
+K15 Rotiertes Dropout
+K16 Trotter-Stapel mit Skip
+K17 Zufallsmerkmale + geschlossener Kopf
+K18 2-Bit-Zwilling als Entwurf
+K19 Lokale Blöcke auf der Pixelseite
+K20 Beschränkte Schwellen-Aktivierung
+D1 Unitäre Integer-Netze
+D2 Trotter-Replika-Training
+D3 Lernen ohne Backpropagation
+D4 Dequantisierte Stichproben-Inferenz (Tang)
+D5 Quantenspaziergang auf Graphen
+D6 Messen statt Senden
+D7 Umkehrbare Netze
+D8 Clifford-Kern als Bitrechnung (Gottesman–Knill)
+D9 Magie = Multiplikationen
+D10 Pythagoras-Drehungen
+D11 Messung → Bitstrom (Stochastic Computing)
+D12 Quanten-natürlicher Gradient
+D13 Popcount-Inferenz
+D14 Born-Frühausstieg
+D15 Stochastisches Rechnen mit Born-Bits
+D16 Delta-Mischung für Sensorströme
+D17 Ein Kern, viele Köpfe
+D18 Nur messen, was gebraucht wird
+D19 Energie als Verlustterm
+D20 Lehrer in der Cloud, Schüler auf dem Pi
+D21 Born ohne Multiplizierer
+D22 Modell aus einem Seed
+D23 Modell im Cache
+D24 Bitebenen-Rechnung
+D25 Wächter-Kaskade
+D26 Pi-Schwarm
+D27 QIRE auf dem Mikrocontroller
+D28 Energie-Genauigkeits-Kurve als Hauptergebnis
+P1 Born-Sampling-Matmul (Tang-Dequantisierung)
+P2 Schatten-Attention (Classical Shadows)
+P3 Verschränkungsbudget
+P4 MERA-Netz (Renormierungsgruppe)
+P5 DMRG-Training (lagenweises Sweepen)
+P6 Interferenz-Attention
+P7 Lindblad-Rekurrenz
+P8 Dequantisierungs-These als Rahmen

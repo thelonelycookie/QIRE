@@ -293,6 +293,14 @@ IDEEN = [
        "Kein Lauf, sondern Rahmen der Arbeit: Jeder QIRE-Baustein wird gegen seine härteste klassische Kontrolle gemessen und die Herkunft der Idee belegt.", "Idee", "—", "z_dequantisierung"),
 ]
 
+# Zusatzserien: serien/s_<name>.py mit Liste SERIE (Einträge per _e) -> werden angehängt
+import importlib.util as _ilu
+for _f in sorted((Path(__file__).resolve().parent / "serien").glob("s_*.py")):
+    _spec = _ilu.spec_from_file_location(_f.stem, _f); _m = _ilu.module_from_spec(_spec)
+    _m._e = _e
+    _spec.loader.exec_module(_m)
+    IDEEN.extend(_m.SERIE)
+
 # Status der W-Ideen automatisch: Skript vorhanden -> gebaut
 for _i in IDEEN:
     if _i["id"].startswith("W") and _i["status"] == "geplant" and (ERK / f"{_i['id']}.py").exists():

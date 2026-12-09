@@ -1102,6 +1102,13 @@ def z_dequantisierung(ax):
 
 
 FUNKTIONEN = {k: v for k, v in globals().items() if k.startswith("z_")}
+# Zusatzserien: serien/g_<name>.py definiert z_-Funktionen; Hilfsfunktionen dieses Moduls stehen dort als globale Namen bereit
+import importlib.util as _ilu
+for _f in sorted((HIER / "serien").glob("g_*.py")):
+    _spec = _ilu.spec_from_file_location(_f.stem, _f); _m = _ilu.module_from_spec(_spec)
+    _m.__dict__.update({k: v for k, v in globals().items() if not k.startswith("__")})
+    _spec.loader.exec_module(_m)
+    FUNKTIONEN.update({k: v for k, v in vars(_m).items() if k.startswith("z_")})
 
 
 def zeichne_alle(nur=None):
