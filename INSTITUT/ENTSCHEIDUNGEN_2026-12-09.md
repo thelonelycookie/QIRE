@@ -17,3 +17,5 @@
 8. Ob die Pi-Session antwortet und ob Welle 2 gerechnet wurde, ist unwichtig.
 
 **Namensgebung:** siehe `VORHABEN/QIRE_EDGE.md`. QIRE ist das Framework; QIRE AI (QIRE-LM, QIRE Edge) ist die Anwendung.
+
+**Nachtrag 09.12.:** Der Raspberry Pi tritt in den Hintergrund. Malte hat nur einen, und der läuft fest als Server. Gesucht wird jetzt der Durchbruch aus der Quantenphysik heraus (Ideenserie P).
