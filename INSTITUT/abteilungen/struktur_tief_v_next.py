@@ -13,6 +13,7 @@ AENDERUNGEN
      z²), Kdk (dichter Kopf mit den Bytes von Ks) laufen VOR Kd/Ks/Kcd/Kcs.
   6. Augmentierung (Spiegel + Verschiebung bis 4 Pixel, nur Training), Standard an.
   7. Vorzeichen: A − B, positiv = besser.
+Begründung zur Ratensuche: eine Suche je Zelle über methodik_next.lr_suche_je_zelle (Gitter nach beiden Seiten, Randwarnung); der Tuning-Seed wird vom Aufrufer vergeben und liegt nie bei den Mess-Seeds.
 """
 from __future__ import annotations
 

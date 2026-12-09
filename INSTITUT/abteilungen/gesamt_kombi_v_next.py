@@ -19,6 +19,7 @@ AENDERUNGEN
      verdrahtet die Namen `kombi_m48/kombi_m32/top_48/top_32` fest; ein vollstaendiger Lauf mit anderen m braucht eine Verallgemeinerung von
      `gesamt_kombi.seed_zeile/auswertung/urteil` (Namen aus der Konfiguration statt Literale). Das ist NICHT Teil dieses Entwurfs und im Bericht vermerkt.
   6. Vorzeichen: A − B, positiv = besser.
+Begründung zur Ratensuche: eine Suche je Zelle über methodik_next.lr_suche_je_zelle (Gitter nach beiden Seiten, Randwarnung); der Tuning-Seed wird vom Aufrufer vergeben und liegt nie bei den Mess-Seeds. Stufenmodelle starten mit frischem Kopf (wie `_gerundet` im Original), nur die Winkel stammen vom vollen Modell.
 """
 from __future__ import annotations
 

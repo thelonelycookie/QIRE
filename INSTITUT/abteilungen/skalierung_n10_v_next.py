@@ -15,6 +15,7 @@ AENDERUNGEN
   5. Staerkste Kontrolle zuerst: `haar_klein_sq` (dichte Haar-Mischung mit nur d/16 Zeilen; gleiche Bytes wie Fastfood sind unmoeglich, eine dichte Zeile kostet schon 16x mehr, die Bytes werden ausgewiesen),
      dann pix (linearer Arm). Beide stehen in der Aufgabenreihenfolge VOR den Strukturarmen.
   6. Vorzeichen: A − B, positiv = besser.
+Begründung zur Ratensuche: eine Suche je Zelle über methodik_next.lr_suche_je_zelle (Gitter nach beiden Seiten, Randwarnung); der Tuning-Seed wird vom Aufrufer vergeben und liegt nie bei den Mess-Seeds.
 """
 from __future__ import annotations
 

@@ -15,6 +15,7 @@ AENDERUNGEN
      als Aufgaben VOR den Strukturarmen (kontrollen_zuerst); ein Rauchtest dieser Arme gehoert vor jeden teuren Aufbau.
   6. Augmentierung (optional, Standard an): zufaelliger Spiegel + Verschiebung um bis zu 4 Pixel (nur Training).
   7. Vorzeichen: Differenzen immer „A − B“, positiv = besser (methodik_next.differenz).
+Begründung zur Ratensuche: eine Suche je Zelle über methodik_next.lr_suche_je_zelle (Gitter nach beiden Seiten, Randwarnung); der Tuning-Seed wird vom Aufrufer vergeben und liegt nie bei den Mess-Seeds.
 """
 from __future__ import annotations
 

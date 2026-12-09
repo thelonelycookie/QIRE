@@ -13,6 +13,7 @@ AENDERUNGEN
   5. Staerkste Kontrolle zuerst: `lin` (linearer Kopf direkt auf den Pixeln, kein U), `haar` (feste Zufalls-Orthogonale, wie I-046),
      `blk` (dichte gelernte Orthogonale NUR auf b Koordinaten, b(b-1)/2 <= Winkelbudget: kleines dichtes Modell gleicher Parameter).
   6. Vorzeichen: A − B, positiv = besser.
+Begründung zur Ratensuche: eine Suche je Zelle über methodik_next.lr_suche_je_zelle (Gitter nach beiden Seiten, Randwarnung); der Tuning-Seed wird vom Aufrufer vergeben und liegt nie bei den Mess-Seeds.
 """
 from __future__ import annotations
 

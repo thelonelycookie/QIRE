@@ -9,6 +9,7 @@ Nichts hier rechnet einen Lauf. Es sind kleine, getestete Funktionen:
   4. Kontrollen         kontrollen_zuerst (staerkste Kontrolle zuerst)
   5. Vorzeichen         differenz (immer A - B, positiv = besser)
   6. Zeit               stoppuhr (Minimum ueber Wiederholungen, Thread-Zahl waehlbar)
+Begründung zur Ratensuche: eine Suche je Zelle über methodik_next.lr_suche_je_zelle (Gitter nach beiden Seiten, Randwarnung); der Tuning-Seed wird vom Aufrufer vergeben und liegt nie bei den Mess-Seeds.
 """
 from __future__ import annotations
 
