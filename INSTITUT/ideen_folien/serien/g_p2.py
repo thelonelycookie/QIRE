@@ -92,10 +92,9 @@ def z_p_pfad(ax):
 def z_p_tunnel(ax):
     xs = np.linspace(0, 1, 300)
     y = 3.4 - 1.2 * np.cos(2 * np.pi * 1.5 * xs) * (1 - 0.3 * xs) + 1.6 * np.exp(-((xs - 0.45) / 0.04) ** 2)
-    ax.plot(0.6 + 7.0 * xs, y * 0.8 + 0.6, color=DUNKEL, lw=2.5)
-    ax.annotate("", xy=(5.3, 2.35), xytext=(1.9, 2.35), arrowprops=dict(arrowstyle="->", color=ORANGE, lw=3.5, connectionstyle="arc3,rad=0"), zorder=5)
-    txt(ax, 3.7, 1.9, "Tunnel: mehrere Bits auf einmal", fs=18, color=ORANGE, bold=True)
-    txt(ax, 3.7, 0.8, "Weg", fs=18, color=SG)
+    ax.plot(0.6 + 7.0 * xs, y * 0.6 + 0.5, color=DUNKEL, lw=2.5)
+    ax.annotate("", xy=(5.2, 1.3), xytext=(0.9, 1.3), arrowprops=dict(arrowstyle="->", color=ORANGE, lw=3.5, connectionstyle="arc3,rad=0"), zorder=5)
+    txt(ax, 3.2, 0.7, "Tunnel: mehrere Bits auf einmal", fs=18, color=ORANGE, bold=True)
     box(ax, 10.0, 3.2, 3.4, 1.4, "Barriere schmal\n= Sprung billig", "neu", fs=18)
 
 
@@ -133,7 +132,7 @@ def z_p_symmetrie(ax):
     M = np.zeros((n, n))
     for b in range(2):
         M[b * 4:(b + 1) * 4, b * 4:(b + 1) * 4] = 1
-    BI.raster(ax, 0.8, 0.9, 3.2, np.ones((n, n)) * 0.0 + 0.0, GRAU, gitter=GRAU, lw=0.5)
+    BI.raster(ax, 0.8, 0.9, 3.2, np.ones((n, n)), BLAU, gitter=GRAU, lw=0.5)
     BI.raster(ax, 5.2, 0.9, 3.2, M, ORANGE, gitter=GRAU, lw=0.5)
     txt(ax, 2.4, 4.6, "dicht: n²", fs=19, bold=True)
     txt(ax, 6.8, 4.6, "Blöcke: n²/G", fs=19, bold=True)
@@ -190,15 +189,15 @@ def z_p_pgm(ax):
 
 
 def z_p_eth(ax):
+    th = np.linspace(0, 2 * np.pi, 80)
     for i in range(6):
-        th = np.linspace(0, 2 * np.pi, 80)
-        a = max(0.25, 1.3 - 0.22 * i)
-        b = 0.25 + 0.25 * i
-        b = min(b, a) if i > 3 else b
-        ax.plot(0.9 + i * 1.5 + 0.55 * np.cos(th) * (0.4 + 0.12 * i), 3.2 + 0.55 * np.sin(th) * (1.4 - 0.15 * i), color=ORANGE if i < 4 else GRAU, lw=2.5)
-        txt(ax, 0.9 + i * 1.5, 1.8, f"Lage {i + 1}", fs=16, color=SG)
-    ax.plot([6.9, 6.9], [1.4, 4.8], color=ROT, lw=3, ls="--")
-    txt(ax, 6.9, 4.9, "thermisch: Abbruch", fs=18, color=ROT)
+        x = 1.2 + i * 2.0
+        rx = 0.25 + 0.1 * i
+        ry = max(0.8 - 0.08 * i, 0.5)
+        ax.plot(x + rx * np.cos(th), 3.3 + ry * np.sin(th) * 1.3, color=ORANGE if i < 4 else GRAU, lw=2.5)
+        txt(ax, x, 1.9, f"Lage {i + 1}", fs=17, color=SG)
+    ax.plot([8.0, 8.0], [1.4, 4.2], color=ROT, lw=3, ls="--")
+    txt(ax, 8.0, 4.6, "thermisch: Abbruch", fs=18, color=ROT)
     txt(ax, 6.0, 0.7, "Kovarianz wird kugelrund, nichts Neues", fs=18, color=SG)
 
 
