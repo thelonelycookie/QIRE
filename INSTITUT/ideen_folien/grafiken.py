@@ -703,6 +703,73 @@ def z_ensemble(ax):
     txt(ax, 6.0, 0.4, "Mischungen fest, nur Köpfe gelernt", color=SG)
 
 
+def z_unitaer(ax):
+    xs, bw = fluss(ax, 3.5, [("Hadamard", "neu"), ("±1", "neu"), ("Drehung", "neu"), ("int4", "aus")], x0=0.4, x1=11.6, h=1.4)
+    txt(ax, 6.0, 4.7, "Norm bleibt erhalten: Zahlenbereich vorab bekannt", bold=True)
+    box(ax, 6.0, 1.6, 9.0, 1.0, "ohne Kalibrierung, keine Ausreißer", "aus", fs=20)
+    box(ax, 6.0, 0.45, 9.0, 0.7, "gegen normales Netz mit Kalibrierung, gleiche Bits", "blau", fs=18)
+
+
+def z_replika(ax):
+    for k in range(4):
+        x = 1.8 + k * 1.6
+        box(ax, x, 3.7, 1.2, 1.2, f"Kopie\n{k + 1}", "blau", fs=18)
+        pf(ax, x, 3.05, 7.4, 1.9)
+    for a in range(3):
+        x = 1.8 + a * 1.6
+        ax.annotate("", xy=(x + 1.6 - 0.6, 4.7), xytext=(x + 0.6, 4.7), arrowprops=dict(arrowstyle="<->", color=ORANGE, lw=3))
+    txt(ax, 4.2, 5.0 - 0.1, "Kopplung wächst", color=ORANGE, bold=True, fs=18)
+    box(ax, 9.3, 1.9, 4.0, 1.4, "eine 1-/2-Bit-\nLösung (flach)", "neu", fs=19)
+    txt(ax, 4.2, 0.6, "P Kopien = Zeitscheiben des Annealings", color=SG, fs=18)
+
+
+def z_shift(ax):
+    box(ax, 1.6, 2.5, 2.0, 1.4, "Winkel θ", "ein")
+    box(ax, 5.3, 3.9, 2.8, 1.0, "Vorwärts θ+s", "neu", fs=19)
+    box(ax, 5.3, 1.1, 2.8, 1.0, "Vorwärts θ−s", "neu", fs=19)
+    pf(ax, 2.6, 2.9, 3.9, 3.9); pf(ax, 2.6, 2.1, 3.9, 1.1)
+    pf(ax, 6.7, 3.9, 8.2, 2.9); pf(ax, 6.7, 1.1, 8.2, 2.1)
+    box(ax, 9.8, 2.5, 3.0, 1.4, "Gradient\n= Differenz", "aus", fs=19)
+    kreuz(ax, 5.3, 2.5, 0.5, 0.4)
+    txt(ax, 5.3 + 1.6, 2.5, "kein Rückwärts", color=ROT, bold=True, fs=16)
+
+
+def z_tang(ax):
+    for i in range(8):
+        sel = i in (1, 4, 6)
+        ax.add_patch(Rectangle((0.6 + i * 0.75, 1.6), 0.55, 2.6, fc=P_NEU if sel else "#EEEEEE",
+                               ec=ORANGE if sel else DUNKEL, lw=2.5 if sel else 1.2, zorder=2))
+    txt(ax, 3.6, 4.65, "Spalten von W: gezogen ~ x_i²·‖W_i‖²", bold=True, fs=19)
+    txt(ax, 3.6, 0.9, "nur 10–20 % gelesen", color=SG)
+    pf(ax, 6.9, 2.9, 8.0, 2.9)
+    box(ax, 9.8, 2.9, 3.4, 1.4, "Matrix·Vektor,\nerwartungstreu", "aus", fs=19)
+    box(ax, 9.8, 1.1, 3.4, 1.0, "gegen Top-k, gleichverteilt", "blau", fs=17)
+
+
+def z_walk(ax):
+    pts = [(1.5, 3.9), (3.5, 4.2), (2.5, 2.5), (4.8, 2.6), (3.6, 0.9), (1.4, 1.1)]
+    for a, b in [(0, 1), (0, 2), (1, 3), (2, 3), (2, 5), (3, 4), (4, 5), (1, 2)]:
+        ax.plot([pts[a][0], pts[b][0]], [pts[a][1], pts[b][1]], color=DUNKEL, lw=2, zorder=1)
+    for k, (x, y) in enumerate(pts):
+        ax.add_patch(Circle((x, y), 0.3 + 0.07 * (k % 3), fc=P_NEU, ec=ORANGE, lw=2.5, zorder=3))
+    pf(ax, 5.6, 2.5, 6.6, 2.5)
+    box(ax, 8.0, 3.6, 2.8, 1.2, "feste Walk-\nMischung", "neu", fs=19)
+    box(ax, 8.0, 1.8, 2.8, 1.0, "|ψ|²", "aus")
+    pf(ax, 8.0, 3.0, 8.0, 2.35)
+    box(ax, 11.0, 2.7, 2.0, 1.4, "0 Misch-\nparameter", "ein", fs=16)
+    txt(ax, 8.0, 0.6, "gegen GCN/SGC, gleiche Parameter", color=SG, fs=18)
+
+
+def z_senden(ax):
+    box(ax, 1.7, 2.5, 2.8, 1.6, "Pi\nerste Schichten", "neu", fs=19)
+    for k in range(5):
+        ax.add_patch(Circle((5.3 + k * 0.45, 2.5 + (k % 2) * 0.25 - 0.1), 0.14, fc=ORANGE, ec="none", zorder=4))
+    pf(ax, 3.2, 2.5, 4.9, 2.5); pf(ax, 7.6, 2.5, 8.6, 2.5)
+    txt(ax, 6.2, 3.5, "wenige Born-\nStichproben", fs=18, bold=True)
+    box(ax, 10.2, 2.5, 3.0, 1.6, "Server\nrest. Schichten", "aus", fs=18)
+    box(ax, 6.0, 0.8, 9.0, 0.8, "Genauigkeit gegen gesendete Bytes", "blau", fs=18)
+
+
 FUNKTIONEN = {k: v for k, v in globals().items() if k.startswith("z_")}
 
 

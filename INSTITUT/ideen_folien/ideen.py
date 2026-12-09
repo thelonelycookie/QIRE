@@ -11,9 +11,10 @@ ERK = Path(__file__).resolve().parents[1] / "erkundung"
 STATI = ["Idee", "geplant", "gebaut", "läuft", "grün", "gelb", "rot", "gestrichen", "in Welle 2", "im Flaggschiff"]
 
 
-def _e(id, titel, welle, qb, erkl, test, status, p, z):
+def _e(id, titel, welle, qb, erkl, test, status, p, z, favorit=""):
+    """favorit (optional): Text wie "Malte 09.12." -> Folie zeigt "★ Favorit", Übersicht ein ★."""
     return dict(id=id, titel=titel, welle=welle, quanten_bild=qb, erklaerung=erkl, test=test,
-                status=status, p_vorab=p, zeichne=z)
+                status=status, p_vorab=p, zeichne=z, favorit=favorit)
 
 
 IDEEN = [
@@ -93,7 +94,7 @@ IDEEN = [
        "Gegen Struktur von Anfang an.", "Idee", "—", "z_abkuehlen"),
     _e("W25", "QIRE auf dem Raspberry Pi", "Welle 4 (Ideen 08.12.)", "Messung auf echter Hardware",
        "Das Netz läuft mit Integer-Hadamard auf einem Raspberry Pi. Der Strom wird mit einem USB-Messgerät gemessen.",
-       "mW und Joule je Vorhersage gegen dichtes Netz gleicher Genauigkeit.", "Idee", "—", "z_pi"),
+       "mW und Joule je Vorhersage gegen dichtes Netz gleicher Genauigkeit.", "Idee", "—", "z_pi", favorit="Malte 09.12."),
     _e("W26", "Basen-Ensemble", "Welle 4 (Ideen 08.12.)", "Messung in mehreren Basen",
        "Mehrere zufällige feste Mischungen, nur kleine Köpfe werden gelernt, am Ende wird gemittelt.",
        "Gegen einen Kopf gleicher Gesamtparameterzahl.", "Idee", "—", "z_ensemble"),
@@ -180,6 +181,25 @@ IDEEN = [
     _e("K20", "Beschränkte Schwellen-Aktivierung", "Welle 2", "Sättigung bei Messung",
        "Die Aktivierung z²/(z²+θ²) bleibt immer zwischen 0 und 1. Ohne Ausreißer lässt sie sich mit 3–4 Bit speichern.",
        "Hill gegen GELU, z² und ReLU6 bei 3/4 Bit Aktivierung, bpc gegen Bytes.", "in Welle 2", "35 %", "z_hill"),
+    # ---------------- Welle Durchbruch (09.12.)
+    _e("D1", "Unitäre Integer-Netze", "Durchbruch (09.12.)", "unitäre Gatter erhalten die Norm",
+       "Schichten nur aus Hadamard, ±1-Vorzeichen und Drehungen erhalten die Norm. Der Zahlenbereich ist vorab bekannt, daher int8/int4 ohne Kalibrierung und ohne Ausreißer.",
+       "Genauigkeit in int4 ohne Kalibrierung gegen normales Netz mit Kalibrierung (gleiche Bits).", "Idee", "—", "z_unitaer"),
+    _e("D2", "Trotter-Replika-Training", "Durchbruch (09.12.)", "Pfadintegral / Trotter-Zerlegung",
+       "P gekoppelte Kopien wirken wie Zeitscheiben des Quanten-Annealings. Die Kopplung wächst, die Kopien einigen sich auf eine 1-/2-Bit-Lösung in flachen Minima (Baldassi et al.).",
+       "Gegen STE-Training bei gleichen Bits und gleichen Trainings-FLOPs.", "Idee", "—", "z_replika"),
+    _e("D3", "Lernen ohne Backpropagation", "Durchbruch (09.12.)", "Parameter-Shift-Regel",
+       "Bei Winkel-Schichten folgt der Gradient aus zwei verschobenen Vorwärtsdurchläufen, mit Hadamard-Zufallsrichtungen. Kein Rückwärtsdurchlauf, kaum Speicher.",
+       "Speicher und Genauigkeit gegen Backprop und gegen MeZO/SPSA.", "Idee", "—", "z_shift"),
+    _e("D4", "Dequantisierte Stichproben-Inferenz (Tang)", "Durchbruch (09.12.)", "ℓ²-Stichprobe = Born-Regel",
+       "Matrix·Vektor wird aus Spalten berechnet, gezogen proportional zu x_i²·‖W_i‖², erwartungstreu. Es werden nur 10–20 % der Gewichte gelesen.",
+       "bpc gegen gelesene Bytes, gegen Top-k und gleichverteilte Stichprobe (Verweis K10).", "Idee", "—", "z_tang"),
+    _e("D5", "Quantenspaziergang auf Graphen", "Durchbruch (09.12.)", "Quantenwalk",
+       "Eine feste Walk-Mischung plus |ψ|² dient als Graph-Schicht, mit 0 Mischparametern.",
+       "Gegen GCN/SGC gleicher Parameterzahl auf Graph-Datensätzen (z. B. Cora, Moleküle).", "Idee", "—", "z_walk"),
+    _e("D6", "Messen statt Senden", "Durchbruch (09.12.)", "Messung liefert Schüsse",
+       "Der Pi rechnet die ersten Schichten und schickt nur wenige Born-Stichproben (Bytes) an den Server. Baut auf I-040 auf.",
+       "Genauigkeit gegen gesendete Bytes, gegen Quantisierung/Top-k des Vektors.", "Idee", "—", "z_senden"),
 ]
 
 # Status der W-Ideen automatisch: Skript vorhanden -> gebaut

@@ -79,7 +79,7 @@ def uebersicht(prs, teil, n_teile, ideen):
     for c, b in enumerate([1.2, 7.4, 2.4, 1.3]): t.columns[c].width = Inches(b)
     for r in range(rows):
         t.rows[r].height = Inches(0.27)
-        werte = ["ID", "Titel", "Status", "P"] if r == 0 else [ideen[r - 1]["id"], ideen[r - 1]["titel"], ideen[r - 1]["status"], ideen[r - 1]["p_vorab"]]
+        werte = ["ID", "Titel", "Status", "P"] if r == 0 else [ideen[r - 1]["id"], ("★ " if ideen[r - 1].get("favorit") else "") + ideen[r - 1]["titel"], ideen[r - 1]["status"], ideen[r - 1]["p_vorab"]]
         for c, w in enumerate(werte):
             cell = t.cell(r, c)
             cell.fill.solid(); cell.fill.fore_color.rgb = HELL if r == 0 else RGBColor(255, 255, 255)
@@ -92,6 +92,8 @@ def uebersicht(prs, teil, n_teile, ideen):
 
 def ideenfolie(prs, i):
     f = neue_folie(prs, f"{i['id']} · {i['titel']}")
+    if i.get("favorit"):
+        text(f, 10.3, 0.05, 2.7, 0.4, "★ Favorit", 16, SCHWARZ, fett=True, align=PP_ALIGN.RIGHT)
     png = HIER / "bilder" / f"{i['id']}.png"
     b, h = Image.open(png).size
     hh = 4.3; w = hh * b / h
@@ -102,7 +104,7 @@ def ideenfolie(prs, i):
         p = tf.paragraphs[0] if k == 0 else tf.add_paragraph()
         zeile(f, lab, inh, p)
     text(f, 7.3, 6.95, 5.5, 0.4, f"{i['status']} · P vorab {i['p_vorab']}", 14, GRAU, align=PP_ALIGN.RIGHT)
-    f.notes_slide.notes_text_frame.text = f"{i['erklaerung']}\n\nWelle: {i['welle']}\nHärteste Kontrolle / Test: {i['test']}"
+    f.notes_slide.notes_text_frame.text = f"{i['erklaerung']}\n\nWelle: {i['welle']}\n{('Favorit: ' + i['favorit'] + chr(10)) if i.get('favorit') else ''}Härteste Kontrolle / Test: {i['test']}"
 
 
 def main():
