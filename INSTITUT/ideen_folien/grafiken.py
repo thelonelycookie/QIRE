@@ -770,6 +770,76 @@ def z_senden(ax):
     box(ax, 6.0, 0.8, 9.0, 0.8, "Genauigkeit gegen gesendete Bytes", "blau", fs=18)
 
 
+def z_umkehr(ax):
+    xs = [1.4, 4.0, 6.6, 9.2]
+    for x in xs:
+        box(ax, x, 3.5, 1.8, 1.2, "Schicht", "neu", fs=19)
+    for a, b in zip(xs[:-1], xs[1:]):
+        pf(ax, a + 0.95, 3.8, b - 0.95, 3.8)
+        pf(ax, b - 0.95, 3.2, a + 0.95, 3.2)
+    txt(ax, 5.3, 4.7, "vorwärts", bold=True, fs=18)
+    txt(ax, 5.3, 2.5, "rückwärts neu berechnet, nicht gespeichert", color=BLAU, bold=True, fs=18)
+    box(ax, 5.3, 1.0, 8.0, 0.9, "fast konstanter Speicher, auch auf dem Pi", "aus", fs=19)
+
+
+def z_clifford(ax):
+    fluss(ax, 3.3, [("Eingang\n(Bits)", "ein"), ("XOR /\nParität", "neu"), ("XOR /\nParität", "neu"), ("Ausgang", "aus")], x0=0.4, x1=11.6, h=1.5)
+    txt(ax, 6.0, 4.7, "Clifford-Kern = nur Bitoperationen", bold=True)
+    box(ax, 6.0, 1.3, 9.0, 0.9, "gegen gleiches Netz in Gleitkomma", "blau", fs=19)
+
+
+def z_magie(ax):
+    ax.plot([1.0, 1.0, 7.5], [4.6, 1.0, 1.0], color=DUNKEL, lw=2)
+    xs = np.linspace(1.3, 7.2, 40)
+    ax.plot(xs, 1.4 + 2.8 * (1 - np.exp(-(xs - 1.3) * 0.9)), color=ORANGE, lw=5)
+    ax.plot(xs, 1.4 + 1.6 * (1 - np.exp(-(xs - 1.3) * 0.35)), color=BLAU, lw=5)
+    txt(ax, 4.2, 0.4, "Zahl der Multiplikationen k", color=SG)
+    txt(ax, 6.6, 4.5, "QIRE: Magiewinkel", color=ORANGE, bold=True, fs=18)
+    txt(ax, 6.0, 1.9, "kleines dichtes Netz", color=BLAU, bold=True, fs=18)
+    box(ax, 10.2, 2.8, 3.2, 1.6, "Rest:\nBitoperationen", "aus", fs=19)
+
+
+def z_pythagoras(ax):
+    t = np.linspace(0, np.pi / 2, 50)
+    ax.plot(2.5 + 2.0 * np.cos(t), 0.9 + 2.0 * np.sin(t), color=DUNKEL, lw=2)
+    ax.plot([2.5, 2.5 + 1.6], [0.9, 0.9 + 1.2], color=ORANGE, lw=6)
+    ax.plot([2.5 + 1.6, 2.5 + 1.6], [0.9, 0.9 + 1.2], color=SG, lw=2)
+    ax.plot([2.5, 2.5 + 1.6], [0.9, 0.9], color=SG, lw=2)
+    txt(ax, 3.3, 0.45, "cos = 4/5", fs=18); txt(ax, 5.6, 1.5, "sin\n= 3/5", fs=18)
+    pf(ax, 6.6, 2.5, 7.6, 2.5)
+    box(ax, 9.4, 3.4, 3.6, 1.2, "exakt in Integer", "neu", fs=19)
+    box(ax, 9.4, 1.9, 3.6, 1.0, "keine Rundungsdrift", "aus", fs=19)
+    txt(ax, 9.4, 0.7, "gegen gerundete Gleitkomma-Drehung", color=SG, fs=17)
+
+
+def z_bitstrom(ax):
+    rng = np.random.default_rng(3)
+    for k, (y, p) in enumerate([(4.0, 0.7), (2.7, 0.5)]):
+        for i in range(16):
+            if rng.random() < p:
+                ax.add_patch(Rectangle((0.6 + i * 0.3, y - 0.3), 0.2, 0.6, fc=ORANGE, ec="none", zorder=3))
+            else:
+                ax.add_patch(Rectangle((0.6 + i * 0.3, y - 0.05), 0.2, 0.1, fc=SG, ec="none", zorder=3))
+    txt(ax, 2.9, 4.7, "Bitstrom: Anteil der 1 = p", fs=18, bold=True)
+    pf(ax, 5.7, 3.3, 6.9, 3.3)
+    box(ax, 8.1, 3.3, 2.0, 1.2, "UND", "neu", fs=22, bold=True)
+    pf(ax, 9.2, 3.3, 10.0, 3.3)
+    box(ax, 11.0, 3.3, 1.8, 1.2, "p·q", "aus", fs=20)
+    box(ax, 6.0, 1.0, 9.0, 0.9, "gegen int8: Genauigkeit und Energie", "blau", fs=19)
+
+
+def z_naturgrad(ax):
+    t = np.linspace(0, 1, 60)
+    for k, (x0, c) in enumerate([(1.0, BLAU), (4.4, ORANGE)]):
+        ax.add_patch(matplotlib.patches.Ellipse((x0 + 1.6, 2.6), 3.0, 1.2 if k == 0 else 3.0, angle=30 if k == 0 else 0, fc="none", ec=c, lw=3))
+    ax.plot([1.2, 1.9, 2.3, 2.5, 2.6], [4.2, 3.0, 2.8, 2.45, 2.6], color=BLAU, lw=3, marker="o")
+    ax.plot([4.6, 5.9], [4.0, 2.6], color=ORANGE, lw=3, marker="o")
+    txt(ax, 2.6, 4.75, "Adam: viele Schritte", color=BLAU, bold=True, fs=17)
+    txt(ax, 6.0, 4.75, "natürlich: wenige", color=ORANGE, bold=True, fs=17)
+    pf(ax, 7.8, 2.6, 8.6, 2.6)
+    box(ax, 9.9, 3.2, 3.4, 1.2, "Fubini-Study-\nMetrik", "neu", fs=19)
+    box(ax, 9.9, 1.6, 3.4, 1.0, "weniger Schritte", "aus", fs=19)
+
 FUNKTIONEN = {k: v for k, v in globals().items() if k.startswith("z_")}
 
 
