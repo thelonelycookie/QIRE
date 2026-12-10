@@ -99,9 +99,9 @@ IDEEN = [
        "Mehrere zufällige feste Mischungen, nur kleine Köpfe werden gelernt, am Ende wird gemittelt.",
        "Gegen einen Kopf gleicher Gesamtparameterzahl.", "Idee", "—", "z_ensemble"),
     # ---------------- Flaggschiff, gestrichen, Abgleich
-    _e("I-052", "Hadamard-KV-Cache (Flaggschiff)", "Flaggschiff", "Drehen vor dem Messen",
-       "Der Gedächtnisspeicher des Sprachmodells wird vor dem Ablegen gedreht und grob gerundet. Siehe auch K05.",
-       "Cache mit 2–3 Bit gedreht gegen ungedreht gerundet, bpc gegen Cache-Bytes.", "im Flaggschiff", "—", "z_kv"),
+    _e("I-052", "Hadamard-2-Bit für ein echtes Sprachmodell (Flaggschiff)", "Flaggschiff", "Drehen vor dem Messen",
+       "Jede Gewichtsmatrix von LLäMmlein-120M wird vor dem Runden auf etwa 2 Bit mit einer festen Hadamard-Drehung gedreht (wie QuIP#/QuaRot). Bei gleicher Dateigröße soll das Modell besser bleiben. Die Cache-Variante ist K05.",
+       "Gedreht gegen ungedreht gerundet und gegen dichte Zufallsdrehung, Perplexität bei gleichen Bytes.", "im Flaggschiff", "—", "z_kv"),
     _e("I-053", "Strukturkopf-Replikation", "Flaggschiff", "Messung nach Mischung",
        "Der Strukturkopf-Befund wird auf weiteren Datensätzen wiederholt. Vorregistriert, damit er nicht Zufall war.",
        "Fastfood-Kopf gegen dichten Kopf auf CIFAR-100 und SVHN mit festen Mess-Seeds.", "im Flaggschiff", "—", "z_replikation"),

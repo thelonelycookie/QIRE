@@ -59,7 +59,7 @@ def z_a1_zwei_basen(ax):
 
 # ------------------------------------------------------------------ W03
 def z_a1_born_vs_soft(ax):
-    soft = [0.665, 0.245, 0.090]
+    soft = [0.67, 0.245, 0.090]
     born = [0.643, 0.286, 0.071]
     y0, hm = 1.1, 3.0
     for i in range(3):
@@ -102,12 +102,12 @@ def z_a1_kaskade(ax):
         box(ax, x, 3.6, 2.0, 1.1, f"Lage {i + 1}", "neu" if i < 3 else "grau", fs=20)
         if i < 3:
             pf(ax, x + 1.05, 3.6, x + 1.95, 3.6) if i < 2 else None
-        txt(ax, x, 2.5, "max p = " + ps[i] if i < 3 else "übersprungen", fs=18,
+        txt(ax, x, 2.75, "max p = " + ps[i] if i < 3 else "übersprungen", fs=18,
             color=SG if i == 3 else "black")
-    pf(ax, 7.5, 3.0, 7.5, 1.4, farbe=ORANGE)
-    box(ax, 7.5, 0.85, 3.0, 0.8, "fertig: 0,95 ≥ τ = 0,9", "aus", fs=17)
-    txt(ax, 2.3, 1.3, "zu unsicher", fs=17, color=SG)
-    txt(ax, 4.6, 1.3, "noch unsicher", fs=17, color=SG)
+    pf(ax, 7.5, 2.35, 7.5, 1.5, farbe=ORANGE)
+    box(ax, 7.5, 0.95, 3.4, 0.8, "fertig: 0,95 ≥ τ = 0,9", "aus", fs=17)
+    txt(ax, 1.5, 1.9, "weiter", fs=17, color=SG)
+    txt(ax, 4.5, 1.9, "weiter", fs=17, color=SG)
 
 
 # ------------------------------------------------------------------ W07
@@ -138,7 +138,7 @@ def z_a1_walk(ax):
     for k, t in enumerate([0, 1, 2]):
         p = np.abs(_expm(-1j * A * t) @ psi0) ** 2
         x0 = 0.5 + k * 4.0
-        ax.imshow(p.reshape(n, n) ** 0.5, extent=(x0, x0 + 3.2, 0.9, 4.1), cmap=cm, aspect="auto", zorder=2,
+        ax.imshow((p / p.max()).reshape(n, n) ** 0.4, extent=(x0, x0 + 3.2, 0.9, 4.1), cmap=cm, aspect="auto", zorder=2,
                   vmin=0, vmax=1)
         ax.add_patch(Rectangle((x0, 0.9), 3.2, 3.2, fc="none", ec=DUNKEL, lw=1.5, zorder=3))
         txt(ax, x0 + 1.6, 4.55, f"t = {t}", bold=True)
@@ -165,18 +165,18 @@ def z_a1_norm(ax):
 def z_a1_mps(ax):
     for i in range(8):
         x = 0.9 + i * 1.4
-        box(ax, x, 3.9, 1.0, 0.9, f"A{i + 1}", "neu", fs=17)
-        txt(ax, x, 4.6, f"c{i + 1}", fs=15, color=SG)
+        box(ax, x, 4.1, 1.0, 0.8, f"A{i + 1}", "neu", fs=17)
+        txt(ax, x, 4.75, f"c{i + 1}", fs=15, color=SG)
         if i < 7:
-            pf(ax, x + 0.52, 3.9, x + 0.88, 3.9)
-    txt(ax, 6.0, 3.0, "Vektor läuft durch die Kette, Byte c wählt die Matrix A", fs=17, color=SG)
+            pf(ax, x + 0.52, 4.1, x + 0.88, 4.1)
+    txt(ax, 6.0, 3.5, "Vektor läuft durch die Kette, Byte c wählt die Matrix A", fs=17, color=SG)
     psi = np.array([0.2, -0.6, 0.1, 0.8, -0.3, 0.0, 0.4, -0.1, 0.5])
     p = psi ** 2 / (psi ** 2).sum()
-    txt(ax, 2.9, 2.4, "Amplitude ψ(y)", fs=18)
-    balken(ax, 0.8, 1.2, psi, 4.2, 1.0, BLAU, mx=0.8, bw=0.7)
+    txt(ax, 2.9, 2.85, "Amplitude ψ(y)", fs=18)
+    balken(ax, 0.8, 1.2, psi, 4.2, 0.9, BLAU, mx=0.8, bw=0.7)
     pf(ax, 5.3, 1.3, 6.4, 1.3)
-    txt(ax, 8.9, 2.4, "p = ψ² / Summe", fs=18, color=ORANGE)
-    balken(ax, 6.7, 0.5, p, 4.4, 1.8, ORANGE, mx=p.max(), bw=0.7)
+    txt(ax, 8.9, 2.85, "p = ψ² / Summe", fs=18, color=ORANGE)
+    balken(ax, 6.7, 0.5, p, 4.4, 1.7, ORANGE, mx=p.max(), bw=0.7)
 
 
 # ------------------------------------------------------------------ W11
@@ -205,10 +205,10 @@ def z_a1_unitaer(ax):
     pf(ax, cx, cy, cx + 1.6 * np.cos(ang[0]), cy + 1.6 * np.sin(ang[0]), farbe=ORANGE)
     txt(ax, cx, 0.5, "H·D: nur drehen, Länge bleibt", fs=18, color=ORANGE, bold=True)
     cx2 = 9.0
-    r = np.linspace(0.6, 1.9, 6)
-    a2 = np.deg2rad(np.linspace(20, 300, 6))
-    ax.plot(cx2 + r * np.cos(a2), cy + r * np.sin(a2), "-o", color=BLAU, ms=11, lw=2, zorder=5)
-    pf(ax, cx2, cy, cx2 + r[0] * np.cos(a2[0]), cy + r[0] * np.sin(a2[0]), farbe=BLAU)
+    r = np.linspace(0.5, 1.9, 200)
+    a2 = np.deg2rad(np.linspace(20, 330, 200))
+    ax.plot(cx2 + r * np.cos(a2), cy + r * np.sin(a2), color=BLAU, lw=2, zorder=4)
+    ax.plot(cx2 + r[::40] * np.cos(a2[::40]), cy + r[::40] * np.sin(a2[::40]), "o", color=BLAU, ms=12, zorder=5)
     txt(ax, cx2, 0.5, "dichtes W: Länge wächst", fs=18, color=BLAU, bold=True)
     txt(ax, 6.0, 4.7, "Zustand h Schritt für Schritt", fs=17, color=SG)
 
@@ -222,8 +222,9 @@ def z_a1_kronecker(ax):
     for i, a in enumerate([1, 2]):
         for j, b in enumerate([3, 4, 5]):
             box(ax, 3.4 + j * 1.2, 3.0 - i * 1.1, 1.05, 0.8, str(a * b), "neu", fs=22)
-    txt(ax, 1.8, 4.2, "a", fs=22, bold=True)
-    txt(ax, 0.7, 2.4, "a ⊗ b", fs=19, bold=True, color=ORANGE)
+    txt(ax, 1.8, 4.2, "b →", fs=20, bold=True)
+    txt(ax, 1.8, 0.95, "a", fs=20, bold=True)
+    txt(ax, 0.7, 2.4, "a × b", fs=19, bold=True, color=ORANGE)
     txt(ax, 8.9, 3.9, "gespeichert: 2 + 3 = 5 Zahlen", fs=17, ha="left")
     txt(ax, 8.9, 3.2, "erzeugt: 2 · 3 = 6 Zahlen", fs=17, ha="left", color=ORANGE)
     txt(ax, 8.9, 2.1, "4096 Token, d = 128:", fs=17, ha="left")
@@ -300,7 +301,7 @@ def z_a1_aktivierung(ax):
     ax.plot(X(z), Y(gelu), color=GRAU, lw=4)
     ax.plot(X(z), Y(z ** 2), color=ORANGE, lw=4)
     txt(ax, 6.2, 4.4, "z²", color=ORANGE, bold=True)
-    txt(ax, 6.5, 2.6, "ReLU", color=BLAU, bold=True, fs=17)
+    txt(ax, 2.2, 2.0, "ReLU", color=BLAU, bold=True, fs=17)
     txt(ax, 2.0, 1.0, "GELU", color=SG, bold=True, fs=17)
     txt(ax, 9.7, 4.0, "bei z = −2:", fs=18, bold=True)
     txt(ax, 9.7, 3.3, "ReLU: 0", fs=18, color=BLAU)
@@ -323,7 +324,8 @@ def z_a1_dct(ax):
         for v in range(4):
             p = np.outer(np.cos((2 * xs + 1) * v * np.pi / 16), np.cos((2 * xs + 1) * u * np.pi / 16))
             x0, y0 = 6.4 + v * 0.95, 1.0 + (3 - u) * 0.8
-            ax.imshow(p, extent=(x0, x0 + 0.9, y0, y0 + 0.75), cmap="Greys", aspect="auto", zorder=2)
+            ax.imshow(p, extent=(x0, x0 + 0.9, y0, y0 + 0.75), cmap="Greys", aspect="auto", zorder=2, vmin=-1.2, vmax=1.2)
+            ax.add_patch(Rectangle((x0, y0), 0.9, 0.75, fc="none", ec=GRAU, lw=1, zorder=3))
     txt(ax, 6.0, 0.4, "Block = Mischung dieser Muster; 16 von 64 gezeigt", fs=17, color=SG)
     ax.set_xlim(0, 12); ax.set_ylim(0, 5)
 
@@ -386,7 +388,7 @@ def z_a1_sinkhorn(ax):
                 v = mat[i, j] / mx
                 ax.add_patch(Rectangle((x0 + j * 0.8, 0.9 + (3 - i) * 0.8), 0.8, 0.8, fc=ORANGE, alpha=0.08 + 0.92 * v,
                                        ec=GRAU, lw=0.8, zorder=2))
-        txt(ax, x0 + 1.6, 4.35, tit, fs=17, bold=True)
+        txt(ax, x0 + 1.6, 4.6, tit, fs=17, bold=True)
         if k < 2:
             pf(ax, x0 + 3.45, 2.5, x0 + 3.95, 2.5)
     txt(ax, 6.0, 0.4, "dunkel = Eintrag stark; am Ende genau eine Eins je Zeile und Spalte", fs=15, color=SG)

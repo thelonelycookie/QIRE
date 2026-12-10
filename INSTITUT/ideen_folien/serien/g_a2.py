@@ -69,7 +69,7 @@ def z_a2_w25_leistung(ax):
 
 
 def z_a2_w25_zugriff(ax):
-    _stab(ax, 1.2, 0.9, [0.3, 1.4, 3.7], [BLAU, BLAU, ORANGE], 9.0, 3.6, 3.7, bw=0.55)
+    _stab(ax, 1.2, 0.9, [0.3, 1.4, 3.7], [BLAU, BLAU, ORANGE], 9.0, 3.0, 3.7, bw=0.55)
     for x, s in [(2.7, "Addition"), (6.0, "Multiplikation"), (9.3, "Speicher\nlesen")]:
         txt(ax, x, 0.4, s, fs=18)
     txt(ax, 6.0, 4.6, "Energie je Schritt (nicht maßstäblich)", fs=18, color=SG)
@@ -137,11 +137,11 @@ def z_a2_i053_plan(ax):
 
 def z_a2_i053_v4(ax):
     w = [-2.25, 0.98, 0.81, 0.96]
-    xs = _stab(ax, 1.0, 2.9, w, [ROT if v < 0 else ORANGE for v in w], 8.6, 1.6, 2.5, bw=0.55)
+    xs = _stab(ax, 1.0, 3.0, w, [ROT if v < 0 else ORANGE for v in w], 8.6, 1.6, 2.5, bw=0.55)
     for x, v, e in zip(xs, w, [4, 12, 24, 48]):
-        txt(ax, x, 0.95 if True else 0, f"{e}", fs=19)
-        txt(ax, x, 2.9 + (v / 2.5 * 1.6) + (0.35 if v > 0 else -0.35), f"{v:+.2f}".replace(".", ","), fs=17)
-    txt(ax, 5.3, 0.4, "Epochen", fs=18, color=SG)
+        txt(ax, x, 0.7, f"{e}", fs=19)
+        txt(ax, x, 3.0 + (v / 2.5 * 1.6) + (0.35 if v > 0 else -0.35), f"{v:+.2f}".replace(".", ",").replace("-", "−"), fs=17)
+    txt(ax, 5.3, 0.2, "Epochen", fs=17, color=SG)
     txt(ax, 6.0, 4.7, "Ks − Klin in pp (I-044-v4)", fs=19, bold=True)
 
 
@@ -152,7 +152,7 @@ def z_a2_i054_kette(ax):
     for k in range(4):
         box(ax, 5.2 + k * 1.7, 3.4, 1.1, 1.1, "", "neu")
         if k < 3:
-            ax.plot([5.75 + k * 1.7 + 0.55, 5.2 + (k + 1) * 1.7 - 0.55], [3.4, 3.4], color=DUNKEL, lw=2.5, zorder=3)
+            ax.plot([5.2 + k * 1.7 + 0.55, 5.2 + (k + 1) * 1.7 - 0.55], [3.4, 3.4], color=DUNKEL, lw=3, zorder=3)
     txt(ax, 8.0, 2.4, "Kette kleiner Tensoren", fs=19, bold=True)
     txt(ax, 6.0, 1.3, "Verbindungsdicke χ bestimmt die Qualität", fs=19, color=SG)
 
@@ -164,7 +164,7 @@ def z_a2_i054_zahl(ax):
     txt(ax, 8.5, 0.5, "MPO", fs=19)
     txt(ax, 3.0, 2.8, "1 048 576", fs=19, color="white", bold=True)
     txt(ax, 8.5, 1.8, "16 384", fs=20, bold=True, color=ORANGE)
-    txt(ax, 6.0, 4.7, "Beispiel 1024×1024, χ = 8", fs=18, color=SG)
+    txt(ax, 8.5, 4.4, "Beispiel 1024×1024, χ = 8", fs=18, color=SG)
 
 
 # ============================================================ I-058
@@ -190,9 +190,10 @@ def z_a2_x01_zeiger(ax):
     cx, cy = 3.0, 2.6
     th = np.linspace(0, 2 * np.pi, 100)
     ax.plot(cx + 1.9 * np.cos(th), cy + 1.9 * np.sin(th), color=GRAU, lw=1.8)
-    pf(ax, cx, cy, cx + 1.2, cy + 1.2, lw=3.5, farbe=ORANGE)
+    pf(ax, cx, cy, cx - 0.9, cy + 0.6, lw=3.5, farbe=ORANGE)
+    pf(ax, cx, cy, cx + 0.5, cy - 1.2, lw=3.5, farbe=ORANGE)
     pf(ax, cx, cy, cx + 1.9 * np.cos(0.8), cy + 1.9 * np.sin(0.8), lw=2.2, farbe=BLAU)
-    txt(ax, cx, 0.5, "nur Winkel zählt", fs=19, color=BLAU)
+    txt(ax, cx, 0.45, "blau: gleiche Länge, nur Winkel", fs=17, color=BLAU)
     box(ax, 8.7, 3.8, 5.0 - 1.0, 1.0, "reell: Länge + Vorzeichen", "neu", fs=17)
     box(ax, 8.7, 2.3, 5.0 - 1.0, 1.0, "Phase: nur Winkel", "blau", fs=17)
     txt(ax, 8.7, 0.9, "Quadrieren (z²) fehlt dann", fs=18, color=ROT)
@@ -232,11 +233,11 @@ def z_a2_x02_lora(ax):
 def z_a2_e3_stufen(ax):
     for y in [1.2, 2.4, 3.6, 4.8 - 0.0]:
         ax.plot([0.8, 11.2], [y, y], color=GRAU, lw=1.5, ls=":", zorder=1)
-    t = np.linspace(0, 1, 100)
-    _kurve(ax, 0.8 + 10 * t, 4.6 - 3.0 * t + 0.35 * np.sin(14 * t) * (1 - t), ORANGE, lw=4)
+    t = np.linspace(0, 1, 200)
+    _kurve(ax, 0.8 + 10 * t, 2.4 + 0.6 * np.cos(16 * t) * (1 - t) ** 1.5 * 1.6 + 0.0 * t, ORANGE, lw=4)
+    txt(ax, 1.2, 4.3, "frei: schwankt", fs=18, ha="left")
+    txt(ax, 11.0, 3.1, "rastet ein", fs=18, ha="right")
     txt(ax, 6.0, 0.4, "Zeit →", fs=18, color=SG)
-    txt(ax, 1.6, 4.65, "frei", fs=18, ha="left")
-    txt(ax, 10.6, 1.6, "rastet\nein", fs=18, ha="right")
 
 
 def z_a2_e3_zeitplan(ax):
@@ -267,16 +268,15 @@ def z_a2_e3_beispiel(ax):
 def z_a2_k01_teilen(ax):
     box(ax, 2.0, 2.5, 2.6, 2.6, "eine\nMatrix W", "blau", fs=20)
     for k, y in enumerate([4.0, 2.5, 1.0]):
-        box(ax, 7.0, y, 2.6, 0.95, f"Lage {k + 1}: Schlüssel {k + 1}", "neu", fs=15)
+        box(ax, 7.0, y, 2.6, 0.95, f"Lage {k + 1}: Schlüssel {k + 1}", "neu", fs=17)
         pf(ax, 3.4, 2.5, 5.6, y, lw=2)
-    txt(ax, 10.9, 2.5, "Vorzeichen\n± 1", fs=18, color=SG)
 
 
 def z_a2_k01_zahlen(ax):
     _mat(ax, 0.5, 2.0, [[1, 2], [3, 4]], cs=1.1, fs=24, farbe="#D5E0EF")
     txt(ax, 3.1, 3.1, "mit", fs=19)
-    box(ax, 4.6, 3.1, 1.6, 0.9, "± ± (Eingang)", "grau", fs=15)
-    box(ax, 4.6, 1.9, 1.6, 0.9, "− + (Ausgang)", "grau", fs=15)
+    box(ax, 4.6, 3.1, 1.6, 0.9, "+ − (Eingang)", "grau", fs=16)
+    box(ax, 4.6, 1.9, 1.6, 0.9, "− + (Ausgang)", "grau", fs=16)
     pf(ax, 6.2, 2.5, 7.2, 2.5)
     _mat(ax, 7.4, 1.4, [[-1, 2], [3, -4]], cs=1.1, fs=24, farbe="#FFE0B5")
     txt(ax, 2.0, 0.9, "Wij · s_aus,i · s_ein,j", fs=18, color=SG)
@@ -299,7 +299,7 @@ def z_a2_k02_bytes(ax):
     box(ax, 9.0, 3.6, 1.5, 1.2, "Modell", "blau", fs=15)
     box(ax, 9.0, 1.7, 3.2, 0.8, "+ 3 Schlüssel: 0 Byte", "neu", fs=16)
     txt(ax, 9.0, 0.8, "geteilt: 1 Teil", fs=18)
-    txt(ax, 6.2, 3.6, "→", fs=30)
+    txt(ax, 7.2, 3.6, "→", fs=30)
 
 
 # ============================================================ K03
@@ -317,7 +317,7 @@ def z_a2_k03_gitter(ax):
     rng = np.random.default_rng(4)
     gx, gy = np.meshgrid(np.arange(1.2, 11.0, 1.7), np.arange(1.0, 4.6, 1.2))
     ax.scatter(gx + 0.85 * (np.arange(gx.shape[0])[:, None] % 2), gy, s=110, color=BLAU, zorder=3)
-    px, py = 6.0, 2.6
+    px, py = 5.5, 2.9
     ax.scatter([px], [py], s=260, color=ORANGE, zorder=5)
     d = (gx + 0.85 * (np.arange(gx.shape[0])[:, None] % 2) - px) ** 2 + (gy - py) ** 2
     i = np.unravel_index(d.argmin(), d.shape)
@@ -498,13 +498,12 @@ def z_a2_k12_baum(ax):
         ax.plot([p, x], [3.2, 2.0], color=DUNKEL, lw=2.5); ax.scatter([x], [2.0], s=200, color=BLAU, zorder=5)
     txt(ax, 6.0, 0.9, "Ja/Nein, Ja/Nein, … (8 Fragen)", fs=20, bold=True)
     txt(ax, 6.0, 0.3, "statt 1 aus 256 auf einmal", fs=18, color=SG)
-    txt(ax, 2.0, 4.4, "0 / 1", fs=18, ha="left")
 
 
 def z_a2_k12_code(ax):
     H = [[1, 1, 1, 1], [1, -1, 1, -1], [1, 1, -1, -1], [1, -1, -1, 1]]
-    _mat(ax, 0.8, 1.6, [[("+" if v > 0 else "−") for v in z] for z in H], cs=0.95, fs=24, farbe="#D5E0EF")
-    txt(ax, 2.7, 0.9, "4 Codewörter", fs=18)
+    _mat(ax, 0.8, 1.2, [[("+" if v > 0 else "−") for v in z] for z in H], cs=0.8, fs=24, farbe="#D5E0EF")
+    txt(ax, 2.4, 0.6, "4 Codewörter", fs=18)
     box(ax, 8.2, 3.6, 5.0 - 0.8, 1.2, "je zwei Wörter:\nhalb verschieden", "neu", fs=17)
     box(ax, 8.2, 1.9, 5.0 - 0.8, 1.2, "Fehler in einem\nBit schadet kaum", "aus", fs=17)
 

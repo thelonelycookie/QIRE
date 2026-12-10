@@ -250,7 +250,7 @@ AUSFUEHRLICH = {
         ]),
         _f("W13 – So funktioniert es, zum Mitrechnen", [
             "Token t = 64·i + j wird zum Paar (i, j) von 64 × 64 Möglichkeiten. Zu i gehört ein kleiner Vektor a (8 Zahlen), zu j einer b (16 Zahlen).",
-            "Der Token-Vektor ist das Kronecker-Produkt a ⊗ b: alle Produkte aller Einträge, 8 · 16 = 128 Zahlen.",
+            "Der Token-Vektor ist das Kronecker-Produkt von a und b: alle Produkte aller Einträge, 8 · 16 = 128 Zahlen.",
             "Kleines Beispiel: a = (1, 2), b = (3, 4, 5) ergibt (3, 4, 5, 6, 8, 10). Gespeichert: 5 Zahlen, erzeugt: 6.",
             "Mit Rang r werden r solche Produkte addiert (das ist die Verschränkung). Für r = 4 sind es 6 144 statt 524 288 Zahlen.",
             "Die Ausgabeschicht teilt sich dieselbe erzeugte Tabelle.",
