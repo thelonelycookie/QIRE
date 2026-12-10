@@ -91,7 +91,6 @@ def test_born_softmax():
     assert torch.allclose(p[0], torch.tensor([1., 4., 9.]) / 14, atol=1e-6)
     assert torch.allclose(p[1], torch.full((3,), 1 / 3), atol=1e-6)                # 0/0 abgefangen
     assert torch.allclose(p[2], torch.tensor([0.5, 0.5, 0.0]), atol=1e-6)           # kein Überlauf
-    p.sum().backward() if False else None
     z2 = torch.randn(4, 6, requires_grad=True)
     torch.nn.functional.nll_loss(L.BornSoftmax(log=True)(z2), torch.tensor([0, 1, 2, 3])).backward()
     assert z2.grad.abs().sum() > 0 and torch.isfinite(z2.grad).all()
@@ -142,7 +141,7 @@ def test_floquet_stapel():
     # Periodizität: Lage l und l+T benutzen dasselbe Muster
     k = st.kern
     a = k(x.detach(), vz=st.sig[1], perm=st.tau[1])
-    b = k(x.detach(), vz=st.sig[1 + 3 - 3], perm=st.tau[1])
+    b = k(x.detach(), vz=st.sig[1], perm=st.tau[1])
     assert torch.equal(a, b)
     # Muster 0 = reine Fastfood-Lage
     assert torch.allclose(k(x.detach(), vz=st.sig[0], perm=st.tau[0]), k(x.detach()), atol=1e-6)
