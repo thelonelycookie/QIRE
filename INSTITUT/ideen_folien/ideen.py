@@ -301,6 +301,16 @@ for _f in sorted((Path(__file__).resolve().parent / "serien").glob("s_*.py")):
     _spec.loader.exec_module(_m)
     IDEEN.extend(_m.SERIE)
 
+# Ausführliche Erklärfolien: serien/a_<gruppe>.py mit dict AUSFUEHRLICH = {id: [folie, ...]}
+# folie = dict(titel="...", punkte=["...", ...], bild="z_a_..." oder None)  -> Bild: bilder/<id>_<n>.png
+_AUS = {}
+for _f in sorted((Path(__file__).resolve().parent / "serien").glob("a_*.py")):
+    _spec = _ilu.spec_from_file_location(_f.stem, _f); _m = _ilu.module_from_spec(_spec)
+    _spec.loader.exec_module(_m)
+    _AUS.update(_m.AUSFUEHRLICH)
+for _i in IDEEN:
+    _i["ausfuehrlich"] = _AUS.get(_i["id"], [])
+
 # Status der W-Ideen automatisch: Skript vorhanden -> gebaut
 for _i in IDEEN:
     if _i["id"].startswith("W") and _i["status"] == "geplant" and (ERK / f"{_i['id']}.py").exists():

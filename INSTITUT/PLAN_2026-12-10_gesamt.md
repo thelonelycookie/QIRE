@@ -57,6 +57,18 @@ Welle 3 (W01–W15) ist schon gebaut und wird im jeweils passenden Cluster mitge
 - Pro Cluster gehen 1–2 Sieger weiter. Es gilt das volle Methodik-Profil: Ratengitter, mindestens 3 Zeitpunkte, zweiter Datensatz, Pflichtzählungen, mindestens 10 Mess-Seeds.
 - Parallel laufen die Verbesserungen V05, V09, V13 und I-053-Folge (mit Entwürfen in `VERBESSERUNGEN_ENTWUERFE_2026-12-09.md`).
 
+## Phase 4: Kombinieren der Sieger (das eigentliche Potenzial)
+- **Einzelne Ideen bringen meist wenig.** Der Durchbruch entsteht eher, wenn Sieger gestapelt werden, zum Beispiel Rotation + 2 Bit + Born-Sampling + Spekulation.
+- **Methode:**
+  - Die Gewinne der Sieger werden schrittweise gestapelt, mit Ablation: Jeder Baustein wird einzeln weggelassen.
+  - Dabei wird geprüft, ob sich die Gewinne addieren oder gegenseitig auslöschen.
+- **Ziel:** ein „QIRE-Stapel“ als Kandidat für das Pi-Großmodell.
+
+## Rückkopplung: neue Ideen aus Ergebnissen
+- Nach jedem Cluster gibt es 15 Minuten Ideenrunde: Warum hat etwas funktioniert oder versagt? Daraus entstehen neue Folien.
+- Auch rote Ergebnisse werden für die Arbeit genutzt: Sie zeigen ehrlich, wo die Grenze von QIRE liegt.
+- Für jede Idee werden Vorab-Wahrscheinlichkeit und Ergebnis festgehalten (Brier-Wert, METHODIK 5). Mit der Zeit lernen wir so, welche Ideenart trägt.
+
 ## Parallel: Theorie (Klasse T)
 - F01–F09, F03 als Garantie für P1, P8 als roter Faden der Arbeit.
 - Prüfung aller Literaturangaben: Die Serien V/P/L/TR/F sind teils aus dem Gedächtnis zitiert.

@@ -1126,5 +1126,28 @@ def zeichne_alle(nur=None):
     print("Bilder:", len(IDEEN) if not nur else len(nur))
 
 
+def zeichne_details(nur=None):
+    """Bilder der ausführlichen Folien: bilder/<id>_<n>.png (n ab 1)."""
+    sys.path.insert(0, str(HIER))
+    from ideen import IDEEN
+    k = 0
+    for i in IDEEN:
+        if nur and i["id"] not in nur:
+            continue
+        for n, fo in enumerate(i.get("ausfuehrlich", []), 1):
+            if not fo.get("bild"):
+                continue
+            fig = plt.figure(figsize=(W, H))
+            ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, W); ax.set_ylim(0, H); ax.axis("off")
+            FUNKTIONEN[fo["bild"]](ax)
+            fig.savefig(HIER / "bilder" / f"{i['id']}_{n}.png", dpi=200)
+            plt.close(fig); k += 1
+    print("Detailbilder:", k)
+
+
 if __name__ == "__main__":
-    zeichne_alle(set(sys.argv[1:]) or None)
+    a = sys.argv[1:]
+    if a and a[0] == "--details":
+        zeichne_details(set(a[1:]) or None)
+    else:
+        zeichne_alle(set(a) or None)

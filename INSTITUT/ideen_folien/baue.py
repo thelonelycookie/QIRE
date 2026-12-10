@@ -107,6 +107,25 @@ def ideenfolie(prs, i):
     f.notes_slide.notes_text_frame.text = f"{i['erklaerung']}\n\nWelle: {i['welle']}\n{('Favorit: ' + i['favorit'] + chr(10)) if i.get('favorit') else ''}Härteste Kontrolle / Test: {i['test']}"
 
 
+def detailfolie(prs, i, n, fo):
+    f = neue_folie(prs, f"{i['id']} · {fo['titel']}")
+    text(f, 0.5, 0.95, 12.3, 0.4, f"{i['titel']} – Erklärung {n}/{len(i['ausfuehrlich'])}", 14, GRAU)
+    png = HIER / "bilder" / f"{i['id']}_{n}.png"
+    mit_bild = bool(fo.get("bild")) and png.exists()
+    breite = 6.0 if mit_bild else 12.3
+    if mit_bild:
+        b, h = Image.open(png).size
+        w = 6.4; hh = w * h / b
+        f.shapes.add_picture(str(png), Inches(6.6), Inches(1.5), Inches(w), Inches(hh))
+    tb = f.shapes.add_textbox(Inches(0.5), Inches(1.5), Inches(breite), Inches(5.6))
+    tf = tb.text_frame; tf.word_wrap = True
+    for k, s in enumerate(fo["punkte"]):
+        p = tf.paragraphs[0] if k == 0 else tf.add_paragraph()
+        r = p.add_run(); r.text = "• " + s
+        r.font.name, r.font.size, r.font.color.rgb = "Calibri", Pt(16 if mit_bild else 18), SCHWARZ
+        p.space_after = Pt(6)
+
+
 def main():
     prs = Presentation()
     prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
@@ -117,6 +136,8 @@ def main():
         uebersicht(prs, n, len(teile), t)
     for i in IDEEN:
         ideenfolie(prs, i)
+        for n, fo in enumerate(i.get("ausfuehrlich", []), 1):
+            detailfolie(prs, i, n, fo)
     prs.save(HIER / "IDEEN_QIRE.pptx")
     print("gespeichert:", len(prs.slides), "Folien")
 
