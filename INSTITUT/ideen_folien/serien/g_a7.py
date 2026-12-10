@@ -22,9 +22,9 @@ def z_a7_pgm(ax):
     txt(ax, 5.8, 3.5, "G^(-1/2)", fs=18)
     o2 = (7.4, 1.1)
     pf(ax, o2[0], o2[1], o2[0] + 3.6, o2[1], lw=3, farbe=BLAU)
-    pf(ax, o2[0], o2[1], o2[0], o2[1] + 3.6, lw=3, farbe=ORANGE)
+    pf(ax, o2[0], o2[1], o2[0], o2[1] + 3.1, lw=3, farbe=ORANGE)
     txt(ax, o2[0] + 3.9, o2[1], "A'", bold=True, color=BLAU)
-    txt(ax, o2[0], o2[1] + 3.95, "B'", bold=True, color=ORANGE)
+    txt(ax, o2[0] + 0.4, o2[1] + 3.3, "B'", bold=True, color=ORANGE)
     txt(ax, 9.0, 0.35, "nachher: Überlapp 0", fs=18)
 
 
@@ -38,11 +38,10 @@ def z_a7_eth(ax):
         a = 0.6 * (1 - i / 4)
         ax.plot(x0 + px * np.cos(a) - py * np.sin(a), 3.0 + px * np.sin(a) + py * np.cos(a),
                 color=ORANGE if i < 4 else GRAU, lw=3)
-        txt(ax, x0, 1.5, f"Lage {i * 2 + 1}", fs=18, color=SG)
+        txt(ax, x0, 1.5, f"Lage {i * 2 + 1}" + ("\n(rund)" if i == 4 else ""), fs=18, color=SG)
     ax.plot([9.45, 9.45], [1.0, 4.4], color=DUNKEL, lw=2.5, ls="--")
     txt(ax, 10.6, 4.5, "Abbruch", fs=18, bold=True)
     txt(ax, 1.3, 4.3, "schief", fs=18)
-    txt(ax, 10.6, 4.0, "rund", fs=18, color=SG)
     txt(ax, 6.0, 0.5, "Form der Aktivierungs-Streuung", fs=18, color=SG)
 
 
@@ -136,10 +135,10 @@ def z_a7_tr_skizze2(ax):
         balken(ax, off + 0.3, 1.8, m, 2.2, 2.2, GRAU, mx=2, bw=0.7)
         pf(ax, off + 2.7, 2.9, off + 3.2, 2.9, lw=2.5)
         for i, v in enumerate(z):
-            _stab(ax, off + 3.6 + i * 0.55 + 0.27, 1.8, v, ORANGE if i == 0 else BLAU, 2, 2.2, w=0.4)
-        ax.plot([off + 3.6, off + 5.8], [1.8, 1.8], color=DUNKEL, lw=1.5)
+            _stab(ax, off + 3.5 + i * 0.5 + 0.25, 1.8, v, ORANGE if i == 0 else BLAU, 2, 2.2, w=0.4)
+        ax.plot([off + 3.5, off + 5.5], [1.8, 1.8], color=DUNKEL, lw=1.5)
         txt(ax, off + 1.4, 1.35, "m", fs=18, color=SG)
-        txt(ax, off + 4.7, 1.35, "H·m/2", fs=18, color=SG)
+        txt(ax, off + 4.5, 1.35, "H·m/2", fs=18, color=SG)
     txt(ax, 6.0, 0.5, "orange = der eine behaltene Wert", fs=18, color=SG)
 
 
@@ -296,7 +295,7 @@ def z_a7_tr_tokenwahl(ax):
                                    ec=DUNKEL if gez else SG, lw=1.5 if gez else 1.0, ls="-" if gez else "--", zorder=2))
     for xa, xb in [(2.6, 5.4), (6.6, 9.4)]:
         pf(ax, xa, 2.4, xb, 2.4, lw=2.5)
-    txt(ax, 6.0, 0.5, "4 von 6 Token überspringen die Mitte", fs=18, color=SG)
+    txt(ax, 6.0, 0.25, "4 von 6 Token überspringen die Mitte", fs=18, color=SG)
 
 
 # ---------------------------------------------------------------- TR15
