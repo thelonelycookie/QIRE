@@ -34,7 +34,6 @@ def z_a3_wachsen(ax):
 
 
 def z_a3_wachsen_kosten(ax):
-    _achsen(ax, 1.2, 1.0, 5.2, 3.2, "Trainingsschritte", "Kosten je Schritt") if "_achsen" in globals() else None
     ax.plot([1.2, 1.2, 6.4], [4.2, 1.0, 1.0], color=DUNKEL, lw=1.8)
     txt(ax, 3.8, 0.45, "Trainingsschritte", fs=18)
     txt(ax, 0.6, 2.6, "Kosten je Schritt", fs=18, rot=90)
@@ -470,7 +469,7 @@ def z_a3_bitstrom_fehler(ax):
     ax.plot(1.2 + L * 6.8, 0.9 + 3.2 * 0.5 / np.sqrt(L * 20 + 0.2) * 0.9, color=ORANGE, lw=4)
     txt(ax, 4.6, 0.35, "Bitstromlänge", fs=18)
     txt(ax, 0.55, 2.6, "Zufallsfehler", fs=18, rot=90)
-    box(ax, 10.2, 3.6, 3.2, 1.7, "Fehler ∼ 1/√Länge\n(Skizze)", "grau", fs=17)
+    box(ax, 10.2, 3.6, 3.2, 1.7, "Fehler ~ 1/√Länge\n(Skizze)", "grau", fs=17)
     box(ax, 10.2, 1.6, 3.2, 1.4, "lang = genau,\nlang = langsam", "neu", fs=17)
 
 

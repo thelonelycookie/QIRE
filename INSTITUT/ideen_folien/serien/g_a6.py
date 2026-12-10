@@ -19,7 +19,7 @@ def z_a6_logits_koeff(ax):
     pf(ax, 6.6, 2.4, 7.5, 2.4)
     txt(ax, 9.6, 4.6, "Koeffizienten", bold=True)
     _bars(ax, 7.8, 1.0, [8, 4, 4, 0], 2.8, 8, ORANGE, dx=1.0, farben=[ORANGE, ORANGE, ORANGE, GRAU])
-    txt(ax, 10.6, 0.5, "weglassen", fs=17, color=SG)
+    txt(ax, 10.8, 0.5, "weglassen", fs=17, color=SG)
 
 
 def z_a6_skizze_bindung(ax):
@@ -65,10 +65,10 @@ def z_a6_slice_kanaele(ax):
     farben = [ORANGE] * 6 + [GRAU, GRAU]
     _bars(ax, 0.6, 1.0, v, 3.0, 1.0, ORANGE, dx=1.0, bw=0.7, farben=farben, fmt="{:g}", fs=15)
     txt(ax, 4.0, 4.7, "mittlere Energie je Kanal", bold=True, fs=18)
-    kreuz(ax, 6.95, 1.5, 0.3, 0.3)
-    kreuz(ax, 7.95, 1.5, 0.3, 0.3)
+    kreuz(ax, 6.95, 2.3, 0.3, 0.3)
+    kreuz(ax, 7.95, 2.3, 0.3, 0.3)
     pf(ax, 9.0, 2.6, 9.7, 2.6)
-    box(ax, 11.0, 2.6, 2.0, 1.2, "6 von 8\nbleiben", "neu", fs=17)
+    box(ax, 10.9, 2.6, 1.8, 1.2, "6 von 8\nbleiben", "neu", fs=17)
     txt(ax, 7.4, 0.4, "streichen", fs=17, color=ROT)
 
 
@@ -89,11 +89,11 @@ def z_a6_evict_cache(ax):
     v = [0.3, 0.9, 0.1, 0.6, 0.2, 0.8, 0.05, 0.5]
     keep = sorted(v)[-4:]
     farben = [ORANGE if x in keep else GRAU for x in v]
-    _bars(ax, 0.5, 1.0, v, 3.0, 1.0, ORANGE, dx=1.1, bw=0.8, farben=farben, fs=15)
+    _bars(ax, 0.5, 1.0, v, 3.0, 1.0, ORANGE, dx=1.0, bw=0.75, farben=farben, fs=15)
     txt(ax, 4.5, 4.7, "Gewicht je Cache-Eintrag", bold=True, fs=18)
-    pf(ax, 9.5, 2.6, 10.1, 2.6)
-    box(ax, 11.3, 3.4, 1.9, 1.0, "4 bleiben", "neu", fs=17)
-    box(ax, 11.3, 1.8, 1.9, 1.0, "4 fliegen", "grau", fs=17)
+    pf(ax, 8.7, 2.6, 9.3, 2.6)
+    box(ax, 10.7, 3.4, 2.0, 1.0, "4 bleiben", "neu", fs=17)
+    box(ax, 10.7, 1.8, 2.0, 1.0, "4 fliegen", "grau", fs=17)
     txt(ax, 4.5, 0.4, "orange = behalten", fs=17, color=SG)
 
 
@@ -127,7 +127,7 @@ def z_a6_walsh_pos(ax):
     BI.raster(ax, 0.8, 0.7, 3.8, M, ORANGE, gitter=GRAU, lw=0.8)
     txt(ax, 2.7, 4.8, "Stelle k →", fs=17)
     txt(ax, 0.35, 2.6, "Position p", fs=17, rot=90)
-    ax.add_patch(Rectangle((0.8, 0.7 + 3.8 * 3 / 8), 3.8, 3.8 / 8, fc="none", ec=ROT, lw=3, zorder=6))
+    ax.add_patch(Rectangle((0.8, 0.7 + 3.8 * 2 / 8), 3.8, 3.8 / 8, fc="none", ec=ROT, lw=3, zorder=6))
     txt(ax, 8.0, 3.8, "orange = +1, weiß = −1", fs=18)
     txt(ax, 8.0, 2.8, "rot: p = 5", fs=18, color=ROT)
     txt(ax, 8.0, 1.8, "k niedrig: langsam", fs=18, color=SG)
@@ -211,7 +211,7 @@ def z_a6_pfade_ziehen(ax):
     for i, lab in enumerate(["000", "001", "010", "011", "100", "101", "110", "111"]):
         txt(ax, 1.0 + i * 1.2, 0.8, lab, fs=13, color=SG)
     txt(ax, 5.0, 4.7, "Pfade und ihre Wahrscheinlichkeit in %", fs=17, bold=True)
-    box(ax, 11.2, 3.0, 1.9, 1.2, "2 von 8\ngerechnet", "neu", fs=15)
+    box(ax, 11.1, 3.0, 1.7, 1.2, "2 von 8\ngerechnet", "neu", fs=15)
 
 
 def z_a6_tunnel_sprung(ax):
@@ -223,8 +223,8 @@ def z_a6_tunnel_sprung(ax):
     i1, i2 = 60, 240
     ax.scatter([X0 + x[i1] * Bx], [Y0 + y[i1] * By + 0.15], s=200, color=ROT, zorder=5)
     ax.scatter([X0 + x[i2] * Bx], [Y0 + y[i2] * By + 0.15], s=200, color=ORANGE, zorder=5)
-    ax.annotate("", xy=(X0 + x[i2] * Bx, Y0 + 3.6), xytext=(X0 + x[i1] * Bx, Y0 + 3.6),
-                arrowprops=dict(arrowstyle="-|>", lw=3, color=ORANGE, connectionstyle="arc3,rad=-0.3"))
+    ax.annotate("", xy=(X0 + x[i2] * Bx, Y0 + 2.7), xytext=(X0 + x[i1] * Bx, Y0 + 2.7),
+                arrowprops=dict(arrowstyle="-|>", lw=3, color=ORANGE, connectionstyle="arc3,rad=-0.35"))
     txt(ax, X0 + 3.5, 4.7, "Tunnelschritt über die Barriere", fs=18, bold=True)
     txt(ax, 10.2, 3.2, "Barriere", fs=19, color=SG)
     txt(ax, 10.2, 2.3, "schmal und hoch", fs=18, color=SG)
@@ -256,18 +256,18 @@ def z_a6_wigner_ziehen(ax):
 
 def z_a6_zirkulante(ax):
     n = 4
-    s = 1.0
+    s = 0.8
     cols = [ORANGE, BLAU, GRAU, ROT]
-    X0, Y0 = 0.7, 1.2
+    X0, Y0 = 0.7, 0.8
     for i in range(n):
         for j in range(n):
             ax.add_patch(Rectangle((X0 + j * s, Y0 + (n - 1 - i) * s), s, s, fc=cols[(j - i) % n], ec=DUNKEL, lw=1.2, alpha=0.8))
-    txt(ax, X0 + 2, 5.0 - 0.45, "16 Felder, nur 4 Zahlen", fs=17, bold=True)
-    pf(ax, 5.2, 3.2, 6.3, 3.2)
-    txt(ax, 5.75, 3.8, "Fourier", fs=16, color=SG)
+    txt(ax, X0 + 1.6, 4.5, "16 Felder, nur 4 Zahlen", fs=17, bold=True)
+    pf(ax, 4.5, 2.5, 6.0, 2.5)
+    txt(ax, 5.25, 3.0, "Fourier", fs=16, color=SG)
     for k in range(4):
-        box(ax, 7.2 + k * 1.2, 3.2 - k * 0.0, 0.9, 0.9, "1×1", "neu", fs=15)
-    txt(ax, 9.3, 2.2, "4 unabhängige Blöcke", fs=17, color=SG)
+        box(ax, 7.2 + k * 1.2, 2.5, 0.9, 0.9, "1×1", "neu", fs=15)
+    txt(ax, 9.3, 1.6, "4 unabhängige Blöcke", fs=17, color=SG)
 
 
 def z_a6_seed_senden(ax):
@@ -296,7 +296,7 @@ def z_a6_wasserstand(ax):
     txt(ax, 6.9, 1.35, "Wasserstand 1", fs=16, color=ROT, ha="left")
     for i, (e, b) in enumerate(zip(ev, bits)):
         txt(ax, 1.25 + i * 1.3, 0.55, f"{b} Bit", fs=17, bold=True, color=ORANGE)
-        txt(ax, 1.25 + i * 1.3, 4.2 if i == 0 else 1.0 + e / 16 * 3.2 + 0.3, f"{e:g}", fs=16)
-    txt(ax, 3.5, 4.8, "Eigenwerte der Richtungen", fs=17, bold=True)
+        txt(ax, 1.25 + i * 1.3, 4.5 if i == 0 else 1.0 + e / 16 * 3.2 + 0.3, f"{e:g}", fs=16)
+    txt(ax, 5.2, 4.7, "Eigenwerte der Richtungen", fs=17, bold=True)
     box(ax, 10.2, 3.2, 3.0, 1.1, "3 Bit,\nFehler 3,25", "neu", fs=16)
     box(ax, 10.2, 1.8, 3.0, 1.1, "4 Bit,\nFehler 5,31", "blau", fs=16)

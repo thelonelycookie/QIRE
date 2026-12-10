@@ -51,7 +51,7 @@ def z_a5_potenz(ax):
     ax.plot(xs, 4.0 - 0.45 * (xs - 2.0), "o-", color=BLAU, lw=3, ms=10, zorder=4)
     ax.plot(xs, 3.4 - 0.45 * (xs - 2.0), "o-", color=ORANGE, lw=3, ms=10, zorder=4)
     txt(ax, 6.9, 3.35, "dicht", fs=17, color=BLAU, bold=True)
-    txt(ax, 6.9, 1.7, "Struktur", fs=17, color=ORANGE, bold=True)
+    txt(ax, 5.2, 1.4, "Struktur", fs=17, color=ORANGE, bold=True)
     txt(ax, 4.2, 4.65, "4 Größen, je ×2", fs=16, color=SG)
     box(ax, 10.1, 3.6, 3.4, 1.1, "Steigung =\nExponent", "aus", fs=17)
     box(ax, 10.1, 2.1, 3.4, 1.1, "Höhe =\nVorfaktor", "aus", fs=17)
@@ -77,12 +77,12 @@ def z_a5_butterfly(ax):
     xa, xb, xc = 1.2, 4.6, 8.0
     for y in ys:
         ax.plot([xa, xc + 0.9], [y, y], color=SG, lw=1.5, zorder=1)
-    for (i, j) in [(0, 1), (2, 3)]:
-        ax.add_patch(Rectangle((xa + 0.9, ys[j] - 0.3), 1.0, ys[i] - ys[j] + 0.6, fc=P_NEU, ec=ORANGE, lw=2.5, zorder=3))
-    for (i, j) in [(0, 2), (1, 3)]:
-        ax.add_patch(Rectangle((xb + 0.9, ys[j] - 0.3), 1.0, ys[i] - ys[j] + 0.6, fc=P_NEU, ec=ORANGE, lw=2.5, zorder=3))
+    for xs_, prs in [(xa + 1.4, [(0, 1), (2, 3)]), (xb + 0.9, [(0, 2)]), (xb + 1.9, [(1, 3)])]:
+        for (i, j) in prs:
+            ax.plot([xs_, xs_], [ys[i], ys[j]], color=ORANGE, lw=6, zorder=3)
+            ax.plot([xs_] * 2, [ys[i], ys[j]], "o", color=ORANGE, ms=14, zorder=4)
     for x in (xa + 1.4, xb + 1.4):
-        txt(ax, x, 4.75, "Paar-\nDrehung", fs=15)
+        txt(ax, x + 0.5 * (x > 4), 4.75, "Paar-\nDrehung", fs=15)
     txt(ax, 6.0, 0.35, "Hadamard: jedes Paar fest 45°  |  Butterfly: Winkel lernbar", fs=16, bold=True)
     box(ax, 11.3, 3.1, 1.2, 1.2, "θ = 45°\nfest", "neu", fs=15)
     box(ax, 11.3, 1.5, 1.2, 1.2, "θ = ?\nlernbar", "blau", fs=15)
@@ -97,15 +97,15 @@ def z_a5_luecke(ax):
         txt(ax, x0 + 1.4, 4.45, name, fs=19, bold=True, color=farbe)
         txt(ax, x0 + 0.65, 0.4, "Train", fs=15); txt(ax, x0 + 2.15, 0.4, "Test", fs=15)
         yl = 0.8 + te - 0.8 + 0.8
-    txt(ax, 3.3, 3.85, "große\nLücke", fs=16, color=ROT)
-    txt(ax, 8.1, 3.1, "kleine\nLücke?", fs=16, color=ORANGE, bold=True)
-    txt(ax, 6.0, 4.95, "Fehler", fs=15, color=SG)
+    txt(ax, 1.6, 3.0, "große\nLücke", fs=16, color=ROT)
+    txt(ax, 6.2, 2.6, "kleine\nLücke?", fs=16, color=ORANGE, bold=True)
+    txt(ax, 0.55, 4.6, "Fehler", fs=15, color=SG)
     txt(ax, 11.4, 2.3, "Hoffnung,\nnicht\ngemessen", fs=14, color=SG)
 
 
 # ------------------------------------------------------------ F09
 def z_a5_grad(ax):
-    xs = [1.4, 4.2, 7.0, 9.8]
+    xs = [1.4, 4.1, 6.8, 9.5]
     gr = ["x", "x²", "x⁴", "x⁸"]
     for k, x in enumerate(xs):
         box(ax, x, 3.3, 2.0, 1.2, gr[k], "neu" if k else "ein", fs=24, bold=True)
@@ -113,7 +113,7 @@ def z_a5_grad(ax):
         ax.add_patch(Rectangle((x - 0.45, 0.4), 0.9, 0.18 * 2 ** k + 0.15, fc=ORANGE, ec="none", zorder=2))
     for a, b in zip(xs[:-1], xs[1:]):
         pf(ax, a + 1.05, 3.3, b - 1.05, 3.3)
-    txt(ax, 11.6, 1.2, "Grad\nverdoppelt\nsich", fs=15, color=SG)
+    txt(ax, 11.3, 0.9, "Grad\nwächst\n×2", fs=14, color=SG)
 
 
 # ------------------------------------------------------------ F10
@@ -128,7 +128,6 @@ def z_a5_anomalie(ax):
         _bars(ax, off, 3.0, sig, 5.0, 0.75, farbe, mx=3.0, bw=0.6)
         sp = (H @ sig) ** 2
         _bars(ax, off, 0.5, sp, 5.0, 1.7, farbe, mx=(H @ norm).__pow__(2).max(), bw=0.6)
-    txt(ax, 3.0, 2.85, "Fenster", fs=14, color=SG, ha="center")
     txt(ax, 3.0, 0.2, "Energie je Basis (z²)", fs=14, color=SG)
     txt(ax, 9.0, 0.2, "Energie verteilt sich", fs=14, color=ROT)
 
@@ -241,9 +240,9 @@ def z_a5_ausreisser_dp(ax):
         txt(ax, x0 + 2.4, 4.8, name, fs=18, bold=True, color=farbe)
         _bars(ax, x0, y, w, 4.8, 1.8, farbe, mx=5.0, bw=0.6)
         ax.plot([x0, x0 + 4.8], [y + 1.8 * np.abs(w).max() / 5.0] * 2, color=SG, ls="--", lw=1.5)
-    txt(ax, 2.9, 1.9, "Spitze → viel\nRauschen nötig", fs=16, color=ROT)
-    txt(ax, 8.9, 1.9, "flach → weniger\nRauschen reicht", fs=16, color=ORANGE, bold=True)
-    txt(ax, 6.0, 0.5, "Rauschen richtet sich nach dem größten Wert (gestrichelt)", fs=15, color=SG)
+    txt(ax, 2.9, 1.5, "Spitze → viel\nRauschen nötig", fs=16, color=ROT)
+    txt(ax, 8.9, 1.2, "flach → weniger\nRauschen reicht", fs=16, color=ORANGE, bold=True)
+    txt(ax, 6.0, 0.3, "Rauschen richtet sich nach dem größten Wert (gestrichelt)", fs=15, color=SG)
 
 
 # ------------------------------------------------------------ F18
@@ -269,13 +268,13 @@ def z_a5_ausreisser_akt(ax):
     r = _had(n) @ v / np.sqrt(n)
     for x0, w, farbe, name in [(0.5, v, ROT, "ohne Drehung"), (6.5, r, ORANGE, "mit Drehung")]:
         txt(ax, x0 + 2.4, 4.7, name, fs=18, bold=True, color=farbe)
-        _bars(ax, x0, 1.5, w, 4.8, 2.8, farbe, mx=6.0, bw=0.6)
-        top = 1.5 + 2.8 * np.abs(w).max() / 6.0
+        _bars(ax, x0, 2.6, w, 4.8, 1.9, farbe, mx=6.0, bw=0.6)
+        top = 2.6 + 1.9 * np.abs(w).max() / 6.0
         for k in range(1, 5):
-            yy = 1.5 + (top - 1.5) * k / 4 * (1 if True else 0)
+            yy = 2.6 + (top - 2.6) * k / 4
             ax.plot([x0, x0 + 4.8], [yy, yy], color=SG, lw=0.9, ls=":", zorder=1)
-    txt(ax, 2.9, 0.7, "4 Bit = 16 Stufen\nzu grob für Kleine", fs=15, color=ROT)
-    txt(ax, 8.9, 0.7, "gleiche 16 Stufen\nfür alle genutzt", fs=15, color=ORANGE, bold=True)
+    txt(ax, 2.9, 0.8, "4 Bit = 16 Stufen\nzu grob für Kleine", fs=15, color=ROT)
+    txt(ax, 8.9, 0.8, "gleiche 16 Stufen\nfür alle genutzt", fs=15, color=ORANGE, bold=True)
 
 
 # ------------------------------------------------------------ L02
@@ -332,9 +331,9 @@ def z_a5_walsh_wort(ax):
     txt(ax, 2.6, 0.2, "8 feste Zeilen", fs=14, color=SG)
     zeile = H[5]
     txt(ax, 5.8, 3.3, "Wort Nr. 5", fs=18, bold=True)
-    pf(ax, 5.0, 2.8, 5.0, 2.3, lw=1)
-    _bars(ax, 5.1, 1.6, zeile, 3.0, 0.8, ORANGE, mx=1.0, bw=0.7)
-    txt(ax, 6.6, 0.6, "× kleine Diagonale\n(gelernt)", fs=15)
+    pf(ax, 4.9, 3.0, 4.9, 2.7, lw=1)
+    _bars(ax, 5.1, 2.2, zeile, 3.0, 0.8, ORANGE, mx=1.0, bw=0.7)
+    txt(ax, 6.6, 0.7, "× kleine Diagonale\n(gelernt)", fs=15)
     box(ax, 10.7, 3.2, 2.3, 1.3, "kein\nTabellen-\nSpeicher", "neu", fs=16)
 
 
