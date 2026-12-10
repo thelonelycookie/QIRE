@@ -311,6 +311,16 @@ for _f in sorted((Path(__file__).resolve().parent / "serien").glob("a_*.py")):
 for _i in IDEEN:
     _i["ausfuehrlich"] = _AUS.get(_i["id"], [])
 
+# Phase-2-Ergebnisse: ergebnisse_phase2.py mit ERGEBNIS = {id: dict(status="grün|gelb|rot|läuft", kurz="...")}
+_EP = Path(__file__).resolve().parent / "ergebnisse_phase2.py"
+if _EP.exists():
+    _spec = _ilu.spec_from_file_location("ergebnisse_phase2", _EP); _m = _ilu.module_from_spec(_spec)
+    _spec.loader.exec_module(_m)
+    for _i in IDEEN:
+        _r = _m.ERGEBNIS.get(_i["id"])
+        if _r:
+            _i["status"] = _r["status"]; _i["ergebnis"] = _r.get("kurz", "")
+
 # Status der W-Ideen automatisch: Skript vorhanden -> gebaut
 for _i in IDEEN:
     if _i["id"].startswith("W") and _i["status"] == "geplant" and (ERK / f"{_i['id']}.py").exists():

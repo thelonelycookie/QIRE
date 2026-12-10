@@ -137,6 +137,8 @@ def ideenfolie(prs, i):
     tr = i.get("triage")
     if tr:
         text(f, 0.5, 6.95, 6.5, 0.4, f"Klasse {tr['klasse']} · Cluster {tr['cluster']} · Score {tr['score']:.1f}", 14, GRAU)
+    if i.get("ergebnis"):
+        text(f, 0.5, 0.95, 12.3, 0.4, "Rauchtest: " + i["ergebnis"], 14, fett=True)
     f.notes_slide.notes_text_frame.text = f"{i['erklaerung']}\n\nWelle: {i['welle']}\n{('Favorit: ' + i['favorit'] + chr(10)) if i.get('favorit') else ''}Härteste Kontrolle / Test: {i['test']}"
 
 
