@@ -13,3 +13,15 @@
   Mikro-Messung (1 Thread, Batch 256, dieser Container): n=1024: C 0,29 ms, torch 2,2 ms, dichte Matmul 3,4 ms; n=4096: C 1,7 ms, torch 17 ms, dichte Matmul 66 ms.
 - **lagen.py**: `FastfoodLage` (S H G Π H B, oder Variante `hdhd` = I-044-Ks, bitgleich zu `struktur_gross.Fastfood`), `Z2Aktivierung`, `BornSoftmax` (stabilisiert, `log=True` für NLL), `StrukturKopf` (wie I-044-v4 Ks, 49.162 Parameter bei 1024→4096→10; `.breit`/`.kopf` wie `struktur_tief.Netz`), `FloquetStapel` (P27, ein Gewichtssatz, periodische Vorzeichen/Permutation), `BitCliffordLage` (D8/W04, Vorzeichen-Eingang, `popcount_referenz`). Jede Lage: `zaehlung()` → parameter, bytes, ideale_ops, matmul_flops (+ Zusatzfeld `dicht_aequivalent`); Definitionen im Modul-Docstring (matmul_flops = wirklich laufende Matmuls, bei Schmetterlingen 0).
 - Tests: `tests/bausteine/test_fwht.py`, `tests/bausteine/test_lagen.py` (zusammen ca. 10 s).
+
+## born_sampling.py (Längenquadrat-/Born-Ziehen)
+- `approx_matmul(A, B, k, verfahren, rotation, seed)`: unverzerrter 1/(k·p)-Schätzer (DKM 2006, Tang 2019); `verfahren` = born | optimal (p~‖a_j‖‖b_j‖) | uniform | born_ohne_zuruecklegen (Horvitz-Thompson, genau k verschiedene) | topk (verzerrt, Basislinie); `rotation` = None | hadamard (Zufallsvorzeichen + WHT, Auffüllen auf 2^m) | zufall_orth. `mit_info=True` liefert Indizes/Gewichte/Multiplikationen.
+- Theorie: `theoretische_varianz` (exakte DKM-Formel), `fehlerschranke` (‖A‖_F‖B‖_F/√k), `kohaerenz`, `zaehle_multiplikationen` (Kern, Rotation, Normen getrennt).
+- Torch: `born_matmul` / `BornMatmul` (autograd.Function; Rückwärts exakt oder mit `rueckwaerts_k` selbst genähert, TR17). `gradienten_komprimieren` (TR01; `.entpacken()` unverzerrt, `.bytes()`), `beispiel_auswahl` (TR02; potenz 1/2, `mischung` nach Needell 2014, mit/ohne Zurücklegen; Gewichte für den Mittelwert-Gradienten), `beispiel_varianz`.
+- Ehrlich: Rotation hilft nur, wenn Ausreißerkanäle in A UND B zusammenfallen; Born schlägt uniform bei schiefen Längen; für dichte flache Vektoren ist der Gradient-Fehler ~√(N/k) für beide. Test: `tests/bausteine/test_born_sampling.py` (19 Tests, ca. 6 s).
+
+## rotation_quant.py (Drehung + Quantisierer + Bytes)
+- `Drehung(n, art, seed)` / `drehen(W, art, seed, achse, zurueck)`: art = keine | hadamard (n = k·2^m mit Paley-H_k, sonst ValueError) | kronecker (QuaRot-Stil, ungerader Rest dicht-orthogonal, `hat_voll`) | zufall_orth. `.vor/.zurueck/.matrix/.vorzeichen_bytes/.flops`; W'x' = Wx.
+- `quantisieren(W, bits∈{1,1.58,2,3,4,8}, gruppe, symmetrisch, verfahren=rtn|gptq_light(H=XᵀX))` → `Quantisiert` (codes, fp16-Skalen/Nullpunkte, `.Wq`). Echte 2^b Stufen (2 Bit = 4, I-048), 1.58 = ternär.
+- Bytes: `bytes_matrix`, `bytes_gesamt` (Codes + Skalen + Nullpunkte + ⌈i/8⌉ Vorzeichen; ternär 5 Trits/Byte; stimmt mit `kompression_bytes.bytes_q_linear` überein).
+- `aktivierungen_quantisieren` (L01, je Token/Tensor, optional gedreht), `entropie_bits/entropie_bytes` (V20, Plug-in + Miller-Madow), `fehlermasse` (rel_fro, SQNR, Ausgangsfehler), `kurtosis`. Test: `tests/bausteine/test_rotation_quant.py` (25 Tests, ca. 3 s).
