@@ -315,3 +315,11 @@ for _i in IDEEN:
 for _i in IDEEN:
     if _i["id"].startswith("W") and _i["status"] == "geplant" and (ERK / f"{_i['id']}.py").exists():
         _i["status"] = "gebaut"
+# Triage (Phase 0): triage.py mit TRIAGE = {id: dict(klasse, nutzen, machbar, kosten, score, cluster, baustein, grund)}; fehlend -> None
+try:
+    from triage import TRIAGE as _TR
+except ImportError:  # wenn ideen.py aus anderem Ordner geladen wird
+    _spec = _ilu.spec_from_file_location("triage", Path(__file__).resolve().parent / "triage.py")
+    _m = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_m); _TR = _m.TRIAGE
+for _i in IDEEN:
+    _i["triage"] = _TR.get(_i["id"])

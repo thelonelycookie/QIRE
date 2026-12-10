@@ -69,7 +69,7 @@ def test_ganzzahl_exakt(dtype, n):
 def test_int16_ueberlauf_ist_modulo():
     x = np.full((1, 4), 20000, dtype=np.int16)
     y = F.fwht_c(x)
-    assert y[0, 0] == np.int16(np.int64(80000) % 65536 - 65536 if np.int64(80000) % 65536 >= 32768 else np.int64(80000) % 65536)
+    assert y[0, 0] == 80000 - 65536          # 14464 (modulo 2^16)
 
 
 def test_in_place_und_threads_und_batchform():
