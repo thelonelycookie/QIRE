@@ -108,7 +108,8 @@ def ideenfolie(prs, i):
 
 
 def detailfolie(prs, i, n, fo):
-    f = neue_folie(prs, f"{i['id']} · {fo['titel']}")
+    t = re.sub(r"^\s*" + re.escape(i["id"]) + r"\s*[·:–—-]?\s*", "", fo["titel"])
+    f = neue_folie(prs, f"{i['id']} · {t}")
     text(f, 0.5, 0.95, 12.3, 0.4, f"{i['titel']} – Erklärung {n}/{len(i['ausfuehrlich'])}", 14, GRAU)
     png = HIER / "bilder" / f"{i['id']}_{n}.png"
     mit_bild = bool(fo.get("bild")) and png.exists()
