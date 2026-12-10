@@ -72,7 +72,7 @@ def z_a4_tabelle(ax):
     pf(ax, 8.0, 2.65, 8.0, 2.05)
     txt(ax, 10.4, 2.35, "nachschlagen,\nnicht rechnen", fs=16, ha="left", color=ORANGE, bold=True)
     pf(ax, 6.3, 3.2, 4.4, 3.2 - 0.0, color=ORANGE) if False else None
-    txt(ax, 6.0, 0.35, "Beim Netz: 256 Einträge für 8-Bit-Werte", fs=18, color=SG)
+    txt(ax, 8.0, 0.5, "Beim Netz: 256 Einträge", fs=18, color=SG)
 
 
 # ------------------------------------------------------------------ D22
@@ -110,10 +110,9 @@ def z_a4_bitebenen(ax):
         txt(ax, x, 3.35, str(wts[i]), fs=14, color=SG)
         ax.add_patch(Rectangle((x - 0.4, 0.9), 0.8, teil[i] / 173 * 1.9, fc="#D5E0EF" if i != 2 else ORANGE, ec=DUNKEL, lw=1.2, zorder=2))
     ax.plot([1.0, 11.4], [0.9, 0.9], color=DUNKEL, lw=1.5)
-    txt(ax, 6.0, 0.4, "Näherung nach 1, 2, … 8 Ebenen", fs=17, color=SG)
+    txt(ax, 6.0, 0.4, "Näherung nach 1 bis 8 Ebenen; orange: schon grob richtig", fs=16, color=ORANGE, bold=True)
     txt(ax, 3.6, 3.0, "", fs=14)
-    txt(ax, 9.4, 3.2, "schon grob richtig:\nggf. Stopp", fs=16, color=ORANGE, bold=True)
-
+    
 
 # ------------------------------------------------------------------ D25
 def z_a4_waechter(ax):
@@ -164,9 +163,9 @@ def z_a4_pareto(ax):
     ax.plot([2.8], [3.0], "o", color=ORANGE, ms=18, zorder=5)
     t = np.linspace(0, 1, 40)
     ax.plot(6.9 + t * 4.6, 1.0 + (0.3 + 0.65 * np.sqrt(t)) * 3.1 * 0.9, color=ORANGE, lw=4, zorder=4)
-    ax.plot(6.9 + t * 4.6, 1.0 + (0.1 + 0.8 * np.sqrt(np.clip(t - 0.25, 0, 1) / 0.75)) * 3.1 * 0.9 * (t > 0.2), color=BLAU, lw=4, zorder=4)
-    txt(ax, 10.6, 3.55, "QIRE", fs=16, color=ORANGE, bold=True)
-    txt(ax, 10.7, 1.9, "dicht", fs=16, color=BLAU, bold=True)
+    ax.plot(6.9 + t * 4.6, 1.0 + (0.05 + 0.6 * np.sqrt(t)) * 3.1 * 0.9, color=BLAU, lw=4, zorder=4)
+    txt(ax, 8.6, 3.7, "QIRE", fs=16, color=ORANGE, bold=True)
+    txt(ax, 10.7, 2.35, "dicht", fs=16, color=BLAU, bold=True)
     txt(ax, 9.2, 0.2, "Skizze: Form noch offen", fs=14, color=SG)
 
 
@@ -250,10 +249,10 @@ def z_a4_mera_baum(ax):
 def z_a4_sweep(ax):
     for i in range(4):
         box(ax, 1.5 + i * 3.0, 3.2, 2.0, 1.0, "Lage %d" % (i + 1), "neu" if i == 1 else "weiss", fs=18)
-    ax.annotate("", xy=(10.6, 2.2), xytext=(1.5, 2.2), arrowprops=dict(arrowstyle="->", lw=3, color=ORANGE))
-    ax.annotate("", xy=(1.5, 1.4), xytext=(10.6, 1.4), arrowprops=dict(arrowstyle="->", lw=3, color=BLAU))
-    txt(ax, 6.0, 2.2 + 0.4, "hin: Lage für Lage lösen", fs=16, color=ORANGE, bold=True)
-    txt(ax, 6.0, 1.4 - 0.4, "zurück: noch einmal", fs=16, color=BLAU, bold=True)
+    ax.annotate("", xy=(10.6, 1.9), xytext=(1.5, 1.9), arrowprops=dict(arrowstyle="->", lw=3, color=ORANGE))
+    ax.annotate("", xy=(1.5, 1.1), xytext=(10.6, 1.1), arrowprops=dict(arrowstyle="->", lw=3, color=BLAU))
+    txt(ax, 6.0, 2.25, "hin: Lage für Lage lösen", fs=16, color=ORANGE, bold=True)
+    txt(ax, 6.0, 0.75, "zurück: noch einmal", fs=16, color=BLAU, bold=True)
     txt(ax, 6.0, 0.15, "je Lage: kleinste Quadrate, kein Rückwärtslauf", fs=16, color=SG)
 
 
@@ -278,7 +277,7 @@ def z_a4_lindblad(ax):
     ax.plot(1.3 + t * 9.8, 1.0 + (0.45 * np.exp(-2.2 * t) + 0.07) * 3.5, color=ORANGE, lw=4, zorder=4)
     ax.plot(1.3 + t * 9.8, 1.0 + np.clip(0.2 * np.exp(2.0 * t), 0, 1) * 3.5, color=ROT, lw=3, ls="--", zorder=4)
     txt(ax, 8.4, 2.8, "rein unitär: bleibt gleich", fs=15, color=BLAU)
-    txt(ax, 8.2, 1.5, "mit Dämpfung: klingt ab", fs=15, color=ORANGE, bold=True)
+    txt(ax, 8.2, 2.05, "mit Dämpfung: klingt ab", fs=15, color=ORANGE, bold=True)
     txt(ax, 3.8, 4.5, "instabil: explodiert", fs=15, color=ROT)
     txt(ax, 6.0, 0.15, "Skizze", fs=13, color=SG)
 
@@ -296,7 +295,8 @@ def z_a4_dequant(ax):
 
 # ------------------------------------------------------------------ F01
 def z_a4_lagen_zahl(ax):
-    _ax4(ax, 1.3, 1.0, 9.0, 3.4, "Zahl der Lagen k (n = 8)", "Parameter")
+    _ax4(ax, 1.3, 1.0, 9.0, 3.4, "", "Parameter")
+    txt(ax, 5.8, 0.25, "Zahl der Lagen k (n = 8)", fs=17)
     for k in range(1, 9):
         h = 8 * k / 64 * 3.0
         ax.add_patch(Rectangle((1.5 + (k - 1) * 1.1, 1.0), 0.8, h, fc=ORANGE if k < 8 else "#D5E0EF", ec=DUNKEL, lw=1.0, zorder=2))

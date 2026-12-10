@@ -241,8 +241,8 @@ def z_a5_ausreisser_dp(ax):
         txt(ax, x0 + 2.4, 4.8, name, fs=18, bold=True, color=farbe)
         _bars(ax, x0, y, w, 4.8, 1.8, farbe, mx=5.0, bw=0.6)
         ax.plot([x0, x0 + 4.8], [y + 1.8 * np.abs(w).max() / 5.0] * 2, color=SG, ls="--", lw=1.5)
-    txt(ax, 2.9, 1.9, "Spitze ⇒ viel\nRauschen nötig", fs=16, color=ROT)
-    txt(ax, 8.9, 1.9, "flach ⇒ weniger\nRauschen reicht", fs=16, color=ORANGE, bold=True)
+    txt(ax, 2.9, 1.9, "Spitze → viel\nRauschen nötig", fs=16, color=ROT)
+    txt(ax, 8.9, 1.9, "flach → weniger\nRauschen reicht", fs=16, color=ORANGE, bold=True)
     txt(ax, 6.0, 0.5, "Rauschen richtet sich nach dem größten Wert (gestrichelt)", fs=15, color=SG)
 
 
@@ -258,7 +258,7 @@ def z_a5_popcount(ax):
         d = p != q
         box(ax, xx, 1.6, 0.75, 0.8, "1" if d else "0", "neu" if d else "grau", fs=20)
     txt(ax, 1.0, 1.6, "≠", fs=22, bold=True)
-    txt(ax, 6.0, 0.6, "Anzahl 1  =  2   ⇒  sehr ähnlich", fs=20, bold=True, color=ORANGE)
+    txt(ax, 6.0, 0.6, "Anzahl 1  =  2   →  sehr ähnlich", fs=20, bold=True, color=ORANGE)
     txt(ax, 11.2, 3.4, "8 Bit\nstatt 8\nZahlen", fs=15, color=SG)
 
 
@@ -380,4 +380,4 @@ def z_a5_patch_schnitt(ax):
     for i, e in enumerate(ent):
         if e > 2.8:
             ax.plot([xs[i] - 0.34] * 2, [0.7, 4.8], color=ORANGE, lw=4, zorder=3)
-    txt(ax, 6.0, 0.35, "hohe Unsicherheit ⇒ neuer Patch (schematisch)", fs=16, color=ORANGE, bold=True)
+    txt(ax, 6.0, 0.35, "hohe Unsicherheit → neuer Patch (schematisch)", fs=16, color=ORANGE, bold=True)

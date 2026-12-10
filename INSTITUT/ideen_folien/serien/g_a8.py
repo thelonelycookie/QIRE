@@ -154,8 +154,8 @@ def z_a8_v09_toest(ax):
     txt(ax, 3.0, 0.8, "−0,02", fs=18)
     txt(ax, 9.0, 0.8, "+0,02", fs=18)
     txt(ax, 6.0, 3.9, "Gleichwertigkeits-Band (TOST)", fs=18, bold=True)
-    ax.plot([6.0 - 0.0195 * 150], [2.4], "D", color=ORANGE, ms=18, zorder=4)
-    txt(ax, 3.1, 1.95, "I-050: −0,0195", fs=17, color=ORANGE)
+    ax.plot([6.0 - 0.0195 * 150 + 0.5], [2.4], "D", color=ORANGE, ms=18, zorder=4)
+    txt(ax, 4.3, 1.95, "I-050: −0,0195", fs=17, color=ORANGE)
     txt(ax, 10.6, 2.4, "mehr Seeds:\nschmalere\nUnschärfe", fs=16, color=SG)
 
 
@@ -196,10 +196,10 @@ def z_a8_v12_daten(ax):
     ax.plot(x, 4.0 - 1.6 * t, color=BLAU, lw=4)
     ax.plot(x, 3.5 - 0.8 * t - 0.2 * np.sin(t * 3), color=ORANGE, lw=4)
     ax.plot(x, 3.8 - 1.8 * t, color=ORANGE, lw=0)
-    txt(ax, 2.5, 4.55, "dichte FFN", fs=17, color=BLAU)
+    txt(ax, 2.5, 4.2, "dichte FFN", fs=17, color=BLAU)
     txt(ax, 9.5, 2.1, "Sz", fs=20, color=ORANGE, bold=True)
     txt(ax, 3.2, 2.3, "wenig Text:\nSz vorn?", fs=17, color=SG)
-    txt(ax, 10.5, 4.55, "Skizze", fs=16, color=SG)
+    txt(ax, 6.0, 4.75, "Skizze, keine Messwerte", fs=18, bold=True, color=ROT)
 
 
 def z_a8_v13_rate(ax):
@@ -209,9 +209,10 @@ def z_a8_v13_rate(ax):
     ax.plot(7.4 + xs * 2.6, 1.6 + 1.6 * xs ** 2 * 0.9 + 0.6, color=ORANGE, lw=4)
     ax.plot([4.2], [2.7], "o", color=BLAU, ms=12, zorder=5)
     ax.plot([7.4], [2.2], "o", color=ORANGE, ms=12, zorder=5)
-    txt(ax, 4.2, 4.3, "kurz (T klein)", fs=17, color=BLAU)
-    txt(ax, 8.7, 4.3, "lang (T groß)", fs=17, color=ORANGE)
+    txt(ax, 3.0, 4.0, "kurz (T klein)", fs=17, color=BLAU)
+    txt(ax, 9.3, 4.0, "lang (T groß)", fs=17, color=ORANGE)
     txt(ax, 6.0, 0.4, "Bestwert wandert (Lernrate, log →)", fs=18, bold=True)
+    txt(ax, 6.0, 4.75, "Skizze, keine Messwerte", fs=18, bold=True, color=ROT)
 
 
 def z_a8_v14_budget(ax):
@@ -221,7 +222,8 @@ def z_a8_v14_budget(ax):
     t = (x - 1.3) / 9.7
     ax.plot(x, 4.0 - 2.4 * t ** 0.6, color=ORANGE, lw=4)
     ax.plot([5.7], [2.5], "o", color=ROT, ms=12, zorder=5)
-    txt(ax, 3.0, 4.4, "Vorteil früh", fs=18, color=ORANGE)
+    txt(ax, 3.4, 4.2, "Vorteil früh", fs=18, color=ORANGE)
+    txt(ax, 6.0, 4.75, "Skizze, keine Messwerte", fs=18, bold=True, color=ROT)
     txt(ax, 8.9, 3.0, "Vorteil endet", fs=18, color=ROT)
     txt(ax, 11.0, 2.8, "0", fs=16, color=SG)
 
@@ -247,6 +249,7 @@ def z_a8_v16_budget(ax):
     ax.plot([8.2, 10.6], [2.7, 2.1], color=ORANGE, lw=3, ls=":")
     ax.plot([10.6], [2.1], "o", color=ORANGE, mfc="white", ms=14, mew=3, zorder=5)
     txt(ax, 3.4, 4.1, "qire_L40", fs=17, color=ORANGE)
+    txt(ax, 6.0, 4.75, "Skizze, keine Messwerte", fs=18, bold=True, color=ROT)
     txt(ax, 8.2, 3.15, "×2 Budget", fs=17, color=ORANGE)
     txt(ax, 10.6, 2.7, "?", fs=26, color=ORANGE, bold=True)
 
