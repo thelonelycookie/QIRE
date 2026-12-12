@@ -75,6 +75,24 @@ Jede Idee wird gegen **mehrere Stufen** verglichen, nicht nur gegen eine einzige
 
 Das Urteil wird je Stufe getrennt berichtet. Beispiel: „schlägt naiv, gleichauf mit dem Stand der Technik, verbessert ihn in Kombination um X.“ So geht keine nützliche Idee verloren, nur weil sie allein nicht die beste ist.
 
+## 5b. Ergänzungen aus der Recherche (`recherche/2026-12_vergleichen/VERGLEICHEN_RICHTIG.md`)
+- **Betriebspunkte und Paare (Blalock 2020):**
+  - Mindestens 5 Betriebspunkte, etwa Kompression 2/4/8/16/32 oder k = 1/2 … 1/32.
+  - Mindestens 3 Paare aus Datensatz und Architektur.
+  - Zufalls- bzw. Trivialkontrolle (Round-to-Nearest, Zufalls-Pruning) und das unkomprimierte Ausgangsmodell immer mitführen.
+- **Bit-Buchführung (QuIP#):** Skalen und Zusatzbits werden pro Gewicht ausgewiesen. Verglichen wird bei gleichen Gesamtbits.
+- **Alle Kostenmaße als Kurven (Dehghani 2021):** FLOPs, Parameter, Bytes und Zeit gemeinsam zeigen. Aussagen nur für das gemessene Setup treffen.
+- **Varianz richtig erfassen (Bouthillier 2021, Agarwal 2021):**
+  - Nicht nur den Seed variieren, sondern auch Datenreihenfolge, Initialisierung und Kalibrierstichprobe.
+  - Berichtet werden Konfidenzintervalle (Bootstrap) und der IQM.
+  - Ein Unterschied gilt als „besser“ nur, wenn er sowohl statistisch als auch praktisch bedeutsam ist.
+  - Hinweis aus einem nicht begutachteten Preprint (Singh 2026): Bei Quantisierung kann die Kalibrierstichprobe die Rangfolge der Methoden kippen. Deshalb werden mehrere Kalibrierstichproben genutzt.
+- **Tuning-Parität (Melis 2017, Lucic 2018, Dacrema 2019):** Die Kontrollen werden genauso stark getunt wie die Idee. Bei Skalierungsreihen wird je Größe neu getunt (Lehre aus dem Streit Kaplan gegen Chinchilla).
+- **Mehr als Perplexität (Jaiswal 2024):** Zusätzlich mindestens eine Aufgaben-Metrik, zum Beispiel Genauigkeit bei Fragen bzw. Lückentexten.
+- **Ausreißergrenze (Dettmers 2022):** Systematische Ausreißermerkmale treten erst ab etwa 6,7B Parametern auf.
+  - Rotation und Quantisierung lassen sich an Kleinmodellen deshalb nur eingeschränkt beurteilen.
+  - Ein Kleinmodell-Ergebnis zur Rotation ist höchstens gelb oder grau, nie endgültig rot.
+
 ## 6. Konsequenzen für die bisherigen Ergebnisse
 - **Phase-2-Urteile werden nach dieser Checkliste neu eingestuft:** siehe `erkundung/phase2/AUDIT_PHASE2.md`. Rot ohne bestandene Checkliste wird grau.
 - **Born-Sampling (P1, K10, TR17, TR01)** bekommt eine faire Stufe A:
