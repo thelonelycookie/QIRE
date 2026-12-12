@@ -8,7 +8,7 @@ Für W-Ideen gilt automatisch "gebaut", sobald INSTITUT/erkundung/Wxx.py existie
 from pathlib import Path
 
 ERK = Path(__file__).resolve().parents[1] / "erkundung"
-STATI = ["Idee", "geplant", "gebaut", "läuft", "grün", "gelb", "rot", "gestrichen", "in Welle 2", "im Flaggschiff"]
+STATI = ["Idee", "geplant", "gebaut", "läuft", "grün", "gelb", "rot", "grau", "gestrichen", "in Welle 2", "im Flaggschiff"]
 
 
 def _e(id, titel, welle, qb, erkl, test, status, p, z, favorit=""):

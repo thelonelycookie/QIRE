@@ -21,7 +21,7 @@ SCHWARZ, GRAU, HELL = RGBColor(0, 0, 0), RGBColor(0x80, 0x80, 0x80), RGBColor(0x
 MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]
 BEDEUTUNG = {
     "Idee": "noch nicht geplant, nicht gebaut",     "geplant": "Skript noch nicht gebaut", "gebaut": "Skript fertig, noch nicht gelaufen", "läuft": "Lauf aktiv",
-    "grün": "besser als härteste Kontrolle", "gelb": "gleichauf / unklar", "rot": "besser als Kontrolle nicht belegt",
+    "grün": "besser als härteste Kontrolle", "gelb": "gleichauf / unklar", "rot": "verliert klar trotz fairem Test (Protokoll v2)", "grau": "Test nicht aussagekräftig – Idee lebt weiter",
     "gestrichen": "verworfen (mit Verweis)", "in Welle 2": "in Welle 2, Ergebnis offen", "im Flaggschiff": "Teil einer großen Linie (I-0xx)",
 }
 
