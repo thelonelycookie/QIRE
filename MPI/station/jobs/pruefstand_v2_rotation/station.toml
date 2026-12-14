@@ -1,0 +1,13 @@
+# Raven-Station: station.toml  (erzeugt von MPI/station/baue_job.py am 2026-12-14 08:04)
+# Felder laut Auskunft der Pi-Session (14.12.): projekt, name, nach, holen, notiz.
+# *** UNKLAR, BITTE MALTE PRUEFEN (Bedeutung ist in der Doku nur indirekt beschrieben) ***
+#   nach  = ANNAHME: Zielsystem der Einreichung ("raven"). Moegliche Alternative: Zielpfad /ptmp/maliebsc/station/<name>/ (der Ordner
+#           wird laut Doku dorthin kopiert) -- dann Feld auf diesen Pfad setzen oder weglassen.
+#   holen = ANNAHME: was nach dem Lauf zurueckgeholt wird (relativ zum Job-Ordner; Ordner mit '/', sonst Muster). Laut Doku landen
+#           Ergebnisse auf dem Pi unter /data/raven/ergebnisse/<projekt>/<job>/ (Laufwerk R:). Falls `holen` den ganzen Ordner meint
+#           oder ein anderes Format erwartet (z. B. Zeichenkette statt Liste), anpassen.
+projekt = "qire"
+name = "pruefstand_v2_rotation"
+nach = "raven"
+holen = ["ergebnisse/", "*.out", "*.err"]
+notiz = "Pruefstand v2 Stufe B (Protokoll v2): Rotation/Quantisierung an LLaeMmlein-120M, reine Messung, Tuning-Seeds 950-952, Wiederaufnahme je Konfiguration. VORHER auf dem Login-Knoten: vorbereiten_login.sh. Auswertung: python MPI/station/auswerten_pruefstand_v2.py <zurueckgeholter ergebnisse-Ordner>"

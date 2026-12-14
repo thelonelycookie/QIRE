@@ -1,0 +1,16 @@
+{
+ "job": "pruefstand_v2_rotation",
+ "gebaut": "2026-12-14 08:04",
+ "git_stand": "ca1f40e",
+ "variante": "cpu",
+ "dateien": {
+  "code/pruefstand_v2.py": {
+   "sha256": "af63256972e65f3bca77f7bd7f13a3f30c2861dde1feeb85b10c52e5970e3d9f",
+   "quelle": "MPI/station/quellen/pruefstand_v2.py"
+  },
+  "code/rotation_quant.py": {
+   "sha256": "3d35b7b577adf4f4d843f132f97785e3fe76870f1a96abcde69f116ea1c4d30c",
+   "quelle": "INSTITUT/labor/qire_bausteine/rotation_quant.py"
+  }
+ }
+}
