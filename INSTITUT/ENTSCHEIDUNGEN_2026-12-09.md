@@ -19,3 +19,11 @@
 **Namensgebung:** siehe `VORHABEN/QIRE_EDGE.md`. QIRE ist das Framework; QIRE AI (QIRE-LM, QIRE Edge) ist die Anwendung.
 
 **Nachtrag 09.12.:** Der Raspberry Pi tritt in den Hintergrund. Malte hat nur einen, und der läuft fest als Server. Gesucht wird jetzt der Durchbruch aus der Quantenphysik heraus (Ideenserie P).
+
+**Raven-Station (Auskunft der Pi-Session, 14.12.):**
+- Jobs reicht nur Malte selbst ein, auf seinem PC mit `raven push <ordner>`. Danach gibt er jeden Job in der App frei.
+- Eine Cloud-Sitzung bereitet Job-Ordner im Repo vor.
+- Ein Job-Ordner enthält `job.sbatch` (mit `#SBATCH`-Zeilen) und `station.toml` (Felder: projekt, name, nach, holen, notiz).
+- Der Ordner wird unverändert nach `/ptmp/maliebsc/station/<name>/` kopiert. Es gibt keinen Git-Checkout, also muss der Code im Ordner mitkommen.
+- Ergebnisse landen auf dem Pi unter `/data/raven/ergebnisse/<projekt>/<job>/` (Laufwerk R:). Sie kommen nicht automatisch ins Repo.
+- Höchstens 3 Ketten gleichzeitig.
