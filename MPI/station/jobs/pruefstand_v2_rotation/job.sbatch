@@ -1,6 +1,6 @@
 #!/bin/bash
 # QIRE Raven-Station -- Job pruefstand_v2_rotation: Pruefstand v2, Stufe B: Rotation/Quantisierung an LLaeMmlein-120M (reine Messung, Tuning-Seeds 950-952)
-# Erzeugt von MPI/station/baue_job.py am 2026-12-14 08:04. NICHT von Hand aendern (neu bauen), ausser Partition/Zeit nach Rueckfrage.
+# Erzeugt von MPI/station/baue_job.py am 2026-12-14 15:12. NICHT von Hand aendern (neu bauen), ausser Partition/Zeit nach Rueckfrage.
 #
 # Ablauf: Umgebung aus /ptmp/$USER/pruefstand_v2/umgebung.env (von MPI/station/vorbereiten_login.sh), Rechenknoten ohne Internet
 #         -> HF_HUB_OFFLINE=1. Erst Laufzeitschaetzung (ergebnisse/schaetzung.json, wenige Minuten), dann die Messung.

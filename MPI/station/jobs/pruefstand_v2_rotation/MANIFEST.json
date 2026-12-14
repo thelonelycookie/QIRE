@@ -1,7 +1,7 @@
 {
  "job": "pruefstand_v2_rotation",
- "gebaut": "2026-12-14 08:04",
- "git_stand": "ca1f40e",
+ "gebaut": "2026-12-14 15:12",
+ "git_stand": "5ada352",
  "variante": "cpu",
  "dateien": {
   "code/pruefstand_v2.py": {

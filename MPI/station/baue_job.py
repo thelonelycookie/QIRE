@@ -7,7 +7,7 @@
 
 Erzeugt MPI/station/jobs/<jobname>/ mit
     job.sbatch     #SBATCH-Zeilen + Ablauf (Wiederaufnahme, Requeue vor Zeitende)
-    station.toml   projekt, name, nach, holen, notiz  (Bedeutung von `nach`/`holen`: siehe Kommentare dort; BITTE PRÜFEN)
+    station.toml   projekt, name, holen, notiz (optional nach = Vorgänger-Job)
     code/          NUR die benötigten Python-Dateien (kein Git-Checkout auf Raven!)
     MANIFEST.json  Prüfsummen und Bauzeit
 
@@ -56,7 +56,6 @@ JOBS = {
         "toml": {
             "projekt": "qire",
             "name": "pruefstand_v2_rotation",
-            "nach": "raven",
             "holen": ["ergebnisse/", "*.out", "*.err"],
             "notiz": "Pruefstand v2 Stufe B (Protokoll v2): Rotation/Quantisierung an LLaeMmlein-120M, reine Messung, Tuning-Seeds 950-952, "
                      "Wiederaufnahme je Konfiguration. VORHER auf dem Login-Knoten: vorbereiten_login.sh. Auswertung: "
@@ -153,13 +152,9 @@ exit "$RC"
 """
 
 TOML_KOPF = """# Raven-Station: station.toml  (erzeugt von MPI/station/baue_job.py am {zeit})
-# Felder laut Auskunft der Pi-Session (14.12.): projekt, name, nach, holen, notiz.
-# *** UNKLAR, BITTE MALTE PRUEFEN (Bedeutung ist in der Doku nur indirekt beschrieben) ***
-#   nach  = ANNAHME: Zielsystem der Einreichung ("raven"). Moegliche Alternative: Zielpfad /ptmp/maliebsc/station/<name>/ (der Ordner
-#           wird laut Doku dorthin kopiert) -- dann Feld auf diesen Pfad setzen oder weglassen.
-#   holen = ANNAHME: was nach dem Lauf zurueckgeholt wird (relativ zum Job-Ordner; Ordner mit '/', sonst Muster). Laut Doku landen
-#           Ergebnisse auf dem Pi unter /data/raven/ergebnisse/<projekt>/<job>/ (Laufwerk R:). Falls `holen` den ganzen Ordner meint
-#           oder ein anderes Format erwartet (z. B. Zeichenkette statt Liste), anpassen.
+# Felder (Auskunft Pi-Session 14.12.): projekt, name, holen, notiz; optional nach = Name eines Vorgaenger-Jobs,
+#   der erfolgreich fertig sein muss. holen = Muster relativ zum Job-Ordner (Ordner mit '/', kein '..'); ohne holen wird alles geholt.
+# Die Station ruft `sbatch --job-name=st-<name> job.sbatch` in /ptmp/<user>/station/<name>/ auf; Exit 0 = Erfolg.
 """
 
 
