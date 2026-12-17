@@ -1,0 +1,8 @@
+# Raven-Station: station.toml  (erzeugt von MPI/station/baue_job.py am 2026-12-17 19:54)
+# Felder (Auskunft Pi-Session 14.12.): projekt, name, holen, notiz; optional nach = Name eines Vorgaenger-Jobs,
+#   der erfolgreich fertig sein muss. holen = Muster relativ zum Job-Ordner (Ordner mit '/', kein '..'); ohne holen wird alles geholt.
+# Die Station ruft `sbatch --job-name=st-<name> job.sbatch` in /ptmp/<user>/station/<name>/ auf; Exit 0 = Erfolg.
+projekt = "qire"
+name = "cluster3_spekulativ"
+holen = ["ergebnisse/", "*.out", "*.err"]
+notiz = "Cluster 3 an echten Modellen: spekulatives Dekodieren (Ziel LLaeMmlein-1B, Entwurf 120M fp16/rotiert 2-4 Bit, n-Gramm- und Ohne-Spekulation-Kontrolle, Token/s bei 1/8/voll Threads, Ausgabe exakt geprueft) und Fruehausstieg am 1B, Tuning-Seeds 950-952, nur CPU. VORHER auf dem Login-Knoten: vorbereiten_login.sh (laedt 120M und 1B). Auswertung: python MPI/station/auswerten_cluster3_spekulativ.py <zurueckgeholter ergebnisse-Ordner>"

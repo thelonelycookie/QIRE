@@ -1,0 +1,28 @@
+{
+ "job": "cluster3_spekulativ",
+ "gebaut": "2026-12-17 19:54",
+ "git_stand": "20e0b81",
+ "variante": "cpu",
+ "dateien": {
+  "code/spekulativ_v2.py": {
+   "sha256": "2d7d5f741503615e1cebbe43c09fb08f9f9519e5016ad57172c004069f91da46",
+   "quelle": "MPI/station/quellen/spekulativ_v2.py"
+  },
+  "code/pruefstand_v2.py": {
+   "sha256": "af63256972e65f3bca77f7bd7f13a3f30c2861dde1feeb85b10c52e5970e3d9f",
+   "quelle": "MPI/station/quellen/pruefstand_v2.py"
+  },
+  "code/rotation_quant.py": {
+   "sha256": "3d35b7b577adf4f4d843f132f97785e3fe76870f1a96abcde69f116ea1c4d30c",
+   "quelle": "INSTITUT/labor/qire_bausteine/rotation_quant.py"
+  },
+  "code/lm_gestell.py": {
+   "sha256": "6423a2aff3ddbaf56efbb27d1c4404af9e1144734a528d0207055e2e0575fe5e",
+   "quelle": "INSTITUT/labor/qire_bausteine/lm_gestell.py"
+  },
+  "code/auswerten_cluster3_spekulativ.py": {
+   "sha256": "dc339e39f6e6689bb5b8128fd29967bde1bffd41054a0465e99514ba8f6a1fc2",
+   "quelle": "MPI/station/auswerten_cluster3_spekulativ.py"
+  }
+ }
+}

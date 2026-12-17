@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """Raven-Station: baut einen Job-Ordner für `raven push <ordner>` (Maltes PC).
 
-    python MPI/station/baue_job.py <jobname> [--gpu] [--zeit HH:MM:SS] [--stufen a,b] [--seeds 950 951 952] [--trocken] [--vortest]
+    python MPI/station/baue_job.py <jobname> [--gpu] [--zeit HH:MM:SS] [--stufen a,b] [--seeds 950 951 952] [--nach <Vorgaenger-Job>] [--trocken] [--vortest]
     python MPI/station/baue_job.py --liste
 
 Erzeugt MPI/station/jobs/<jobname>/ mit
@@ -62,14 +62,117 @@ JOBS = {
                      "python MPI/station/auswerten_pruefstand_v2.py <zurueckgeholter ergebnisse-Ordner>",
         },
     },
+    "pruefstand_v2_skala": {
+        "beschreibung": "Pruefstand v2, Skalierungsreihe: Rotation/Quantisierung an LLaeMmlein-120M und -1B + Kontrolle kleineres Modell gleicher Bytes (Tuning-Seeds 950-952)",
+        "code": [(STATION / "quellen" / "pruefstand_v2.py", "pruefstand_v2.py"), (STATION / "quellen" / "skala_v2.py", "skala_v2.py"),
+                 (BAUSTEINE / "rotation_quant.py", "rotation_quant.py"), (STATION / "auswerten_skala_v2.py", "auswerten_skala_v2.py")],
+        "skript": "code/skala_v2.py",
+        "job_name": "qire-skala-v2",
+        "pflicht": [
+            '[ -f "$PRUEFSTAND_DATEN/wiki_test.npy" ] || { echo "FEHLER: Daten fehlen in $PRUEFSTAND_DATEN" >&2; exit 4; }',
+            '[ -f "$PRUEFSTAND_MODELL/config.json" ] || { echo "FEHLER: Modell 120M fehlt in $PRUEFSTAND_MODELL" >&2; exit 4; }',
+            '[ -f "${PRUEFSTAND_MODELL_1B:-/nichts}/config.json" ] || { echo "FEHLER: Modell 1B fehlt (PRUEFSTAND_MODELL_1B). vorbereiten_login.sh erneut ausfuehren." >&2; exit 4; }',
+        ],
+        "args_basis": '--modelle 120M="$PRUEFSTAND_MODELL" 1B="$PRUEFSTAND_MODELL_1B" --daten "$PRUEFSTAND_DATEN" --aus ergebnisse',
+        "ablauf": "Erst Laufzeitschaetzung (ergebnisse/schaetzung.json), dann je Modell (120M, dann 1B) Ausreisserstatistik + Gewichtsquantisierung.",
+        "cpu": {"zeit": "16:00:00", "cpus": 72, "mem": "96G"},
+        "gpu": {"zeit": "16:00:00", "cpus": 18, "mem": "120G", "gres": "gpu:a100:1", "partition": "gpu", "account": "msp_gpu"},
+        "zeit_begruendung": {
+            "gpu": "Schätzung 6-9 h: 120M ~1,5 h (72 Konfigurationen; Container: GPTQ-light 65 s je Modell auf 4 Kernen, hier auf der GPU); 1B ~72 Konfigurationen x 4-6 min "
+                   "(Auswertung 768 Abschnitte x 512 Token in fp32 auf A100 ~90 s, GPTQ-light auf der GPU ~1-3 min, Hadamard-Rotation der Hessians auf der CPU ~100 s). "
+                   "Container-Messung GPTQ-light 1B auf 4 Kernen: 199 s je Block, 73 min je Konfiguration; deshalb läuft GPTQ hier auf der GPU. 16 h = ~2x Schätzung; Rest über --requeue/Wiederaufnahme.",
+            "cpu": "Fallback, Schätzung 7-9 h: 120M komplett ~2,5 h (72 Konfigurationen x ~2 min auf 72 Kernen); 1B nur die RTN-Familie (32 Konfigurationen x ~8 min mit der kleinen "
+                   "Auswertemenge 64/128 Abschnitte); GPTQ-Arme des 1B werden auf der CPU ausgelassen (Container: 73 min je Konfiguration auf 4 Kernen, ~10-20 min auf 72 Kernen, "
+                   "42 Konfigurationen > 12 h). Für die vollständige Reihe die GPU-Variante bauen. 16 h = ~2x Schätzung."},
+        "mem_begruendung": "1B: Modell fp32 4,4 GB + fp32-Referenzkopie 4,4 GB + Originalgewichte 3,6 GB + Hessians (float64 bis ~8 GB, danach float32 4 GB) + Logits Batch 8x512x32064 0,5 GB, "
+                           "insgesamt ~25 GB; 96-120 GB = 4x Reserve.",
+        "toml": {
+            "projekt": "qire",
+            "name": "pruefstand_v2_skala",
+            "holen": ["ergebnisse/", "*.out", "*.err"],
+            "notiz": "Pruefstand v2 Skalierungsreihe: Rotation/Quantisierung an LLaeMmlein-120M und -1B, Kontrolle kleineres Modell gleicher Bytes, Tuning-Seeds 950-952, "
+                     "Wiederaufnahme je Konfiguration. VORHER auf dem Login-Knoten: vorbereiten_login.sh (laedt auch 1B). Auswertung: "
+                     "python MPI/station/auswerten_skala_v2.py <zurueckgeholter ergebnisse-Ordner>",
+        },
+    },
+    "born_stufeA": {
+        "beschreibung": "Born-Sampling Stufe A im Heimatregime: synthetische Landkarte, Training MLP (MNIST/Fashion) und Byte-LM, Mischung Top-k + Born-Rest (Tuning-Seeds 950-952, nur CPU)",
+        "code": [(STATION / "quellen" / "born_stufeA.py", "born_stufeA.py"), (BAUSTEINE / "born_sampling.py", "born_sampling.py"), (BAUSTEINE / "lm_gestell.py", "lm_gestell.py"),
+                 (STATION / "auswerten_born_stufeA.py", "auswerten_born_stufeA.py")],
+        "skript": "code/born_stufeA.py",
+        "job_name": "qire-born-a",
+        "pflicht": [
+            '[ -f "${J3_DATEN:-/nichts}/mnist.npz" ] && [ -f "$J3_DATEN/fashion_mnist.npz" ] && [ -f "$J3_DATEN/de_gsd_train.conllu" ] || { echo "FEHLER: Daten fuer born_stufeA fehlen (J3_DATEN). vorbereiten_login.sh erneut ausfuehren." >&2; exit 4; }',
+        ],
+        "args_basis": '--daten "$J3_DATEN" --aus ergebnisse',
+        "schaetzung": False,
+        "extra_env": ["export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1      # je Prozess 1 Thread; Parallelitaet ueber --prozesse (= SLURM_CPUS_PER_TASK)"],
+        "ablauf": "Keine Laufzeitschaetzung (rechnet sofort): Landkarte, dann je Zelle erst Lernratensuche (Seed 950), dann Seeds 950-952; je Lauf eine JSON-Datei in ergebnisse/zwischen/.",
+        "cpu": {"zeit": "10:00:00", "cpus": 72, "mem": "96G"},
+        "zeit_begruendung": {
+            "cpu": "Schätzung 2-4 h auf 72 Kernen. Container-Messung, 1 Kern: MLP 784-512-512-10 Batch 128 ~6-8 ms/Schritt (dicht und genähert gleich, Python-Aufwand), "
+                   "12000 Schritte ~1,5 min; 984 Läufe (82 Arme x 4 Zellen x 3 Seeds) + Lernratensuche (82 x 4 x 3-5 Raten x 1500 Schritte) = ~32 Kern-Stunden. Byte-LM d=128, 4 Lagen, Batch 32 x 64: "
+                   "133 ms/Schritt dicht, 190 ms genähert; 6000 Schritte ~14-19 min; 246 Läufe + Suche = ~77 Kern-Stunden. Landkarte: 156 Zellen x 10 Verfahren x 40 Ziehungen x 3 Seeds, wenige Minuten. "
+                   "Summe ~110 Kern-Stunden / 72 Kerne = 1,5 h bei idealer Verteilung, mit Blockgrenzen und Speicherbandbreite 2-4 h. 10 h = ~3 x Schätzung (unter dem 24-h-Limit); Rest über Wiederaufnahme."},
+        "mem_begruendung": "72 Prozesse x ~0,3 GB (Modell, Optimierer, Batches) + einmal geladene Daten (MNIST/Fashion float32 je ~0,25 GB, per fork geteilt) = ~30 GB; 96 GB = 3 x Reserve.",
+        "toml": {
+            "projekt": "qire",
+            "name": "born_stufeA",
+            "holen": ["ergebnisse/", "*.out", "*.err"],
+            "notiz": "Born-Sampling Stufe A (Protokoll v2 §6): Landkarte, Training MLP/Byte-LM mit Born/optimal/uniform/topk/Mischung, Kontrollen inkl. dichtes Netz gleicher Kosten, "
+                     "Tuning-Seeds 950-952, nur CPU. VORHER auf dem Login-Knoten: vorbereiten_login.sh (laedt MNIST/Fashion/GSD). Auswertung: "
+                     "python MPI/station/auswerten_born_stufeA.py <zurueckgeholter ergebnisse-Ordner>",
+        },
+    },
+    "cluster3_spekulativ": {
+        "beschreibung": "Cluster 3: spekulatives Dekodieren (Ziel LLaeMmlein-1B, Entwurf 120M fp16 und rotiert 2-4 Bit) + Fruehausstieg am 1B (Tuning-Seeds 950-952, nur CPU)",
+        "code": [(STATION / "quellen" / "spekulativ_v2.py", "spekulativ_v2.py"), (STATION / "quellen" / "pruefstand_v2.py", "pruefstand_v2.py"), (BAUSTEINE / "rotation_quant.py", "rotation_quant.py"),
+                 (BAUSTEINE / "lm_gestell.py", "lm_gestell.py"), (STATION / "auswerten_cluster3_spekulativ.py", "auswerten_cluster3_spekulativ.py")],
+        "skript": "code/spekulativ_v2.py",
+        "job_name": "qire-spek",
+        "pflicht": [
+            '[ -f "$PRUEFSTAND_DATEN/wiki_test.npy" ] || { echo "FEHLER: Daten fehlen in $PRUEFSTAND_DATEN" >&2; exit 4; }',
+            '[ -f "$PRUEFSTAND_MODELL/config.json" ] || { echo "FEHLER: Modell 120M fehlt in $PRUEFSTAND_MODELL" >&2; exit 4; }',
+            '[ -f "${PRUEFSTAND_MODELL_1B:-/nichts}/config.json" ] || { echo "FEHLER: Modell 1B fehlt (PRUEFSTAND_MODELL_1B). vorbereiten_login.sh erneut ausfuehren." >&2; exit 4; }',
+        ],
+        "args_basis": '--modell-gross "$PRUEFSTAND_MODELL_1B" --modell-klein "$PRUEFSTAND_MODELL" --daten "$PRUEFSTAND_DATEN" --aus ergebnisse',
+        "schaetzung": False,
+        "ablauf": "Keine Laufzeitschaetzung; je Seed: Basis (1B ohne Spekulation, Token/s bei 1/8/voll Threads), Entwuerfe (Annahme exakt simuliert + echte Zeitlaeufe), Fruehausstieg.",
+        "cpu": {"zeit": "06:00:00", "cpus": 72, "mem": "48G"},
+        "zeit_begruendung": {
+            "cpu": "Schätzung 2-3 h (Vollknoten 72 Kerne, die Zeitmessung braucht einen ungestörten Knoten). Je Seed ~40 min: 1B-Basis 32 Prompts x 96 Token gierig (~3 min bei vollen Kernen), Basis-Token/s bei 1/8/72 Threads "
+                   "(4 Prompts x 64 Token, 1 Thread ~0,3-0,6 s/Token = ~2 min), 11 Entwürfe: Quantisierung 120M (Container: GPTQ-light 65 s je Modell auf 4 Kernen, hier ~20 s) + Annahme-Simulation (Entwurfsvorwärtslauf "
+                   "über 32 x 224 Token, Sekunden) + 10 Zeitkonfigurationen x 3 Thread-Zahlen (1 Thread ~1-2 min, sonst < 1 min) ~25 min; Frühausstieg 1B-Vorwärtsläufe über 32 x 256 und 32 x 224 Token ~1-2 min. "
+                   "Annahme: 1B-Dekodierung ist speicherbandbreitengebunden (4,4 GB fp32 je Token). 6 h = 2-3 x Schätzung."},
+        "mem_begruendung": "1B fp32 4,4 GB + 120M (Env mit Kopien) ~1,5 GB + log-softmax-Zielverteilung 32 x 256 x 32064 fp16 0,5 GB + Hidden-States 32 x 224 x 2048 x 23 Lagen fp32 1,4 GB + Logits ~1 GB = ~10 GB; 48 GB = 4-5 x Reserve.",
+        "toml": {
+            "projekt": "qire",
+            "name": "cluster3_spekulativ",
+            "holen": ["ergebnisse/", "*.out", "*.err"],
+            "notiz": "Cluster 3 an echten Modellen: spekulatives Dekodieren (Ziel LLaeMmlein-1B, Entwurf 120M fp16/rotiert 2-4 Bit, n-Gramm- und Ohne-Spekulation-Kontrolle, Token/s bei 1/8/voll Threads, "
+                     "Ausgabe exakt geprueft) und Fruehausstieg am 1B, Tuning-Seeds 950-952, nur CPU. VORHER auf dem Login-Knoten: vorbereiten_login.sh (laedt 120M und 1B). Auswertung: "
+                     "python MPI/station/auswerten_cluster3_spekulativ.py <zurueckgeholter ergebnisse-Ordner>",
+        },
+    },
 }
+
+PFLICHT_STANDARD = [
+    '[ -f "$PRUEFSTAND_DATEN/wiki_test.npy" ] || { echo "FEHLER: Daten fehlen in $PRUEFSTAND_DATEN" >&2; exit 4; }',
+    '[ -f "$PRUEFSTAND_MODELL/config.json" ] || { echo "FEHLER: Modell fehlt in $PRUEFSTAND_MODELL" >&2; exit 4; }',
+]
+ARGS_STANDARD = '--modell "$PRUEFSTAND_MODELL" --daten "$PRUEFSTAND_DATEN" --aus ergebnisse'
+SCHAETZUNG_BLOCK = """# Kurze Laufzeitschaetzung (nur beim ersten Start); misst Durchsatz, rechnet nichts Ersatzweises
+if [ ! -f ergebnisse/schaetzung.json ]; then
+    python __SKRIPT__ "${ARGS[@]}" --schaetzung || echo "WARNUNG: Schaetzung fehlgeschlagen (kein Abbruch)" >&2
+fi
+"""
 
 SBATCH_KOPF = """#!/bin/bash
 # QIRE Raven-Station -- Job {name}: {beschreibung}
 # Erzeugt von MPI/station/baue_job.py am {zeit}. NICHT von Hand aendern (neu bauen), ausser Partition/Zeit nach Rueckfrage.
 #
 # Ablauf: Umgebung aus /ptmp/$USER/pruefstand_v2/umgebung.env (von MPI/station/vorbereiten_login.sh), Rechenknoten ohne Internet
-#         -> HF_HUB_OFFLINE=1. Erst Laufzeitschaetzung (ergebnisse/schaetzung.json, wenige Minuten), dann die Messung.
+#         -> HF_HUB_OFFLINE=1. {ablauf}
 # Wiederaufnahme: je Konfiguration atomar in ergebnisse/zwischen/*.json; Neustart ueberspringt Fertiges. --requeue + SIGUSR1 10 min vor
 #         Zeitende: Python beendet die laufende Konfiguration, der Job reiht sich neu ein (max. {max_neustarts} Neustarts).
 # Zeitlimit {zeit_limit}: {zeit_begruendung}
@@ -104,8 +207,7 @@ if [ ! -f "$ENVDATEI" ]; then
     exit 4
 fi
 set -a; . "$ENVDATEI"; set +a
-[ -f "$PRUEFSTAND_DATEN/wiki_test.npy" ] || { echo "FEHLER: Daten fehlen in $PRUEFSTAND_DATEN" >&2; exit 4; }
-[ -f "$PRUEFSTAND_MODELL/config.json" ] || { echo "FEHLER: Modell fehlt in $PRUEFSTAND_MODELL" >&2; exit 4; }
+__PFLICHT__
 
 if [ -f ergebnisse/fertig.json ] && [ -z "${NEU:-}" ]; then
     echo "ergebnisse/fertig.json existiert -- Job ist fertig (NEU=1 erzwingt eine Pruefung auf Luecken)."
@@ -127,13 +229,9 @@ export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-8}" MKL_NUM_THREADS="${SLURM_CPUS
 
 echo "[$(date +%F_%T)] Start __NAME__ auf ${SLURMD_NODENAME:-?}, Job ${SLURM_JOB_ID:-?}, Neustart Nr. ${SLURM_RESTART_COUNT:-0}, Kerne ${SLURM_CPUS_PER_TASK:-?}"
 python -c "import torch, transformers, numpy; print('torch', torch.__version__, 'cuda', torch.cuda.is_available(), 'transformers', transformers.__version__)" || exit 5
-ARGS=(--modell "$PRUEFSTAND_MODELL" --daten "$PRUEFSTAND_DATEN" --aus ergebnisse __PYARGS__)
-
-# Kurze Laufzeitschaetzung (nur beim ersten Start); misst Durchsatz, rechnet nichts Ersatzweises
-if [ ! -f ergebnisse/schaetzung.json ]; then
-    python __SKRIPT__ "${ARGS[@]}" --schaetzung || echo "WARNUNG: Schaetzung fehlgeschlagen (kein Abbruch)" >&2
-fi
-
+__EXTRA_ENV__
+ARGS=(__ARGS_BASIS__ __PYARGS__)
+__SCHAETZUNG__
 unterbrochen=0
 python __SKRIPT__ "${ARGS[@]}" &
 PID=$!
@@ -175,11 +273,13 @@ def git_stand() -> str:
         return "?"
 
 
-def baue(name: str, gpu: bool, zeit: str | None, stufen: str | None, seeds: list[str] | None, trocken: bool, ziel: Path | None = None) -> Path:
+def baue(name: str, gpu: bool, zeit: str | None, stufen: str | None, seeds: list[str] | None, trocken: bool, ziel: Path | None = None, nach: str | None = None) -> Path:
     if name not in JOBS:
         raise SystemExit(f"Unbekannter Job {name!r}. Bekannt: {', '.join(JOBS)}  (neue Jobs in MPI/station/baue_job.py unter JOBS eintragen)")
     j = JOBS[name]
     art = "gpu" if gpu else "cpu"
+    if art not in j:
+        raise SystemExit(f"Job {name!r} hat keine {art.upper()}-Variante (nur: {', '.join(k for k in ('cpu', 'gpu') if k in j)}).")
     r = dict(j[art])
     if zeit:
         r["zeit"] = zeit
@@ -197,7 +297,7 @@ def baue(name: str, gpu: bool, zeit: str | None, stufen: str | None, seeds: list
         extra += "##SBATCH --account=<Name>\n"
         hinweis = "CPU-Variante wie MPI/slurm/i051.sbatch/cpu_lauf.sbatch (Standardpartition, kein Account); GPU-Variante: baue_job.py --gpu."
     vorlauf = 600
-    kopf = SBATCH_KOPF.format(name=name, beschreibung=j["beschreibung"], zeit=jetzt, max_neustarts=8, zeit_limit=r["zeit"], zeit_begruendung=j["zeit_begruendung"][art],
+    kopf = SBATCH_KOPF.format(name=name, beschreibung=j["beschreibung"], zeit=jetzt, max_neustarts=8, ablauf=j.get("ablauf", "Erst Laufzeitschaetzung (ergebnisse/schaetzung.json, wenige Minuten), dann die Messung."), zeit_limit=r["zeit"], zeit_begruendung=j["zeit_begruendung"][art],
                               mem=r["mem"], mem_begruendung=j["mem_begruendung"], partition_hinweis=hinweis, job_name=j["job_name"], cpus=r["cpus"],
                               extra_sbatch=extra, vorlauf=vorlauf)
     pyargs = []
@@ -207,10 +307,17 @@ def baue(name: str, gpu: bool, zeit: str | None, stufen: str | None, seeds: list
         pyargs += ["--seeds"] + seeds
     if gpu:
         pyargs += ["--geraet", "cuda"]
-    rumpf = (SBATCH_RUMPF.replace("__NAME__", name).replace("__SKRIPT__", j["skript"]).replace("__VORLAUF__", str(vorlauf))
+    pflicht = "\n".join(j.get("pflicht", PFLICHT_STANDARD))
+    schaetz = SCHAETZUNG_BLOCK if j.get("schaetzung", True) else ""
+    extra_env = "\n".join(j.get("extra_env", []))
+    rumpf = (SBATCH_RUMPF.replace("__PFLICHT__", pflicht).replace("__EXTRA_ENV__", extra_env).replace("__SCHAETZUNG__", schaetz)
+             .replace("__ARGS_BASIS__", j.get("args_basis", ARGS_STANDARD)).replace("__NAME__", name).replace("__SKRIPT__", j["skript"]).replace("__VORLAUF__", str(vorlauf))
              .replace("__PYARGS__", " ".join(pyargs)))
     sbatch = kopf + rumpf
-    toml = TOML_KOPF.format(zeit=jetzt) + "\n".join(f"{k} = {toml_wert(v)}" for k, v in j["toml"].items()) + "\n"
+    tv = dict(j["toml"])
+    if nach:
+        tv["nach"] = nach                      # Kette: startet erst, wenn der Vorgaenger-Job erfolgreich fertig ist (hoechstens 3 Ketten parallel)
+    toml = TOML_KOPF.format(zeit=jetzt) + "\n".join(f"{k} = {toml_wert(v)}" for k, v in tv.items()) + "\n"
     if trocken:
         print(sbatch)
         print("-" * 60)
@@ -257,6 +364,7 @@ def main():
     ap.add_argument("--zeit", default=None, help="Zeitlimit überschreiben (HH:MM:SS)")
     ap.add_argument("--stufen", default=None, help="nur diese Stufen (kommagetrennt)")
     ap.add_argument("--seeds", nargs="+", default=None)
+    ap.add_argument("--nach", default=None, help="Name eines Vorgaenger-Jobs (station.toml: nach = ...); macht den Job zum Glied einer Kette")
     ap.add_argument("--trocken", action="store_true", help="nur anzeigen, nichts schreiben")
     ap.add_argument("--vortest", action="store_true", help="nach dem Bauen den Vortest (winziges Zufallsmodell, Seed 959) im gebauten Bündel laufen lassen")
     a = ap.parse_args()
@@ -264,7 +372,7 @@ def main():
         for k, v in JOBS.items():
             print(f"{k}: {v['beschreibung']}")
         return
-    ordner = baue(a.jobname, a.gpu, a.zeit, a.stufen, a.seeds, a.trocken)
+    ordner = baue(a.jobname, a.gpu, a.zeit, a.stufen, a.seeds, a.trocken, nach=a.nach)
     if a.vortest and not a.trocken:
         skript = ordner / JOBS[a.jobname]["skript"]
         print("Vortest (nur Funktionspruefung, keine Messung) ...")

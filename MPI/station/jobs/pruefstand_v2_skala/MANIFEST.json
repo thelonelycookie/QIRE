@@ -1,0 +1,24 @@
+{
+ "job": "pruefstand_v2_skala",
+ "gebaut": "2026-12-17 19:53",
+ "git_stand": "20e0b81",
+ "variante": "gpu",
+ "dateien": {
+  "code/pruefstand_v2.py": {
+   "sha256": "af63256972e65f3bca77f7bd7f13a3f30c2861dde1feeb85b10c52e5970e3d9f",
+   "quelle": "MPI/station/quellen/pruefstand_v2.py"
+  },
+  "code/skala_v2.py": {
+   "sha256": "5def28bdb0be7a01e800115144d3119aeb044a935d4d521df9f65b4837701dfc",
+   "quelle": "MPI/station/quellen/skala_v2.py"
+  },
+  "code/rotation_quant.py": {
+   "sha256": "3d35b7b577adf4f4d843f132f97785e3fe76870f1a96abcde69f116ea1c4d30c",
+   "quelle": "INSTITUT/labor/qire_bausteine/rotation_quant.py"
+  },
+  "code/auswerten_skala_v2.py": {
+   "sha256": "69efdb98113a16036f5941e3533ce76254b4027049d3875e2be2aa185d07d87e",
+   "quelle": "MPI/station/auswerten_skala_v2.py"
+  }
+ }
+}

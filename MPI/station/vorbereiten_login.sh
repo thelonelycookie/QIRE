@@ -1,6 +1,9 @@
 #!/bin/bash
-# Raven-Station: Vorbereitung auf dem LOGIN-KNOTEN (hat Internet; Rechenknoten sind offline) fuer Job "pruefstand_v2_rotation".
-# Einmal ausfuehren. Laedt: LLaeMmlein-120M (Hugging Face), deutsche Textkorpora fuer Perplexitaet (Wikipedia-de + Wikisource-de), prueft alles offline.
+# Raven-Station: Vorbereitung auf dem LOGIN-KNOTEN (hat Internet; Rechenknoten sind offline) fuer die Jobs
+#   pruefstand_v2_rotation, pruefstand_v2_skala, cluster3_spekulativ, born_stufeA.
+# Einmal ausfuehren; ERNEUT ausfuehren, wenn neue Jobs dazukommen (idempotent: Vorhandenes wird erkannt und uebersprungen).
+# Laedt: LLaeMmlein-120M und LLaeMmlein-1B (Hugging Face), deutsche Textkorpora fuer Perplexitaet (Wikipedia-de + Wikisource-de),
+#        MNIST/Fashion-MNIST und UD_German-GSD (fuer born_stufeA); prueft alles offline.
 #
 #   ssh raven 'bash -s' < MPI/station/vorbereiten_login.sh        (vom PC aus, ohne Datei auf Raven zu kopieren)
 # oder Datei per scp nach Raven kopieren und dort:  bash vorbereiten_login.sh
@@ -8,18 +11,20 @@
 # Nutzt Vorhandenes (MPI/gpu_einrichten.sh, MPI/daten_i043.sh): HF-Cache /ptmp/$USER/hf (LLaeMmlein_120M liegt dort evtl. schon),
 # venv ~/venvs/qire-gpu (torch + transformers) oder ~/venvs/qire; fehlende Pakete werden nachinstalliert. Nur wenn beides fehlt, wird
 # ~/venvs/qire-pruefstand neu gebaut (CPU-torch).
-# Ergebnis: /ptmp/$USER/pruefstand_v2/{umgebung.env, modell_pfad.txt, daten/*.npy, meta.json, VORBEREITET.json}; der Job liest umgebung.env.
+# Ergebnis: /ptmp/$USER/pruefstand_v2/{umgebung.env, modell_pfad.txt, modell_pfad_1b.txt, daten/*.npy, daten_j3/*, meta.json, VORBEREITET*.json}; die Jobs lesen umgebung.env.
 #
-# Quellen/Lizenzen: LSX-UniWue/LLaMmlein_120M (RAIL-M-Lizenz, Nutzungsbeschraenkungen beachten; in der Arbeit zitieren: Pfister et al. 2024, LLaeMmlein);
+# Quellen/Lizenzen: LSX-UniWue/LLaMmlein_120M und _1B (RAIL-M-Lizenz, Nutzungsbeschraenkungen beachten; in der Arbeit zitieren: Pfister et al. 2024, LLaeMmlein);
 #   wikimedia/wikipedia 20231101.de und wikimedia/wikisource 20231201.de (CC BY-SA 3.0 und GFDL). Es werden keine Texte veroeffentlicht, nur Messwerte.
 # Aenderbar per Umgebungsvariable: PRUEFSTAND_DIR, HF_HOME, WIKI_SHARD (0..19, Standard 7), N_TEST (256), N_VAL (128), N_POOL (512), N_LANG (32),
-#   PRUEFSTAND_OHNE_VENV=1 (aktuelles python benutzen; nur fuer Tests ausserhalb von Raven).
+#   PRUEFSTAND_OHNE_VENV=1 (aktuelles python benutzen; nur fuer Tests ausserhalb von Raven),
+#   OHNE_1B=1 (1B-Modell nicht laden), OHNE_J3=1 (Daten fuer born_stufeA nicht laden), QIRE_DATEN_QUELLE=<ordner mit mnist.npz, fashion_mnist.npz, de_gsd_*.conllu>
+#   (kopiert von dort statt aus dem Netz, z. B. INSTITUT/daten von Maltes PC per scp).
 set -euo pipefail
 export PRUEFSTAND_DIR="${PRUEFSTAND_DIR:-/ptmp/${USER:?}/pruefstand_v2}"
 export HF_HOME="${HF_HOME:-/ptmp/$USER/hf}"
 export WIKI_SHARD="${WIKI_SHARD:-7}" N_TEST="${N_TEST:-256}" N_VAL="${N_VAL:-128}" N_POOL="${N_POOL:-512}" N_LANG="${N_LANG:-32}"
 mkdir -p "$PRUEFSTAND_DIR/daten" "$HF_HOME"
-echo "== Raven-Station: Vorbereitung pruefstand_v2_rotation =="
+echo "== Raven-Station: Vorbereitung (pruefstand_v2_rotation, pruefstand_v2_skala, cluster3_spekulativ, born_stufeA) =="
 echo "Ziel: $PRUEFSTAND_DIR   HF_HOME: $HF_HOME   (Login-Knoten: $(hostname))"
 df -h "$(dirname "$PRUEFSTAND_DIR")" 2>/dev/null | tail -1 || true
 
@@ -178,17 +183,134 @@ print(f"fertig in {time.time() - t0:.0f} s; Selbsttest {'OK' if ok else 'AUFFAEL
 sys.exit(0 if ok else 3)
 PYEOF
 
+
+# ---- 2b. LLaeMmlein-1B (Jobs pruefstand_v2_skala und cluster3_spekulativ) -----------------------------------------------------------------
+if [ -z "${OHNE_1B:-}" ]; then
+python - <<'PYEOF'
+import json, os, sys, time
+from pathlib import Path
+import numpy as np
+ZIEL = Path(os.environ["PRUEFSTAND_DIR"])
+MODELL = "LSX-UniWue/LLaMmlein_1B"
+t0 = time.time()
+from huggingface_hub import snapshot_download
+print(f"[1B] Modell {MODELL} (ca. 4,4 GB safetensors; HF-Cache {os.environ['HF_HOME']}; Vorhandenes wird wiederverwendet)", flush=True)
+pfad = snapshot_download(MODELL, ignore_patterns=["pytorch_model.bin", "*.msgpack", "*.h5"])
+(ZIEL / "modell_pfad_1b.txt").write_text(pfad + "\n")
+print("     Modell:", pfad, flush=True)
+os.environ["HF_HUB_OFFLINE"] = "1"
+os.environ["TRANSFORMERS_OFFLINE"] = "1"
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+pfad120 = (ZIEL / "modell_pfad.txt").read_text().strip()
+t1, t2 = AutoTokenizer.from_pretrained(pfad), AutoTokenizer.from_pretrained(pfad120)
+gleich = t1.get_vocab() == t2.get_vocab()
+print(f"     Tokenizer 1B gleich 120M: {gleich} (Vokabular {len(t1.get_vocab())}) -- Pflicht fuer die Skalierungsreihe und das spekulative Dekodieren", flush=True)
+m = AutoModelForCausalLM.from_pretrained(pfad, torch_dtype=torch.float32).eval()
+c = m.config
+print(f"     Modell: {c.num_hidden_layers} Schichten, Breite {c.hidden_size}, FFN {c.intermediate_size}, KV-Koepfe {c.num_key_value_heads}, Vokabular {c.vocab_size}", flush=True)
+x = torch.from_numpy(np.load(ZIEL / "daten" / "wiki_val.npy")[:4]).long()
+with torch.no_grad():
+    lg = m(x).logits[:, :-1]
+    nll = torch.nn.functional.cross_entropy(lg.reshape(-1, lg.shape[-1]), x[:, 1:].reshape(-1)).item()
+nll120 = json.loads((ZIEL / "VORBEREITET.json").read_text())["nll_val4"]
+ok = gleich and 1.5 < nll < nll120 + 0.05
+print(f"     NLL auf 4 Val-Abschnitten: 1B {nll:.3f} gegen 120M {nll120:.3f} (das 1B-Modell darf nicht schlechter sein) -> {'OK' if ok else 'AUFFAELLIG'}")
+(ZIEL / "VORBEREITET_1B.json").write_text(json.dumps({"ok": bool(ok), "nll_val4": nll, "tokenizer_gleich": bool(gleich), "zeit": time.strftime("%F %T"), "dauer_s": time.time() - t0, "modell_pfad": pfad}, indent=1))
+sys.exit(0 if ok else 3)
+PYEOF
+else
+    echo "[1B] uebersprungen (OHNE_1B=1)"
+fi
+
+# ---- 2c. Daten fuer born_stufeA: MNIST, Fashion-MNIST (als npz wie labor/gemeinsam.py), UD_German-GSD (Byte-LM) ----------------------------------
+if [ -z "${OHNE_J3:-}" ]; then
+export J3_DATEN="${J3_DATEN:-$PRUEFSTAND_DIR/daten_j3}"
+mkdir -p "$J3_DATEN"
+python - <<'PYEOF'
+import gzip, hashlib, json, os, shutil, sys, urllib.request
+from pathlib import Path
+import numpy as np
+D = Path(os.environ["J3_DATEN"])
+Q = Path(os.environ["QIRE_DATEN_QUELLE"]) if os.environ.get("QIRE_DATEN_QUELLE") else None
+QUELLEN = {"mnist": "https://storage.googleapis.com/cvdf-datasets/mnist/", "fashion_mnist": "http://fashion-mnist.s3-website.eu-central-1.amazonaws.com/"}
+IDX = ["train-images-idx3-ubyte.gz", "train-labels-idx1-ubyte.gz", "t10k-images-idx3-ubyte.gz", "t10k-labels-idx1-ubyte.gz"]
+GSD = "https://raw.githubusercontent.com/UniversalDependencies/UD_German-GSD/master/de_gsd-ud-{}.conllu"
+
+
+def hole(ziel: Path, url: str, name: str):
+    if ziel.exists() and ziel.stat().st_size > 0:
+        return
+    if Q is not None and (Q / name).exists():
+        shutil.copyfile(Q / name, ziel)
+        print(f"     {name}: kopiert aus {Q}")
+        return
+    tmp = ziel.with_suffix(ziel.suffix + ".tmp")
+    urllib.request.urlretrieve(url, tmp)
+    os.replace(tmp, ziel)
+    print(f"     {name}: geladen")
+
+
+print(f"[J3] Daten fuer born_stufeA nach {D}", flush=True)
+for nm, basis in QUELLEN.items():
+    z = D / f"{nm}.npz"
+    ok = False
+    if z.exists():
+        try:
+            b = np.load(z)
+            ok = b["x"].shape == (70000, 784) and b["y"].shape == (70000,)
+        except Exception:
+            ok = False
+    if ok:
+        print(f"     {nm}.npz vorhanden")
+        continue
+    if Q is not None and (Q / f"{nm}.npz").exists():
+        shutil.copyfile(Q / f"{nm}.npz", z)
+        print(f"     {nm}.npz: kopiert aus {Q}")
+        continue
+    teile = []
+    for f in IDX:
+        roh = D / f"{nm}_{f}"
+        hole(roh, basis + f, f"{nm}_{f}")
+        with gzip.open(roh) as g:
+            teile.append(np.frombuffer(g.read(), np.uint8, offset=16 if "images" in f else 8))
+    x = np.concatenate([teile[0], teile[2]]).reshape(-1, 784).astype(np.float32) / 255.0
+    y = np.concatenate([teile[1], teile[3]]).astype(np.int64)
+    tmp = D / f"{nm}.tmp.npz"
+    np.savez_compressed(tmp, x=x, y=y)
+    os.replace(tmp, z)
+    print(f"     {nm}.npz: gebaut {x.shape}")
+for t in ("train", "dev", "test"):
+    hole(D / f"de_gsd_{t}.conllu", GSD.format(t), f"de_gsd_{t}.conllu")
+# Selbsttest
+for nm in QUELLEN:
+    b = np.load(D / f"{nm}.npz")
+    assert b["x"].shape == (70000, 784) and 0.0 <= float(b["x"].min()) and float(b["x"].max()) <= 1.0 and sorted(set(b["y"].tolist())) == list(range(10)), nm
+n_bytes = 0
+for t in ("train", "dev", "test"):
+    z = [l[9:].rstrip("\n") for l in (D / f"de_gsd_{t}.conllu").read_text(encoding="utf-8").splitlines(True) if l.startswith("# text = ")]
+    assert len(z) > 100, f"de_gsd_{t}: zu wenige Saetze"
+    n_bytes += len("\n".join(z).encode("utf-8"))
+print(f"     Selbsttest OK: MNIST/Fashion 70000 x 784, GSD {n_bytes / 1e6:.1f} MB Text")
+(D / "VORBEREITET_J3.json").write_text(json.dumps({"ok": True, "gsd_bytes": n_bytes}))
+PYEOF
+else
+    echo "[J3] uebersprungen (OHNE_J3=1)"
+fi
+
 # ---- 3. Umgebungsdatei fuer den Job ------------------------------------------------------------------------------------------------------
 cat > "$PRUEFSTAND_DIR/umgebung.env" <<EOF
 # von vorbereiten_login.sh erzeugt $(date +%F_%T); wird vom Job gelesen
 PRUEFSTAND_DIR=$PRUEFSTAND_DIR
 PRUEFSTAND_VENV=$VENV
 PRUEFSTAND_MODELL=$(cat "$PRUEFSTAND_DIR/modell_pfad.txt")
+PRUEFSTAND_MODELL_1B=$( [ -f "$PRUEFSTAND_DIR/modell_pfad_1b.txt" ] && cat "$PRUEFSTAND_DIR/modell_pfad_1b.txt" || echo "" )
 PRUEFSTAND_DATEN=$PRUEFSTAND_DIR/daten
+J3_DATEN=${J3_DATEN:-$PRUEFSTAND_DIR/daten_j3}
 HF_HOME=$HF_HOME
 EOF
 echo
 echo "== fertig. =="
 echo "Dateien: $(ls "$PRUEFSTAND_DIR/daten" | tr '\n' ' ')"
 echo "umgebung.env:"; sed 's/^/   /' "$PRUEFSTAND_DIR/umgebung.env"
-echo "Naechster Schritt (auf Maltes PC): raven push MPI/station/jobs/pruefstand_v2_rotation   (danach Freigabe in der App)"
+echo "Naechster Schritt (auf Maltes PC): siehe MPI/station/NAECHSTE_SCHRITTE.md (raven push je Job, danach Freigabe in der App)"

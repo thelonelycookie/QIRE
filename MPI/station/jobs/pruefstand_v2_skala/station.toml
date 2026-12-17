@@ -1,0 +1,9 @@
+# Raven-Station: station.toml  (erzeugt von MPI/station/baue_job.py am 2026-12-17 19:53)
+# Felder (Auskunft Pi-Session 14.12.): projekt, name, holen, notiz; optional nach = Name eines Vorgaenger-Jobs,
+#   der erfolgreich fertig sein muss. holen = Muster relativ zum Job-Ordner (Ordner mit '/', kein '..'); ohne holen wird alles geholt.
+# Die Station ruft `sbatch --job-name=st-<name> job.sbatch` in /ptmp/<user>/station/<name>/ auf; Exit 0 = Erfolg.
+projekt = "qire"
+name = "pruefstand_v2_skala"
+holen = ["ergebnisse/", "*.out", "*.err"]
+notiz = "Pruefstand v2 Skalierungsreihe: Rotation/Quantisierung an LLaeMmlein-120M und -1B, Kontrolle kleineres Modell gleicher Bytes, Tuning-Seeds 950-952, Wiederaufnahme je Konfiguration. VORHER auf dem Login-Knoten: vorbereiten_login.sh (laedt auch 1B). Auswertung: python MPI/station/auswerten_skala_v2.py <zurueckgeholter ergebnisse-Ordner>"
+nach = "pruefstand_v2_rotation"

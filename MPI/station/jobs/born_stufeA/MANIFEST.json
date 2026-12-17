@@ -1,0 +1,24 @@
+{
+ "job": "born_stufeA",
+ "gebaut": "2026-12-17 19:53",
+ "git_stand": "20e0b81",
+ "variante": "cpu",
+ "dateien": {
+  "code/born_stufeA.py": {
+   "sha256": "7cb8fb470f69cd63df9c213074adf70a220ae01f728650896f855a9e66ab7a92",
+   "quelle": "MPI/station/quellen/born_stufeA.py"
+  },
+  "code/born_sampling.py": {
+   "sha256": "e48b2feea70ddcba17a8be8e967c4bfde5ab7025ff9b655ea91c811f20bc5591",
+   "quelle": "INSTITUT/labor/qire_bausteine/born_sampling.py"
+  },
+  "code/lm_gestell.py": {
+   "sha256": "6423a2aff3ddbaf56efbb27d1c4404af9e1144734a528d0207055e2e0575fe5e",
+   "quelle": "INSTITUT/labor/qire_bausteine/lm_gestell.py"
+  },
+  "code/auswerten_born_stufeA.py": {
+   "sha256": "e8460ddff3af10c23967115ae54619426d71d65dda71037b3175faeabec773b2",
+   "quelle": "MPI/station/auswerten_born_stufeA.py"
+  }
+ }
+}
