@@ -1,0 +1,1302 @@
+{
+ "beschreibung": "W15 Walsh-komprimiertes Training (Erkundung Welle 3, kein Befund).\nIdee: Statt der vollen Eingabe (D Pixel/Merkmale) bekommt das MLP nur die k st\u00e4rksten Walsh-Koeffizienten (orthonormale Walsh-Hadamard-Transformation, Rangfolge nach mittlerer\nEnergie E[c\u00b2] auf den Trainingsdaten, einmal vorab; k in {32, 64, 128}). Der erste Layer wird kleiner (k x h statt D x h), das Training billiger.\nQuanten-Bild: Tomografie mit wenigen Messungen -- ein Zustand wird aus den k informativsten Basis-Messungen rekonstruiert, nicht aus allen D.\nArme (gleiches MLP k-256-256-c, ReLU, nur die Eingangsdimension k wechselt; alle Eingaben mit EINER skalaren Skala der Trainingsdaten skaliert, keine Merkmals-Normierung):\n  walsh           Walsh-Top-k nach Trainings-Energie (Idee)\n  pca             PCA-Top-k (Kontrolle; hart, weil datenangepasste lineare Projektion; Vorverarbeitung 2\u00b7D\u00b7k statt D\u00b7log D)\n  pixel_klein     herunterskalierte Pixel gleicher Dimension k (Fl\u00e4chenmittel auf 4x8 / 8x8 / 8x16; bei ResNet-Merkmalen Mittel \u00fcber benachbarte Gruppen D/k) (Kontrolle)\n  zufall          Zufallsprojektion auf k orthonormale Haar-Richtungen (Kontrolle)\n  Nebenarme (nicht in kontrollen): walsh_zufall (k zuf\u00e4llig gew\u00e4hlte Walsh-Koeffizienten, zeigt den Nutzen der Rangfolge), voll (volle Eingabe D, ohne Kompression).\nDatens\u00e4tze: MNIST und Fashion 16x16 (D = 256), Fashion 32x32 (D = 1024, 'fashion32'), dazu ResNet-18-Merkmale (D = 512) aus dem W01-Cache f\u00fcr CIFAR-10, CIFAR-100, SVHN,\n  soweit der Cache (daten/merkmale_resnet18_<ds>.npz) vorhanden ist (er wird hier nie neu berechnet; steht in `datensaetze`). 10000 Train / 2000 Val / 5000 Test (Bilds\u00e4tze);\n  ResNet-Merkmale 18000/2000/5000.\nHauptvergleich: walsh gegen max(pca, pixel_klein, zufall), Test-Genauigkeit %, Mittel \u00fcber alle Datens\u00e4tze und k (`haupt`); je Datensatz `haupt_<ds>`, je k `haupt_k<k>`.\nSchwelle 0,5 pp. Vorab-P 35 %.\nAusgewiesen je Arm/k: Parameter, Trainings-FLOPs (3 x 2 x (k\u00b7h + h\u00b2 + h\u00b7c) x N x Epochen; R\u00fcckw\u00e4rts \u2248 2 x Vorw\u00e4rts) und Vorverarbeitung je Bild (Walsh algorithmisch D\u00b7log2 D Additionen, PCA/Zufall 2\u00b7D\u00b7k, Pixel D).\nTraining: 20 Epochen Adam, Batch 128, Lernrate je Arm aus (1e-3, 3e-3, 1e-2) auf der Validierung; berichtet wird Test.\nRechenzeit je Seed auf 1 Kern: ca. 16 Minuten (gemessen ca. 9 s je Arm mit 3 Lernraten; 96 Arme, ResNet-S\u00e4tze gr\u00f6\u00dfer).\nAufruf: python3 erkundung/W15.py --seed 950 [--schnell]   ->   erkundung/roh/W15_s<seed>.json",
+ "arme": {
+  "mnist16": {
+   "32": {
+    "walsh": {
+     "acc_test": 94.26000118255615,
+     "acc_val": 95.24999856948853,
+     "lr": 0.01,
+     "param": 76810,
+     "epochen": 20,
+     "k": 32,
+     "flops_training": 91545600000,
+     "flops_vorverarbeitung_je_bild": 2048
+    },
+    "pca": {
+     "acc_test": 96.70000076293945,
+     "acc_val": 96.8500018119812,
+     "lr": 0.01,
+     "param": 76810,
+     "epochen": 20,
+     "k": 32,
+     "flops_training": 91545600000,
+     "flops_vorverarbeitung_je_bild": 16384
+    },
+    "pixel_klein": {
+     "acc_test": 92.28000044822693,
+     "acc_val": 93.80000233650208,
+     "lr": 0.01,
+     "param": 76810,
+     "epochen": 20,
+     "k": 32,
+     "flops_training": 91545600000,
+     "flops_vorverarbeitung_je_bild": 256
+    },
+    "zufall": {
+     "acc_test": 94.22000050544739,
+     "acc_val": 94.40000057220459,
+     "lr": 0.01,
+     "param": 76810,
+     "epochen": 20,
+     "k": 32,
+     "flops_training": 91545600000,
+     "flops_vorverarbeitung_je_bild": 16384
+    },
+    "walsh_zufall": {
+     "acc_test": 90.17999768257141,
+     "acc_val": 90.6000018119812,
+     "lr": 0.01,
+     "param": 76810,
+     "epochen": 20,
+     "k": 32,
+     "flops_training": 91545600000,
+     "flops_vorverarbeitung_je_bild": 2048
+    },
+    "voll": {
+     "acc_test": 96.56000137329102,
+     "acc_val": 97.04999923706055,
+     "lr": 0.003,
+     "param": 134154,
+     "epochen": 20,
+     "k": 256,
+     "flops_training": 160358400000,
+     "flops_vorverarbeitung_je_bild": 0
+    }
+   },
+   "64": {
+    "walsh": {
+     "acc_test": 96.38000130653381,
+     "acc_val": 97.04999923706055,
+     "lr": 0.01,
+     "param": 85002,
+     "epochen": 20,
+     "k": 64,
+     "flops_training": 101376000000,
+     "flops_vorverarbeitung_je_bild": 2048
+    },
+    "pca": {
+     "acc_test": 96.56000137329102,
+     "acc_val": 96.79999947547913,
+     "lr": 0.003,
+     "param": 85002,
+     "epochen": 20,
+     "k": 64,
+     "flops_training": 101376000000,
+     "flops_vorverarbeitung_je_bild": 32768
+    },
+    "pixel_klein": {
+     "acc_test": 95.63999772071838,
+     "acc_val": 96.29999995231628,
+     "lr": 0.003,
+     "param": 85002,
+     "epochen": 20,
+     "k": 64,
+     "flops_training": 101376000000,
+     "flops_vorverarbeitung_je_bild": 256
+    },
+    "zufall": {
+     "acc_test": 95.77999711036682,
+     "acc_val": 96.24999761581421,
+     "lr": 0.01,
+     "param": 85002,
+     "epochen": 20,
+     "k": 64,
+     "flops_training": 101376000000,
+     "flops_vorverarbeitung_je_bild": 32768
+    },
+    "walsh_zufall": {
+     "acc_test": 94.73999738693237,
+     "acc_val": 95.24999856948853,
+     "lr": 0.01,
+     "param": 85002,
+     "epochen": 20,
+     "k": 64,
+     "flops_training": 101376000000,
+     "flops_vorverarbeitung_je_bild": 2048
+    },
+    "voll": {
+     "acc_test": 96.56000137329102,
+     "acc_val": 97.04999923706055,
+     "lr": 0.003,
+     "param": 134154,
+     "epochen": 20,
+     "k": 256,
+     "flops_training": 160358400000,
+     "flops_vorverarbeitung_je_bild": 0
+    }
+   },
+   "128": {
+    "walsh": {
+     "acc_test": 96.85999751091003,
+     "acc_val": 96.95000052452087,
+     "lr": 0.01,
+     "param": 101386,
+     "epochen": 20,
+     "k": 128,
+     "flops_training": 121036800000,
+     "flops_vorverarbeitung_je_bild": 2048
+    },
+    "pca": {
+     "acc_test": 96.35999798774719,
+     "acc_val": 96.64999842643738,
+     "lr": 0.003,
+     "param": 101386,
+     "epochen": 20,
+     "k": 128,
+     "flops_training": 121036800000,
+     "flops_vorverarbeitung_je_bild": 65536
+    },
+    "pixel_klein": {
+     "acc_test": 96.17999792098999,
+     "acc_val": 96.39999866485596,
+     "lr": 0.003,
+     "param": 101386,
+     "epochen": 20,
+     "k": 128,
+     "flops_training": 121036800000,
+     "flops_vorverarbeitung_je_bild": 256
+    },
+    "zufall": {
+     "acc_test": 96.48000001907349,
+     "acc_val": 96.74999713897705,
+     "lr": 0.003,
+     "param": 101386,
+     "epochen": 20,
+     "k": 128,
+     "flops_training": 121036800000,
+     "flops_vorverarbeitung_je_bild": 65536
+    },
+    "walsh_zufall": {
+     "acc_test": 95.81999778747559,
+     "acc_val": 96.60000205039978,
+     "lr": 0.003,
+     "param": 101386,
+     "epochen": 20,
+     "k": 128,
+     "flops_training": 121036800000,
+     "flops_vorverarbeitung_je_bild": 2048
+    },
+    "voll": {
+     "acc_test": 96.56000137329102,
+     "acc_val": 97.04999923706055,
+     "lr": 0.003,
+     "param": 134154,
+     "epochen": 20,
+     "k": 256,
+     "flops_training": 160358400000,
+     "flops_vorverarbeitung_je_bild": 0
+    }
+   }
+  },
+  "fashion16": {
+   "32": {
+    "walsh": {
+     "acc_test": 85.29999852180481,
+     "acc_val": 86.2999975681305,
+     "lr": 0.003,
+     "param": 76810,
+     "epochen": 20,
+     "k": 32,
+     "flops_training": 91545600000,
+     "flops_vorverarbeitung_je_bild": 2048
+    },
+    "pca": {
+     "acc_test": 85.50000190734863,
+     "acc_val": 86.34999990463257,
+     "lr": 0.003,
+     "param": 76810,
+     "epochen": 20,
+     "k": 32,
+     "flops_training": 91545600000,
+     "flops_vorverarbeitung_je_bild": 16384
+    },
+    "pixel_klein": {
+     "acc_test": 83.84000062942505,
+     "acc_val": 85.14999747276306,
+     "lr": 0.003,
+     "param": 76810,
+     "epochen": 20,
+     "k": 32,
+     "flops_training": 91545600000,
+     "flops_vorverarbeitung_je_bild": 256
+    },
+    "zufall": {
+     "acc_test": 83.67999792098999,
+     "acc_val": 83.45000147819519,
+     "lr": 0.003,
+     "param": 76810,
+     "epochen": 20,
+     "k": 32,
+     "flops_training": 91545600000,
+     "flops_vorverarbeitung_je_bild": 16384
+    },
+    "walsh_zufall": {
+     "acc_test": 76.80000066757202,
+     "acc_val": 78.20000052452087,
+     "lr": 0.001,
+     "param": 76810,
+     "epochen": 20,
+     "k": 32,
+     "flops_training": 91545600000,
+     "flops_vorverarbeitung_je_bild": 2048
+    },
+    "voll": {
+     "acc_test": 86.64000034332275,
+     "acc_val": 87.5,
+     "lr": 0.003,
+     "param": 134154,
+     "epochen": 20,
+     "k": 256,
+     "flops_training": 160358400000,
+     "flops_vorverarbeitung_je_bild": 0
+    }
+   },
+   "64": {
+    "walsh": {
+     "acc_test": 86.37999892234802,
+     "acc_val": 87.30000257492065,
+     "lr": 0.003,
+     "param": 85002,
+     "epochen": 20,
+     "k": 64,
+     "flops_training": 101376000000,
+     "flops_vorverarbeitung_je_bild": 2048
+    },
+    "pca": {
+     "acc_test": 86.23999953269958,
+     "acc_val": 87.25000023841858,
+     "lr": 0.01,
+     "param": 85002,
+     "epochen": 20,
+     "k": 64,
+     "flops_training": 101376000000,
+     "flops_vorverarbeitung_je_bild": 32768
+    },
+    "pixel_klein": {
+     "acc_test": 85.10000109672546,
+     "acc_val": 86.50000095367432,
+     "lr": 0.01,
+     "param": 85002,
+     "epochen": 20,
+     "k": 64,
+     "flops_training": 101376000000,
+     "flops_vorverarbeitung_je_bild": 256
+    },
+    "zufall": {
+     "acc_test": 85.6000006198883,
+     "acc_val": 86.2500011920929,
+     "lr": 0.003,
+     "param": 85002,
+     "epochen": 20,
+     "k": 64,
+     "flops_training": 101376000000,
+     "flops_vorverarbeitung_je_bild": 32768
+    },
+    "walsh_zufall": {
+     "acc_test": 82.95999765396118,
+     "acc_val": 83.30000042915344,
+     "lr": 0.003,
+     "param": 85002,
+     "epochen": 20,
+     "k": 64,
+     "flops_training": 101376000000,
+     "flops_vorverarbeitung_je_bild": 2048
+    },
+    "voll": {
+     "acc_test": 86.64000034332275,
+     "acc_val": 87.5,
+     "lr": 0.003,
+     "param": 134154,
+     "epochen": 20,
+     "k": 256,
+     "flops_training": 160358400000,
+     "flops_vorverarbeitung_je_bild": 0
+    }
+   },
+   "128": {
+    "walsh": {
+     "acc_test": 86.00000143051147,
+     "acc_val": 87.44999766349792,
+     "lr": 0.001,
+     "param": 101386,
+     "epochen": 20,
+     "k": 128,
+     "flops_training": 121036800000,
+     "flops_vorverarbeitung_je_bild": 2048
+    },
+    "pca": {
+     "acc_test": 86.51999831199646,
+     "acc_val": 86.94999814033508,
+     "lr": 0.003,
+     "param": 101386,
+     "epochen": 20,
+     "k": 128,
+     "flops_training": 121036800000,
+     "flops_vorverarbeitung_je_bild": 65536
+    },
+    "pixel_klein": {
+     "acc_test": 86.4799976348877,
+     "acc_val": 87.00000047683716,
+     "lr": 0.003,
+     "param": 101386,
+     "epochen": 20,
+     "k": 128,
+     "flops_training": 121036800000,
+     "flops_vorverarbeitung_je_bild": 256
+    },
+    "zufall": {
+     "acc_test": 86.37999892234802,
+     "acc_val": 87.1999979019165,
+     "lr": 0.01,
+     "param": 101386,
+     "epochen": 20,
+     "k": 128,
+     "flops_training": 121036800000,
+     "flops_vorverarbeitung_je_bild": 65536
+    },
+    "walsh_zufall": {
+     "acc_test": 85.93999743461609,
+     "acc_val": 86.10000014305115,
+     "lr": 0.01,
+     "param": 101386,
+     "epochen": 20,
+     "k": 128,
+     "flops_training": 121036800000,
+     "flops_vorverarbeitung_je_bild": 2048
+    },
+    "voll": {
+     "acc_test": 86.64000034332275,
+     "acc_val": 87.5,
+     "lr": 0.003,
+     "param": 134154,
+     "epochen": 20,
+     "k": 256,
+     "flops_training": 160358400000,
+     "flops_vorverarbeitung_je_bild": 0
+    }
+   }
+  },
+  "fashion32": {
+   "32": {
+    "walsh": {
+     "acc_test": 85.65999865531921,
+     "acc_val": 86.79999709129333,
+     "lr": 0.01,
+     "param": 76810,
+     "epochen": 20,
+     "k": 32,
+     "flops_training": 91545600000,
+     "flops_vorverarbeitung_je_bild": 10240
+    },
+    "pca": {
+     "acc_test": 85.75999736785889,
+     "acc_val": 87.40000128746033,
+     "lr": 0.01,
+     "param": 76810,
+     "epochen": 20,
+     "k": 32,
+     "flops_training": 91545600000,
+     "flops_vorverarbeitung_je_bild": 65536
+    },
+    "pixel_klein": {
+     "acc_test": 84.47999954223633,
+     "acc_val": 85.35000085830688,
+     "lr": 0.01,
+     "param": 76810,
+     "epochen": 20,
+     "k": 32,
+     "flops_training": 91545600000,
+     "flops_vorverarbeitung_je_bild": 1024
+    },
+    "zufall": {
+     "acc_test": 82.4400007724762,
+     "acc_val": 84.10000205039978,
+     "lr": 0.003,
+     "param": 76810,
+     "epochen": 20,
+     "k": 32,
+     "flops_training": 91545600000,
+     "flops_vorverarbeitung_je_bild": 65536
+    },
+    "walsh_zufall": {
+     "acc_test": 67.0199990272522,
+     "acc_val": 67.1999990940094,
+     "lr": 0.003,
+     "param": 76810,
+     "epochen": 20,
+     "k": 32,
+     "flops_training": 91545600000,
+     "flops_vorverarbeitung_je_bild": 10240
+    },
+    "voll": {
+     "acc_test": 86.8399977684021,
+     "acc_val": 89.0500009059906,
+     "lr": 0.003,
+     "param": 330762,
+     "epochen": 20,
+     "k": 1024,
+     "flops_training": 396288000000,
+     "flops_vorverarbeitung_je_bild": 0
+    }
+   },
+   "64": {
+    "walsh": {
+     "acc_test": 86.10000014305115,
+     "acc_val": 87.74999976158142,
+     "lr": 0.003,
+     "param": 85002,
+     "epochen": 20,
+     "k": 64,
+     "flops_training": 101376000000,
+     "flops_vorverarbeitung_je_bild": 10240
+    },
+    "pca": {
+     "acc_test": 86.37999892234802,
+     "acc_val": 88.95000219345093,
+     "lr": 0.01,
+     "param": 85002,
+     "epochen": 20,
+     "k": 64,
+     "flops_training": 101376000000,
+     "flops_vorverarbeitung_je_bild": 131072
+    },
+    "pixel_klein": {
+     "acc_test": 85.87999939918518,
+     "acc_val": 87.05000281333923,
+     "lr": 0.01,
+     "param": 85002,
+     "epochen": 20,
+     "k": 64,
+     "flops_training": 101376000000,
+     "flops_vorverarbeitung_je_bild": 1024
+    },
+    "zufall": {
+     "acc_test": 83.98000001907349,
+     "acc_val": 86.10000014305115,
+     "lr": 0.01,
+     "param": 85002,
+     "epochen": 20,
+     "k": 64,
+     "flops_training": 101376000000,
+     "flops_vorverarbeitung_je_bild": 131072
+    },
+    "walsh_zufall": {
+     "acc_test": 78.38000059127808,
+     "acc_val": 80.19999861717224,
+     "lr": 0.003,
+     "param": 85002,
+     "epochen": 20,
+     "k": 64,
+     "flops_training": 101376000000,
+     "flops_vorverarbeitung_je_bild": 10240
+    },
+    "voll": {
+     "acc_test": 86.8399977684021,
+     "acc_val": 89.0500009059906,
+     "lr": 0.003,
+     "param": 330762,
+     "epochen": 20,
+     "k": 1024,
+     "flops_training": 396288000000,
+     "flops_vorverarbeitung_je_bild": 0
+    }
+   },
+   "128": {
+    "walsh": {
+     "acc_test": 86.32000088691711,
+     "acc_val": 88.30000162124634,
+     "lr": 0.001,
+     "param": 101386,
+     "epochen": 20,
+     "k": 128,
+     "flops_training": 121036800000,
+     "flops_vorverarbeitung_je_bild": 10240
+    },
+    "pca": {
+     "acc_test": 85.96000075340271,
+     "acc_val": 88.7499988079071,
+     "lr": 0.003,
+     "param": 101386,
+     "epochen": 20,
+     "k": 128,
+     "flops_training": 121036800000,
+     "flops_vorverarbeitung_je_bild": 262144
+    },
+    "pixel_klein": {
+     "acc_test": 86.41999959945679,
+     "acc_val": 88.05000185966492,
+     "lr": 0.003,
+     "param": 101386,
+     "epochen": 20,
+     "k": 128,
+     "flops_training": 121036800000,
+     "flops_vorverarbeitung_je_bild": 1024
+    },
+    "zufall": {
+     "acc_test": 85.78000068664551,
+     "acc_val": 86.90000176429749,
+     "lr": 0.003,
+     "param": 101386,
+     "epochen": 20,
+     "k": 128,
+     "flops_training": 121036800000,
+     "flops_vorverarbeitung_je_bild": 262144
+    },
+    "walsh_zufall": {
+     "acc_test": 81.45999908447266,
+     "acc_val": 83.09999704360962,
+     "lr": 0.001,
+     "param": 101386,
+     "epochen": 20,
+     "k": 128,
+     "flops_training": 121036800000,
+     "flops_vorverarbeitung_je_bild": 10240
+    },
+    "voll": {
+     "acc_test": 86.8399977684021,
+     "acc_val": 89.0500009059906,
+     "lr": 0.003,
+     "param": 330762,
+     "epochen": 20,
+     "k": 1024,
+     "flops_training": 396288000000,
+     "flops_vorverarbeitung_je_bild": 0
+    }
+   }
+  },
+  "resnet_cifar10": {
+   "32": {
+    "walsh": {
+     "acc_test": 72.32000231742859,
+     "acc_val": 72.69999980926514,
+     "lr": 0.001,
+     "param": 76810,
+     "epochen": 20,
+     "k": 32,
+     "flops_training": 164782080000,
+     "flops_vorverarbeitung_je_bild": 4608
+    },
+    "pca": {
+     "acc_test": 82.03999996185303,
+     "acc_val": 83.99999737739563,
+     "lr": 0.003,
+     "param": 76810,
+     "epochen": 20,
+     "k": 32,
+     "flops_training": 164782080000,
+     "flops_vorverarbeitung_je_bild": 32768
+    },
+    "pixel_klein": {
+     "acc_test": 66.60000085830688,
+     "acc_val": 69.55000162124634,
+     "lr": 0.001,
+     "param": 76810,
+     "epochen": 20,
+     "k": 32,
+     "flops_training": 164782080000,
+     "flops_vorverarbeitung_je_bild": 512
+    },
+    "zufall": {
+     "acc_test": 70.77999711036682,
+     "acc_val": 71.60000205039978,
+     "lr": 0.001,
+     "param": 76810,
+     "epochen": 20,
+     "k": 32,
+     "flops_training": 164782080000,
+     "flops_vorverarbeitung_je_bild": 32768
+    },
+    "walsh_zufall": {
+     "acc_test": 68.4000015258789,
+     "acc_val": 68.4000015258789,
+     "lr": 0.001,
+     "param": 76810,
+     "epochen": 20,
+     "k": 32,
+     "flops_training": 164782080000,
+     "flops_vorverarbeitung_je_bild": 4608
+    },
+    "voll": {
+     "acc_test": 86.90000176429749,
+     "acc_val": 87.69999742507935,
+     "lr": 0.001,
+     "param": 199690,
+     "epochen": 20,
+     "k": 512,
+     "flops_training": 430202880000,
+     "flops_vorverarbeitung_je_bild": 0
+    }
+   },
+   "64": {
+    "walsh": {
+     "acc_test": 79.78000044822693,
+     "acc_val": 79.85000014305115,
+     "lr": 0.001,
+     "param": 85002,
+     "epochen": 20,
+     "k": 64,
+     "flops_training": 182476800000,
+     "flops_vorverarbeitung_je_bild": 4608
+    },
+    "pca": {
+     "acc_test": 85.32000184059143,
+     "acc_val": 86.44999861717224,
+     "lr": 0.001,
+     "param": 85002,
+     "epochen": 20,
+     "k": 64,
+     "flops_training": 182476800000,
+     "flops_vorverarbeitung_je_bild": 65536
+    },
+    "pixel_klein": {
+     "acc_test": 76.48000121116638,
+     "acc_val": 78.25000286102295,
+     "lr": 0.001,
+     "param": 85002,
+     "epochen": 20,
+     "k": 64,
+     "flops_training": 182476800000,
+     "flops_vorverarbeitung_je_bild": 512
+    },
+    "zufall": {
+     "acc_test": 77.03999876976013,
+     "acc_val": 77.89999842643738,
+     "lr": 0.001,
+     "param": 85002,
+     "epochen": 20,
+     "k": 64,
+     "flops_training": 182476800000,
+     "flops_vorverarbeitung_je_bild": 65536
+    },
+    "walsh_zufall": {
+     "acc_test": 76.17999911308289,
+     "acc_val": 78.89999747276306,
+     "lr": 0.01,
+     "param": 85002,
+     "epochen": 20,
+     "k": 64,
+     "flops_training": 182476800000,
+     "flops_vorverarbeitung_je_bild": 4608
+    },
+    "voll": {
+     "acc_test": 86.90000176429749,
+     "acc_val": 87.69999742507935,
+     "lr": 0.001,
+     "param": 199690,
+     "epochen": 20,
+     "k": 512,
+     "flops_training": 430202880000,
+     "flops_vorverarbeitung_je_bild": 0
+    }
+   },
+   "128": {
+    "walsh": {
+     "acc_test": 84.17999744415283,
+     "acc_val": 83.49999785423279,
+     "lr": 0.001,
+     "param": 101386,
+     "epochen": 20,
+     "k": 128,
+     "flops_training": 217866240000,
+     "flops_vorverarbeitung_je_bild": 4608
+    },
+    "pca": {
+     "acc_test": 85.9000027179718,
+     "acc_val": 86.75000071525574,
+     "lr": 0.001,
+     "param": 101386,
+     "epochen": 20,
+     "k": 128,
+     "flops_training": 217866240000,
+     "flops_vorverarbeitung_je_bild": 131072
+    },
+    "pixel_klein": {
+     "acc_test": 81.91999793052673,
+     "acc_val": 83.99999737739563,
+     "lr": 0.003,
+     "param": 101386,
+     "epochen": 20,
+     "k": 128,
+     "flops_training": 217866240000,
+     "flops_vorverarbeitung_je_bild": 512
+    },
+    "zufall": {
+     "acc_test": 83.27999711036682,
+     "acc_val": 83.85000228881836,
+     "lr": 0.003,
+     "param": 101386,
+     "epochen": 20,
+     "k": 128,
+     "flops_training": 217866240000,
+     "flops_vorverarbeitung_je_bild": 131072
+    },
+    "walsh_zufall": {
+     "acc_test": 82.09999799728394,
+     "acc_val": 84.45000052452087,
+     "lr": 0.001,
+     "param": 101386,
+     "epochen": 20,
+     "k": 128,
+     "flops_training": 217866240000,
+     "flops_vorverarbeitung_je_bild": 4608
+    },
+    "voll": {
+     "acc_test": 86.90000176429749,
+     "acc_val": 87.69999742507935,
+     "lr": 0.001,
+     "param": 199690,
+     "epochen": 20,
+     "k": 512,
+     "flops_training": 430202880000,
+     "flops_vorverarbeitung_je_bild": 0
+    }
+   }
+  },
+  "resnet_cifar100": {
+   "32": {
+    "walsh": {
+     "acc_test": 42.44000017642975,
+     "acc_val": 45.44999897480011,
+     "lr": 0.001,
+     "param": 99940,
+     "epochen": 20,
+     "k": 32,
+     "flops_training": 214548480000,
+     "flops_vorverarbeitung_je_bild": 4608
+    },
+    "pca": {
+     "acc_test": 54.96000051498413,
+     "acc_val": 56.69999718666077,
+     "lr": 0.001,
+     "param": 99940,
+     "epochen": 20,
+     "k": 32,
+     "flops_training": 214548480000,
+     "flops_vorverarbeitung_je_bild": 32768
+    },
+    "pixel_klein": {
+     "acc_test": 40.00000059604645,
+     "acc_val": 40.950000286102295,
+     "lr": 0.001,
+     "param": 99940,
+     "epochen": 20,
+     "k": 32,
+     "flops_training": 214548480000,
+     "flops_vorverarbeitung_je_bild": 512
+    },
+    "zufall": {
+     "acc_test": 41.06000065803528,
+     "acc_val": 42.84999966621399,
+     "lr": 0.001,
+     "param": 99940,
+     "epochen": 20,
+     "k": 32,
+     "flops_training": 214548480000,
+     "flops_vorverarbeitung_je_bild": 32768
+    },
+    "walsh_zufall": {
+     "acc_test": 40.20000100135803,
+     "acc_val": 42.84999966621399,
+     "lr": 0.001,
+     "param": 99940,
+     "epochen": 20,
+     "k": 32,
+     "flops_training": 214548480000,
+     "flops_vorverarbeitung_je_bild": 4608
+    },
+    "voll": {
+     "acc_test": 62.540000677108765,
+     "acc_val": 65.14999866485596,
+     "lr": 0.001,
+     "param": 222820,
+     "epochen": 20,
+     "k": 512,
+     "flops_training": 479969280000,
+     "flops_vorverarbeitung_je_bild": 0
+    }
+   },
+   "64": {
+    "walsh": {
+     "acc_test": 52.78000235557556,
+     "acc_val": 55.04999756813049,
+     "lr": 0.001,
+     "param": 108132,
+     "epochen": 20,
+     "k": 64,
+     "flops_training": 232243200000,
+     "flops_vorverarbeitung_je_bild": 4608
+    },
+    "pca": {
+     "acc_test": 59.8800003528595,
+     "acc_val": 62.99999952316284,
+     "lr": 0.001,
+     "param": 108132,
+     "epochen": 20,
+     "k": 64,
+     "flops_training": 232243200000,
+     "flops_vorverarbeitung_je_bild": 65536
+    },
+    "pixel_klein": {
+     "acc_test": 50.37999749183655,
+     "acc_val": 52.74999737739563,
+     "lr": 0.001,
+     "param": 108132,
+     "epochen": 20,
+     "k": 64,
+     "flops_training": 232243200000,
+     "flops_vorverarbeitung_je_bild": 512
+    },
+    "zufall": {
+     "acc_test": 50.6600022315979,
+     "acc_val": 52.60000228881836,
+     "lr": 0.001,
+     "param": 108132,
+     "epochen": 20,
+     "k": 64,
+     "flops_training": 232243200000,
+     "flops_vorverarbeitung_je_bild": 65536
+    },
+    "walsh_zufall": {
+     "acc_test": 50.8400022983551,
+     "acc_val": 53.25000286102295,
+     "lr": 0.001,
+     "param": 108132,
+     "epochen": 20,
+     "k": 64,
+     "flops_training": 232243200000,
+     "flops_vorverarbeitung_je_bild": 4608
+    },
+    "voll": {
+     "acc_test": 62.540000677108765,
+     "acc_val": 65.14999866485596,
+     "lr": 0.001,
+     "param": 222820,
+     "epochen": 20,
+     "k": 512,
+     "flops_training": 479969280000,
+     "flops_vorverarbeitung_je_bild": 0
+    }
+   },
+   "128": {
+    "walsh": {
+     "acc_test": 57.77999758720398,
+     "acc_val": 61.000001430511475,
+     "lr": 0.001,
+     "param": 124516,
+     "epochen": 20,
+     "k": 128,
+     "flops_training": 267632640000,
+     "flops_vorverarbeitung_je_bild": 4608
+    },
+    "pca": {
+     "acc_test": 61.86000108718872,
+     "acc_val": 63.499999046325684,
+     "lr": 0.001,
+     "param": 124516,
+     "epochen": 20,
+     "k": 128,
+     "flops_training": 267632640000,
+     "flops_vorverarbeitung_je_bild": 131072
+    },
+    "pixel_klein": {
+     "acc_test": 56.26000165939331,
+     "acc_val": 58.49999785423279,
+     "lr": 0.001,
+     "param": 124516,
+     "epochen": 20,
+     "k": 128,
+     "flops_training": 267632640000,
+     "flops_vorverarbeitung_je_bild": 512
+    },
+    "zufall": {
+     "acc_test": 58.49999785423279,
+     "acc_val": 60.65000295639038,
+     "lr": 0.001,
+     "param": 124516,
+     "epochen": 20,
+     "k": 128,
+     "flops_training": 267632640000,
+     "flops_vorverarbeitung_je_bild": 131072
+    },
+    "walsh_zufall": {
+     "acc_test": 56.66000247001648,
+     "acc_val": 59.14999842643738,
+     "lr": 0.001,
+     "param": 124516,
+     "epochen": 20,
+     "k": 128,
+     "flops_training": 267632640000,
+     "flops_vorverarbeitung_je_bild": 4608
+    },
+    "voll": {
+     "acc_test": 62.540000677108765,
+     "acc_val": 65.14999866485596,
+     "lr": 0.001,
+     "param": 222820,
+     "epochen": 20,
+     "k": 512,
+     "flops_training": 479969280000,
+     "flops_vorverarbeitung_je_bild": 0
+    }
+   }
+  },
+  "resnet_svhn": {
+   "32": {
+    "walsh": {
+     "acc_test": 43.39999854564667,
+     "acc_val": 41.80000126361847,
+     "lr": 0.001,
+     "param": 76810,
+     "epochen": 20,
+     "k": 32,
+     "flops_training": 164782080000,
+     "flops_vorverarbeitung_je_bild": 4608
+    },
+    "pca": {
+     "acc_test": 52.160000801086426,
+     "acc_val": 50.49999952316284,
+     "lr": 0.001,
+     "param": 76810,
+     "epochen": 20,
+     "k": 32,
+     "flops_training": 164782080000,
+     "flops_vorverarbeitung_je_bild": 32768
+    },
+    "pixel_klein": {
+     "acc_test": 40.459999442100525,
+     "acc_val": 40.00000059604645,
+     "lr": 0.001,
+     "param": 76810,
+     "epochen": 20,
+     "k": 32,
+     "flops_training": 164782080000,
+     "flops_vorverarbeitung_je_bild": 512
+    },
+    "zufall": {
+     "acc_test": 41.29999876022339,
+     "acc_val": 41.29999876022339,
+     "lr": 0.001,
+     "param": 76810,
+     "epochen": 20,
+     "k": 32,
+     "flops_training": 164782080000,
+     "flops_vorverarbeitung_je_bild": 32768
+    },
+    "walsh_zufall": {
+     "acc_test": 40.18000066280365,
+     "acc_val": 40.50000011920929,
+     "lr": 0.001,
+     "param": 76810,
+     "epochen": 20,
+     "k": 32,
+     "flops_training": 164782080000,
+     "flops_vorverarbeitung_je_bild": 4608
+    },
+    "voll": {
+     "acc_test": 62.08000183105469,
+     "acc_val": 62.74999976158142,
+     "lr": 0.01,
+     "param": 199690,
+     "epochen": 20,
+     "k": 512,
+     "flops_training": 430202880000,
+     "flops_vorverarbeitung_je_bild": 0
+    }
+   },
+   "64": {
+    "walsh": {
+     "acc_test": 50.26000142097473,
+     "acc_val": 49.39999878406525,
+     "lr": 0.001,
+     "param": 85002,
+     "epochen": 20,
+     "k": 64,
+     "flops_training": 182476800000,
+     "flops_vorverarbeitung_je_bild": 4608
+    },
+    "pca": {
+     "acc_test": 56.16000294685364,
+     "acc_val": 54.60000038146973,
+     "lr": 0.001,
+     "param": 85002,
+     "epochen": 20,
+     "k": 64,
+     "flops_training": 182476800000,
+     "flops_vorverarbeitung_je_bild": 65536
+    },
+    "pixel_klein": {
+     "acc_test": 48.93999993801117,
+     "acc_val": 47.6500004529953,
+     "lr": 0.001,
+     "param": 85002,
+     "epochen": 20,
+     "k": 64,
+     "flops_training": 182476800000,
+     "flops_vorverarbeitung_je_bild": 512
+    },
+    "zufall": {
+     "acc_test": 48.8400012254715,
+     "acc_val": 49.950000643730164,
+     "lr": 0.001,
+     "param": 85002,
+     "epochen": 20,
+     "k": 64,
+     "flops_training": 182476800000,
+     "flops_vorverarbeitung_je_bild": 65536
+    },
+    "walsh_zufall": {
+     "acc_test": 47.360000014305115,
+     "acc_val": 47.79999852180481,
+     "lr": 0.001,
+     "param": 85002,
+     "epochen": 20,
+     "k": 64,
+     "flops_training": 182476800000,
+     "flops_vorverarbeitung_je_bild": 4608
+    },
+    "voll": {
+     "acc_test": 62.08000183105469,
+     "acc_val": 62.74999976158142,
+     "lr": 0.01,
+     "param": 199690,
+     "epochen": 20,
+     "k": 512,
+     "flops_training": 430202880000,
+     "flops_vorverarbeitung_je_bild": 0
+    }
+   },
+   "128": {
+    "walsh": {
+     "acc_test": 54.979997873306274,
+     "acc_val": 55.19999861717224,
+     "lr": 0.001,
+     "param": 101386,
+     "epochen": 20,
+     "k": 128,
+     "flops_training": 217866240000,
+     "flops_vorverarbeitung_je_bild": 4608
+    },
+    "pca": {
+     "acc_test": 58.49999785423279,
+     "acc_val": 59.049999713897705,
+     "lr": 0.001,
+     "param": 101386,
+     "epochen": 20,
+     "k": 128,
+     "flops_training": 217866240000,
+     "flops_vorverarbeitung_je_bild": 131072
+    },
+    "pixel_klein": {
+     "acc_test": 53.25999855995178,
+     "acc_val": 54.85000014305115,
+     "lr": 0.003,
+     "param": 101386,
+     "epochen": 20,
+     "k": 128,
+     "flops_training": 217866240000,
+     "flops_vorverarbeitung_je_bild": 512
+    },
+    "zufall": {
+     "acc_test": 54.420000314712524,
+     "acc_val": 54.500001668930054,
+     "lr": 0.001,
+     "param": 101386,
+     "epochen": 20,
+     "k": 128,
+     "flops_training": 217866240000,
+     "flops_vorverarbeitung_je_bild": 131072
+    },
+    "walsh_zufall": {
+     "acc_test": 54.54000234603882,
+     "acc_val": 54.85000014305115,
+     "lr": 0.001,
+     "param": 101386,
+     "epochen": 20,
+     "k": 128,
+     "flops_training": 217866240000,
+     "flops_vorverarbeitung_je_bild": 4608
+    },
+    "voll": {
+     "acc_test": 62.08000183105469,
+     "acc_val": 62.74999976158142,
+     "lr": 0.01,
+     "param": 199690,
+     "epochen": 20,
+     "k": 512,
+     "flops_training": 430202880000,
+     "flops_vorverarbeitung_je_bild": 0
+    }
+   }
+  }
+ },
+ "datensaetze": [
+  "mnist16",
+  "fashion16",
+  "fashion32",
+  "resnet_cifar10",
+  "resnet_cifar100",
+  "resnet_svhn"
+ ],
+ "k": [
+  32,
+  64,
+  128
+ ],
+ "epochen": 20,
+ "versteckt": 256,
+ "haupt": {
+  "idee": 74.50999981827206,
+  "kontrollen": {
+   "pca": 77.9311113887363,
+   "pixel_klein": 72.81111064884398,
+   "zufall": 73.34555503394868
+  },
+  "einheit": "pp",
+  "kleiner_besser": false,
+  "schwelle": 0.5,
+  "varianten": {
+   "walsh_zufall": 70.54222193029192,
+   "voll": 80.26000062624614
+  }
+ },
+ "haupt_mnist16": {
+  "idee": 95.83333333333333,
+  "kontrollen": {
+   "pca": 96.54000004132588,
+   "pixel_klein": 94.6999986966451,
+   "zufall": 95.49333254496257
+  },
+  "einheit": "pp",
+  "kleiner_besser": false,
+  "schwelle": 0.5,
+  "varianten": {
+   "walsh_zufall": 93.57999761899312,
+   "voll": 96.56000137329102
+  }
+ },
+ "haupt_fashion16": {
+  "idee": 85.89333295822144,
+  "kontrollen": {
+   "pca": 86.08666658401489,
+   "pixel_klein": 85.13999978701274,
+   "zufall": 85.21999915440877
+  },
+  "einheit": "pp",
+  "kleiner_besser": false,
+  "schwelle": 0.5,
+  "varianten": {
+   "walsh_zufall": 81.8999985853831,
+   "voll": 86.64000034332275
+  }
+ },
+ "haupt_fashion32": {
+  "idee": 86.0266665617625,
+  "kontrollen": {
+   "pca": 86.03333234786987,
+   "pixel_klein": 85.59333284695943,
+   "zufall": 84.06666715939839
+  },
+  "einheit": "pp",
+  "kleiner_besser": false,
+  "schwelle": 0.5,
+  "varianten": {
+   "walsh_zufall": 75.61999956766765,
+   "voll": 86.8399977684021
+  }
+ },
+ "haupt_resnet_cifar10": {
+  "idee": 78.76000006993611,
+  "kontrollen": {
+   "pca": 84.42000150680542,
+   "pixel_klein": 75.0,
+   "zufall": 77.03333099683125
+  },
+  "einheit": "pp",
+  "kleiner_besser": false,
+  "schwelle": 0.5,
+  "varianten": {
+   "walsh_zufall": 75.55999954541524,
+   "voll": 86.90000176429749
+  }
+ },
+ "haupt_resnet_cifar100": {
+  "idee": 51.00000003973643,
+  "kontrollen": {
+   "pca": 58.90000065167745,
+   "pixel_klein": 48.879999915758766,
+   "zufall": 50.07333358128866
+  },
+  "einheit": "pp",
+  "kleiner_besser": false,
+  "schwelle": 0.5,
+  "varianten": {
+   "walsh_zufall": 49.23333525657654,
+   "voll": 62.540000677108765
+  }
+ },
+ "haupt_resnet_svhn": {
+  "idee": 49.546665946642555,
+  "kontrollen": {
+   "pca": 55.60666720072428,
+   "pixel_klein": 47.55333264668783,
+   "zufall": 48.18666676680247
+  },
+  "einheit": "pp",
+  "kleiner_besser": false,
+  "schwelle": 0.5,
+  "varianten": {
+   "walsh_zufall": 47.36000100771586,
+   "voll": 62.08000183105469
+  }
+ },
+ "haupt_k32": {
+  "idee": 70.56333323319753,
+  "kontrollen": {
+   "pca": 76.18666688601176,
+   "pixel_klein": 67.94333358605702,
+   "zufall": 68.91333262125652
+  },
+  "einheit": "pp",
+  "kleiner_besser": false,
+  "schwelle": 0.5,
+  "varianten": {
+   "walsh_zufall": 63.79666676123937,
+   "voll": 80.26000062624614
+  }
+ },
+ "haupt_k64": {
+  "idee": 75.28000076611836,
+  "kontrollen": {
+   "pca": 78.42333416144054,
+   "pixel_klein": 73.73666614294052,
+   "zufall": 73.64999999602635
+  },
+  "einheit": "pp",
+  "kleiner_besser": false,
+  "schwelle": 0.5,
+  "varianten": {
+   "walsh_zufall": 71.7433328429858,
+   "voll": 80.26000062624614
+  }
+ },
+ "haupt_k128": {
+  "idee": 77.68666545550029,
+  "kontrollen": {
+   "pca": 79.18333311875661,
+   "pixel_klein": 76.75333221753438,
+   "zufall": 77.47333248456319
+  },
+  "einheit": "pp",
+  "kleiner_besser": false,
+  "schwelle": 0.5,
+  "varianten": {
+   "walsh_zufall": 76.08666618665059,
+   "voll": 80.26000062624614
+  }
+ },
+ "kandidat": "W15",
+ "seed": 954,
+ "schnell": false,
+ "minuten": 26.883335038026175
+}

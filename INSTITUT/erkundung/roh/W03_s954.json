@@ -1,0 +1,180 @@
+{
+ "beschreibung": "W03 Born-Softmax: Ausgabe p_i = (z_i^2 + eps) / Summe_j (z_j^2 + eps) statt exp (Erkundung Welle 3, kein Befund).\nIdee: Die Born-Regel (Wahrscheinlichkeit = Amplitude zum Quadrat) als Ausgabeschicht; Verlust -log p (im Log-Raum: log(z^2+eps), dann Kreuzentropie).\nQuanten-Bild: Messung eines Zustands; die Wahrscheinlichkeit ist das Betragsquadrat der Amplitude, kein exp.\nArme je Aufgabe: softmax (Kontrolle) | born (eps = 1e-4, Skala 1) | born_skala (gelernte Skala s und Temperatur beta: p ~ ((s z)^2 + eps)^beta).\nAufgaben: (a) Byte-LM d = 128, 4 Lagen, deutscher Text, gebundene Einbettung, 4000 Schritte, Lernrate je Arm gew\u00e4hlt (Gitter auf Validierung, Tuning-Seed);\n          (b) MNIST-MLP 784-256-10, 20 volle Epochen, Lernrate je Arm gew\u00e4hlt (Gitter 3e-4/1e-3/3e-3/1e-2 auf Validierung, 5 Epochen).\nGemessen: bpc bzw. Test-Genauigkeit und Test-Verlust, Zeit der Ausgabeschicht (ms vor+r\u00fcck), Parameter, FLOPs.\nHauptvergleich: born gegen softmax. `haupt` = Byte-LM (bpc, kleiner besser), `haupt_mnist` = Test-Genauigkeit in % (pp, gr\u00f6\u00dfer besser).\nSchwelle: 0,010 bpc bzw. 0,5 pp. Vorab-P: 30 % Vorsprung, 50 % gleichauf. Wirkung klassisch (I-038): \"quanten-inspiriert\".\nRechenzeit je Seed auf 1 Kern: ca. 20 Minuten (LM 3 Arme je ca. 6 Min, MNIST 3 Arme je ca. 1 Min).\nAufruf: python3 erkundung/W03.py --seed 950 [--schnell]   ->   erkundung/roh/W03_s<seed>.json",
+ "arme": [
+  "softmax",
+  "born",
+  "born_skala"
+ ],
+ "lm": {
+  "lm_d128/softmax": {
+   "instabil": false,
+   "sekunden_training": 450.6694962978363,
+   "sek_je_schritt": 0.1126673743724823,
+   "bpc_val": 2.427462470918322,
+   "bpc_test": 2.4884558624484763,
+   "lr": 0.001,
+   "tuning_val_bpc": {
+    "0.001": 3.7934486776783842,
+    "0.0025": 3.8177058700376016,
+    "0.006": 3.9464158604366775,
+    "0.000416667": 3.8973071144468108
+   },
+   "param_gesamt": 842496,
+   "param_ffn": 526848,
+   "param_kopf_eigen": 0,
+   "param_kopf_effektiv": 32768,
+   "flops_ffn": 1048576,
+   "flops_attn": 655360,
+   "flops_kopf": 65536,
+   "flops_gesamt": 1769472,
+   "T_tune": 250,
+   "T_fin": 4000
+  },
+  "lm_d128/born": {
+   "instabil": false,
+   "sekunden_training": 375.997878074646,
+   "sek_je_schritt": 0.09399946963787079,
+   "bpc_val": 3.067072494914669,
+   "bpc_test": 3.1250236511106153,
+   "lr": 0.001,
+   "tuning_val_bpc": {
+    "0.001": 3.7854620268487933,
+    "0.0025": 3.9116013161660845,
+    "0.006": 4.632527613067214,
+    "0.000416667": 3.7879391693685083
+   },
+   "param_gesamt": 842496,
+   "param_ffn": 526848,
+   "param_kopf_eigen": 0,
+   "param_kopf_effektiv": 32768,
+   "flops_ffn": 1048576,
+   "flops_attn": 655360,
+   "flops_kopf": 66560,
+   "flops_gesamt": 1770496,
+   "T_tune": 250,
+   "T_fin": 4000
+  },
+  "lm_d128/born_skala": {
+   "instabil": false,
+   "sekunden_training": 377.4191794395447,
+   "sek_je_schritt": 0.09435479497909546,
+   "bpc_val": 2.7580019843626005,
+   "bpc_test": 2.8362939637978686,
+   "lr": 0.001,
+   "tuning_val_bpc": {
+    "0.001": 3.759245565051143,
+    "0.0025": 3.919282585042472,
+    "0.006": 4.612419835018852,
+    "0.000416667": 3.7731197171516957
+   },
+   "param_gesamt": 842498,
+   "param_ffn": 526848,
+   "param_kopf_eigen": 2,
+   "param_kopf_effektiv": 32770,
+   "flops_ffn": 1048576,
+   "flops_attn": 655360,
+   "flops_kopf": 66560,
+   "flops_gesamt": 1770496,
+   "T_tune": 250,
+   "T_fin": 4000
+  }
+ },
+ "lm_kopf_zeit": {
+  "softmax": {
+   "ms_vor_rueck": 2.809123834595084,
+   "n_token": 1024
+  },
+  "born": {
+   "ms_vor_rueck": 3.9861479308456182,
+   "n_token": 1024
+  },
+  "born_skala": {
+   "ms_vor_rueck": 5.710364086553454,
+   "n_token": 1024
+  }
+ },
+ "mnist": {
+  "softmax": {
+   "lr": 0.01,
+   "tuning_val_acc": {
+    "0.0003": 0.9552000164985657,
+    "0.001": 0.9750000238418579,
+    "0.003": 0.9825999736785889,
+    "0.01": 0.9832000136375427
+   },
+   "acc_val": 0.9854000210762024,
+   "acc_test": 98.25000166893005,
+   "nll_test": 0.10036728531122208,
+   "param": 203530,
+   "flops_je_beispiel": 406528,
+   "zeit_ausgabe": {
+    "ms_vor_rueck": 0.09650597348809242
+   },
+   "epochen": 20
+  },
+  "born": {
+   "lr": 0.001,
+   "tuning_val_acc": {
+    "0.0003": 0.9728000164031982,
+    "0.001": 0.978600025177002,
+    "0.003": 0.9751999974250793,
+    "0.01": 0.9624000191688538
+   },
+   "acc_val": 0.9800000190734863,
+   "acc_test": 97.82999753952026,
+   "nll_test": 0.08327604830265045,
+   "param": 203530,
+   "flops_je_beispiel": 406528,
+   "zeit_ausgabe": {
+    "ms_vor_rueck": 0.15169952530413866
+   },
+   "epochen": 20
+  },
+  "born_skala": {
+   "lr": 0.001,
+   "tuning_val_acc": {
+    "0.0003": 0.9742000102996826,
+    "0.001": 0.9805999994277954,
+    "0.003": 0.980400025844574,
+    "0.01": 0.9711999893188477
+   },
+   "acc_val": 0.9828000068664551,
+   "acc_test": 98.17000031471252,
+   "nll_test": 0.094767265021801,
+   "param": 203532,
+   "flops_je_beispiel": 406528,
+   "zeit_ausgabe": {
+    "ms_vor_rueck": 0.23478304501622915
+   },
+   "epochen": 20
+  }
+ },
+ "haupt": {
+  "idee": 3.067072494914669,
+  "kontrollen": {
+   "softmax": 2.427462470918322
+  },
+  "einheit": "bpc",
+  "kleiner_besser": true,
+  "varianten": {
+   "born_skala": 2.7580019843626005
+  },
+  "schwelle": 0.01
+ },
+ "haupt_mnist": {
+  "idee": 97.82999753952026,
+  "kontrollen": {
+   "softmax": 98.25000166893005
+  },
+  "einheit": "pp",
+  "kleiner_besser": false,
+  "varianten": {
+   "born_skala": 98.17000031471252
+  },
+  "schwelle": 0.5
+ },
+ "kandidat": "W03",
+ "seed": 954,
+ "schnell": false,
+ "minuten": 30.058478820323945
+}

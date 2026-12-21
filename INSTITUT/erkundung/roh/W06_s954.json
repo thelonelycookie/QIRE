@@ -1,0 +1,509 @@
+{
+ "beschreibung": "W06 Born-Kaskade: fr\u00fches Aussteigen im Byte-LM nach Born-Sicherheit (Erkundung Welle 3, kein Befund).\nIdee: 4 Lagen, nach JEDER Lage derselbe geteilte Ausgabekopf (LayerNorm + gebundene Einbettung). Training: Summe der Verluste aller 4 Ausg\u00e4nge.\nAuswertung: ein Token steigt an der ersten Lage aus, deren gr\u00f6\u00dfte Wahrscheinlichkeit max p >= tau ist (sonst Lage 4). tau-Reihe von 0 bis 0,9999.\nQuanten-Bild: Die Messung bricht ab, sobald das Ergebnis sicher genug ist (Born-Wahrscheinlichkeit des wahrscheinlichsten Ausgangs).\nArme (alle d = 128, 4000 Schritte, Lernrate je Arm auf der Validierung gew\u00e4hlt):\n  kask_born     Kaskade mit Born-K\u00f6pfen p = (z^2+eps)/Summe (wie W03)           <- Idee\n  kask_softmax  Kaskade mit Softmax-K\u00f6pfen, gleiches Aussteigen nach max p      <- Kontrolle 1\n  klein2, klein3, voll4  gew\u00f6hnliche Modelle mit 2, 3, 4 Lagen (Softmax, ein Kopf)  <- Kontrolle 2: Modell mit gleichen mittleren FLOPs\n                         (Interpolation der bpc \u00fcber die FLOPs-Anteile 0,52 / 0,76 / 1,0; die 2-Lagen-Zelle ist die in der Aufgabe genannte)\nFLOPs je Token (wie _bytelm: Matmuls, Attention bei mittlerem Kontext 64): Lage 8d^2+2*64*2d..., Kopf 2*256*d; beim Aussteigen in Lage l z\u00e4hlen l Lagen\nplus l Kopfauswertungen (jeder gepr\u00fcfte Ausgang kostet seinen Kopf). Bezug (Anteil 1,0) = voll4 (4 Lagen + 1 Kopf).\nEhrlichkeit: Ausgesetzte Lagen werden in der Auswertung dennoch gerechnet (Schl\u00fcssel/Werte der sp\u00e4teren Token kommen aus den tiefen Lagen) = optimistisch;\nechtes Aussteigen m\u00fcsste Zust\u00e4nde kopieren. Wird als `kv_hinweis` ausgewiesen.\nHauptwert: bpc bei 30 % FLOP-Ersparnis (Anteil 0,70, linear interpoliert). idee = kask_born, Kontrollen = kask_softmax und klein_interp (Modell gleicher FLOPs).\nSchwelle 0,010 bpc. Vorab-P 35 %. Wirkung klassisch (I-038).\nRechenzeit je Seed auf 1 Kern: ca. 25 Minuten (zwei Kaskaden je ca. 6, drei Kontrollen zusammen ca. 11; Lernratenwahl eingeschlossen).\nAufruf: python3 erkundung/W06.py --seed 950 [--schnell]   ->   erkundung/roh/W06_s<seed>.json",
+ "zellen": {
+  "kask_born": {
+   "instabil": false,
+   "sekunden_training": 526.3700699806213,
+   "sek_je_schritt": 0.13159251767396926,
+   "bpc_val": 2.8537510790226186,
+   "bpc_test": 2.9193539930230425,
+   "kaskade": [
+    {
+     "tau": 0.0,
+     "bpc": 3.0251369924936142,
+     "flops_anteil": 0.2781954887218045,
+     "ausstieg_anteil": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "tau": 0.2,
+     "bpc": 2.9937711405945566,
+     "flops_anteil": 0.43377876171423146,
+     "ausstieg_anteil": [
+      0.7752874493598938,
+      0.05201198533177376,
+      0.010854940861463547,
+      0.1618456393480301
+     ]
+    },
+    {
+     "tau": 0.35,
+     "bpc": 2.928055881769274,
+     "flops_anteil": 0.6987722649472238,
+     "ausstieg_anteil": [
+      0.4123501777648926,
+      0.10703583806753159,
+      0.037074975669384,
+      0.443539023399353
+     ]
+    },
+    {
+     "tau": 0.5,
+     "bpc": 2.8839579822441923,
+     "flops_anteil": 0.8920561667464937,
+     "ausstieg_anteil": [
+      0.19554182887077332,
+      0.09005014598369598,
+      0.026693983003497124,
+      0.6877140402793884
+     ]
+    },
+    {
+     "tau": 0.6,
+     "bpc": 2.8707970098869158,
+     "flops_anteil": 0.9626980942063693,
+     "ausstieg_anteil": [
+      0.1283482164144516,
+      0.06803449243307114,
+      0.01837695762515068,
+      0.7852403521537781
+     ]
+    },
+    {
+     "tau": 0.7,
+     "bpc": 2.862673065408109,
+     "flops_anteil": 1.0090286140155076,
+     "ausstieg_anteil": [
+      0.07838490605354309,
+      0.06080295890569687,
+      0.016190679743885994,
+      0.844621479511261
+     ]
+    },
+    {
+     "tau": 0.8,
+     "bpc": 2.856929532799895,
+     "flops_anteil": 1.0362620135826344,
+     "ausstieg_anteil": [
+      0.060971133410930634,
+      0.041462816298007965,
+      0.009219055995345116,
+      0.8883469700813293
+     ]
+    },
+    {
+     "tau": 0.9,
+     "bpc": 2.8545578920444967,
+     "flops_anteil": 1.0818397076299522,
+     "ausstieg_anteil": [
+      0.01359160989522934,
+      0.02843688800930977,
+      0.013576321303844452,
+      0.9443951845169067
+     ]
+    },
+    {
+     "tau": 0.95,
+     "bpc": 2.8540276695318867,
+     "flops_anteil": 1.1007537577040558,
+     "ausstieg_anteil": [
+      0.005656800232827663,
+      0.008194716647267342,
+      0.009876467287540436,
+      0.9762719869613647
+     ]
+    },
+    {
+     "tau": 0.98,
+     "bpc": 2.8537248080837174,
+     "flops_anteil": 1.110025876929403,
+     "ausstieg_anteil": [
+      0.0,
+      0.004173801280558109,
+      0.001559442258439958,
+      0.9942667484283447
+     ]
+    },
+    {
+     "tau": 0.99,
+     "bpc": 2.8537511214292994,
+     "flops_anteil": 1.112781954887218,
+     "ausstieg_anteil": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "tau": 0.995,
+     "bpc": 2.8537511214292994,
+     "flops_anteil": 1.112781954887218,
+     "ausstieg_anteil": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "tau": 0.999,
+     "bpc": 2.8537511214292994,
+     "flops_anteil": 1.112781954887218,
+     "ausstieg_anteil": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "tau": 0.9999,
+     "bpc": 2.8537511214292994,
+     "flops_anteil": 1.112781954887218,
+     "ausstieg_anteil": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "tau": 2.0,
+     "bpc": 2.8537511214292994,
+     "flops_anteil": 1.112781954887218,
+     "ausstieg_anteil": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   ],
+   "exit_bpc": [
+    3.025136947631836,
+    2.8846192359924316,
+    2.8580126762390137,
+    2.8537511825561523
+   ],
+   "flops_ref_voll4": 1770496,
+   "n_token_val": 65408,
+   "bpc_bei_30pct": 2.9277757728905898,
+   "lr": 0.001,
+   "tuning_val_bpc": {
+    "0.001": 3.706955763331214,
+    "0.0025": 3.749897947856522,
+    "0.006": 4.092520678292971,
+    "0.000416667": 3.8006863430537843
+   },
+   "param_gesamt": 842496,
+   "flops_lage": 425984,
+   "flops_kopf": 66560,
+   "flops_gesamt": 1770496,
+   "flops_kaskade_volle_pruefung": 1970176,
+   "param_kopf_effektiv": 32768,
+   "param_ffn": 526848,
+   "param_kopf_eigen": 0,
+   "flops_ffn": 1048576,
+   "flops_attn": 655360,
+   "T_tune": 250,
+   "T_fin": 4000
+  },
+  "kask_softmax": {
+   "instabil": false,
+   "sekunden_training": 456.1098668575287,
+   "sek_je_schritt": 0.11402746695280075,
+   "bpc_val": 2.5446356739308946,
+   "bpc_test": 2.6087257835503803,
+   "kaskade": [
+    {
+     "tau": 0.0,
+     "bpc": 2.7831107954312584,
+     "flops_anteil": 0.2777777777777778,
+     "ausstieg_anteil": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "tau": 0.2,
+     "bpc": 2.7522933962058027,
+     "flops_anteil": 0.3892065684000651,
+     "ausstieg_anteil": [
+      0.8441016674041748,
+      0.031204134225845337,
+      0.004143224097788334,
+      0.12055100500583649
+     ]
+    },
+    {
+     "tau": 0.35,
+     "bpc": 2.683783935251952,
+     "flops_anteil": 0.5768619819923684,
+     "ausstieg_anteil": [
+      0.5702819228172302,
+      0.09732754528522491,
+      0.01779598742723465,
+      0.3145945370197296
+     ]
+    },
+    {
+     "tau": 0.5,
+     "bpc": 2.618531481740141,
+     "flops_anteil": 0.7753851148817275,
+     "ausstieg_anteil": [
+      0.3251437246799469,
+      0.10598091781139374,
+      0.021220644935965538,
+      0.5476547479629517
+     ]
+    },
+    {
+     "tau": 0.6,
+     "bpc": 2.5872414741901144,
+     "flops_anteil": 0.8752709141484013,
+     "ausstieg_anteil": [
+      0.20676369965076447,
+      0.10443676263093948,
+      0.019859956577420235,
+      0.6689395904541016
+     ]
+    },
+    {
+     "tau": 0.7,
+     "bpc": 2.5710486196807776,
+     "flops_anteil": 0.9406511518690321,
+     "ausstieg_anteil": [
+      0.14605246484279633,
+      0.07959271222352982,
+      0.016312988474965096,
+      0.7580418586730957
+     ]
+    },
+    {
+     "tau": 0.8,
+     "bpc": 2.557092915493864,
+     "flops_anteil": 0.9925900918466074,
+     "ausstieg_anteil": [
+      0.0979696661233902,
+      0.05976333096623421,
+      0.013239970430731773,
+      0.8290270566940308
+     ]
+    },
+    {
+     "tau": 0.9,
+     "bpc": 2.5480340733249673,
+     "flops_anteil": 1.0341030403419778,
+     "ausstieg_anteil": [
+      0.05588001385331154,
+      0.0502232126891613,
+      0.009142612107098103,
+      0.8847541809082031
+     ]
+    },
+    {
+     "tau": 0.95,
+     "bpc": 2.5458939212176306,
+     "flops_anteil": 1.058051003350152,
+     "ausstieg_anteil": [
+      0.035148605704307556,
+      0.038175757974386215,
+      0.009219055995345116,
+      0.9174565672874451
+     ]
+    },
+    {
+     "tau": 0.98,
+     "bpc": 2.5450211092645016,
+     "flops_anteil": 1.0806824719464336,
+     "ausstieg_anteil": [
+      0.013897382654249668,
+      0.0291401669383049,
+      0.009570694528520107,
+      0.9473917484283447
+     ]
+    },
+    {
+     "tau": 0.99,
+     "bpc": 2.5447256430703193,
+     "flops_anteil": 1.0952279126202618,
+     "ausstieg_anteil": [
+      0.006971624214202166,
+      0.013071795925498009,
+      0.010121085681021214,
+      0.9698355197906494
+     ]
+    },
+    {
+     "tau": 0.995,
+     "bpc": 2.5446492827733365,
+     "flops_anteil": 1.103212003354673,
+     "ausstieg_anteil": [
+      0.0005656800349242985,
+      0.011649951338768005,
+      0.003439946100115776,
+      0.9843444228172302
+     ]
+    },
+    {
+     "tau": 0.999,
+     "bpc": 2.5446356961439185,
+     "flops_anteil": 1.1108053701895255,
+     "ausstieg_anteil": [
+      0.0,
+      0.00010702054714784026,
+      0.0008867416763678193,
+      0.9990062117576599
+     ]
+    },
+    {
+     "tau": 0.9999,
+     "bpc": 2.5446356961439185,
+     "flops_anteil": 1.1111111111111112,
+     "ausstieg_anteil": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "tau": 2.0,
+     "bpc": 2.5446356961439185,
+     "flops_anteil": 1.1111111111111112,
+     "ausstieg_anteil": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   ],
+   "exit_bpc": [
+    2.7831108570098877,
+    2.5886294841766357,
+    2.5630087852478027,
+    2.544635772705078
+   ],
+   "flops_ref_voll4": 1769472,
+   "n_token_val": 65408,
+   "bpc_bei_30pct": 2.6433097714674343,
+   "lr": 0.0025,
+   "tuning_val_bpc": {
+    "0.001": 3.7017177977893194,
+    "0.0025": 3.6980667198691073,
+    "0.006": 3.734904377846113
+   },
+   "param_gesamt": 842496,
+   "flops_lage": 425984,
+   "flops_kopf": 65536,
+   "flops_gesamt": 1769472,
+   "flops_kaskade_volle_pruefung": 1966080,
+   "param_kopf_effektiv": 32768,
+   "param_ffn": 526848,
+   "param_kopf_eigen": 0,
+   "flops_ffn": 1048576,
+   "flops_attn": 655360,
+   "T_tune": 250,
+   "T_fin": 4000
+  },
+  "voll4": {
+   "instabil": false,
+   "sekunden_training": 366.3186559677124,
+   "sek_je_schritt": 0.09157966417074204,
+   "bpc_val": 2.427462470918322,
+   "bpc_test": 2.4884558624484763,
+   "lr": 0.001,
+   "tuning_val_bpc": {
+    "0.001": 3.7934486776783842,
+    "0.0025": 3.8177058700376016,
+    "0.006": 3.9464158604366775,
+    "0.000416667": 3.8973071144468108
+   },
+   "param_gesamt": 842496,
+   "param_ffn": 526848,
+   "param_kopf_eigen": 0,
+   "param_kopf_effektiv": 32768,
+   "flops_ffn": 1048576,
+   "flops_attn": 655360,
+   "flops_kopf": 65536,
+   "flops_gesamt": 1769472,
+   "T_tune": 250,
+   "T_fin": 4000
+  },
+  "klein3": {
+   "instabil": false,
+   "sekunden_training": 275.82657623291016,
+   "sek_je_schritt": 0.06895664417743683,
+   "bpc_val": 2.596497520888261,
+   "bpc_test": 2.663605990171024,
+   "lr": 0.0025,
+   "tuning_val_bpc": {
+    "0.001": 3.750116082438789,
+    "0.0025": 3.703851798908541,
+    "0.006": 3.9221303323370655
+   },
+   "param_gesamt": 644224,
+   "param_ffn": 395136,
+   "param_kopf_eigen": 0,
+   "param_kopf_effektiv": 32768,
+   "flops_ffn": 786432,
+   "flops_attn": 491520,
+   "flops_kopf": 65536,
+   "flops_gesamt": 1343488,
+   "T_tune": 250,
+   "T_fin": 4000
+  },
+  "klein2": {
+   "instabil": false,
+   "sekunden_training": 176.19306349754333,
+   "sek_je_schritt": 0.044048265993595126,
+   "bpc_val": 2.6136627168407975,
+   "bpc_test": 2.6793070420295124,
+   "lr": 0.0025,
+   "tuning_val_bpc": {
+    "0.001": 3.7085621230238313,
+    "0.0025": 3.695975173895699,
+    "0.006": 3.776872334167475
+   },
+   "param_gesamt": 445952,
+   "param_ffn": 263424,
+   "param_kopf_eigen": 0,
+   "param_kopf_effektiv": 32768,
+   "flops_ffn": 524288,
+   "flops_attn": 327680,
+   "flops_kopf": 65536,
+   "flops_gesamt": 917504,
+   "T_tune": 250,
+   "T_fin": 4000
+  }
+ },
+ "kontroll_punkte_flops_anteil_bpc": [
+  [
+   0.5185185185185185,
+   2.6136627168407975
+  ],
+  [
+   0.7592592592592593,
+   2.596497520888261
+  ],
+  [
+   1.0,
+   2.427462470918322
+  ]
+ ],
+ "ziel_flops_anteil": 0.7,
+ "kv_hinweis": "Auswertung rechnet \u00fcbersprungene Lagen mit (optimistisch); echte Ersparnis br\u00e4uchte Zustandskopie.",
+ "haupt": {
+  "idee": 2.9277757728905898,
+  "kontrollen": {
+   "kask_softmax": 2.6433097714674343,
+   "klein_interp": 2.600722799891962
+  },
+  "einheit": "bpc",
+  "kleiner_besser": true,
+  "ziel": "bpc bei 30 % FLOP-Ersparnis (interpoliert)",
+  "schwelle": 0.01
+ },
+ "kandidat": "W06",
+ "seed": 954,
+ "schnell": false,
+ "minuten": 38.110634700457254
+}

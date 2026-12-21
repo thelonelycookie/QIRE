@@ -1,0 +1,196 @@
+{
+ "beschreibung": "W07 Mischung aus Basen: MoE aus Drehungen (Erkundung Welle 3, kein Befund).\nIdee: Vor der FFN wird x durch eine von K = 4 festen Drehungen R_k = H * D_k geschickt (H = normierte Walsh-Hadamard-Matrix, D_k feste Zufallsvorzeichen,\northogonal, ohne Parameter). Ein winziger Router (linear d -> K, 516 Parameter je Lage) w\u00e4hlt je Token eine Drehung (Gumbel-Softmax, hart, Straight-Through\nbeim Training, Argmax bei der Auswertung). Die FFN-Gewichte (d -> 4d -> d, GELU) sind f\u00fcr alle K Drehungen geteilt; die FFN sieht dasselbe Token in verschiedenen Basen.\nQuanten-Bild: Superposition von Basen; Messung in einer vom Zustand abh\u00e4ngigen Basis.\nArme (d = 128, 4 Lagen, deutscher Byte-Text, 4000 Schritte, Lernrate je Arm auf der Validierung gew\u00e4hlt):\n  router   Drehung per gelerntem Router                                           <- Idee\n  zufall   Drehung zuf\u00e4llig je Token (ohne Router, gleiche Drehungen)              <- Kontrolle 1\n  keine    gew\u00f6hnliche FFN ohne Drehung und ohne Router (K = 1, Identit\u00e4t)         <- Kontrolle 2\n  dicht    gew\u00f6hnliche FFN mit gleicher Parameterzahl wie `router` (Mitte 4d + 2)  <- Kontrolle 3\nAusgewiesen: Parameter, FLOPs (Matmuls + Router 2dK + FWHT d*log2(d) Additionen je Token und Lage), Router-Nutzung (Anteil je Drehung, Entropie).\nHauptvergleich: router gegen beste der drei Kontrollen (bpc, kleiner besser). Schwelle 0,010 bpc. Vorab-P 25 %. Wirkung klassisch (I-038).\nRechenzeit je Seed auf 1 Kern: ca. 25 Minuten (router und zufall je ca. 7, keine und dicht je ca. 5 Min inkl. Lernratenwahl).\nAufruf: python3 erkundung/W07.py --seed 950 [--schnell]   ->   erkundung/roh/W07_s<seed>.json",
+ "zellen": {
+  "router": {
+   "instabil": false,
+   "sekunden_training": 600.1156325340271,
+   "sek_je_schritt": 0.15002890825271606,
+   "bpc_val": 2.6619288918895276,
+   "bpc_test": 2.736672454175965,
+   "router_nutzung_je_lage": [
+    {
+     "anteile": [
+      0.04090797156095505,
+      0.03949311003088951,
+      0.046875,
+      0.8727239370346069
+     ],
+     "entropie_bit": 0.7511332631111145
+    },
+    {
+     "anteile": [
+      0.0,
+      0.0,
+      0.061085138469934464,
+      0.9389148354530334
+     ],
+     "entropie_bit": 0.33173757791519165
+    },
+    {
+     "anteile": [
+      0.15286663174629211,
+      0.32960137724876404,
+      0.29146161675453186,
+      0.226070374250412
+     ],
+     "entropie_bit": 1.9453318119049072
+    },
+    {
+     "anteile": [
+      0.038816437125205994,
+      0.0,
+      0.9611835479736328,
+      0.0
+     ],
+     "entropie_bit": 0.23683905601501465
+    }
+   ],
+   "lr": 0.0025,
+   "tuning_val_bpc": {
+    "0.001": 3.8284684325903577,
+    "0.0025": 3.800555175823735,
+    "0.006": 3.9057070405961087
+   },
+   "param_gesamt": 844560,
+   "param_ffn": 528912,
+   "param_kopf_eigen": 0,
+   "param_kopf_effektiv": 32768,
+   "flops_ffn": 1056256,
+   "flops_attn": 655360,
+   "flops_kopf": 65536,
+   "flops_gesamt": 1777152,
+   "T_tune": 250,
+   "T_fin": 4000
+  },
+  "zufall": {
+   "instabil": false,
+   "sekunden_training": 477.05365681648254,
+   "sek_je_schritt": 0.11926341426372528,
+   "bpc_val": 2.7939989292149723,
+   "bpc_test": 2.8619524295478898,
+   "router_nutzung_je_lage": [
+    {
+     "anteile": [
+      0.2500615119934082,
+      0.24889270961284637,
+      0.24766239523887634,
+      0.2533833682537079
+     ],
+     "entropie_bit": 1.9999477863311768
+    },
+    {
+     "anteile": [
+      0.2501845359802246,
+      0.25621309876441956,
+      0.2422490119934082,
+      0.25135335326194763
+     ],
+     "entropie_bit": 1.999709129333496
+    },
+    {
+     "anteile": [
+      0.24864664673805237,
+      0.25233760476112366,
+      0.2464936077594757,
+      0.25252214074134827
+     ],
+     "entropie_bit": 1.999925136566162
+    },
+    {
+     "anteile": [
+      0.2546752095222473,
+      0.2504306137561798,
+      0.24840058386325836,
+      0.2464936077594757
+     ],
+     "entropie_bit": 1.9998936653137207
+    }
+   ],
+   "lr": 0.001,
+   "tuning_val_bpc": {
+    "0.001": 3.9496189191760998,
+    "0.0025": 3.9877754653205995,
+    "0.006": 3.9858042735466994,
+    "0.000416667": 4.22070108867431
+   },
+   "param_gesamt": 842496,
+   "param_ffn": 526848,
+   "param_kopf_eigen": 0,
+   "param_kopf_effektiv": 32768,
+   "flops_ffn": 1052160,
+   "flops_attn": 655360,
+   "flops_kopf": 65536,
+   "flops_gesamt": 1773056,
+   "T_tune": 250,
+   "T_fin": 4000
+  },
+  "keine": {
+   "instabil": false,
+   "sekunden_training": 373.59033155441284,
+   "sek_je_schritt": 0.09339758312702179,
+   "bpc_val": 2.3154941212340967,
+   "bpc_test": 2.38096933874238,
+   "lr": 0.001,
+   "tuning_val_bpc": {
+    "0.001": 3.768393625828523,
+    "0.0025": 3.8272513958470027,
+    "0.006": 4.01263535489312,
+    "0.000416667": 3.8732876902900575
+   },
+   "param_gesamt": 842496,
+   "param_ffn": 526848,
+   "param_kopf_eigen": 0,
+   "param_kopf_effektiv": 32768,
+   "flops_ffn": 1048576,
+   "flops_attn": 655360,
+   "flops_kopf": 65536,
+   "flops_gesamt": 1769472,
+   "T_tune": 250,
+   "T_fin": 4000
+  },
+  "dicht": {
+   "instabil": false,
+   "sekunden_training": 361.6450765132904,
+   "sek_je_schritt": 0.09041126924753189,
+   "bpc_val": 2.4180478969399566,
+   "bpc_test": 2.4796789480968764,
+   "lr": 0.0025,
+   "tuning_val_bpc": {
+    "0.001": 3.7799934658916263,
+    "0.0025": 3.759436117789568,
+    "0.006": 3.939424536144529
+   },
+   "param_gesamt": 844552,
+   "param_ffn": 528904,
+   "param_kopf_eigen": 0,
+   "param_kopf_effektiv": 32768,
+   "flops_ffn": 1052672,
+   "flops_attn": 655360,
+   "flops_kopf": 65536,
+   "flops_gesamt": 1773568,
+   "T_tune": 250,
+   "T_fin": 4000
+  }
+ },
+ "arme": [
+  "router",
+  "zufall",
+  "keine",
+  "dicht"
+ ],
+ "haupt": {
+  "idee": 2.6619288918895276,
+  "kontrollen": {
+   "zufall": 2.7939989292149723,
+   "keine": 2.3154941212340967,
+   "dicht": 2.4180478969399566
+  },
+  "einheit": "bpc",
+  "kleiner_besser": true,
+  "schwelle": 0.01
+ },
+ "kandidat": "W07",
+ "seed": 952,
+ "schnell": false,
+ "minuten": 38.441375903288524
+}

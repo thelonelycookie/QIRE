@@ -1,0 +1,421 @@
+{
+ "beschreibung": "W04 1-Bit-Fastfood: Diagonalen fest \u00b11, Eingang nur Vorzeichen (Erkundung Welle 3, kein Befund).\nIdee: Eingang x -> sign(x) in {\u00b11}, dann Fastfood-2 (H D2 H D1) mit festen Vorzeichen-Diagonalen und ungenormter Hadamard-Matrix (nur Vorzeichenwechsel und Additionen),\nAktivierung |z| (\u2261 Born-Quadrat, I-041; kein Multiplizieren), dann LayerNorm + gelernter linearer Kopf. Im Merkmalsteil sind 0 Multiplikationen n\u00f6tig.\nQuanten-Bild: Clifford-Gatter (H, Vorzeichen/Pauli-Z) allein sind klassisch simulierbar, \"ohne Magie\" -- hier: Schaltkreis nur aus H und Z.\nArme (MNIST, Fashion, 16x16, N = 1024 Merkmale, 256 Eing\u00e4nge):\n  idee            sign-Eingang, Fastfood fest, |z|, Kopf fp32\n  idee_1bit       wie idee, aber die Merkmale |z| werden auf 1 Bit (Schwelle = Median je Merkmal, Trainingsstatistik) gerundet -> auch der Kopf braucht 0 Multiplikationen\n  xnor_breite     sign-Eingang, dichte Bin\u00e4rschicht 256 -> 1024 (Gewichte sign(W), Latentgewichte per Straight-Through trainiert), |z|, Kopf fp32 (gleiche Breite, 128x mehr Bits)\n  xnor_bits       dichte Bin\u00e4rschicht mit gleich vielen Gewichts-Bits wie idee (2\u00b7m\u00b7D = 2048 Bit -> 8 Merkmale)\n  fastfood_fp32   reeller Eingang, Fastfood fest, z\u00b2 (= I-042 Arm B), Kopf fp32\n  Nebenarm dicht_fp32: Linear 256 -> 1024, ReLU, Kopf (Referenz, nicht in kontrollen).\nHauptvergleich: idee gegen max(xnor_breite, xnor_bits, fastfood_fp32), Test-Genauigkeit % (Mittel \u00fcber MNIST/Fashion; je Datensatz haupt_<ds>). Schwelle 0,5 pp. Vorab-P 30 %.\nAusgewiesen: Gewichts-Bits der Mischschicht, Multiplikationen (Merkmalsteil, Kopf), FLOPs, Parameter des Kopfes. (Umsetzung rechnet die Walsh-Transformation als Kronecker-Matmul; gez\u00e4hlt wird die algorithmische Fassung.)\nTraining: 10000/2000/5000, 30 Epochen Adam, Batch 128, Lernrate je Arm aus (3e-4,1e-3,3e-3,1e-2) auf der Validierung.\nRechenzeit je Seed auf 1 Kern: ca. 12 Minuten (XNOR-Arme Ende-zu-Ende mit 4 Lernraten).\nAufruf: python3 erkundung/W04.py --seed 950 [--schnell]   ->   erkundung/roh/W04_s<seed>.json",
+ "arme": {
+  "mnist": {
+   "idee": {
+    "acc_test": 94.05999779701233,
+    "acc_val": 92.44999885559082,
+    "lr": 0.001,
+    "param": 10250,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 92.10000038146973,
+      "test": 93.37999820709229
+     },
+     "0.001": {
+      "val": 92.44999885559082,
+      "test": 94.05999779701233
+     },
+     "0.003": {
+      "val": 92.1999990940094,
+      "test": 94.13999915122986
+     },
+     "0.01": {
+      "val": 91.64999723434448,
+      "test": 93.77999901771545
+     }
+    },
+    "epochen": 30,
+    "bits_mischschicht": 2048,
+    "mult_merkmale": 0,
+    "mult_kopf": 10240,
+    "flops": 38912,
+    "param_kopf": 10250
+   },
+   "idee_1bit": {
+    "acc_test": 91.93999767303467,
+    "acc_val": 90.6000018119812,
+    "lr": 0.0003,
+    "param": 10250,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 90.6000018119812,
+      "test": 91.93999767303467
+     },
+     "0.001": {
+      "val": 89.99999761581421,
+      "test": 91.6599988937378
+     },
+     "0.003": {
+      "val": 89.0500009059906,
+      "test": 91.42000079154968
+     },
+     "0.01": {
+      "val": 88.65000009536743,
+      "test": 91.03999733924866
+     }
+    },
+    "epochen": 30,
+    "bits_mischschicht": 3072,
+    "mult_merkmale": 0,
+    "mult_kopf": 0,
+    "flops": 28672,
+    "param_kopf": 10250
+   },
+   "fastfood_fp32": {
+    "acc_test": 96.48000001907349,
+    "acc_val": 96.05000019073486,
+    "lr": 0.003,
+    "param": 10250,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 95.09999752044678,
+      "test": 95.81999778747559
+     },
+     "0.001": {
+      "val": 95.89999914169312,
+      "test": 96.28000259399414
+     },
+     "0.003": {
+      "val": 96.05000019073486,
+      "test": 96.48000001907349
+     },
+     "0.01": {
+      "val": 95.85000276565552,
+      "test": 96.5399980545044
+     }
+    },
+    "epochen": 30,
+    "bits_mischschicht": 2048,
+    "mult_merkmale": 1024,
+    "mult_kopf": 10240,
+    "flops": 39936,
+    "param_kopf": 10250
+   },
+   "xnor_breite": {
+    "acc_test": 95.62000036239624,
+    "acc_val": 94.49999928474426,
+    "lr": 0.01,
+    "param": 272394,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 93.00000071525574,
+      "test": 94.40000057220459
+     },
+     "0.001": {
+      "val": 94.30000185966492,
+      "test": 95.02000212669373
+     },
+     "0.003": {
+      "val": 94.30000185966492,
+      "test": 95.39999961853027
+     },
+     "0.01": {
+      "val": 94.49999928474426,
+      "test": 95.62000036239624
+     }
+    },
+    "epochen": 30,
+    "bits_mischschicht": 262144,
+    "mult_merkmale": 0,
+    "mult_kopf": 10240,
+    "flops": 544768,
+    "param_kopf": 10250
+   },
+   "xnor_bits": {
+    "acc_test": 86.04000210762024,
+    "acc_val": 86.50000095367432,
+    "lr": 0.01,
+    "param": 2138,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 60.04999876022339,
+      "test": 60.97999811172485
+     },
+     "0.001": {
+      "val": 79.79999780654907,
+      "test": 81.00000023841858
+     },
+     "0.003": {
+      "val": 85.00000238418579,
+      "test": 85.83999872207642
+     },
+     "0.01": {
+      "val": 86.50000095367432,
+      "test": 86.04000210762024
+     }
+    },
+    "epochen": 30,
+    "bits_mischschicht": 2048,
+    "mult_merkmale": 0,
+    "mult_kopf": 80,
+    "flops": 4256,
+    "param_kopf": 90
+   },
+   "dicht_fp32": {
+    "acc_test": 97.28000164031982,
+    "acc_val": 96.8500018119812,
+    "lr": 0.01,
+    "param": 273418,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 96.35000228881836,
+      "test": 97.10000157356262
+     },
+     "0.001": {
+      "val": 96.64999842643738,
+      "test": 97.33999967575073
+     },
+     "0.003": {
+      "val": 96.70000076293945,
+      "test": 97.39999771118164
+     },
+     "0.01": {
+      "val": 96.8500018119812,
+      "test": 97.28000164031982
+     }
+    },
+    "epochen": 30,
+    "bits_mischschicht": 8388608,
+    "mult_merkmale": 262144,
+    "mult_kopf": 10240,
+    "flops": 544768,
+    "param_kopf": 10250
+   }
+  },
+  "fashion_mnist": {
+   "idee": {
+    "acc_test": 79.79999780654907,
+    "acc_val": 80.0000011920929,
+    "lr": 0.0003,
+    "param": 10250,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 80.0000011920929,
+      "test": 79.79999780654907
+     },
+     "0.001": {
+      "val": 79.94999885559082,
+      "test": 80.26000261306763
+     },
+     "0.003": {
+      "val": 79.00000214576721,
+      "test": 79.75999712944031
+     },
+     "0.01": {
+      "val": 78.1499981880188,
+      "test": 78.38000059127808
+     }
+    },
+    "epochen": 30,
+    "bits_mischschicht": 2048,
+    "mult_merkmale": 0,
+    "mult_kopf": 10240,
+    "flops": 38912,
+    "param_kopf": 10250
+   },
+   "idee_1bit": {
+    "acc_test": 77.920001745224,
+    "acc_val": 77.64999866485596,
+    "lr": 0.001,
+    "param": 10250,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 77.60000228881836,
+      "test": 78.97999882698059
+     },
+     "0.001": {
+      "val": 77.64999866485596,
+      "test": 77.920001745224
+     },
+     "0.003": {
+      "val": 75.44999718666077,
+      "test": 75.63999891281128
+     },
+     "0.01": {
+      "val": 73.50000143051147,
+      "test": 73.68000149726868
+     }
+    },
+    "epochen": 30,
+    "bits_mischschicht": 3072,
+    "mult_merkmale": 0,
+    "mult_kopf": 0,
+    "flops": 28672,
+    "param_kopf": 10250
+   },
+   "fastfood_fp32": {
+    "acc_test": 85.25999784469604,
+    "acc_val": 85.85000038146973,
+    "lr": 0.003,
+    "param": 10250,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 83.99999737739563,
+      "test": 84.34000015258789
+     },
+     "0.001": {
+      "val": 85.35000085830688,
+      "test": 85.39999723434448
+     },
+     "0.003": {
+      "val": 85.85000038146973,
+      "test": 85.25999784469604
+     },
+     "0.01": {
+      "val": 85.04999876022339,
+      "test": 85.03999710083008
+     }
+    },
+    "epochen": 30,
+    "bits_mischschicht": 2048,
+    "mult_merkmale": 1024,
+    "mult_kopf": 10240,
+    "flops": 39936,
+    "param_kopf": 10250
+   },
+   "xnor_breite": {
+    "acc_test": 80.87999820709229,
+    "acc_val": 81.30000233650208,
+    "lr": 0.01,
+    "param": 272394,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 80.19999861717224,
+      "test": 80.46000003814697
+     },
+     "0.001": {
+      "val": 80.19999861717224,
+      "test": 80.82000017166138
+     },
+     "0.003": {
+      "val": 80.84999918937683,
+      "test": 80.59999942779541
+     },
+     "0.01": {
+      "val": 81.30000233650208,
+      "test": 80.87999820709229
+     }
+    },
+    "epochen": 30,
+    "bits_mischschicht": 262144,
+    "mult_merkmale": 0,
+    "mult_kopf": 10240,
+    "flops": 544768,
+    "param_kopf": 10250
+   },
+   "xnor_bits": {
+    "acc_test": 75.59999823570251,
+    "acc_val": 74.09999966621399,
+    "lr": 0.01,
+    "param": 2138,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 58.60000252723694,
+      "test": 57.440000772476196
+     },
+     "0.001": {
+      "val": 70.14999985694885,
+      "test": 70.09999752044678
+     },
+     "0.003": {
+      "val": 73.15000295639038,
+      "test": 74.18000102043152
+     },
+     "0.01": {
+      "val": 74.09999966621399,
+      "test": 75.59999823570251
+     }
+    },
+    "epochen": 30,
+    "bits_mischschicht": 2048,
+    "mult_merkmale": 0,
+    "mult_kopf": 80,
+    "flops": 4256,
+    "param_kopf": 90
+   },
+   "dicht_fp32": {
+    "acc_test": 87.1999979019165,
+    "acc_val": 88.09999823570251,
+    "lr": 0.001,
+    "param": 273418,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 87.69999742507935,
+      "test": 87.26000189781189
+     },
+     "0.001": {
+      "val": 88.09999823570251,
+      "test": 87.1999979019165
+     },
+     "0.003": {
+      "val": 86.75000071525574,
+      "test": 87.23999857902527
+     },
+     "0.01": {
+      "val": 86.90000176429749,
+      "test": 86.64000034332275
+     }
+    },
+    "epochen": 30,
+    "bits_mischschicht": 8388608,
+    "mult_merkmale": 262144,
+    "mult_kopf": 10240,
+    "flops": 544768,
+    "param_kopf": 10250
+   }
+  }
+ },
+ "epochen": 30,
+ "bits_fastfood": 2048,
+ "xnor_bits_breite": 8,
+ "haupt": {
+  "idee": 86.9299978017807,
+  "kontrollen": {
+   "xnor_breite": 88.24999928474426,
+   "xnor_bits": 80.82000017166138,
+   "fastfood_fp32": 90.86999893188477
+  },
+  "einheit": "pp",
+  "kleiner_besser": false,
+  "schwelle": 0.5,
+  "varianten": {
+   "idee_1bit": 84.92999970912933,
+   "dicht_fp32": 92.23999977111816
+  }
+ },
+ "haupt_mnist": {
+  "idee": 94.05999779701233,
+  "kontrollen": {
+   "xnor_breite": 95.62000036239624,
+   "xnor_bits": 86.04000210762024,
+   "fastfood_fp32": 96.48000001907349
+  },
+  "einheit": "pp",
+  "kleiner_besser": false,
+  "schwelle": 0.5,
+  "varianten": {
+   "idee_1bit": 91.93999767303467,
+   "dicht_fp32": 97.28000164031982
+  }
+ },
+ "haupt_fashion": {
+  "idee": 79.79999780654907,
+  "kontrollen": {
+   "xnor_breite": 80.87999820709229,
+   "xnor_bits": 75.59999823570251,
+   "fastfood_fp32": 85.25999784469604
+  },
+  "einheit": "pp",
+  "kleiner_besser": false,
+  "schwelle": 0.5,
+  "varianten": {
+   "idee_1bit": 77.920001745224,
+   "dicht_fp32": 87.1999979019165
+  }
+ },
+ "kandidat": "W04",
+ "seed": 951,
+ "schnell": false,
+ "minuten": 6.93320449590683
+}

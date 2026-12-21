@@ -1,0 +1,111 @@
+{
+ "beschreibung": "W05 Walsh-Spektrum sagt vorher, wo Struktur hilft (Erkundung Welle 3, kein Befund; keine Netze trainiert).\nIdee: Je Datensatz die Energie der Walsh-Hadamard-Koeffizienten E_k = Mittel_i (H x_i)_k\u00b2 (x je Merkmal zentriert) messen und daraus die \"Flachheit\" des Spektrums:\n  flach_entropie = H(p)/log D mit p = E/\u03a3E (1 = alle Koeffizienten gleich wichtig), top1 = Energieanteil der gr\u00f6\u00dften 1 % der Koeffizienten.\nHypothese: Ist das Spektrum in der Walsh-Basis nicht flacher als in einer beliebigen Basis, bringt die feste Walsh-Mischung nichts Besonderes; ist es auff\u00e4llig (un)flach, sagt das voraus,\nwo Struktur (Fastfood + z\u00b2) gegen dicht gewinnt oder verliert (I-042-r: Fashion +0,23 pp, CIFAR-10 -6,33 pp Struktur minus dicht).\nQuanten-Bild: Spektrum des Zustands im Hadamard-Raum (Verteilung der Messwahrscheinlichkeiten in der X-Basis).\nDatens\u00e4tze: MNIST, Fashion 16x16 (wie W02), Fashion 32x32 (wie I-042-r), CIFAR-10 32x32 je Kanal (Mittel \u00fcber Kan\u00e4le; zus\u00e4tzlich grau), CIFAR-100/SVHN je Kanal (falls geladen),\nResNet-18-Merkmale (W01-Cache, 512-d; je Datensatz vorhanden). Je 5000 Bilder (Seed: Auswahl).\nKontrolle: dieselben Gr\u00f6\u00dfen in R = 5 Haar-Zufallsorthogonalbasen (Seed), Mittel. Zusatz: Differenz Walsh minus Zufallsbasis.\nBekannte Struktur-minus-dicht-Differenzen (pp): aus INSTITUT/ergebnisse per `lade` (JUGEND_FORSCHT/arbeit/abbildungen/erzeuge.py; R\u00fcckfall: eigene Suche der neuesten Datei):\n  I-042-r (N = 16384, Arm B minus A, Mittel \u00fcber Seeds): fashion32, cifar10 | I-044-v4 (e48, Ks minus Kklein, CIFAR-10-CNN-Merkmale; ohne eigenes Spektrum, nur ausgewiesen) | W01-Rohdateien roh/W01_s95?.json (Ks minus Kklein je Datensatz, falls vorhanden).\nHauptvergleich: Spearman-Rangkorrelation zwischen Flachheit (Entropie) und bekannter Differenz \u00fcber die Datens\u00e4tze mit beidem: haupt.idee = |rho| (Walsh) gegen kontrollen.zufallsbasis = |rho| (Zufallsbasis);\neinheit \"rho\", Schwelle 0,3. ACHTUNG: Mit 2-4 Datenpunkten ist rho nur Vorzeichen-/Ordnungspr\u00fcfung (n = 2 liefert immer \u00b11); belastbar erst mit W01 (+3 Punkte) und weiteren Vorregistrierungen. Vorab-P 40 %.\nRechenzeit je Seed auf 1 Kern: ca. 3 Minuten (nur FWHT und QR bis 1024x1024).\nAufruf: python3 erkundung/W05.py --seed 950 [--schnell]   ->   erkundung/roh/W05_s<seed>.json",
+ "spektren": {
+  "mnist_16": {
+   "walsh_entropie": 0.8630576729774475,
+   "walsh_top1": 0.10275179147720337,
+   "zufall_entropie": 0.9918534159660339,
+   "zufall_top1": 0.02579495757818222,
+   "diff_entropie": -0.12879574298858643
+  },
+  "fashion_mnist_16": {
+   "walsh_entropie": 0.6042924523353577,
+   "walsh_top1": 0.45645439624786377,
+   "zufall_entropie": 0.9738098859786988,
+   "zufall_top1": 0.04297145158052444,
+   "diff_entropie": -0.3695174336433411
+  },
+  "fashion32_roh": {
+   "walsh_entropie": 0.5726179480552673,
+   "walsh_top1": 0.6156285405158997,
+   "zufall_entropie": 0.9815292596817017,
+   "zufall_top1": 0.03703585490584373,
+   "diff_entropie": -0.40891131162643435,
+   "kanaele": 1
+  },
+  "cifar10_roh": {
+   "walsh_entropie": 0.5431370735168457,
+   "walsh_top1": 0.6408177614212036,
+   "zufall_entropie": 0.9841259797414144,
+   "zufall_top1": 0.03585992803176244,
+   "diff_entropie": -0.44098890622456866,
+   "kanaele": 3
+  },
+  "cifar10_grau": {
+   "walsh_entropie": 0.5554080009460449,
+   "walsh_top1": 0.6289947628974915,
+   "zufall_entropie": 0.9851591467857361,
+   "zufall_top1": 0.03491175696253777,
+   "diff_entropie": -0.4297511458396912
+  },
+  "cifar100_roh": {
+   "walsh_entropie": 0.4994216759999593,
+   "walsh_top1": 0.6842131813367208,
+   "zufall_entropie": 0.9801150600115459,
+   "zufall_top1": 0.04020880833268165,
+   "diff_entropie": -0.48069338401158657,
+   "kanaele": 3
+  },
+  "svhn_roh": {
+   "walsh_entropie": 0.34563761949539185,
+   "walsh_top1": 0.7996743321418762,
+   "zufall_entropie": 0.9614094138145447,
+   "zufall_top1": 0.05372406914830208,
+   "diff_entropie": -0.6157717943191529,
+   "kanaele": 3
+  },
+  "cifar10_resnet": {
+   "walsh_entropie": 0.9908430576324463,
+   "walsh_top1": 0.04170921444892883,
+   "zufall_entropie": 0.9966897010803223,
+   "zufall_top1": 0.02141781598329544,
+   "diff_entropie": -0.005846643447875999
+  },
+  "cifar100_resnet": {
+   "walsh_entropie": 0.9873272776603699,
+   "walsh_top1": 0.04935164749622345,
+   "zufall_entropie": 0.9972770929336547,
+   "zufall_top1": 0.019319669157266618,
+   "diff_entropie": -0.009949815273284868
+  },
+  "svhn_resnet": {
+   "walsh_entropie": 0.9724474549293518,
+   "walsh_top1": 0.07435093075037003,
+   "zufall_entropie": 0.9916620492935181,
+   "zufall_top1": 0.029057513549923898,
+   "diff_entropie": -0.019214594364166282
+  }
+ },
+ "bekannte_differenzen_pp": {
+  "fashion32_roh": 0.23466666666666522,
+  "cifar10_roh": -6.3346666666666644,
+  "cifar10_cnnmerkmale_(ohne_spektrum)": 0.5889999999999951
+ },
+ "paare": [
+  "fashion32_roh",
+  "cifar10_roh"
+ ],
+ "n_paare": 2,
+ "rho": {
+  "walsh_entropie": 0.9999999999999999,
+  "zufall_entropie": -0.9999999999999999,
+  "walsh_top1": -0.9999999999999999,
+  "diff_walsh_minus_zufall": 0.9999999999999999
+ },
+ "haupt": {
+  "idee": 0.9999999999999999,
+  "kontrollen": {
+   "zufallsbasis": 0.9999999999999999
+  },
+  "einheit": "rho",
+  "kleiner_besser": false,
+  "schwelle": 0.3,
+  "n_paare": 2,
+  "vorzeichen_rho_walsh": 0.9999999999999999,
+  "hinweis": "n_paare <= 3: nur Ordnungspr\u00fcfung, kein Befund"
+ },
+ "kandidat": "W05",
+ "seed": 951,
+ "schnell": false,
+ "minuten": 0.6614067832628886
+}

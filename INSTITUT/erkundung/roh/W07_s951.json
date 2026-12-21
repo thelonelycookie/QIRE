@@ -1,0 +1,197 @@
+{
+ "beschreibung": "W07 Mischung aus Basen: MoE aus Drehungen (Erkundung Welle 3, kein Befund).\nIdee: Vor der FFN wird x durch eine von K = 4 festen Drehungen R_k = H * D_k geschickt (H = normierte Walsh-Hadamard-Matrix, D_k feste Zufallsvorzeichen,\northogonal, ohne Parameter). Ein winziger Router (linear d -> K, 516 Parameter je Lage) w\u00e4hlt je Token eine Drehung (Gumbel-Softmax, hart, Straight-Through\nbeim Training, Argmax bei der Auswertung). Die FFN-Gewichte (d -> 4d -> d, GELU) sind f\u00fcr alle K Drehungen geteilt; die FFN sieht dasselbe Token in verschiedenen Basen.\nQuanten-Bild: Superposition von Basen; Messung in einer vom Zustand abh\u00e4ngigen Basis.\nArme (d = 128, 4 Lagen, deutscher Byte-Text, 4000 Schritte, Lernrate je Arm auf der Validierung gew\u00e4hlt):\n  router   Drehung per gelerntem Router                                           <- Idee\n  zufall   Drehung zuf\u00e4llig je Token (ohne Router, gleiche Drehungen)              <- Kontrolle 1\n  keine    gew\u00f6hnliche FFN ohne Drehung und ohne Router (K = 1, Identit\u00e4t)         <- Kontrolle 2\n  dicht    gew\u00f6hnliche FFN mit gleicher Parameterzahl wie `router` (Mitte 4d + 2)  <- Kontrolle 3\nAusgewiesen: Parameter, FLOPs (Matmuls + Router 2dK + FWHT d*log2(d) Additionen je Token und Lage), Router-Nutzung (Anteil je Drehung, Entropie).\nHauptvergleich: router gegen beste der drei Kontrollen (bpc, kleiner besser). Schwelle 0,010 bpc. Vorab-P 25 %. Wirkung klassisch (I-038).\nRechenzeit je Seed auf 1 Kern: ca. 25 Minuten (router und zufall je ca. 7, keine und dicht je ca. 5 Min inkl. Lernratenwahl).\nAufruf: python3 erkundung/W07.py --seed 950 [--schnell]   ->   erkundung/roh/W07_s<seed>.json",
+ "zellen": {
+  "router": {
+   "instabil": false,
+   "sekunden_training": 543.0583410263062,
+   "sek_je_schritt": 0.13576458543539047,
+   "bpc_val": 2.4211342201833195,
+   "bpc_test": 2.488698998549631,
+   "router_nutzung_je_lage": [
+    {
+     "anteile": [
+      0.9614911675453186,
+      0.038508858531713486,
+      0.0,
+      0.0
+     ],
+     "entropie_bit": 0.23541304469108582
+    },
+    {
+     "anteile": [
+      0.7252091765403748,
+      0.0,
+      0.27479085326194763,
+      0.0
+     ],
+     "entropie_bit": 0.8482555150985718
+    },
+    {
+     "anteile": [
+      0.44746553897857666,
+      0.21739664673805237,
+      0.026882382109761238,
+      0.3082554042339325
+     ],
+     "entropie_bit": 1.6613552570343018
+    },
+    {
+     "anteile": [
+      0.01636318862438202,
+      0.9711490869522095,
+      0.012426180765032768,
+      6.151574780233204e-05
+     ],
+     "entropie_bit": 0.2176302820444107
+    }
+   ],
+   "lr": 0.001,
+   "tuning_val_bpc": {
+    "0.001": 3.836862736825369,
+    "0.0025": 3.8773241816674147,
+    "0.006": 4.033997638343458,
+    "0.000416667": 4.053706378946991
+   },
+   "param_gesamt": 844560,
+   "param_ffn": 528912,
+   "param_kopf_eigen": 0,
+   "param_kopf_effektiv": 32768,
+   "flops_ffn": 1056256,
+   "flops_attn": 655360,
+   "flops_kopf": 65536,
+   "flops_gesamt": 1777152,
+   "T_tune": 250,
+   "T_fin": 4000
+  },
+  "zufall": {
+   "instabil": false,
+   "sekunden_training": 578.9850130081177,
+   "sek_je_schritt": 0.14474625343084335,
+   "bpc_val": 3.0244109914605444,
+   "bpc_test": 3.0789314471850435,
+   "router_nutzung_je_lage": [
+    {
+     "anteile": [
+      0.242433562874794,
+      0.24311023950576782,
+      0.25984251499176025,
+      0.2546136677265167
+     ],
+     "entropie_bit": 1.999358057975769
+    },
+    {
+     "anteile": [
+      0.2539985179901123,
+      0.24907726049423218,
+      0.2463090568780899,
+      0.2506151497364044
+     ],
+     "entropie_bit": 1.9999110698699951
+    },
+    {
+     "anteile": [
+      0.2459399551153183,
+      0.2529527544975281,
+      0.25276821851730347,
+      0.24833907186985016
+     ],
+     "entropie_bit": 1.9998970031738281
+    },
+    {
+     "anteile": [
+      0.25135335326194763,
+      0.24840058386325836,
+      0.24661663174629211,
+      0.2536294162273407
+     ],
+     "entropie_bit": 1.9999163150787354
+    }
+   ],
+   "lr": 0.0025,
+   "tuning_val_bpc": {
+    "0.001": 3.8572153158540274,
+    "0.0025": 3.8526846775968653,
+    "0.006": 3.985605374096452
+   },
+   "param_gesamt": 842496,
+   "param_ffn": 526848,
+   "param_kopf_eigen": 0,
+   "param_kopf_effektiv": 32768,
+   "flops_ffn": 1052160,
+   "flops_attn": 655360,
+   "flops_kopf": 65536,
+   "flops_gesamt": 1773056,
+   "T_tune": 250,
+   "T_fin": 4000
+  },
+  "keine": {
+   "instabil": false,
+   "sekunden_training": 354.3777856826782,
+   "sek_je_schritt": 0.08859444665908814,
+   "bpc_val": 2.311388298298857,
+   "bpc_test": 2.364529461810931,
+   "lr": 0.001,
+   "tuning_val_bpc": {
+    "0.001": 3.7468454745683317,
+    "0.0025": 3.7948247435143503,
+    "0.006": 3.9350094056090423,
+    "0.000416667": 3.8504936926682847
+   },
+   "param_gesamt": 842496,
+   "param_ffn": 526848,
+   "param_kopf_eigen": 0,
+   "param_kopf_effektiv": 32768,
+   "flops_ffn": 1048576,
+   "flops_attn": 655360,
+   "flops_kopf": 65536,
+   "flops_gesamt": 1769472,
+   "T_tune": 250,
+   "T_fin": 4000
+  },
+  "dicht": {
+   "instabil": false,
+   "sekunden_training": 347.74313592910767,
+   "sek_je_schritt": 0.08693578410148621,
+   "bpc_val": 2.350764094411588,
+   "bpc_test": 2.4144547973515813,
+   "lr": 0.001,
+   "tuning_val_bpc": {
+    "0.001": 3.7439407219244765,
+    "0.0025": 3.815960448741042,
+    "0.006": 3.87476965705164,
+    "0.000416667": 3.8439525415470737
+   },
+   "param_gesamt": 844552,
+   "param_ffn": 528904,
+   "param_kopf_eigen": 0,
+   "param_kopf_effektiv": 32768,
+   "flops_ffn": 1052672,
+   "flops_attn": 655360,
+   "flops_kopf": 65536,
+   "flops_gesamt": 1773568,
+   "T_tune": 250,
+   "T_fin": 4000
+  }
+ },
+ "arme": [
+  "router",
+  "zufall",
+  "keine",
+  "dicht"
+ ],
+ "haupt": {
+  "idee": 2.4211342201833195,
+  "kontrollen": {
+   "zufall": 3.0244109914605444,
+   "keine": 2.311388298298857,
+   "dicht": 2.350764094411588
+  },
+  "einheit": "bpc",
+  "kleiner_besser": true,
+  "schwelle": 0.01
+ },
+ "kandidat": "W07",
+ "seed": 951,
+ "schnell": false,
+ "minuten": 38.98089425563812
+}

@@ -1,0 +1,64 @@
+{
+ "beschreibung": "W11 Haar-Interferenz-Pooling im CNN (Erkundung Welle 3, kein Befund).\nIdee: Das Pooling eines kleinen CNN (3 Bl\u00f6cke Conv3x3 -> BatchNorm -> ReLU -> Pooling, Kan\u00e4le 16-32-64, globales Mittel, linearer Kopf) wird durch ein 2x2-Walsh-Pooling ersetzt:\nje 2x2-Fenster die 4 Walsh-Koeffizienten (Summe, horizontale, vertikale, diagonale Differenz; = Haar-Wavelet-Stufe) als 4C Kan\u00e4le, danach 1x1-Faltung 4C -> C (gelernt). Nichts geht verloren (orthogonal),\ndie Differenzkan\u00e4le sind \"Interferenz\" benachbarter Pixel.\nQuanten-Bild: Hadamard auf zwei Qubits (Zeile/Spalte des Fensters) = Interferenz der vier Pixelamplituden; die Messung (1x1-Faltung + ReLU) liest Summe und Differenzen aus.\nArme (alle: Parameter ausgewiesen):\n  walsh    2x2-Walsh + 1x1-Faltung 4C -> C  (4C\u00b2 Parameter je Pooling)       <- Idee\n  max      Max-Pooling 2x2 (0 Parameter; Kontrolle, Standard)\n  strided  gelernte Faltung 2x2, Schrittweite 2, C -> C (4C\u00b2 Parameter = gleich viele wie walsh; Kontrolle)\n  Nebenarm avg (Mittelungspooling).\nHauptvergleich: walsh gegen max(max, strided), Test-Genauigkeit % CIFAR-10 (50000 Training abzgl. 5000 Validierung, 10000 Test), 12 Epochen, Adam, Kosinus, Batch 128, Spiegelung als Augmentierung,\nfeste Lernrate 3e-3 f\u00fcr alle Arme (kein Gitter; wegen der Rechenzeit; vorab festgelegt). Schwelle 0,5 pp. Vorab-P 30 %.\nAusgewiesen: Parameter, MACs je Bild. --schnell: 2560 Bilder, 1 Epoche, Kan\u00e4le 8-16-32.\nRechenzeit je Seed auf 1 Kern: ca. 21 Minuten (gemessen je Epoche: walsh 43 s, max 21 s, strided 18 s, avg ca. 20 s; x 12 Epochen).\nAufruf: python3 erkundung/W11.py --seed 950 [--schnell]   ->   erkundung/roh/W11_s<seed>.json",
+ "arme": {
+  "walsh": {
+   "acc_test": 70.73,
+   "acc_val": 71.02,
+   "param": 45850,
+   "macs": 3588736,
+   "sekunden": 866.031085729599,
+   "sek_je_epoche": 72.16925714413325,
+   "epochen": 12
+  },
+  "max": {
+   "acc_test": 71.96,
+   "acc_val": 72.56,
+   "param": 24346,
+   "macs": 2802304,
+   "sekunden": 429.2078552246094,
+   "sek_je_epoche": 35.767321268717446,
+   "epochen": 12
+  },
+  "strided": {
+   "acc_test": 73.61,
+   "acc_val": 74.7,
+   "param": 45850,
+   "macs": 3588736,
+   "sekunden": 455.567391872406,
+   "sek_je_epoche": 37.9639493227005,
+   "epochen": 12
+  },
+  "avg": {
+   "acc_test": 71.54,
+   "acc_val": 72.24,
+   "param": 24346,
+   "macs": 2802304,
+   "sekunden": 418.5766673088074,
+   "sek_je_epoche": 34.88138894240061,
+   "epochen": 12
+  }
+ },
+ "kanaele": [
+  16,
+  32,
+  64
+ ],
+ "lr": 0.003,
+ "haupt": {
+  "idee": 70.73,
+  "kontrollen": {
+   "max": 71.96,
+   "strided": 73.61
+  },
+  "einheit": "pp",
+  "kleiner_besser": false,
+  "schwelle": 0.5,
+  "varianten": {
+   "avg": 71.54
+  }
+ },
+ "kandidat": "W11",
+ "seed": 952,
+ "schnell": false,
+ "minuten": 36.76521601279577
+}

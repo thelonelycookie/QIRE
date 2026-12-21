@@ -1,0 +1,469 @@
+{
+ "beschreibung": "W08 Quantenspaziergang als lokale Mischung (Erkundung Welle 3, kein Befund).\nIdee: Kontinuierlicher Quantenwalk U = expm(-i\u00b7A\u00b7t) auf dem Pixelgitter (A = 0/1-Nachbarschaftsmatrix des 2D-Gitters 32x32, 4 Nachbarn, offener Rand; 1024 Knoten,\neinmal per scipy.linalg.expm berechnet und in daten/walk_U_<seite>_t<t>.npy gecacht). Merkmale |U\u03c8|\u00b2 mit \u03c8 = Bild je Kanal, L2-normiert (CIFAR: 3 Kan\u00e4le -> 3072 Merkmale). 0 gelernte\nMischparameter; die Mischung ist LOKAL (Reichweite w\u00e4chst mit t), anders als Fastfood (global). Ziel: lokale Mischung rettet Rohpixel (I-042-r: Fastfood verliert auf CIFAR-Rohpixeln -6,33 pp).\nQuanten-Bild: Ein Teilchen l\u00e4uft auf dem Gitter; |\u03c8(t)|\u00b2 ist die Messwahrscheinlichkeit am Knoten (Interferenz benachbarter Pixel).\nArme je Datensatz (CIFAR-10 Rohpixel 3x32x32; Fashion 32x32; gleicher Kopf: LayerNorm + linear, nur der Kopf wird trainiert):\n  walk_t0.5, walk_t1, walk_t2   Idee (drei feste t, kein Training der Mischung)\n  Kontrollen: fastfood_z2 (Fastfood-2 fest, global, N = Merkmalzahl, z\u00b2) | block2x2_z2 (Walsh 2x2 je Kanal-Block, lokal, z\u00b2) | pixel_z2 (\u03c8\u00b2, t = 0)\n  Nebenarm: linear (\u03c8 direkt).\nAlle Arme erhalten dasselbe L2-normierte \u03c8. Idee in haupt = der Walk-Arm mit bester Validierung je Datensatz (Auswahl nicht auf Test); alle t stehen in varianten.\nHauptvergleich: bester Walk gegen max(fastfood_z2, block2x2_z2, pixel_z2), Test-Genauigkeit %, Mittel \u00fcber CIFAR-10 und Fashion (je haupt_<ds>). Schwelle 0,5 pp. Vorab-P 25 %.\nDaten: erste 20000 gemischte Trainingsbilder (davon 2000 Validierung), 5000 Test (Rauchtest: klein). 25 Epochen Adam, Batch 256, Lernrate aus (3e-4,1e-3,3e-3,1e-2) auf Validierung.\nRechenzeit je Seed auf 1 Kern: ca. 15 Minuten (Walk-Merkmale ca. 4 GFLOP-Matmuls je t einmal, dann nur lineare K\u00f6pfe); erste Ausf\u00fchrung +ca. 1 Minute f\u00fcr die expm-Caches.\nAufruf: python3 erkundung/W08.py --seed 950 [--schnell]   ->   erkundung/roh/W08_s<seed>.json",
+ "arme": {
+  "cifar10": {
+   "walk_t0.5": {
+    "acc_test": 25.0,
+    "acc_val": 24.150000512599945,
+    "lr": 0.0003,
+    "param": 30730,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 24.150000512599945,
+      "test": 25.0
+     },
+     "0.001": {
+      "val": 24.050000309944153,
+      "test": 24.379999935626984
+     },
+     "0.003": {
+      "val": 22.300000488758087,
+      "test": 23.160000145435333
+     },
+     "0.01": {
+      "val": 21.0999995470047,
+      "test": 21.379999816417694
+     }
+    },
+    "epochen": 25,
+    "merkmale": 3072,
+    "flops": 12644352,
+    "param_mischung": 0
+   },
+   "walk_t1": {
+    "acc_test": 26.320001482963562,
+    "acc_val": 26.05000138282776,
+    "lr": 0.0003,
+    "param": 30730,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 26.05000138282776,
+      "test": 26.320001482963562
+     },
+     "0.001": {
+      "val": 25.499999523162842,
+      "test": 25.56000053882599
+     },
+     "0.003": {
+      "val": 24.449999630451202,
+      "test": 24.33999925851822
+     },
+     "0.01": {
+      "val": 23.04999977350235,
+      "test": 23.080000281333923
+     }
+    },
+    "epochen": 25,
+    "merkmale": 3072,
+    "flops": 12644352,
+    "param_mischung": 0
+   },
+   "walk_t2": {
+    "acc_test": 28.15999984741211,
+    "acc_val": 27.399998903274536,
+    "lr": 0.0003,
+    "param": 30730,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 27.399998903274536,
+      "test": 28.15999984741211
+     },
+     "0.001": {
+      "val": 25.850000977516174,
+      "test": 27.52000093460083
+     },
+     "0.003": {
+      "val": 25.65000057220459,
+      "test": 26.120001077651978
+     },
+     "0.01": {
+      "val": 24.050000309944153,
+      "test": 24.68000054359436
+     }
+    },
+    "epochen": 25,
+    "merkmale": 3072,
+    "flops": 12644352,
+    "param_mischung": 0
+   },
+   "fastfood_z2": {
+    "acc_test": 40.540000796318054,
+    "acc_val": 41.65000021457672,
+    "lr": 0.001,
+    "param": 30730,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 41.44999980926514,
+      "test": 40.59999883174896
+     },
+     "0.001": {
+      "val": 41.65000021457672,
+      "test": 40.540000796318054
+     },
+     "0.003": {
+      "val": 40.25000035762787,
+      "test": 38.08000087738037
+     },
+     "0.01": {
+      "val": 36.55000030994415,
+      "test": 35.58000028133392
+     }
+    },
+    "epochen": 25,
+    "merkmale": 3072,
+    "flops": 229376,
+    "param_mischung": 0
+   },
+   "block2x2_z2": {
+    "acc_test": 37.27999925613403,
+    "acc_val": 37.74999976158142,
+    "lr": 0.01,
+    "param": 30730,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 34.25000011920929,
+      "test": 35.47999858856201
+     },
+     "0.001": {
+      "val": 36.19999885559082,
+      "test": 37.940001487731934
+     },
+     "0.003": {
+      "val": 37.34999895095825,
+      "test": 37.81999945640564
+     },
+     "0.01": {
+      "val": 37.74999976158142,
+      "test": 37.27999925613403
+     }
+    },
+    "epochen": 25,
+    "merkmale": 3072,
+    "flops": 79872,
+    "param_mischung": 0
+   },
+   "pixel_z2": {
+    "acc_test": 24.25999939441681,
+    "acc_val": 24.050000309944153,
+    "lr": 0.0003,
+    "param": 30730,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 24.050000309944153,
+      "test": 24.25999939441681
+     },
+     "0.001": {
+      "val": 22.40000069141388,
+      "test": 22.699999809265137
+     },
+     "0.003": {
+      "val": 19.949999451637268,
+      "test": 21.01999968290329
+     },
+     "0.01": {
+      "val": 19.40000057220459,
+      "test": 18.76000016927719
+     }
+    },
+    "epochen": 25,
+    "merkmale": 3072,
+    "flops": 64512,
+    "param_mischung": 0
+   },
+   "linear": {
+    "acc_test": 38.199999928474426,
+    "acc_val": 39.14999961853027,
+    "lr": 0.001,
+    "param": 30730,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 37.65000104904175,
+      "test": 36.559998989105225
+     },
+     "0.001": {
+      "val": 39.14999961853027,
+      "test": 38.199999928474426
+     },
+     "0.003": {
+      "val": 38.80000114440918,
+      "test": 39.41999971866608
+     },
+     "0.01": {
+      "val": 38.04999887943268,
+      "test": 38.7800008058548
+     }
+    },
+    "epochen": 25,
+    "merkmale": 3072,
+    "flops": 61440,
+    "param_mischung": 0
+   }
+  },
+  "fashion32": {
+   "walk_t0.5": {
+    "acc_test": 77.7999997138977,
+    "acc_val": 75.95000267028809,
+    "lr": 0.003,
+    "param": 10250,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 72.39999771118164,
+      "test": 73.33999872207642
+     },
+     "0.001": {
+      "val": 75.24999976158142,
+      "test": 76.35999917984009
+     },
+     "0.003": {
+      "val": 75.95000267028809,
+      "test": 77.7999997138977
+     },
+     "0.01": {
+      "val": 75.90000033378601,
+      "test": 77.97999978065491
+     }
+    },
+    "epochen": 25,
+    "merkmale": 1024,
+    "flops": 4214784,
+    "param_mischung": 0
+   },
+   "walk_t1": {
+    "acc_test": 80.83999752998352,
+    "acc_val": 79.60000038146973,
+    "lr": 0.01,
+    "param": 10250,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 75.24999976158142,
+      "test": 76.34000182151794
+     },
+     "0.001": {
+      "val": 78.64999771118164,
+      "test": 79.5799970626831
+     },
+     "0.003": {
+      "val": 79.50000166893005,
+      "test": 80.59999942779541
+     },
+     "0.01": {
+      "val": 79.60000038146973,
+      "test": 80.83999752998352
+     }
+    },
+    "epochen": 25,
+    "merkmale": 1024,
+    "flops": 4214784,
+    "param_mischung": 0
+   },
+   "walk_t2": {
+    "acc_test": 82.84000158309937,
+    "acc_val": 81.69999718666077,
+    "lr": 0.01,
+    "param": 10250,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 77.7999997138977,
+      "test": 79.06000018119812
+     },
+     "0.001": {
+      "val": 80.54999709129333,
+      "test": 81.72000050544739
+     },
+     "0.003": {
+      "val": 81.5500020980835,
+      "test": 82.77999758720398
+     },
+     "0.01": {
+      "val": 81.69999718666077,
+      "test": 82.84000158309937
+     }
+    },
+    "epochen": 25,
+    "merkmale": 1024,
+    "flops": 4214784,
+    "param_mischung": 0
+   },
+   "fastfood_z2": {
+    "acc_test": 85.9000027179718,
+    "acc_val": 86.84999942779541,
+    "lr": 0.01,
+    "param": 10250,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 83.45000147819519,
+      "test": 84.07999873161316
+     },
+     "0.001": {
+      "val": 85.6000006198883,
+      "test": 85.65999865531921
+     },
+     "0.003": {
+      "val": 86.54999732971191,
+      "test": 86.2999975681305
+     },
+     "0.01": {
+      "val": 86.84999942779541,
+      "test": 85.9000027179718
+     }
+    },
+    "epochen": 25,
+    "merkmale": 1024,
+    "flops": 63488,
+    "param_mischung": 0
+   },
+   "block2x2_z2": {
+    "acc_test": 83.13999772071838,
+    "acc_val": 82.64999985694885,
+    "lr": 0.01,
+    "param": 10250,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 75.55000185966492,
+      "test": 76.81999802589417
+     },
+     "0.001": {
+      "val": 79.25000190734863,
+      "test": 80.0599992275238
+     },
+     "0.003": {
+      "val": 81.25,
+      "test": 82.09999799728394
+     },
+     "0.01": {
+      "val": 82.64999985694885,
+      "test": 83.13999772071838
+     }
+    },
+    "epochen": 25,
+    "merkmale": 1024,
+    "flops": 26624,
+    "param_mischung": 0
+   },
+   "pixel_z2": {
+    "acc_test": 74.77999925613403,
+    "acc_val": 74.19999837875366,
+    "lr": 0.003,
+    "param": 10250,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 70.89999914169312,
+      "test": 71.10000252723694
+     },
+     "0.001": {
+      "val": 73.4000027179718,
+      "test": 73.580002784729
+     },
+     "0.003": {
+      "val": 74.19999837875366,
+      "test": 74.77999925613403
+     },
+     "0.01": {
+      "val": 73.04999828338623,
+      "test": 74.18000102043152
+     }
+    },
+    "epochen": 25,
+    "merkmale": 1024,
+    "flops": 21504,
+    "param_mischung": 0
+   },
+   "linear": {
+    "acc_test": 83.52000117301941,
+    "acc_val": 82.4500024318695,
+    "lr": 0.01,
+    "param": 10250,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 72.94999957084656,
+      "test": 71.92000150680542
+     },
+     "0.001": {
+      "val": 76.95000171661377,
+      "test": 77.38000154495239
+     },
+     "0.003": {
+      "val": 80.69999814033508,
+      "test": 81.31999969482422
+     },
+     "0.01": {
+      "val": 82.4500024318695,
+      "test": 83.52000117301941
+     }
+    },
+    "epochen": 25,
+    "merkmale": 1024,
+    "flops": 20480,
+    "param_mischung": 0
+   }
+  }
+ },
+ "epochen": 25,
+ "t_werte": [
+  0.5,
+  1.0,
+  2.0
+ ],
+ "haupt_cifar10": {
+  "idee": 28.15999984741211,
+  "kontrollen": {
+   "fastfood_z2": 40.540000796318054,
+   "block2x2_z2": 37.27999925613403,
+   "pixel_z2": 24.25999939441681
+  },
+  "einheit": "pp",
+  "kleiner_besser": false,
+  "schwelle": 0.5,
+  "varianten": {
+   "walk_t0.5": 25.0,
+   "walk_t1": 26.320001482963562,
+   "walk_t2": 28.15999984741211,
+   "linear": 38.199999928474426
+  },
+  "gewaehlter_arm": "walk_t2"
+ },
+ "haupt_fashion32": {
+  "idee": 82.84000158309937,
+  "kontrollen": {
+   "fastfood_z2": 85.9000027179718,
+   "block2x2_z2": 83.13999772071838,
+   "pixel_z2": 74.77999925613403
+  },
+  "einheit": "pp",
+  "kleiner_besser": false,
+  "schwelle": 0.5,
+  "varianten": {
+   "walk_t0.5": 77.7999997138977,
+   "walk_t1": 80.83999752998352,
+   "walk_t2": 82.84000158309937,
+   "linear": 83.52000117301941
+  },
+  "gewaehlter_arm": "walk_t2"
+ },
+ "gewaehlt": {
+  "cifar10": "walk_t2",
+  "fashion32": "walk_t2"
+ },
+ "haupt": {
+  "idee": 55.50000071525574,
+  "kontrollen": {
+   "fastfood_z2": 63.22000175714493,
+   "block2x2_z2": 60.20999848842621,
+   "pixel_z2": 49.51999932527542
+  },
+  "einheit": "pp",
+  "kleiner_besser": false,
+  "schwelle": 0.5,
+  "varianten": {
+   "linear": 60.86000055074692
+  },
+  "gewaehlte_t": {
+   "cifar10": "walk_t2",
+   "fashion32": "walk_t2"
+  }
+ },
+ "kandidat": "W08",
+ "seed": 950,
+ "schnell": false,
+ "minuten": 9.706567378838857
+}

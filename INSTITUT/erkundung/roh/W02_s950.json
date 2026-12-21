@@ -1,0 +1,517 @@
+{
+ "beschreibung": "W02 Komplement\u00e4re Messbasen: Pixel-z\u00b2 \u2295 Hadamard-z\u00b2 (Erkundung Welle 3, kein Befund).\nIdee: Dasselbe Bild in zwei zueinander \"unvertr\u00e4glichen\" Basen messen (Z-Basis = Pixel, X-Basis = Hadamard mit festen Zufallsvorzeichen) und beide z\u00b2-Merkmale\nverketten. Pixel und Walsh-Basis sind maximal unvertr\u00e4glich (|<Pixel|Walsh>|\u00b2 = 1/n), die Messungen erg\u00e4nzen sich wie in der Quantentomografie.\nQuanten-Bild: Tomografie, Messung in zwei komplement\u00e4ren Basen.\nMerkmale (16x16 = 256 Eing\u00e4nge, je Arm 512 Merkmale, feste Merkmale + LayerNorm + linearer Kopf, nur Kopf trainiert):\n  idee            [x\u00b2 ; (H D1 x)\u00b2]                        Pixel-z\u00b2 \u2295 Hadamard-z\u00b2\n  zwei_hadamard   [(H D1 x)\u00b2 ; (H D2 x)\u00b2]                 zwei verschiedene Hadamard-Basen gleicher Merkmalzahl (h\u00e4rteste Kontrolle 1)\n  doppelt_breit   Fastfood-2 (H D2 H D1) mit 2 Bl\u00f6cken, z\u00b2   eine Basis doppelter Breite (N = 512, Kontrolle 2)\n  zwei_zufall     [(Q1 x)\u00b2 ; (Q2 x)\u00b2] mit Haar-Zufallsorthogonalmatrizen (Kontrolle 3, keine Walsh-Struktur)\n  Nebenarme (nicht in kontrollen): nur_pixel (256), nur_hadamard (256), linear (x direkt), dicht_relu (Breite so, dass Parameter \u2248 idee-Kopf).\nHauptvergleich: idee gegen max(zwei_hadamard, doppelt_breit, zwei_zufall), Test-Genauigkeit in %, gemittelt \u00fcber MNIST und Fashion (je Datensatz getrennt in haupt_<ds>).\nSchwelle 0,5 pp. Vorab-P 35 %. Wirkung klassisch (I-038): \"quanten-inspiriert\".\nTraining: 10000 Train / 2000 Val / 5000 Test, 40 Epochen Adam, Batch 128, Lernrate je Arm aus (3e-4,1e-3,3e-3,1e-2) auf der Validierung. Seed: Teilmenge, Vorzeichen, Zufallsbasen.\nAusgewiesen: Parameter des Kopfes (gelernt), FLOPs je Bild (Merkmale algorithmisch + Kopf).\nRechenzeit je Seed auf 1 Kern: ca. 6 Minuten (2 Datens\u00e4tze x 8 Arme x 4 Lernraten, nur lineare K\u00f6pfe).\nAufruf: python3 erkundung/W02.py --seed 950 [--schnell]   ->   erkundung/roh/W02_s<seed>.json",
+ "arme": {
+  "mnist": {
+   "idee": {
+    "acc_test": 94.48000192642212,
+    "acc_val": 94.45000290870667,
+    "lr": 0.003,
+    "param": 5130,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 92.84999966621399,
+      "test": 92.77999997138977
+     },
+     "0.001": {
+      "val": 94.19999718666077,
+      "test": 94.26000118255615
+     },
+     "0.003": {
+      "val": 94.45000290870667,
+      "test": 94.48000192642212
+     },
+     "0.01": {
+      "val": 93.94999742507935,
+      "test": 94.17999982833862
+     }
+    },
+    "epochen": 40,
+    "param_kopf": 5130,
+    "flops": 14592,
+    "merkmale": 512
+   },
+   "zwei_hadamard": {
+    "acc_test": 95.4800009727478,
+    "acc_val": 95.24999856948853,
+    "lr": 0.001,
+    "param": 5130,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 94.0500020980835,
+      "test": 94.67999935150146
+     },
+     "0.001": {
+      "val": 95.24999856948853,
+      "test": 95.4800009727478
+     },
+     "0.003": {
+      "val": 94.9999988079071,
+      "test": 95.31999826431274
+     },
+     "0.01": {
+      "val": 94.80000138282776,
+      "test": 94.77999806404114
+     }
+    },
+    "epochen": 40,
+    "param_kopf": 5130,
+    "flops": 18944,
+    "merkmale": 512
+   },
+   "zwei_zufall": {
+    "acc_test": 95.62000036239624,
+    "acc_val": 95.05000114440918,
+    "lr": 0.001,
+    "param": 5130,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 94.55000162124634,
+      "test": 94.59999799728394
+     },
+     "0.001": {
+      "val": 95.05000114440918,
+      "test": 95.62000036239624
+     },
+     "0.003": {
+      "val": 94.90000009536743,
+      "test": 95.660001039505
+     },
+     "0.01": {
+      "val": 94.40000057220459,
+      "test": 95.45999765396118
+     }
+    },
+    "epochen": 40,
+    "param_kopf": 5130,
+    "flops": 272384,
+    "merkmale": 512
+   },
+   "nur_pixel": {
+    "acc_test": 89.38000202178955,
+    "acc_val": 88.55000138282776,
+    "lr": 0.003,
+    "param": 2570,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 86.79999709129333,
+      "test": 87.41999864578247
+     },
+     "0.001": {
+      "val": 88.45000267028809,
+      "test": 88.80000114440918
+     },
+     "0.003": {
+      "val": 88.55000138282776,
+      "test": 89.38000202178955
+     },
+     "0.01": {
+      "val": 88.15000057220459,
+      "test": 89.56000208854675
+     }
+    },
+    "epochen": 40,
+    "param_kopf": 2570,
+    "flops": 5376,
+    "merkmale": 256
+   },
+   "nur_hadamard": {
+    "acc_test": 93.4000015258789,
+    "acc_val": 93.19999814033508,
+    "lr": 0.01,
+    "param": 2570,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 91.60000085830688,
+      "test": 92.47999787330627
+     },
+     "0.001": {
+      "val": 92.84999966621399,
+      "test": 93.36000084877014
+     },
+     "0.003": {
+      "val": 93.15000176429749,
+      "test": 93.54000091552734
+     },
+     "0.01": {
+      "val": 93.19999814033508,
+      "test": 93.4000015258789
+     }
+    },
+    "epochen": 40,
+    "param_kopf": 2570,
+    "flops": 9472,
+    "merkmale": 256
+   },
+   "linear": {
+    "acc_test": 91.38000011444092,
+    "acc_val": 90.85000157356262,
+    "lr": 0.003,
+    "param": 2570,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 88.45000267028809,
+      "test": 89.56000208854675
+     },
+     "0.001": {
+      "val": 90.2999997138977,
+      "test": 90.92000126838684
+     },
+     "0.003": {
+      "val": 90.85000157356262,
+      "test": 91.38000011444092
+     },
+     "0.01": {
+      "val": 90.6000018119812,
+      "test": 91.38000011444092
+     }
+    },
+    "epochen": 40,
+    "param_kopf": 2570,
+    "flops": 5120,
+    "merkmale": 256
+   },
+   "doppelt_breit": {
+    "acc_test": 95.67999839782715,
+    "acc_val": 95.39999961853027,
+    "lr": 0.001,
+    "param": 5130,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 94.90000009536743,
+      "test": 94.4599986076355
+     },
+     "0.001": {
+      "val": 95.39999961853027,
+      "test": 95.67999839782715
+     },
+     "0.003": {
+      "val": 95.05000114440918,
+      "test": 95.4800009727478
+     },
+     "0.01": {
+      "val": 94.80000138282776,
+      "test": 95.1799988746643
+     }
+    },
+    "epochen": 40,
+    "param_kopf": 5130,
+    "flops": 19456,
+    "merkmale": 512
+   },
+   "dicht_relu": {
+    "acc_test": 94.16000247001648,
+    "acc_val": 94.59999799728394,
+    "lr": 0.01,
+    "param": 5083,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 90.54999947547913,
+      "test": 90.97999930381775
+     },
+     "0.001": {
+      "val": 92.5000011920929,
+      "test": 92.739999294281
+     },
+     "0.003": {
+      "val": 94.30000185966492,
+      "test": 94.0999984741211
+     },
+     "0.01": {
+      "val": 94.59999799728394,
+      "test": 94.16000247001648
+     }
+    },
+    "epochen": 40,
+    "breite": 19,
+    "flops": 10108
+   }
+  },
+  "fashion_mnist": {
+   "idee": {
+    "acc_test": 84.32000279426575,
+    "acc_val": 85.85000038146973,
+    "lr": 0.001,
+    "param": 5130,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 84.79999899864197,
+      "test": 82.89999961853027
+     },
+     "0.001": {
+      "val": 85.85000038146973,
+      "test": 84.32000279426575
+     },
+     "0.003": {
+      "val": 85.69999933242798,
+      "test": 84.42000150680542
+     },
+     "0.01": {
+      "val": 85.04999876022339,
+      "test": 84.16000008583069
+     }
+    },
+    "epochen": 40,
+    "param_kopf": 5130,
+    "flops": 14592,
+    "merkmale": 512
+   },
+   "zwei_hadamard": {
+    "acc_test": 84.60000157356262,
+    "acc_val": 86.10000014305115,
+    "lr": 0.001,
+    "param": 5130,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 84.79999899864197,
+      "test": 83.20000171661377
+     },
+     "0.001": {
+      "val": 86.10000014305115,
+      "test": 84.60000157356262
+     },
+     "0.003": {
+      "val": 86.04999780654907,
+      "test": 84.9399983882904
+     },
+     "0.01": {
+      "val": 85.6000006198883,
+      "test": 84.65999960899353
+     }
+    },
+    "epochen": 40,
+    "param_kopf": 5130,
+    "flops": 18944,
+    "merkmale": 512
+   },
+   "zwei_zufall": {
+    "acc_test": 85.37999987602234,
+    "acc_val": 86.2500011920929,
+    "lr": 0.003,
+    "param": 5130,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 84.3500018119812,
+      "test": 83.35999846458435
+     },
+     "0.001": {
+      "val": 85.9499990940094,
+      "test": 84.8800003528595
+     },
+     "0.003": {
+      "val": 86.2500011920929,
+      "test": 85.37999987602234
+     },
+     "0.01": {
+      "val": 86.15000247955322,
+      "test": 84.85999703407288
+     }
+    },
+    "epochen": 40,
+    "param_kopf": 5130,
+    "flops": 272384,
+    "merkmale": 512
+   },
+   "nur_pixel": {
+    "acc_test": 76.17999911308289,
+    "acc_val": 78.35000157356262,
+    "lr": 0.003,
+    "param": 2570,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 75.80000162124634,
+      "test": 75.22000074386597
+     },
+     "0.001": {
+      "val": 77.54999995231628,
+      "test": 76.27999782562256
+     },
+     "0.003": {
+      "val": 78.35000157356262,
+      "test": 76.17999911308289
+     },
+     "0.01": {
+      "val": 77.7999997138977,
+      "test": 75.70000290870667
+     }
+    },
+    "epochen": 40,
+    "param_kopf": 2570,
+    "flops": 5376,
+    "merkmale": 256
+   },
+   "nur_hadamard": {
+    "acc_test": 83.35999846458435,
+    "acc_val": 85.25000214576721,
+    "lr": 0.01,
+    "param": 2570,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 83.05000066757202,
+      "test": 80.68000078201294
+     },
+     "0.001": {
+      "val": 84.64999794960022,
+      "test": 83.52000117301941
+     },
+     "0.003": {
+      "val": 85.10000109672546,
+      "test": 83.78000259399414
+     },
+     "0.01": {
+      "val": 85.25000214576721,
+      "test": 83.35999846458435
+     }
+    },
+    "epochen": 40,
+    "param_kopf": 2570,
+    "flops": 9472,
+    "merkmale": 256
+   },
+   "linear": {
+    "acc_test": 83.09999704360962,
+    "acc_val": 84.45000052452087,
+    "lr": 0.01,
+    "param": 2570,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 81.05000257492065,
+      "test": 80.04000186920166
+     },
+     "0.001": {
+      "val": 83.1499993801117,
+      "test": 82.40000009536743
+     },
+     "0.003": {
+      "val": 84.0499997138977,
+      "test": 82.9200029373169
+     },
+     "0.01": {
+      "val": 84.45000052452087,
+      "test": 83.09999704360962
+     }
+    },
+    "epochen": 40,
+    "param_kopf": 2570,
+    "flops": 5120,
+    "merkmale": 256
+   },
+   "doppelt_breit": {
+    "acc_test": 84.82000231742859,
+    "acc_val": 86.84999942779541,
+    "lr": 0.001,
+    "param": 5130,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 85.00000238418579,
+      "test": 83.63999724388123
+     },
+     "0.001": {
+      "val": 86.84999942779541,
+      "test": 84.82000231742859
+     },
+     "0.003": {
+      "val": 86.65000200271606,
+      "test": 85.6000006198883
+     },
+     "0.01": {
+      "val": 85.75000166893005,
+      "test": 85.14000177383423
+     }
+    },
+    "epochen": 40,
+    "param_kopf": 5130,
+    "flops": 19456,
+    "merkmale": 512
+   },
+   "dicht_relu": {
+    "acc_test": 84.46000218391418,
+    "acc_val": 85.14999747276306,
+    "lr": 0.003,
+    "param": 5083,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 83.70000123977661,
+      "test": 82.52000212669373
+     },
+     "0.001": {
+      "val": 84.7000002861023,
+      "test": 83.52000117301941
+     },
+     "0.003": {
+      "val": 85.14999747276306,
+      "test": 84.46000218391418
+     },
+     "0.01": {
+      "val": 84.95000004768372,
+      "test": 84.82000231742859
+     }
+    },
+    "epochen": 40,
+    "breite": 19,
+    "flops": 10108
+   }
+  }
+ },
+ "epochen": 40,
+ "lr_gitter": [
+  0.0003,
+  0.001,
+  0.003,
+  0.01
+ ],
+ "haupt": {
+  "idee": 89.40000236034393,
+  "kontrollen": {
+   "zwei_hadamard": 90.04000127315521,
+   "doppelt_breit": 90.25000035762787,
+   "zwei_zufall": 90.50000011920929
+  },
+  "einheit": "pp",
+  "kleiner_besser": false,
+  "schwelle": 0.5,
+  "varianten": {
+   "nur_pixel": 82.78000056743622,
+   "nur_hadamard": 88.37999999523163,
+   "linear": 87.23999857902527,
+   "dicht_relu": 89.31000232696533
+  }
+ },
+ "haupt_mnist": {
+  "idee": 94.48000192642212,
+  "kontrollen": {
+   "zwei_hadamard": 95.4800009727478,
+   "doppelt_breit": 95.67999839782715,
+   "zwei_zufall": 95.62000036239624
+  },
+  "einheit": "pp",
+  "kleiner_besser": false,
+  "schwelle": 0.5,
+  "varianten": {
+   "nur_pixel": 89.38000202178955,
+   "nur_hadamard": 93.4000015258789,
+   "linear": 91.38000011444092,
+   "dicht_relu": 94.16000247001648
+  }
+ },
+ "haupt_fashion": {
+  "idee": 84.32000279426575,
+  "kontrollen": {
+   "zwei_hadamard": 84.60000157356262,
+   "doppelt_breit": 84.82000231742859,
+   "zwei_zufall": 85.37999987602234
+  },
+  "einheit": "pp",
+  "kleiner_besser": false,
+  "schwelle": 0.5,
+  "varianten": {
+   "nur_pixel": 76.17999911308289,
+   "nur_hadamard": 83.35999846458435,
+   "linear": 83.09999704360962,
+   "dicht_relu": 84.46000218391418
+  }
+ },
+ "kandidat": "W02",
+ "seed": 950,
+ "schnell": false,
+ "minuten": 2.9683513561884562
+}

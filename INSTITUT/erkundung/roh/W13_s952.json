@@ -1,0 +1,171 @@
+{
+ "beschreibung": "W13 Verschr\u00e4nkte Einbettung (Kronecker, word2ket) im Byte-Paar-Sprachmodell (Erkundung Welle 3, kein Befund).\nIdee: Nach word2ket (Panahi, Saeedi, Arodz 2020, \u201eword2ket: Space-efficient Word Embeddings inspired by Quantum Entanglement\u201c) wird die Einbettungstabelle eines Vokabulars von\nV = 4096 Token nicht gespeichert, sondern als Tensorprodukt kleiner Faktoren erzeugt. Token t = 64 i + j -> Paar (i, j), 64 x 64; e(t) = Summe_{k<=r} a_k(i) (x) b_k(j)\nmit a_k(i) in R^p, b_k(j) in R^q, p q = d (d = 128: p = 8, q = 16; Rauchtest d = 64: p = q = 8). Parameter: r\u00b764\u00b7(p+q) statt 4096\u00b7d. Rang r = Verschr\u00e4nkungsrang.\nDie Ausgabeschicht ist an dieselbe (erzeugte) Tabelle gebunden: logits = LN(h) E^T, also ebenfalls Kronecker-strukturiert (Ausgabe-Dimension d = 128).\nVokabular: einfaches BPE (Byte-Paar-Kodierung) mit 4096 Token, auf dem Trainingstext gelernt und in INSTITUT/daten/bpe4096_de_gsd.npz gespeichert (_w3lm2.py);\nbpc wird auf Bytes umgerechnet (Summe der Token-Verluste in Bit / Anzahl der Bytes der Zielsymbole), damit alle Arme vergleichbar sind (rund 3,6 Bytes je Token).\nQuanten-Bild: Verschr\u00e4nkter Produktzustand; ein Token-Zustand im Raum R^p (x) R^q, Rang r = Schmidt-Rang.\nModell: 2 Lagen Transformer (Pre-LN, 2 K\u00f6pfe, FFN 4d, GELU), d = 128, gelernte Positionen, Kontext 128 Token, Batch 6x128, Adam, Kosinus, 4000 Schritte.\nArme in zwei Gr\u00f6\u00dfen (klein: r = 4, 6 144 Parameter bei d = 128; gro\u00df: r = 16, 24 576 Parameter), Kontrollen mit gleicher Zahl an Einbettungsparametern:\n  kron_*    word2ket, Rang r                                                                              <- Idee\n  rang_*    niedriger Rang: e(t) = U[t] P mit U (4096 x r'), P (r' x d), r' = Rundung(Parameter/(4096+d))   <- Kontrolle 1\n  klein_*   kleinere dichte Einbettung: E_s (4096 x d_s), mit Nullen auf d aufgef\u00fcllt, d_s = Rundung(Parameter/4096)   <- Kontrolle 2\n  voll      volle dichte Einbettung 4096 x d (524 288 Parameter, Obergrenze)                              <- nur Bezugspunkt\nAlle Einbettungen sind gebunden an die Ausgabe. Lernrate je Arm per kleiner Gittersuche auf der Validierung.\nAusgewiesen: Einbettungsparameter und Einbettungs-Bytes (fp32, 4 Byte je Parameter), Gesamtparameter, Val- und Test-bpc.\nHauptvergleich (vorab festgelegt): Gr\u00f6\u00dfe \u201egro\u00df\u201c (r = 16): kron_gross gegen die beste von rang_gross und klein_gross (Val-bpc, kleiner besser). Schwelle 0,010 bpc. Vorab-P 40 %.\nBeschreibend: Gr\u00f6\u00dfe \u201eklein\u201c, voll (Obergrenze), L\u00fccke zur Obergrenze. Wirkung klassisch (I-038), formuliert wird \u201equanten-inspiriert\u201c.\nRechenzeit je Seed auf 1 Kern: ca. 33 Minuten (im Container gemessen) (sieben Arme je 2 Lernraten x 150 Schritte Wahl + 4000 Schritte Endlauf; BPE-Aufbau einmalig ca. 1 Minute).\nAufruf: python3 erkundung/W13.py --seed 950 [--schnell]   ->   erkundung/roh/W13_s<seed>.json",
+ "zellen": {
+  "kron_klein": {
+   "instabil": false,
+   "sekunden_training": 476.3017315864563,
+   "sek_je_schritt": 0.11907543301582336,
+   "bpc_val": 2.938038128200954,
+   "bpc_test": 2.999907935644787,
+   "lr": 0.006,
+   "tuning_val_bpc": {
+    "0.002": 2.994353724345011,
+    "0.006": 2.9785225176583037
+   },
+   "param_emb": 6144,
+   "emb_bytes_fp32": 24576,
+   "param_gesamt": 419328,
+   "emb_art": "EmbKron",
+   "T_tune": 150,
+   "T_fin": 4000
+  },
+  "rang_klein": {
+   "instabil": false,
+   "sekunden_training": 462.3035612106323,
+   "sek_je_schritt": 0.11557589036226272,
+   "bpc_val": 2.9629614908988975,
+   "bpc_test": 3.0253912071494202,
+   "lr": 0.006,
+   "tuning_val_bpc": {
+    "0.002": 3.204231560194101,
+    "0.006": 2.9967470061802155
+   },
+   "param_emb": 4224,
+   "emb_bytes_fp32": 16896,
+   "param_gesamt": 417408,
+   "emb_art": "EmbRang",
+   "T_tune": 150,
+   "T_fin": 4000
+  },
+  "klein_klein": {
+   "instabil": false,
+   "sekunden_training": 362.9480757713318,
+   "sek_je_schritt": 0.0907370190024376,
+   "bpc_val": 2.963473963027179,
+   "bpc_test": 3.0259885492335203,
+   "lr": 0.006,
+   "tuning_val_bpc": {
+    "0.002": 2.9819532921451577,
+    "0.006": 2.973682255510991
+   },
+   "param_emb": 8192,
+   "emb_bytes_fp32": 32768,
+   "param_gesamt": 421376,
+   "emb_art": "EmbKlein",
+   "T_tune": 150,
+   "T_fin": 4000
+  },
+  "kron_gross": {
+   "instabil": false,
+   "sekunden_training": 400.2506990432739,
+   "sek_je_schritt": 0.10006267493963242,
+   "bpc_val": 2.8728499296893397,
+   "bpc_test": 2.9291110114154315,
+   "lr": 0.006,
+   "tuning_val_bpc": {
+    "0.002": 2.9783503233884936,
+    "0.006": 2.973688313356895
+   },
+   "param_emb": 24576,
+   "emb_bytes_fp32": 98304,
+   "param_gesamt": 437760,
+   "emb_art": "EmbKron",
+   "T_tune": 150,
+   "T_fin": 4000
+  },
+  "rang_gross": {
+   "instabil": false,
+   "sekunden_training": 359.97591376304626,
+   "sek_je_schritt": 0.08999397867918014,
+   "bpc_val": 2.7617773995170616,
+   "bpc_test": 2.818354710444962,
+   "lr": 0.006,
+   "tuning_val_bpc": {
+    "0.002": 2.9853045574045263,
+    "0.006": 2.9737099701560004
+   },
+   "param_emb": 25344,
+   "emb_bytes_fp32": 101376,
+   "param_gesamt": 438528,
+   "emb_art": "EmbRang",
+   "T_tune": 150,
+   "T_fin": 4000
+  },
+  "klein_gross": {
+   "instabil": false,
+   "sekunden_training": 298.94754362106323,
+   "sek_je_schritt": 0.07473688602447509,
+   "bpc_val": 2.572373633266188,
+   "bpc_test": 2.629647444939724,
+   "lr": 0.002,
+   "tuning_val_bpc": {
+    "0.002": 2.9741567795617194,
+    "0.006": 2.97441164179295
+   },
+   "param_emb": 24576,
+   "emb_bytes_fp32": 98304,
+   "param_gesamt": 437760,
+   "emb_art": "EmbKlein",
+   "T_tune": 150,
+   "T_fin": 4000
+  },
+  "voll": {
+   "instabil": false,
+   "sekunden_training": 307.1059465408325,
+   "sek_je_schritt": 0.07677648675441742,
+   "bpc_val": 2.235127715852019,
+   "bpc_test": 2.308422235389004,
+   "lr": 0.002,
+   "tuning_val_bpc": {
+    "0.002": 2.9638460662118087,
+    "0.006": 2.9761671406303245
+   },
+   "param_emb": 524288,
+   "emb_bytes_fp32": 2097152,
+   "param_gesamt": 937472,
+   "emb_art": "EmbVoll",
+   "T_tune": 150,
+   "T_fin": 4000
+  }
+ },
+ "d": 128,
+ "bpe_bytes_je_token": 3.65898060798645,
+ "emb_bytes_fp32": {
+  "kron_klein": 24576,
+  "rang_klein": 16896,
+  "klein_klein": 32768,
+  "kron_gross": 98304,
+  "rang_gross": 101376,
+  "klein_gross": 98304,
+  "voll": 2097152
+ },
+ "bpc_val": {
+  "kron_klein": 2.938038128200954,
+  "rang_klein": 2.9629614908988975,
+  "klein_klein": 2.963473963027179,
+  "kron_gross": 2.8728499296893397,
+  "rang_gross": 2.7617773995170616,
+  "klein_gross": 2.572373633266188,
+  "voll": 2.235127715852019
+ },
+ "haupt": {
+  "idee": 2.8728499296893397,
+  "kontrollen": {
+   "rang_gross": 2.7617773995170616,
+   "klein_gross": 2.572373633266188
+  },
+  "einheit": "bpc",
+  "kleiner_besser": true,
+  "schwelle": 0.01,
+  "beschreibend": {
+   "kron_klein": 2.938038128200954,
+   "rang_klein": 2.9629614908988975,
+   "klein_klein": 2.963473963027179,
+   "voll": 2.235127715852019
+  }
+ },
+ "kandidat": "W13",
+ "seed": 952,
+ "schnell": false,
+ "minuten": 47.8517442146937
+}

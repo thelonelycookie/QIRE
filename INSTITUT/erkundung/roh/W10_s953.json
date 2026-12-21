@@ -1,0 +1,243 @@
+{
+ "beschreibung": "W10 Tensornetz-Born-Maschine als Sprachmodell (verr\u00fcckt, darf schlecht ausgehen; Erkundung Welle 3, kein Befund).\nIdee: Matrix-Produkt-Zustand (MPS) \u00fcber die letzten L = 8 Bytes. Je Position i und Byte c eine Matrix A_i[c] (chi x chi), links ein Randvektor l,\nrechts ein Ausgabetensor O (256 x chi). Amplitude des n\u00e4chsten Bytes y:  psi(y | c_1..c_8) = l^T A_1[c_1] ... A_8[c_8] O[y].\nBedingte Wahrscheinlichkeit nach der Born-Regel  p(y | c) = psi(y)^2 / Summe_y' psi(y')^2,  trainiert mit Adam auf -log p.\nNumerik: Vektor-Matrix-Kette (nie die volle Matrix), nach jedem Schritt auf L\u00e4nge 1 normiert (k\u00fcrzt sich in p heraus), Ausgabe im Log-Raum\n(log(psi^2 + 1e-10), dann Kreuzentropie).\nQuanten-Bild: Tensornetz-Zustand, Wahrscheinlichkeit = Betragsquadrat der Amplitude (Born-Maschine, Han et al. 2018).\nArme: mps_chi16 (ca. 0,53 M Parameter), mps_chi32 (ca. 2,1 M)                              <- Idee\n  tf_chi16, tf_chi32: Decoder-Transformer (4 Lagen, 4 K\u00f6pfe, FFN 4d GELU, gebundene Ausgabe), Kontext 8, Breite d so gew\u00e4hlt, dass die Parameterzahl der des\n                      jeweiligen MPS m\u00f6glichst nahe kommt                                  <- Kontrolle 1\n  ngramm_k1 (Bigramm), ngramm_k2..k8: interpolierte Witten-Bell-Gl\u00e4ttung \u00fcber alle Ordnungen bis k (Unigramm mit Laplace-Gl\u00e4ttung) <- Kontrolle 2\nGleiche Aufgabe f\u00fcr alle: vorhersage des 9. Bytes aus genau den 8 vorherigen (gleitende Fenster \u00fcber die ersten 65536 Validierungsbytes), bpc.\nDer Transformer wird auf allen 8 Positionen eines Fensters trainiert (mehr Signal, die h\u00e4rtere Kontrolle) und nur am letzten Ausgang bewertet.\nLernrate je Arm gew\u00e4hlt (kurzes Gitter, Validierung). Bewertet wird die beste Validierungsmarke (alle T/8 Schritte gepr\u00fcft), ebenso f\u00fcr die Kontrollen.\nHauptvergleich: bestes MPS gegen die besten Kontrollen (Transformer gleicher Parameter, bestes n-Gramm), bpc. Schwelle 0,010 bpc. Vorab-P 10 %.\nWirkung klassisch (I-038). FLOPs je vorhergesagtes Byte ausgewiesen (MPS: 8 * 2 chi^2 + 2 * 256 chi).\nRechenzeit je Seed auf 1 Kern: ca. 25 Minuten (4000 Schritte; MPS chi16 ca. 3, chi32 ca. 5, Transformer ca. 3 und 13 Min, n-Gramme Sekunden).\nBatch: MPS 1024 Fenster, Transformer 128 Fenster x 8 Positionen (gleich viele Zielbytes).\nAufruf: python3 erkundung/W10.py --seed 950 [--schnell]   ->   erkundung/roh/W10_s<seed>.json",
+ "arme": {
+  "mps_chi16": {
+   "bpc_val_best": 3.1493940492831975,
+   "bpc_val_final": 3.1493940492831975,
+   "verlauf": [
+    [
+     500,
+     3.5507170269240937
+    ],
+    [
+     1000,
+     3.4787889593298864
+    ],
+    [
+     1500,
+     3.3489993496490347
+    ],
+    [
+     2000,
+     3.3172980025938066
+    ],
+    [
+     2500,
+     3.2371053517080495
+    ],
+    [
+     3000,
+     3.180456652773121
+    ],
+    [
+     3500,
+     3.154622923808705
+    ],
+    [
+     4000,
+     3.1493940492831975
+    ]
+   ],
+   "instabil": false,
+   "sekunden_training": 228.64466333389282,
+   "lr": 0.01,
+   "tuning_val_bpc": {
+    "0.001": 5.67971745671147,
+    "0.003": 4.375253858414453,
+    "0.01": 3.503610462904818,
+    "0.03": 4.263433619532857
+   },
+   "param": 528400,
+   "flops_je_byte": 12288,
+   "T_tune": 300,
+   "T_fin": 4000,
+   "batch": 1024
+  },
+  "tf_chi16": {
+   "bpc_val_best": 2.311034757164681,
+   "bpc_val_final": 2.311034757164681,
+   "verlauf": [
+    [
+     500,
+     2.954176886254125
+    ],
+    [
+     1000,
+     2.752076278858004
+    ],
+    [
+     1500,
+     2.6066832207101536
+    ],
+    [
+     2000,
+     2.503001964040399
+    ],
+    [
+     2500,
+     2.413773828379515
+    ],
+    [
+     3000,
+     2.353244297932205
+    ],
+    [
+     3500,
+     2.32014461368739
+    ],
+    [
+     4000,
+     2.311034757164681
+    ]
+   ],
+   "instabil": false,
+   "sekunden_training": 441.3133578300476,
+   "lr": 0.0025,
+   "tuning_val_bpc": {
+    "0.001": 3.3128717925977074,
+    "0.0025": 3.256168790140769,
+    "0.006": 3.416971558299421
+   },
+   "param": 552240,
+   "flops_je_byte": 1104896,
+   "T_tune": 300,
+   "T_fin": 4000,
+   "batch": 128,
+   "breite_d": 104
+  },
+  "mps_chi32": {
+   "bpc_val_best": 3.0793683892793404,
+   "bpc_val_final": 3.0793683892793404,
+   "verlauf": [
+    [
+     500,
+     3.485551682624945
+    ],
+    [
+     1000,
+     3.472722830264316
+    ],
+    [
+     1500,
+     3.354878297096972
+    ],
+    [
+     2000,
+     3.259214624385381
+    ],
+    [
+     2500,
+     3.179255934398291
+    ],
+    [
+     3000,
+     3.118589097302098
+    ],
+    [
+     3500,
+     3.0849866325264013
+    ],
+    [
+     4000,
+     3.0793683892793404
+    ]
+   ],
+   "instabil": false,
+   "sekunden_training": 407.01928639411926,
+   "lr": 0.01,
+   "tuning_val_bpc": {
+    "0.001": 5.251596722854577,
+    "0.003": 3.731897739911673,
+    "0.01": 3.7045668589758334,
+    "0.03": 4.366381982884875
+   },
+   "param": 2105376,
+   "flops_je_byte": 32768,
+   "T_tune": 300,
+   "T_fin": 4000,
+   "batch": 1024
+  },
+  "tf_chi32": {
+   "bpc_val_best": 2.2606438189640463,
+   "bpc_val_final": 2.2606438189640463,
+   "verlauf": [
+    [
+     500,
+     2.896183949422222
+    ],
+    [
+     1000,
+     2.6893772517635535
+    ],
+    [
+     1500,
+     2.5475630128442543
+    ],
+    [
+     2000,
+     2.433772615956783
+    ],
+    [
+     2500,
+     2.36951011608117
+    ],
+    [
+     3000,
+     2.301425000820492
+    ],
+    [
+     3500,
+     2.268683061987303
+    ],
+    [
+     4000,
+     2.2606438189640463
+    ]
+   ],
+   "instabil": false,
+   "sekunden_training": 944.9057669639587,
+   "lr": 0.001,
+   "tuning_val_bpc": {
+    "0.001": 3.1000628036836857,
+    "0.0025": 3.155029985245466,
+    "0.006": 3.394905474765288
+   },
+   "param": 2142816,
+   "flops_je_byte": 4286464,
+   "T_tune": 300,
+   "T_fin": 4000,
+   "batch": 128,
+   "breite_d": 208
+  },
+  "ngramm": {
+   "k0": 4.7095973898052845,
+   "k1": 3.511493301801226,
+   "k2": 2.9730258913859022,
+   "k3": 2.5250001196672915,
+   "k4": 2.269879147723244,
+   "k5": 2.2162379230144067,
+   "k6": 2.280392740177487,
+   "k7": 2.3951184955620253,
+   "k8": 2.52025428206632
+  }
+ },
+ "unigramm_bpc": 4.7095973898052845,
+ "n_val_fenster": 65536,
+ "haupt": {
+  "idee": 3.0793683892793404,
+  "idee_arm": "mps_chi32",
+  "kontrollen": {
+   "tf_chi16": 2.311034757164681,
+   "tf_chi32": 2.2606438189640463,
+   "ngramm_bigramm": 3.511493301801226,
+   "ngramm_beste_k5": 2.2162379230144067
+  },
+  "einheit": "bpc",
+  "kleiner_besser": true,
+  "schwelle": 0.01
+ },
+ "kandidat": "W10",
+ "seed": 953,
+ "schnell": false,
+ "minuten": 43.916000763575234
+}

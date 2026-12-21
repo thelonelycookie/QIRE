@@ -1,0 +1,582 @@
+{
+ "beschreibung": "W14 Born-Wichtigkeit f\u00fcrs Ausd\u00fcnnen (Erkundung Welle 3, kein Befund).\nIdee: Ein Neuron ist so wichtig wie seine Messwahrscheinlichkeit: mittleres z\u00b2 (Quadrat der Vor-Aktivierung, Mittel \u00fcber Trainingsdaten). Die Neuronen mit dem kleinsten\nmittleren z\u00b2 werden ohne Nachtraining entfernt (Maske 0 = Neuron gestrichen), 50 % und 75 % je Schicht. Das Netz wird nur einmal voll trainiert; Statistik und Ausd\u00fcnnen danach.\nQuanten-Bild: Messstatistik -- Zust\u00e4nde (Neuronen) mit kleiner Aufenthaltswahrscheinlichkeit werden verworfen (Trunkierung wie bei Tensornetzen).\nAufgaben: (a) MNIST-MLP 784-512-512-10 (ReLU), 15 volle Epochen (55000 Bilder), Adam 1e-3, Batch 128; (b) Fashion-MLP gleich; (c) FFN eines Byte-LM (d = 128, 4 Lagen, FFN 512, GELU,\n  deutscher Text UD_German-GSD, gebundene Einbettung, 4000 Schritte, Lernrate 2e-3, wie _basis.LMX). Es wird nur in beiden Zwischenschichten bzw. in den FFN-Zwischenschichten ausged\u00fcnnt.\nWichtigkeit je Neuron (gr\u00f6\u00dfer = bleibt): born_z2 (Idee, mittleres z\u00b2) | gewicht (Kontrolle: L2-Norm der Spalte der ausgehenden Gewichte) | zufall (Kontrolle, Mittel \u00fcber 3 Ziehungen) |\n  aktiv_betrag (Kontrolle: mittleres |a| der Aktivierung nach ReLU/GELU). Nebenarme (nicht in kontrollen): aktiv_quadrat (mittleres a\u00b2), gewicht_ein_aus (Norm eingehend x Norm ausgehend).\n  Statistik aus den ersten 10000 Trainingsbildern bzw. 64 Zufallsfenstern (8 x 128 Bytes) des Trainingstextes; alle Statistiken am unausged\u00fcnnten Netz (Ausd\u00fcnnen in einem Schritt).\nHauptwert: Test-Genauigkeit % (MLP) bzw. Val-bpc (LM) bei 75 % Ausd\u00fcnnung. `haupt` = Mittel der beiden Bild-MLPs (pp), `haupt_mnist`, `haupt_fashion`, `haupt_lm` (bpc, kleiner besser),\n  jeweils auch bei 50 % (`haupt_50`, `haupt_mnist_50`, `haupt_fashion_50`, `haupt_lm_50`). Idee gegen die beste Kontrolle. Schwelle 0,5 pp bzw. 0,010 bpc. Vorab-P 35 %.\nAusgewiesen: Genauigkeit/bpc des vollen Netzes, verbleibende Neuronen, Parameter und FLOPs je Stufe, Wichtigkeits-Rangkorrelation Born vs. Gewicht vs. |a| (Spearman, Schicht 1).\nRechenzeit je Seed auf 1 Kern: ca. 10 Minuten (gemessen: MLP-Epoche 3,8 s, LM 4000 Schritte ca. 5,5 Min, Ausd\u00fcnnungsauswertungen ca. 2 Min).\nAufruf: python3 erkundung/W14.py --seed 950 [--schnell]   ->   erkundung/roh/W14_s<seed>.json",
+ "mlp": {
+  "mnist": {
+   "voll": {
+    "acc_test": 98.48999977111816,
+    "param": 669706,
+    "flops": 1337344
+   },
+   "stufen": {
+    "50": {
+     "born_z2": {
+      "acc_test": 94.19999718666077,
+      "einzel": [
+       94.19999718666077
+      ],
+      "neuronen": [
+       256,
+       256
+      ],
+      "flops": 537600,
+      "param": 269322
+     },
+     "gewicht": {
+      "acc_test": 91.10000133514404,
+      "einzel": [
+       91.10000133514404
+      ],
+      "neuronen": [
+       256,
+       256
+      ],
+      "flops": 537600,
+      "param": 269322
+     },
+     "zufall": {
+      "acc_test": 93.2633360226949,
+      "einzel": [
+       91.25000238418579,
+       96.82000279426575,
+       91.72000288963318
+      ],
+      "neuronen": [
+       256,
+       256
+      ],
+      "flops": 537600,
+      "param": 269322
+     },
+     "aktiv_betrag": {
+      "acc_test": 88.96999955177307,
+      "einzel": [
+       88.96999955177307
+      ],
+      "neuronen": [
+       256,
+       256
+      ],
+      "flops": 537600,
+      "param": 269322
+     },
+     "aktiv_quadrat": {
+      "acc_test": 96.61999940872192,
+      "einzel": [
+       96.61999940872192
+      ],
+      "neuronen": [
+       256,
+       256
+      ],
+      "flops": 537600,
+      "param": 269322
+     },
+     "gewicht_ein_aus": {
+      "acc_test": 92.69000291824341,
+      "einzel": [
+       92.69000291824341
+      ],
+      "neuronen": [
+       256,
+       256
+      ],
+      "flops": 537600,
+      "param": 269322
+     }
+    },
+    "75": {
+     "born_z2": {
+      "acc_test": 72.46000170707703,
+      "einzel": [
+       72.46000170707703
+      ],
+      "neuronen": [
+       128,
+       128
+      ],
+      "flops": 236032,
+      "param": 118282
+     },
+     "gewicht": {
+      "acc_test": 55.76000213623047,
+      "einzel": [
+       55.76000213623047
+      ],
+      "neuronen": [
+       128,
+       128
+      ],
+      "flops": 236032,
+      "param": 118282
+     },
+     "zufall": {
+      "acc_test": 79.26999926567078,
+      "einzel": [
+       73.40999841690063,
+       87.1500015258789,
+       77.24999785423279
+      ],
+      "neuronen": [
+       128,
+       128
+      ],
+      "flops": 236032,
+      "param": 118282
+     },
+     "aktiv_betrag": {
+      "acc_test": 48.30000102519989,
+      "einzel": [
+       48.30000102519989
+      ],
+      "neuronen": [
+       128,
+       128
+      ],
+      "flops": 236032,
+      "param": 118282
+     },
+     "aktiv_quadrat": {
+      "acc_test": 81.62000179290771,
+      "einzel": [
+       81.62000179290771
+      ],
+      "neuronen": [
+       128,
+       128
+      ],
+      "flops": 236032,
+      "param": 118282
+     },
+     "gewicht_ein_aus": {
+      "acc_test": 53.64000201225281,
+      "einzel": [
+       53.64000201225281
+      ],
+      "neuronen": [
+       128,
+       128
+      ],
+      "flops": 236032,
+      "param": 118282
+     }
+    }
+   },
+   "rangkorrelation_schicht1": {
+    "born_vs_gewicht": 0.8458813428878784,
+    "born_vs_aktiv": -0.01554489228874445
+   }
+  },
+  "fashion_mnist": {
+   "voll": {
+    "acc_test": 89.86999988555908,
+    "param": 669706,
+    "flops": 1337344
+   },
+   "stufen": {
+    "50": {
+     "born_z2": {
+      "acc_test": 76.05000138282776,
+      "einzel": [
+       76.05000138282776
+      ],
+      "neuronen": [
+       256,
+       256
+      ],
+      "flops": 537600,
+      "param": 269322
+     },
+     "gewicht": {
+      "acc_test": 86.19999885559082,
+      "einzel": [
+       86.19999885559082
+      ],
+      "neuronen": [
+       256,
+       256
+      ],
+      "flops": 537600,
+      "param": 269322
+     },
+     "zufall": {
+      "acc_test": 83.18999807039897,
+      "einzel": [
+       79.29999828338623,
+       86.01999878883362,
+       84.24999713897705
+      ],
+      "neuronen": [
+       256,
+       256
+      ],
+      "flops": 537600,
+      "param": 269322
+     },
+     "aktiv_betrag": {
+      "acc_test": 79.25000190734863,
+      "einzel": [
+       79.25000190734863
+      ],
+      "neuronen": [
+       256,
+       256
+      ],
+      "flops": 537600,
+      "param": 269322
+     },
+     "aktiv_quadrat": {
+      "acc_test": 82.58000016212463,
+      "einzel": [
+       82.58000016212463
+      ],
+      "neuronen": [
+       256,
+       256
+      ],
+      "flops": 537600,
+      "param": 269322
+     },
+     "gewicht_ein_aus": {
+      "acc_test": 86.9700014591217,
+      "einzel": [
+       86.9700014591217
+      ],
+      "neuronen": [
+       256,
+       256
+      ],
+      "flops": 537600,
+      "param": 269322
+     }
+    },
+    "75": {
+     "born_z2": {
+      "acc_test": 51.419997215270996,
+      "einzel": [
+       51.419997215270996
+      ],
+      "neuronen": [
+       128,
+       128
+      ],
+      "flops": 236032,
+      "param": 118282
+     },
+     "gewicht": {
+      "acc_test": 58.91000032424927,
+      "einzel": [
+       58.91000032424927
+      ],
+      "neuronen": [
+       128,
+       128
+      ],
+      "flops": 236032,
+      "param": 118282
+     },
+     "zufall": {
+      "acc_test": 73.47333232561748,
+      "einzel": [
+       71.28999829292297,
+       73.71000051498413,
+       75.41999816894531
+      ],
+      "neuronen": [
+       128,
+       128
+      ],
+      "flops": 236032,
+      "param": 118282
+     },
+     "aktiv_betrag": {
+      "acc_test": 69.65000033378601,
+      "einzel": [
+       69.65000033378601
+      ],
+      "neuronen": [
+       128,
+       128
+      ],
+      "flops": 236032,
+      "param": 118282
+     },
+     "aktiv_quadrat": {
+      "acc_test": 70.660001039505,
+      "einzel": [
+       70.660001039505
+      ],
+      "neuronen": [
+       128,
+       128
+      ],
+      "flops": 236032,
+      "param": 118282
+     },
+     "gewicht_ein_aus": {
+      "acc_test": 61.07000112533569,
+      "einzel": [
+       61.07000112533569
+      ],
+      "neuronen": [
+       128,
+       128
+      ],
+      "flops": 236032,
+      "param": 118282
+     }
+    }
+   },
+   "rangkorrelation_schicht1": {
+    "born_vs_gewicht": 0.27816885709762573,
+    "born_vs_aktiv": -0.29263201355934143
+   }
+  }
+ },
+ "lm": {
+  "voll": {
+   "bpc_val": 2.3090968512697834,
+   "bpc_val_training": 2.3090968512697834,
+   "param": 842496,
+   "d": 128,
+   "schritte": 4000
+  },
+  "stufen": {
+   "50": {
+    "born_z2": {
+     "bpc_val": 3.0800345775819657,
+     "einzel": [
+      3.0800345775819657
+     ],
+     "ffn_neuronen_je_lage": 256,
+     "ffn_flops_je_token_lage": 131072
+    },
+    "gewicht": {
+     "bpc_val": 2.8143935164364886,
+     "einzel": [
+      2.8143935164364886
+     ],
+     "ffn_neuronen_je_lage": 256,
+     "ffn_flops_je_token_lage": 131072
+    },
+    "zufall": {
+     "bpc_val": 2.971195396697631,
+     "einzel": [
+      3.0055990161902666,
+      2.8986787201215805,
+      3.0093084537810464
+     ],
+     "ffn_neuronen_je_lage": 256,
+     "ffn_flops_je_token_lage": 131072
+    },
+    "aktiv_betrag": {
+     "bpc_val": 2.779286530308505,
+     "einzel": [
+      2.779286530308505
+     ],
+     "ffn_neuronen_je_lage": 256,
+     "ffn_flops_je_token_lage": 131072
+    },
+    "aktiv_quadrat": {
+     "bpc_val": 2.6334007705577545,
+     "einzel": [
+      2.6334007705577545
+     ],
+     "ffn_neuronen_je_lage": 256,
+     "ffn_flops_je_token_lage": 131072
+    },
+    "gewicht_ein_aus": {
+     "bpc_val": 2.7865687348151864,
+     "einzel": [
+      2.7865687348151864
+     ],
+     "ffn_neuronen_je_lage": 256,
+     "ffn_flops_je_token_lage": 131072
+    }
+   },
+   "75": {
+    "born_z2": {
+     "bpc_val": 3.6596561805913552,
+     "einzel": [
+      3.6596561805913552
+     ],
+     "ffn_neuronen_je_lage": 128,
+     "ffn_flops_je_token_lage": 65536
+    },
+    "gewicht": {
+     "bpc_val": 3.4719299672735526,
+     "einzel": [
+      3.4719299672735526
+     ],
+     "ffn_neuronen_je_lage": 128,
+     "ffn_flops_je_token_lage": 65536
+    },
+    "zufall": {
+     "bpc_val": 3.7245809079799765,
+     "einzel": [
+      3.7375428542278977,
+      3.8020008640062533,
+      3.6341990057057783
+     ],
+     "ffn_neuronen_je_lage": 128,
+     "ffn_flops_je_token_lage": 65536
+    },
+    "aktiv_betrag": {
+     "bpc_val": 3.370222122733461,
+     "einzel": [
+      3.370222122733461
+     ],
+     "ffn_neuronen_je_lage": 128,
+     "ffn_flops_je_token_lage": 65536
+    },
+    "aktiv_quadrat": {
+     "bpc_val": 3.1711110941115455,
+     "einzel": [
+      3.1711110941115455
+     ],
+     "ffn_neuronen_je_lage": 128,
+     "ffn_flops_je_token_lage": 65536
+    },
+    "gewicht_ein_aus": {
+     "bpc_val": 3.542452676322378,
+     "einzel": [
+      3.542452676322378
+     ],
+     "ffn_neuronen_je_lage": 128,
+     "ffn_flops_je_token_lage": 65536
+    }
+   }
+  }
+ },
+ "haupt": {
+  "idee": 61.93999946117401,
+  "kontrollen": {
+   "gewicht": 57.33500123023987,
+   "zufall": 76.37166579564413,
+   "aktiv_betrag": 58.97500067949295
+  },
+  "einheit": "pp",
+  "kleiner_besser": false,
+  "schwelle": 0.5,
+  "varianten": {
+   "aktiv_quadrat": 76.14000141620636,
+   "gewicht_ein_aus": 57.35500156879425
+  },
+  "stufe": "75"
+ },
+ "haupt_mnist": {
+  "idee": 72.46000170707703,
+  "kontrollen": {
+   "gewicht": 55.76000213623047,
+   "zufall": 79.26999926567078,
+   "aktiv_betrag": 48.30000102519989
+  },
+  "einheit": "pp",
+  "kleiner_besser": false,
+  "schwelle": 0.5,
+  "varianten": {
+   "aktiv_quadrat": 81.62000179290771,
+   "gewicht_ein_aus": 53.64000201225281
+  },
+  "stufe": "75"
+ },
+ "haupt_fashion": {
+  "idee": 51.419997215270996,
+  "kontrollen": {
+   "gewicht": 58.91000032424927,
+   "zufall": 73.47333232561748,
+   "aktiv_betrag": 69.65000033378601
+  },
+  "einheit": "pp",
+  "kleiner_besser": false,
+  "schwelle": 0.5,
+  "varianten": {
+   "aktiv_quadrat": 70.660001039505,
+   "gewicht_ein_aus": 61.07000112533569
+  },
+  "stufe": "75"
+ },
+ "haupt_lm": {
+  "idee": 3.6596561805913552,
+  "kontrollen": {
+   "gewicht": 3.4719299672735526,
+   "zufall": 3.7245809079799765,
+   "aktiv_betrag": 3.370222122733461
+  },
+  "einheit": "bpc",
+  "kleiner_besser": true,
+  "schwelle": 0.01,
+  "varianten": {
+   "aktiv_quadrat": 3.1711110941115455,
+   "gewicht_ein_aus": 3.542452676322378
+  },
+  "stufe": "75"
+ },
+ "haupt_50": {
+  "idee": 85.12499928474426,
+  "kontrollen": {
+   "gewicht": 88.65000009536743,
+   "zufall": 88.22666704654694,
+   "aktiv_betrag": 84.11000072956085
+  },
+  "einheit": "pp",
+  "kleiner_besser": false,
+  "schwelle": 0.5,
+  "varianten": {
+   "aktiv_quadrat": 89.59999978542328,
+   "gewicht_ein_aus": 89.83000218868256
+  },
+  "stufe": "50"
+ },
+ "haupt_mnist_50": {
+  "idee": 94.19999718666077,
+  "kontrollen": {
+   "gewicht": 91.10000133514404,
+   "zufall": 93.2633360226949,
+   "aktiv_betrag": 88.96999955177307
+  },
+  "einheit": "pp",
+  "kleiner_besser": false,
+  "schwelle": 0.5,
+  "varianten": {
+   "aktiv_quadrat": 96.61999940872192,
+   "gewicht_ein_aus": 92.69000291824341
+  },
+  "stufe": "50"
+ },
+ "haupt_fashion_50": {
+  "idee": 76.05000138282776,
+  "kontrollen": {
+   "gewicht": 86.19999885559082,
+   "zufall": 83.18999807039897,
+   "aktiv_betrag": 79.25000190734863
+  },
+  "einheit": "pp",
+  "kleiner_besser": false,
+  "schwelle": 0.5,
+  "varianten": {
+   "aktiv_quadrat": 82.58000016212463,
+   "gewicht_ein_aus": 86.9700014591217
+  },
+  "stufe": "50"
+ },
+ "haupt_lm_50": {
+  "idee": 3.0800345775819657,
+  "kontrollen": {
+   "gewicht": 2.8143935164364886,
+   "zufall": 2.971195396697631,
+   "aktiv_betrag": 2.779286530308505
+  },
+  "einheit": "bpc",
+  "kleiner_besser": true,
+  "schwelle": 0.01,
+  "varianten": {
+   "aktiv_quadrat": 2.6334007705577545,
+   "gewicht_ein_aus": 2.7865687348151864
+  },
+  "stufe": "50"
+ },
+ "kandidat": "W14",
+ "seed": 953,
+ "schnell": false,
+ "minuten": 11.181746459007263
+}

@@ -1,0 +1,143 @@
+{
+ "beschreibung": "W12 Unit\u00e4re Fastfood-Rekurrenz im Byte-Sprachmodell (Erkundung Welle 3, kein Befund).\nIdee: Eine rekurrente Schicht mit Zustandsupdate h_t = tanh(H\u00b7D\u00b7h_{t-1} + W_x x_t). H = normierte Walsh-Hadamard-Matrix (fest, orthogonal, ohne Parameter, Anwendung in\nO(d log d) per schneller Transformation), D = gelernte Diagonale (d Parameter). Die dichte \u00dcbergangsmatrix (d^2 Parameter, O(d^2) je Schritt) wird durch H\u00b7D ersetzt.\nVariante 'ff_unit': |D| = 1 erzwungen (D = sign(a), Straight-Through), dann ist H\u00b7D exakt orthogonal und die Zustandsnorm vor tanh bleibt erhalten.\nIm Training wird H als dichte 128x128-Matrix angewandt (mathematisch identisch zur schnellen Transformation, aber auf der CPU schneller); gez\u00e4hlt werden die FLOPs\nder schnellen Transformation (d\u00b7log2(d) Additionen). Das Modell: Einbettung (gebunden an die Ausgabe) -> 2 Bl\u00f6cke [LN, Rekurrenz-Mischer, Residual; LN, FFN (GELU), Residual] -> LN -> Ausgabe,\nd = 128, Kontext 256, Batch 8x256, Adam, Kosinus, kein Attention-Anteil: die Rekurrenz ist die einzige Mischung \u00fcber die Zeit.\nQuanten-Bild: unit\u00e4re Zeitentwicklung (Norm erhaltende Drehung des Zustands je Schritt, dazwischen die Nichtlinearit\u00e4t als \u201eMessung\u201c).\nArme (alle mit gleicher Gesamtparameterzahl wie `ff`, ausgeglichen \u00fcber die Breite der FFN; Lernrate je Arm per kleiner Gittersuche auf der Validierung):\n  ff       h_t = tanh(H D h_{t-1} + W x_t), D frei gelernt (init \u00b11)               <- Idee (Hauptvergleich)\n  ff_unit  wie ff, aber |D| = 1 (Vorzeichen, Straight-Through)                     <- beschreibend (Norm erhaltend)\n  lru      diagonale komplexe Rekurrenz nach Orvieto et al. 2023 (aus abteilungen/multiskala_lru.py, FFT-Faltung), Zustandsdimension d   <- Kontrolle 1\n  gru      nn.GRU(d, d)                                                            <- Kontrolle 2\n  dicht    h_t = tanh(W_h h_{t-1} + W x_t) mit dichter gelernter Matrix W_h (orthogonal initialisiert)  <- Kontrolle 3 (dieselbe Rekurrenz, dicht)\nAusgewiesen: Parameter, FLOPs je Token (Matmuls 2\u00b7MAC; FWHT d\u00b7log2 d), Sekunden je Schritt.\nHauptvergleich: ff gegen die beste der drei Kontrollen (Val-bpc, kleiner besser). Schwelle 0,010 bpc. Vorab-P 25 %. Wirkung klassisch (I-038), formuliert wird \u201equanten-inspiriert\u201c.\nRechenzeit je Seed auf 1 Kern: ca. 43 Minuten (im Container gemessen, Raven vermutlich schneller) (f\u00fcnf Arme mit je 2 Lernraten x 150 Schritten Wahl + 4000 Schritte Endlauf).\nOptional d = 256: Umgebungsvariable W12_D=256 (dann die Zeit grob verdoppelt bis vervierfacht).\nAufruf: python3 erkundung/W12.py --seed 950 [--schnell]   ->   erkundung/roh/W12_s<seed>.json",
+ "zellen": {
+  "ff": {
+   "instabil": false,
+   "sekunden_training": 754.5524365901947,
+   "sek_je_schritt": 0.1886381094455719,
+   "bpc_val": 2.1272220658642333,
+   "bpc_test": 2.1911715337506634,
+   "lr": 0.007,
+   "tuning_val_bpc": {
+    "0.0025": 3.0679317821708754,
+    "0.007": 3.049715304254009
+   },
+   "param_gesamt": 363776,
+   "param_mischer": 66304,
+   "ffn_breite": 512,
+   "flops_mischer": 133120,
+   "flops_ffn": 524288,
+   "flops_kopf": 65536,
+   "flops_gesamt": 722944,
+   "T_tune": 150,
+   "T_fin": 4000
+  },
+  "ff_unit": {
+   "instabil": false,
+   "sekunden_training": 690.6812391281128,
+   "sek_je_schritt": 0.17267030996084212,
+   "bpc_val": 2.1350900819486283,
+   "bpc_test": 2.192528939623413,
+   "lr": 0.007,
+   "tuning_val_bpc": {
+    "0.0025": 3.068389042898572,
+    "0.007": 3.052932823130527
+   },
+   "param_gesamt": 363776,
+   "param_mischer": 66304,
+   "ffn_breite": 512,
+   "flops_mischer": 132864,
+   "flops_ffn": 524288,
+   "flops_kopf": 65536,
+   "flops_gesamt": 722688,
+   "T_tune": 150,
+   "T_fin": 4000
+  },
+  "lru": {
+   "instabil": false,
+   "sekunden_training": 492.88603806495667,
+   "sek_je_schritt": 0.12322150963544845,
+   "bpc_val": 2.1933988856579254,
+   "bpc_test": 2.254897215711982,
+   "lr": 0.007,
+   "tuning_val_bpc": {
+    "0.0025": 3.5932915210731826,
+    "0.007": 3.5042172953421704
+   },
+   "param_gesamt": 363778,
+   "param_mischer": 131584,
+   "ffn_breite": 385,
+   "flops_mischer": 524288,
+   "flops_ffn": 394240,
+   "flops_kopf": 65536,
+   "flops_gesamt": 984064,
+   "T_tune": 150,
+   "T_fin": 4000
+  },
+  "gru": {
+   "instabil": false,
+   "sekunden_training": 684.5927262306213,
+   "sek_je_schritt": 0.17114818173646926,
+   "bpc_val": 2.051861140506499,
+   "bpc_test": 2.1146798260651636,
+   "lr": 0.007,
+   "tuning_val_bpc": {
+    "0.0025": 2.9966173131824485,
+    "0.007": 2.8321168437573463
+   },
+   "param_gesamt": 364032,
+   "param_mischer": 198144,
+   "ffn_breite": 256,
+   "flops_mischer": 393216,
+   "flops_ffn": 262144,
+   "flops_kopf": 65536,
+   "flops_gesamt": 720896,
+   "T_tune": 150,
+   "T_fin": 4000
+  },
+  "dicht": {
+   "instabil": false,
+   "sekunden_training": 628.5871131420135,
+   "sek_je_schritt": 0.15714677840471267,
+   "bpc_val": 2.1605797614747084,
+   "bpc_test": 2.220062369137018,
+   "lr": 0.007,
+   "tuning_val_bpc": {
+    "0.0025": 3.0398483075154066,
+    "0.007": 2.9917308476842868
+   },
+   "param_gesamt": 363906,
+   "param_mischer": 98816,
+   "ffn_breite": 449,
+   "flops_mischer": 196608,
+   "flops_ffn": 459776,
+   "flops_kopf": 65536,
+   "flops_gesamt": 721920,
+   "T_tune": 150,
+   "T_fin": 4000
+  }
+ },
+ "arme": [
+  "ff",
+  "ff_unit",
+  "lru",
+  "gru",
+  "dicht"
+ ],
+ "d": 128,
+ "ffn_breiten": {
+  "ff": 512,
+  "ff_unit": 512,
+  "lru": 385,
+  "gru": 256,
+  "dicht": 449
+ },
+ "haupt": {
+  "idee": 2.1272220658642333,
+  "kontrollen": {
+   "lru": 2.1933988856579254,
+   "gru": 2.051861140506499,
+   "dicht": 2.1605797614747084
+  },
+  "einheit": "bpc",
+  "kleiner_besser": true,
+  "schwelle": 0.01,
+  "beschreibend": {
+   "ff_unit": 2.1350900819486283
+  }
+ },
+ "kandidat": "W12",
+ "seed": 953,
+ "schnell": false,
+ "minuten": 59.08288853963216
+}

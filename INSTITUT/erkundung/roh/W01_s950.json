@@ -1,0 +1,477 @@
+{
+ "beschreibung": "W01 Strukturkopf auf eingefrorenen vortrainierten Merkmalen (Erkundung Welle 3, kein Befund).\nIdee: Ein ImageNet-ResNet-18 (torchvision, eingefroren) liefert 512-d-Merkmale (einmal berechnet, Cache daten/merkmale_resnet18_<ds>.npz). Darauf sitzt ein Strukturkopf:\nFastfood 512 -> 2048 (Diagonalen D1, D2 trainiert) -> z\u00b2 -> LayerNorm -> linear (Ks, wie I-044). Frage: tr\u00e4gt der Strukturkopf auch auf guten Merkmalen (I-044: auf CNN-Merkmalen ja)?\nQuanten-Bild: Messung nach Mischung (Mischung H D H D, dann Betragsquadrat, dann Auslesen).\nArme je Datensatz (CIFAR-10, CIFAR-100, SVHN):\n  Ks (Idee)   Fastfood trainiert + z\u00b2 + LayerNorm + linear\n  Kklein      dichter Kopf (Linear 512->h, ReLU, LayerNorm, linear), h so, dass gelernte Parameter \u00b11 % gleich Ks (h\u00e4rteste Kontrolle)\n  Kklein_z2   dasselbe mit z\u00b2 statt ReLU (Kontrolle: liegt der Vorteil nur an z\u00b2?)\n  Klin        linearer Kopf direkt auf den 512 Merkmalen\n  Nebenarm Ks_fest: Fastfood mit festen Diagonalen (0 gelernte Mischparameter).\nHauptvergleich: Ks gegen max(Kklein, Kklein_z2, Klin), Test-Genauigkeit %, Mittel \u00fcber die 3 Datens\u00e4tze (je Datensatz haupt_<ds>). Schwelle 0,5 pp. Vorab-P 45 %.\nGleiche Epochenzahl (30); Lernrate je Arm aus (3e-4,1e-3,3e-3,1e-2) auf Validierung (letzte 2000 Trainingsmerkmale), berichtet wird Test.\nDaten: je Datensatz die ersten 20000 (gemischten) Trainingsbilder, davon 2000 Validierung, und die ersten 5000 Testbilder. Merkmale: Bilder 32x32 -> 224x224 bilinear, ImageNet-Normierung,\n  Gewichte aus $QIRE_RESNET18 (state_dict-Datei; Rechenknoten offline) sonst Download (IMAGENET1K_V1, resnet18-f37072fd.pth, ~45 MB, https://download.pytorch.org/models/resnet18-f37072fd.pth).\n  Cache vorab: python3 erkundung/W01.py --merkmale   (alle Datens\u00e4tze; $QIRE_FEAT_THREADS = Threads, $QIRE_W01_RES = Aufl\u00f6sung, Standard 224).\nRechenzeit: Merkmale einmalig ca. 25000 Bilder x 3 Datens\u00e4tze, auf 1 Kern gemessen ca. 35-45 Bilder/s, also ca. 30-40 Minuten; besser vorab mit allen Kernen (QIRE_FEAT_THREADS). Je Seed danach ca. 8 Minuten.\n--schnell: nur CIFAR-10, 600 Trainings-/300 Testbilder (Cache *_klein), 3 Epochen.\nAufruf: python3 erkundung/W01.py --seed 950 [--schnell]   ->   erkundung/roh/W01_s<seed>.json",
+ "arme": {
+  "cifar10": {
+   "Ks": {
+    "acc_test": 82.35999941825867,
+    "acc_val": 82.74999856948853,
+    "lr": 0.0003,
+    "param": 24586,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 82.74999856948853,
+      "test": 82.35999941825867
+     },
+     "0.001": {
+      "val": 81.49999976158142,
+      "test": 81.55999779701233
+     },
+     "0.003": {
+      "val": 81.09999895095825,
+      "test": 81.09999895095825
+     },
+     "0.01": {
+      "val": 80.59999942779541,
+      "test": 81.00000023841858
+     }
+    },
+    "epochen": 30,
+    "flops": 81920,
+    "param_verhaeltnis_kklein": 1.0002033677702757
+   },
+   "Kklein": {
+    "acc_test": 86.40000224113464,
+    "acc_val": 87.00000047683716,
+    "lr": 0.0003,
+    "param": 24591,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 87.00000047683716,
+      "test": 86.40000224113464
+     },
+     "0.001": {
+      "val": 86.50000095367432,
+      "test": 85.29999852180481
+     },
+     "0.003": {
+      "val": 85.9499990940094,
+      "test": 85.3600025177002
+     },
+     "0.01": {
+      "val": 85.9499990940094,
+      "test": 84.96000170707703
+     }
+    },
+    "epochen": 30,
+    "breite": 47,
+    "flops": 49068
+   },
+   "Kklein_z2": {
+    "acc_test": 85.68000197410583,
+    "acc_val": 86.04999780654907,
+    "lr": 0.0003,
+    "param": 24591,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 86.04999780654907,
+      "test": 85.68000197410583
+     },
+     "0.001": {
+      "val": 85.9499990940094,
+      "test": 84.96000170707703
+     },
+     "0.003": {
+      "val": 85.85000038146973,
+      "test": 84.79999899864197
+     },
+     "0.01": {
+      "val": 85.29999852180481,
+      "test": 85.39999723434448
+     }
+    },
+    "epochen": 30,
+    "breite": 47,
+    "flops": 49068
+   },
+   "Klin": {
+    "acc_test": 86.32000088691711,
+    "acc_val": 87.05000281333923,
+    "lr": 0.001,
+    "param": 5130,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 86.75000071525574,
+      "test": 86.11999750137329
+     },
+     "0.001": {
+      "val": 87.05000281333923,
+      "test": 86.32000088691711
+     },
+     "0.003": {
+      "val": 86.40000224113464,
+      "test": 85.51999926567078
+     },
+     "0.01": {
+      "val": 85.35000085830688,
+      "test": 84.25999879837036
+     }
+    },
+    "epochen": 30,
+    "flops": 10240
+   },
+   "Ks_fest": {
+    "acc_test": 81.58000111579895,
+    "acc_val": 82.09999799728394,
+    "lr": 0.0003,
+    "param": 20490,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 82.09999799728394,
+      "test": 81.58000111579895
+     },
+     "0.001": {
+      "val": 79.85000014305115,
+      "test": 79.75999712944031
+     },
+     "0.003": {
+      "val": 78.64999771118164,
+      "test": 78.25999855995178
+     },
+     "0.01": {
+      "val": 77.30000019073486,
+      "test": 76.92000269889832
+     }
+    },
+    "epochen": 30,
+    "flops": 81920
+   }
+  },
+  "cifar100": {
+   "Ks": {
+    "acc_test": 59.97999906539917,
+    "acc_val": 62.05000281333923,
+    "lr": 0.0003,
+    "param": 208996,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 62.05000281333923,
+      "test": 59.97999906539917
+     },
+     "0.001": {
+      "val": 61.500000953674316,
+      "test": 59.24000144004822
+     },
+     "0.003": {
+      "val": 61.000001430511475,
+      "test": 59.20000076293945
+     },
+     "0.01": {
+      "val": 55.44999837875366,
+      "test": 53.47999930381775
+     }
+    },
+    "epochen": 30,
+    "flops": 450560,
+    "param_verhaeltnis_kklein": 1.000655514938085
+   },
+   "Kklein": {
+    "acc_test": 64.7599995136261,
+    "acc_val": 67.65000224113464,
+    "lr": 0.0003,
+    "param": 209133,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 67.65000224113464,
+      "test": 64.7599995136261
+     },
+     "0.001": {
+      "val": 66.04999899864197,
+      "test": 64.31999802589417
+     },
+     "0.003": {
+      "val": 65.85000157356262,
+      "test": 64.42000269889832
+     },
+     "0.01": {
+      "val": 65.49999713897705,
+      "test": 63.999998569488525
+     }
+    },
+    "epochen": 30,
+    "breite": 341,
+    "flops": 417384
+   },
+   "Kklein_z2": {
+    "acc_test": 64.06000256538391,
+    "acc_val": 65.14999866485596,
+    "lr": 0.003,
+    "param": 209133,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 65.04999995231628,
+      "test": 63.55999708175659
+     },
+     "0.001": {
+      "val": 64.3999993801117,
+      "test": 63.499999046325684
+     },
+     "0.003": {
+      "val": 65.14999866485596,
+      "test": 64.06000256538391
+     },
+     "0.01": {
+      "val": 63.89999985694885,
+      "test": 62.26000189781189
+     }
+    },
+    "epochen": 30,
+    "breite": 341,
+    "flops": 417384
+   },
+   "Klin": {
+    "acc_test": 65.38000106811523,
+    "acc_val": 67.5499975681305,
+    "lr": 0.0003,
+    "param": 51300,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 67.5499975681305,
+      "test": 65.38000106811523
+     },
+     "0.001": {
+      "val": 67.1500027179718,
+      "test": 64.13999795913696
+     },
+     "0.003": {
+      "val": 64.80000019073486,
+      "test": 62.059998512268066
+     },
+     "0.01": {
+      "val": 62.199997901916504,
+      "test": 59.74000096321106
+     }
+    },
+    "epochen": 30,
+    "flops": 102400
+   },
+   "Ks_fest": {
+    "acc_test": 59.859997034072876,
+    "acc_val": 61.400002241134644,
+    "lr": 0.0003,
+    "param": 204900,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 61.400002241134644,
+      "test": 59.859997034072876
+     },
+     "0.001": {
+      "val": 60.9000027179718,
+      "test": 59.140002727508545
+     },
+     "0.003": {
+      "val": 60.69999933242798,
+      "test": 58.60000252723694
+     },
+     "0.01": {
+      "val": 55.09999990463257,
+      "test": 53.79999876022339
+     }
+    },
+    "epochen": 30,
+    "flops": 450560
+   }
+  },
+  "svhn": {
+   "Ks": {
+    "acc_test": 51.5999972820282,
+    "acc_val": 51.70000195503235,
+    "lr": 0.0003,
+    "param": 24586,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 51.70000195503235,
+      "test": 51.5999972820282
+     },
+     "0.001": {
+      "val": 49.799999594688416,
+      "test": 49.86000061035156
+     },
+     "0.003": {
+      "val": 48.4499990940094,
+      "test": 48.32000136375427
+     },
+     "0.01": {
+      "val": 48.500001430511475,
+      "test": 47.58000075817108
+     }
+    },
+    "epochen": 30,
+    "flops": 81920,
+    "param_verhaeltnis_kklein": 1.0002033677702757
+   },
+   "Kklein": {
+    "acc_test": 61.260002851486206,
+    "acc_val": 61.94999814033508,
+    "lr": 0.0003,
+    "param": 24591,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 61.94999814033508,
+      "test": 61.260002851486206
+     },
+     "0.001": {
+      "val": 61.650002002716064,
+      "test": 61.000001430511475
+     },
+     "0.003": {
+      "val": 61.900001764297485,
+      "test": 59.52000021934509
+     },
+     "0.01": {
+      "val": 60.69999933242798,
+      "test": 59.28000211715698
+     }
+    },
+    "epochen": 30,
+    "breite": 47,
+    "flops": 49068
+   },
+   "Kklein_z2": {
+    "acc_test": 60.19999980926514,
+    "acc_val": 61.10000014305115,
+    "lr": 0.0003,
+    "param": 24591,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 61.10000014305115,
+      "test": 60.19999980926514
+     },
+     "0.001": {
+      "val": 59.75000262260437,
+      "test": 58.92000198364258
+     },
+     "0.003": {
+      "val": 58.60000252723694,
+      "test": 58.160001039505005
+     },
+     "0.01": {
+      "val": 58.24999809265137,
+      "test": 56.80000185966492
+     }
+    },
+    "epochen": 30,
+    "breite": 47,
+    "flops": 49068
+   },
+   "Klin": {
+    "acc_test": 61.799997091293335,
+    "acc_val": 60.85000038146973,
+    "lr": 0.001,
+    "param": 5130,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 58.85000228881836,
+      "test": 60.03999710083008
+     },
+     "0.001": {
+      "val": 60.85000038146973,
+      "test": 61.799997091293335
+     },
+     "0.003": {
+      "val": 60.29999852180481,
+      "test": 62.27999925613403
+     },
+     "0.01": {
+      "val": 59.79999899864197,
+      "test": 61.37999892234802
+     }
+    },
+    "epochen": 30,
+    "flops": 10240
+   },
+   "Ks_fest": {
+    "acc_test": 50.63999891281128,
+    "acc_val": 50.300002098083496,
+    "lr": 0.0003,
+    "param": 20490,
+    "lr_tabelle": {
+     "0.0003": {
+      "val": 50.300002098083496,
+      "test": 50.63999891281128
+     },
+     "0.001": {
+      "val": 48.4499990940094,
+      "test": 47.26000130176544
+     },
+     "0.003": {
+      "val": 44.40000057220459,
+      "test": 44.40000057220459
+     },
+     "0.01": {
+      "val": 40.950000286102295,
+      "test": 42.14000105857849
+     }
+    },
+    "epochen": 30,
+    "flops": 81920
+   }
+  }
+ },
+ "epochen": 30,
+ "breite_N": 2048,
+ "haupt": {
+  "idee": 64.64666525522868,
+  "kontrollen": {
+   "Kklein": 70.80666820208232,
+   "Kklein_z2": 69.98000144958496,
+   "Klin": 71.16666634877522
+  },
+  "einheit": "pp",
+  "kleiner_besser": false,
+  "schwelle": 0.5,
+  "varianten": {
+   "Ks_fest": 64.02666568756104
+  },
+  "datensaetze": [
+   "cifar10",
+   "cifar100",
+   "svhn"
+  ]
+ },
+ "haupt_cifar10": {
+  "idee": 82.35999941825867,
+  "kontrollen": {
+   "Kklein": 86.40000224113464,
+   "Kklein_z2": 85.68000197410583,
+   "Klin": 86.32000088691711
+  },
+  "einheit": "pp",
+  "kleiner_besser": false,
+  "schwelle": 0.5,
+  "varianten": {
+   "Ks_fest": 81.58000111579895
+  }
+ },
+ "haupt_cifar100": {
+  "idee": 59.97999906539917,
+  "kontrollen": {
+   "Kklein": 64.7599995136261,
+   "Kklein_z2": 64.06000256538391,
+   "Klin": 65.38000106811523
+  },
+  "einheit": "pp",
+  "kleiner_besser": false,
+  "schwelle": 0.5,
+  "varianten": {
+   "Ks_fest": 59.859997034072876
+  }
+ },
+ "haupt_svhn": {
+  "idee": 51.5999972820282,
+  "kontrollen": {
+   "Kklein": 61.260002851486206,
+   "Kklein_z2": 60.19999980926514,
+   "Klin": 61.799997091293335
+  },
+  "einheit": "pp",
+  "kleiner_besser": false,
+  "schwelle": 0.5,
+  "varianten": {
+   "Ks_fest": 50.63999891281128
+  }
+ },
+ "kandidat": "W01",
+ "seed": 950,
+ "schnell": false,
+ "minuten": 14.442673055330912
+}
