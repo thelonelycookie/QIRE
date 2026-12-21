@@ -1,4 +1,4 @@
-"""Phase-2-Rauchtests (Tuning-Seeds): Status je Idee. Nur Einträge mit echtem Ergebnis."""
+"""Phase-2-Rauchtests und Audit Welle 3 (Tuning-Seeds): Status je Idee. Nur Einträge mit echtem Ergebnis."""
 ERGEBNIS = {
     "V08": dict(status="grün", kurz="Korrigierter Quantisierer (4 Stufen) bei 2 Bit +0,37–0,41 bpc gegen ternär; gedreht 2 Bit verliert trotzdem gegen kleines fp16."),
     "V20": dict(status="gelb", kurz="Entropiecodierung spart 2,6–5,9 % Bytes; Vorsprung gegen Entropie ohne Rotation nur ±0,003 bpc."),
@@ -19,4 +19,19 @@ ERGEBNIS = {
     "TR02": dict(status="gelb", kurz="Born-Auswahl = gleichverteilt/Verlust (Differenz ≤ 0,002 Genauigkeit), leichte Aufgaben."),
     "TR01": dict(status="grau", kurz="[Audit: Test ungeeignet] Born+Hadamard 2 %: MNIST 0,929 gegen Top-k mit Fehlerrückführung 0,958; Rotation, nicht Born, trägt."),
     "TR13": dict(status="gelb", kurz="Skizzen-Kernmenge MNIST 30 %: 0,934 gegen Zufall 0,916; bei 10 % 0,824 gegen 0,871."),
+    "W01": dict(status="rot", kurz="[Audit Welle 3] ResNet-Merkmale: z²-Kopf 82,3 % gegen linear 86,2 % (CIFAR-10); auch bei 98k Parametern darunter."),
+    "W02": dict(status="rot", kurz="[Audit Welle 3] Pixel+Hadamard verliert gegen zwei Hadamard- bzw. Zufallsbasen an allen Budgets (−0,5 bis −3,5 pp)."),
+    "W03": dict(status="grau", kurz="[Audit Welle 3] Born-Ausgabe 3,04 gegen 2,34 bpc; ε nie abgestimmt, Heimregime (großes Vokabular) fehlt."),
+    "W04": dict(status="gelb", kurz="[Audit Welle 3] Gleichauf mit fester Zufalls-Binärschicht bei ~14× weniger Additionen; −0,9 pp gegen trainiertes XNOR."),
+    "W05": dict(status="grau", kurz="[Audit Welle 3] Nur 2 Datenpunkte (W01 lief noch), dadurch Differenz immer 0; Vergleich der Beträge ungeeignet."),
+    "W06": dict(status="grau", kurz="[Audit Welle 3] Born-Köpfe verfälschen den Test; Born als reines Ausstiegskriterium ungeprüft."),
+    "W07": dict(status="grau", kurz="[Audit Welle 3] Router fällt auf eine Drehung zusammen (Entropie 0,2 Bit)."),
+    "W08": dict(status="grau", kurz="[Audit Welle 3] t am Gitterrand: CIFAR 28 → 35 % bei t = 2 → 8."),
+    "W09": dict(status="gelb", kurz="[Audit Welle 3] Gleichauf; +0,5 pp auf CIFAR-Merkmalen war ein Skalen- und Lernratenartefakt (bei gleicher Skala 0)."),
+    "W10": dict(status="grau", kurz="[Audit Welle 3] MPS 2,77 gegen Transformer 2,25 bpc; nicht gesättigt."),
+    "W11": dict(status="grau", kurz="[Audit Welle 3] Funktionsgleich mit Strided-Conv; Lernrate nicht getunt (−2,1 pp)."),
+    "W12": dict(status="grau", kurz="[Audit Welle 3] −0,07 bpc gegen GRU, +0,02 gegen dichte Rekurrenz; Lernraten am Rand, keine Gedächtnisaufgabe."),
+    "W13": dict(status="grau", kurz="[Audit Welle 3] 2,90 gegen 2,75 bpc; Lernrate am Rand, Prüfstand instabil."),
+    "W14": dict(status="grau", kurz="[Audit Welle 3] z² vor ReLU falsch gebaut; a²·‖w‖² nachträglich an allen 4 Punkten vorn – Nachtest Priorität 1."),
+    "W15": dict(status="gelb", kurz="[Audit Welle 3] Auf Bildern wie PCA (−0,7 bis 0 pp) bei viel billigerer Vorverarbeitung; auf ResNet-Merkmalen schlechter."),
 }
