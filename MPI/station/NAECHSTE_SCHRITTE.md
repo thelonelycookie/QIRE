@@ -1,4 +1,4 @@
-# Raven-Station: nächste Schritte (Stand 17.12.2026)
+# Raven-Station: nächste Schritte (Stand 21.12.2026)
 
 **Vorbedingung:** Läufe starten erst nach Maltes Startsignal (ENTSCHEIDUNGEN_2026-12-09 Nr. 7, CLAUDE.md). Gebaut und im Container getestet (Zufallsmodelle, Seed 959) sind alle vier Jobs; **nichts davon wurde auf Raven ausgeführt**. Alle Jobs rechnen nur auf Tuning-Seeds 950–952.
 
@@ -14,6 +14,20 @@
 - **Kette 2:** `born_stufeA`. **Kette 3:** `cluster3_spekulativ`.
 - Das sind genau 3 Ketten. Die Jobs sind inhaltlich unabhängig. Soll Skala sofort laufen, ohne den alten Job: `python MPI/station/baue_job.py pruefstand_v2_skala --gpu` neu bauen (ohne `--nach`) und dafür einen anderen Job warten lassen.
 - Keine Geräte-Variante ist die einzige: GPU-Variante von Skala ist gebaut (bevorzugt, GPTQ läuft dort auf der GPU). CPU-Fallback: `baue_job.py pruefstand_v2_skala` (ohne `--gpu`); dann rechnet das 1B nur die RTN-Familie, GPTQ-Arme des 1B entfallen (steht im Log und in `ausgelassen.json`).
+
+## Nachtests Welle 3 (neu, 21.12.)
+Aus `INSTITUT/erkundung/AUDIT_WELLE3.md`, Protokoll v2. Gebaut und im Container auf Ersatzdaten getestet (Seed 959); **nicht auf Raven ausgeführt**. Tuning-Seeds 950–958, nur Erkundung.
+
+| Reihenfolge | Job (`jobs/…`) | Knoten | Dauer (Schätzung, Limit) | Frage |
+|---|---|---|---|---|
+| 1 | `w14_ausduennen` | CPU 72 Kerne | 1–2 h (6 h) | Ausdünnen nach a²·‖w_aus‖² gegen bekannte Kriterien |
+| 2 | `w06_ausstieg` | CPU 40 Kerne | 1–2 h (8 h) | Σp² nur als Ausstiegskriterium |
+| 3 | `w12_rekurrenz` | CPU 72 Kerne | 4–7 h (20 h) | Fastfood-Rekurrenz: Gedächtnisaufgaben und Byte-LM |
+
+- Keine Vorgänger-Jobs (`nach`). Höchstens 3 Jobs gleichzeitig, also nach den Jobs oben oder statt wartender Ketten einreichen.
+- Daten wie bei `born_stufeA` (`J3_DATEN`); `vorbereiten_login.sh` ist unverändert. Wer es schon nach dem 17.12. ausgeführt hat, muss nichts tun.
+- Einreichen: `raven push MPI/station/jobs/<job>`. Auswerten: `python MPI/station/auswerten_w14.py <ergebnisse>` (bzw. `_w06`, `_w12`).
+- Grenzen: W14 ohne CIFAR-Merkmale (nicht auf Raven); W12 Stufe A mit nur 4000 Schritten, ein Scheitern bei langen Lücken gilt nur für dieses Budget.
 
 ## Was Malte tut
 1. **Einmalig (und erneut, weil neu: 1B-Modell und Daten für `born_stufeA`):** auf dem Login-Knoten `bash vorbereiten_login.sh` ausführen, z. B. `ssh raven 'bash -s' < MPI/station/vorbereiten_login.sh`.

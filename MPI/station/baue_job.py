@@ -156,6 +156,55 @@ JOBS = {
     },
 }
 
+
+def _nachtest(name, skript, auswerter, job_name, beschreibung, ablauf, dateien, cpus, mem, zeit, zeit_text, mem_text, notiz):
+    """Nachtests Welle 3 (Protokoll v2): reine CPU-Jobs mit gemeinsamem Modul station_gemeinsam.py, Daten aus J3_DATEN."""
+    pflicht = " && ".join(f'[ -f "${{J3_DATEN:-/nichts}}/{d}" ]' for d in dateien)
+    return {
+        "beschreibung": beschreibung,
+        "code": [(STATION / "quellen" / skript, skript), (STATION / "quellen" / "station_gemeinsam.py", "station_gemeinsam.py"), (STATION / auswerter, auswerter)],
+        "skript": "code/" + skript,
+        "job_name": job_name,
+        "pflicht": [pflicht + ' || { echo "FEHLER: Daten fehlen (J3_DATEN). vorbereiten_login.sh erneut ausfuehren." >&2; exit 4; }'],
+        "args_basis": '--daten "$J3_DATEN" --aus ergebnisse',
+        "schaetzung": False,
+        "extra_env": ["export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1      # je Prozess 1 Thread; Parallelitaet ueber --prozesse (= SLURM_CPUS_PER_TASK)"],
+        "ablauf": "Keine Laufzeitschaetzung (rechnet sofort). " + ablauf,
+        "cpu": {"zeit": zeit, "cpus": cpus, "mem": mem},
+        "zeit_begruendung": {"cpu": zeit_text},
+        "mem_begruendung": mem_text,
+        "toml": {"projekt": "qire", "name": name, "holen": ["ergebnisse/", "*.out", "*.err"],
+                 "notiz": notiz + f" Tuning-Seeds 950-958, nur CPU. VORHER auf dem Login-Knoten: vorbereiten_login.sh (Daten wie born_stufeA). Auswertung: python MPI/station/{auswerter} <zurueckgeholter ergebnisse-Ordner>"},
+    }
+
+
+_BILDER = ["mnist.npz", "fashion_mnist.npz"]
+_TEXT = ["de_gsd_train.conllu", "de_gsd_dev.conllu", "de_gsd_test.conllu"]
+JOBS["w14_ausduennen"] = _nachtest(
+    "w14_ausduennen", "w14_ausduennen.py", "auswerten_w14.py", "qire-w14",
+    "Nachtest W14: Ausduennen nach a^2*||w_aus||^2 gegen Taylor/Betrag/Gewicht/Zufall, mit und ohne Nachtraining, MNIST/Fashion + Byte-LM-FFN",
+    "Phasen: Basisnetze, Lernratensuche auf Seed 950 je Arm und Stufe, dann Seeds 951-958; je Aufgabe eine JSON-Datei in ergebnisse/zwischen/.",
+    _BILDER + _TEXT, 72, "96G", "06:00:00",
+    "Schätzung 1-2 h auf 72 Kernen. Container, 1 Kern: MLP-Epoche 4,3 s, LM-Schritt 46 ms (d=64) / 94 ms (d=128); ~2300 kurze Läufe, zusammen ~20 Kern-Stunden. 6 h = ~3 x Schätzung.",
+    "72 Prozesse x ~0,5 GB (Netz, Optimierer, Batches) + einmal geladene Daten (per fork geteilt) < 40 GB; 96 GB Reserve.",
+    "W14 Ausduennen nach Born-Beitrag (Protokoll v2): 9 Kriterien + gleich klein neu, 5 Stufen, Positivkontrolle und Placebo.")
+JOBS["w06_ausstieg"] = _nachtest(
+    "w06_ausstieg", "w06_ausstieg.py", "auswerten_w06.py", "qire-w06",
+    "Nachtest W06: Sigma p^2 nur als Ausstiegskriterium an softmax-trainierter Kaskade, gegen max p, Entropie, Zufall, Orakel; Kosten-Qualitaets-Kurve",
+    "Erst Lernratensuche auf Seed 950 (je lr eine Aufgabe), dann Seeds 951-958; Ergebnisse in ergebnisse/zwischen/ (Einzellaeufe der Suche in ergebnisse/suche/).",
+    _TEXT, 40, "128G", "08:00:00",
+    "Schätzung 1-2 h auf 40 Kernen. Container, 1 Kern: Schritt 51 ms (d=64) / 110 ms (d=128), 8000 Schritte = 7/15 min; ~120 Läufe, ~22 Kern-Stunden. 8 h = Reserve.",
+    "Die Auswertung haelt Logits (4 Lagen x 65536 x 256) mehrfach im Speicher: ~2,5 GB je Prozess, 40 Prozesse = 100 GB (deshalb 40 statt 72 Kerne).",
+    "W06 Born-Sicherheit nur als Ausstiegskriterium (Protokoll v2): 2 Groessen, 9 Kriterien, FLOP-gleiche kleine Modelle, Placebo.")
+JOBS["w12_rekurrenz"] = _nachtest(
+    "w12_rekurrenz", "w12_rekurrenz.py", "auswerten_w12.py", "qire-w12",
+    "Nachtest W12: Fastfood-Rekurrenz gegen dichte Rekurrenz, GRU, LRU auf Kopier- und Additionsaufgabe (Luecke 50-400) und Byte-LM (d 64/128/256)",
+    "Stufe A (Lernratensuche Seed 950, dann Seeds 951-958), dann Stufe B (Wahl nach 800 Schritten, dann 4000 Schritte); ergebnisse/zwischen/, Suchlaeufe in ergebnisse/suche/.",
+    _TEXT, 72, "128G", "20:00:00",
+    "Schätzung 4-7 h auf 72 Kernen. Container, 1 Kern: Schritt Luecke 400 ~0,3-0,9 s (4000 Schritte ~20-60 min), Byte-LM d=256 ~0,3-0,45 s; ~1000 Läufe, ~250 Kern-Stunden. 20 h = ~3 x Schätzung; Rest über --requeue.",
+    "72 Prozesse x ~0,8 GB (BPTT ueber 420 Schritte, d=256-LM) = ~60 GB; 128 GB = 2 x Reserve.",
+    "W12 Fastfood-Rekurrenz (Protokoll v2): Heimregime Gedaechtnisaufgaben + Byte-LM, Positivkontrolle und Placebo.")
+
 PFLICHT_STANDARD = [
     '[ -f "$PRUEFSTAND_DATEN/wiki_test.npy" ] || { echo "FEHLER: Daten fehlen in $PRUEFSTAND_DATEN" >&2; exit 4; }',
     '[ -f "$PRUEFSTAND_MODELL/config.json" ] || { echo "FEHLER: Modell fehlt in $PRUEFSTAND_MODELL" >&2; exit 4; }',

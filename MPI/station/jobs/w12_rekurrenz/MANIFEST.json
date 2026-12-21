@@ -1,0 +1,20 @@
+{
+ "job": "w12_rekurrenz",
+ "gebaut": "2026-12-21 23:02",
+ "git_stand": "7f5607b",
+ "variante": "cpu",
+ "dateien": {
+  "code/w12_rekurrenz.py": {
+   "sha256": "b6cc57c8048a0fc2d51a220cc352b477d6c2487a884fce893fc420492271ad4a",
+   "quelle": "MPI/station/quellen/w12_rekurrenz.py"
+  },
+  "code/station_gemeinsam.py": {
+   "sha256": "62ecefbf32ccbcb195c28181ac2fbc2fae5a6e412a79f33dc722995497fe08f8",
+   "quelle": "MPI/station/quellen/station_gemeinsam.py"
+  },
+  "code/auswerten_w12.py": {
+   "sha256": "07e8a783143e99c24fcdbc2db27277a708fdac622999b512ffaa534edc7a077c",
+   "quelle": "MPI/station/auswerten_w12.py"
+  }
+ }
+}

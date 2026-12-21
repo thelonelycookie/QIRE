@@ -1,0 +1,20 @@
+{
+ "job": "w06_ausstieg",
+ "gebaut": "2026-12-21 23:01",
+ "git_stand": "7f5607b",
+ "variante": "cpu",
+ "dateien": {
+  "code/w06_ausstieg.py": {
+   "sha256": "322e30618733fd32056f362aa26a145b5c4ed64ba051033ca3539e9985b764fc",
+   "quelle": "MPI/station/quellen/w06_ausstieg.py"
+  },
+  "code/station_gemeinsam.py": {
+   "sha256": "62ecefbf32ccbcb195c28181ac2fbc2fae5a6e412a79f33dc722995497fe08f8",
+   "quelle": "MPI/station/quellen/station_gemeinsam.py"
+  },
+  "code/auswerten_w06.py": {
+   "sha256": "3adef71bd89ede6a3d07c5adcb6947019ac087de96445e51b2f86e19f31f4e8b",
+   "quelle": "MPI/station/auswerten_w06.py"
+  }
+ }
+}

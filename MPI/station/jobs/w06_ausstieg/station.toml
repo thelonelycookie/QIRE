@@ -1,0 +1,8 @@
+# Raven-Station: station.toml  (erzeugt von MPI/station/baue_job.py am 2026-12-21 23:01)
+# Felder (Auskunft Pi-Session 14.12.): projekt, name, holen, notiz; optional nach = Name eines Vorgaenger-Jobs,
+#   der erfolgreich fertig sein muss. holen = Muster relativ zum Job-Ordner (Ordner mit '/', kein '..'); ohne holen wird alles geholt.
+# Die Station ruft `sbatch --job-name=st-<name> job.sbatch` in /ptmp/<user>/station/<name>/ auf; Exit 0 = Erfolg.
+projekt = "qire"
+name = "w06_ausstieg"
+holen = ["ergebnisse/", "*.out", "*.err"]
+notiz = "W06 Born-Sicherheit nur als Ausstiegskriterium (Protokoll v2): 2 Groessen, 9 Kriterien, FLOP-gleiche kleine Modelle, Placebo. Tuning-Seeds 950-958, nur CPU. VORHER auf dem Login-Knoten: vorbereiten_login.sh (Daten wie born_stufeA). Auswertung: python MPI/station/auswerten_w06.py <zurueckgeholter ergebnisse-Ordner>"

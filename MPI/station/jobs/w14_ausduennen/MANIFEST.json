@@ -1,0 +1,20 @@
+{
+ "job": "w14_ausduennen",
+ "gebaut": "2026-12-21 23:01",
+ "git_stand": "7f5607b",
+ "variante": "cpu",
+ "dateien": {
+  "code/w14_ausduennen.py": {
+   "sha256": "0f348e20bf612b698263e81a5fc6dee972b0bad4be7a781d5a110f3a2be5bd51",
+   "quelle": "MPI/station/quellen/w14_ausduennen.py"
+  },
+  "code/station_gemeinsam.py": {
+   "sha256": "62ecefbf32ccbcb195c28181ac2fbc2fae5a6e412a79f33dc722995497fe08f8",
+   "quelle": "MPI/station/quellen/station_gemeinsam.py"
+  },
+  "code/auswerten_w14.py": {
+   "sha256": "9b8990b5e327acb0917c8ce5bb572a8f868581a355aa41d16db8a13135dbc825",
+   "quelle": "MPI/station/auswerten_w14.py"
+  }
+ }
+}

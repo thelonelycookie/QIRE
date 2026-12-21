@@ -1,0 +1,8 @@
+# Raven-Station: station.toml  (erzeugt von MPI/station/baue_job.py am 2026-12-21 23:02)
+# Felder (Auskunft Pi-Session 14.12.): projekt, name, holen, notiz; optional nach = Name eines Vorgaenger-Jobs,
+#   der erfolgreich fertig sein muss. holen = Muster relativ zum Job-Ordner (Ordner mit '/', kein '..'); ohne holen wird alles geholt.
+# Die Station ruft `sbatch --job-name=st-<name> job.sbatch` in /ptmp/<user>/station/<name>/ auf; Exit 0 = Erfolg.
+projekt = "qire"
+name = "w12_rekurrenz"
+holen = ["ergebnisse/", "*.out", "*.err"]
+notiz = "W12 Fastfood-Rekurrenz (Protokoll v2): Heimregime Gedaechtnisaufgaben + Byte-LM, Positivkontrolle und Placebo. Tuning-Seeds 950-958, nur CPU. VORHER auf dem Login-Knoten: vorbereiten_login.sh (Daten wie born_stufeA). Auswertung: python MPI/station/auswerten_w12.py <zurueckgeholter ergebnisse-Ordner>"
