@@ -6,4 +6,5 @@ Module:
   fwht            – schnelle Walsh-Hadamard-Transformation (numpy, torch, C-Kern)
   lagen           – Struktur-Lagen (Fastfood, z², Born-Softmax, Floquet-Teilung)
   lm_gestell      – kleines Byte-LM-Prüfgestell (Spekulation, Frühausstieg, MoE-Router)
+  pruefstand      – gemeinsames Prüfstand-Gerüst nach Bewertungsprotokoll v2
 """

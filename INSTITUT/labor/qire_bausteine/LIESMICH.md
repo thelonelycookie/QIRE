@@ -25,3 +25,42 @@
 - `quantisieren(W, bits∈{1,1.58,2,3,4,8}, gruppe, symmetrisch, verfahren=rtn|gptq_light(H=XᵀX))` → `Quantisiert` (codes, fp16-Skalen/Nullpunkte, `.Wq`). Echte 2^b Stufen (2 Bit = 4, I-048), 1.58 = ternär.
 - Bytes: `bytes_matrix`, `bytes_gesamt` (Codes + Skalen + Nullpunkte + ⌈i/8⌉ Vorzeichen; ternär 5 Trits/Byte; stimmt mit `kompression_bytes.bytes_q_linear` überein).
 - `aktivierungen_quantisieren` (L01, je Token/Tensor, optional gedreht), `entropie_bits/entropie_bytes` (V20, Plug-in + Miller-Madow), `fehlermasse` (rel_fro, SQNR, Ausgangsfehler), `kurtosis`. Test: `tests/bausteine/test_rotation_quant.py` (25 Tests, ca. 3 s).
+
+## pruefstand.py (Bewertungsprotokoll v2: Urteil grün/gelb/rot/grau)
+
+Für jeden neuen Test. Regeln stehen im Modul-Docstring; benutzt `labor/statistik.py` und `labor/methodik_next.py`.
+
+- **Lernrate:** Gitter je Arm (≥ 3 Raten, gleich lang), Auswahl nur auf Val, Erweiterung am Rand; bleibt das Beste am Rand: `RandFehler` (mit `rand_fehler=False` Urteil grau).
+- **Test:** `fn` liefert `Ergebnis(val, test=<Funktion>)`; die Funktion ruft nur der Prüfstand auf, einmal je (Arm, Punkt, Seed), erst nach dem Tuning.
+- **Pflicht-Arme:** `idee`, `basis`, `placebo` (`placebo_von`), `positiv` (wirkt sie nicht → grau), `kontrolle` oder `klein`; optional `positiv_ref`, `kombi` (nur mitgeführt, `b["test"]`).
+- **Checkliste (vorab):** `mechanismus` (Text), `heimatregime`, `anwendungsart`, `groesse`, `saettigung` (je `True`). Mindestens 5 Budgetpunkte und 5 Seeds.
+- **Kosten:** `methodik_next.zaehlung(...)`, `bytes` und `ideale_ops` (Multiplikationen + Additionen, inkl. Auswahl/Basis/Skalen) sind Pflicht.
+- **Seeds:** `modus="erkundung"` nur 950–989; Tuning- und Mess-Seeds getrennt. `modus="messung"` verlangt `freigabe=...` und Seeds außerhalb.
+- **Wiederaufnahme:** `ablage=Pfad` (eine Datei je Lauf; bei geändertem Armcode Ablage leeren).
+- **Nur auswerten:** `bewerte(rollen, val, test, kosten, checkliste, eps)` geht auch mit vorhandenen Rohzahlen.
+- **Grenzen:** ein Datensatz/eine Modellgröße je Aufruf (Skalierungsreihe = mehrere Aufrufe); die Checklisten-Haken setzt der Mensch.
+
+Mini-Beispiel (`INSTITUT` im Pfad, synthetisch):
+
+```python
+import math, numpy as np
+from labor import methodik_next as MN
+from labor.qire_bausteine import pruefstand as P
+
+def arm(name, rolle, bonus=0.0):
+    def fn(k, seed, lr):                       # hier: trainieren
+        g = 0.5 + 0.02 * math.log2(k) + bonus - 0.01 * math.log10(lr / 3e-3) ** 2
+        g += np.random.default_rng([seed, k, sum(map(ord, name))]).normal(0, 0.001)
+        return P.Ergebnis(val=g, test=lambda: g)
+    return P.Arm(name, rolle, fn, lambda k: MN.zaehlung(100 * k, 100 * k, ideale_ops=200 * k))
+
+basis = arm("basis", "basis")
+stand = P.Pruefstand(
+    [arm("idee", "idee", 0.05), basis, P.placebo_von(basis), arm("pos", "positiv", 0.1), arm("topk", "kontrolle")],
+    punkte=[1, 2, 4, 8, 16], seeds=range(950, 958), tuning_seeds=[980, 981], eps=0.005,
+    checkliste=dict(mechanismus="Idee hilft bei ...; widerlegt, wenn ...", heimatregime=True,
+                    anwendungsart=True, groesse=True, saettigung=True))
+print(P.kurzbericht(stand.lauf()))             # Urteil: grün
+```
+
+Test: `tests/bausteine/test_pruefstand.py`.
