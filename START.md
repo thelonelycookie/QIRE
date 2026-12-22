@@ -1,4 +1,4 @@
-# START — Einstieg für jede Sitzung (Stand 15.11.2026)
+# START — Einstieg für jede Sitzung (Stand 21.12.2026)
 
 **Gearbeitet wird nur noch auf `main`.** Alle früheren Branches sind zusammengeführt und bleiben als Archiv stehen.
 Abgeschlossene Zwischenstände liegen auf dem Branch `archiv/zwischenstaende-2026-10-14`; die Ergebnisse selbst bleiben in `main`.
@@ -6,13 +6,19 @@ Abgeschlossene Zwischenstände liegen auf dem Branch `archiv/zwischenstaende-202
 ## 1. Lesereihenfolge
 1. `CLAUDE.md`: Regeln (Deutsch, kurz, Opus plant/Sonnet führt aus, Commits nur unter Maltes Namen).
 2. **Diese Datei.**
-3. `INSTITUT/UEBERGABE.md` §2–3: Vorgaben und Protokollregeln (verbindlich).
-4. Bei Bedarf: `INSTITUT/HANDOVER_2026-10-06.md` (letzter Forschungsstand), `INSTITUT/KERNAUSSAGE_2026-11-15.md`, `INSTITUT/PLAN_2026-10-06_gesamt.md`, `IDEEN_KI/PLAN_2026-10-13.md`.
+3. Neuestes Handover: `INSTITUT/HANDOVER_2026-12-21.md`.
+4. `INSTITUT/UEBERGABE.md` §2–3: Vorgaben und Protokollregeln (verbindlich).
+5. `INSTITUT/PLAN_2026-12-10_gesamt.md`; Vorrang haben `INSTITUT/ENTSCHEIDUNGEN_2026-12-09.md`, `INSTITUT/METHODIK.md`, `VORHABEN/QIRE_EDGE.md`.
+6. Bei Bedarf: `INSTITUT/BEWERTUNGSPROTOKOLL_V2.md` (Entwurf), `INSTITUT/KERNAUSSAGE_2026-11-15.md`.
 
 ## 2. Wo was liegt
 | Ordner | Inhalt |
 |---|---|
 | `INSTITUT/` | Forschungsinstitut: `direktor.py`, `abteilungen/`, `agenda.json`, `LABORBUCH.md`, `FEHLERBUCH.md`, `ergebnisse/`, `seeds.json`, `labor/` (gemeinsam, statistik, training, abbildungen, laufstatus) |
+| `INSTITUT/erkundung/` | Erkundungsläufe (Welle 2/3, Phase 2) mit Audits |
+| `INSTITUT/ideen_folien/` | 183 Ideen (`IDEEN_QIRE.pptx`), `TRIAGE.md` |
+| `MPI/station/` | Raven-Station: Job-Ordner, Auswerteskripte, `NAECHSTE_SCHRITTE.md` |
+| `VORHABEN/` | Flaggschiff QIRE-LM, QIRE Edge, Großmodell auf dem Pi 5 |
 | `IDEEN_KI/` | lokale Ideen-KI (llama.cpp, Stufe S1 gebaut, M0-Messung am PC steht aus) |
 | `JUGEND_FORSCHT/` | Gliederung, Jury-Übung, Zeitleiste, Veröffentlichungsplan (DOI), Befund-Dashboard |
 | `LITERATUR/` | `literatur.bib`, `notizen.md`, `neuheit_index.json` (aus `quellen_daten.py` erzeugt) |
@@ -31,14 +37,14 @@ bash werkzeuge/hooks_installieren.sh                   # einmalig: Vorregistrier
 IDEEN_KI/start.cmd  /  IDEEN_KI/stopp.cmd [/hart]      # Ideen-KI (siehe IDEEN_KI/README.md)
 ```
 
-## 4. Offen (Stand 15.11.)
-- **Malte am PC:** M0-Modellmessung für die Ideen-KI (`IDEEN_KI/README.md`), dann erste Nacht; Hook einmal installieren.
-- **I-050/I-051 (Raven):** gerechnet, die 8 Commits liegen nur auf Raven. **Push nach `main` offen**; bis dahin keine Ergebnis-JSON, kein LABORBUCH-Eintrag, kein Agenda-Punkt (Platzhalter in der Arbeit).
-- **I-043-1B:** Raven GPU seit 29.10. gestartet, keine Ergebnisse im Repo (Agenda `offen`).
-- **T-006** (Adapter L = 20/40): **ausgewertet** (Projekttagebuch 07.10.: K1 STRENG_MONOTON, K2 LORA_BESSER, K3 SAETTIGT_UNTER_WURZEL); nur `qire_L10_600` offen (1/8).
-- **Schreibphase:** Plan in `INSTITUT/PLAN_2026-11-15_wochenende.md`; Arbeitsstand (Befundtabelle `befunde.md`, Anmeldung, Kapitelentwürfe, Abbildungen) in `JUGEND_FORSCHT/arbeit/`; aktuelle Kernaussage `INSTITUT/KERNAUSSAGE_2026-11-15.md`.
-- Neue vorregistrierte Läufe erst nach Maltes Freigabe.
-- Jugend forscht: Anmeldung bis **30.11.2026** (intern 23.11.; Zeitleiste in `JUGEND_FORSCHT/ZEITLEISTE.md`). Titelwahl und Fachgebiet: Malte.
+## 4. Offen (Stand 21.12.)
+Einzelheiten: `INSTITUT/HANDOVER_2026-12-21.md`.
+- **Malte entscheidet:** Protokoll v2 verbindlich? Startsignal für die Raven-Jobs? 7B-Skalenpunkt? Strommessgerät für den Pi.
+- **Raven:** `vorbereiten_login.sh` auf dem Login-Knoten ausführen; Ergebnisse von `pruefstand_v2_rotation` ins Repo holen. Empfohlen: skala → w14 → born_stufeA → w06 → cluster3 → w12.
+- **In Arbeit:** Prüfstand `INSTITUT/labor/qire_bausteine/pruefstand.py`; Literaturprüfung `LITERATUR/KERNQUELLEN_GEPRUEFT.md`.
+- **Schriftliche Arbeit:** Abgabe Mitte Januar 2027 (Stand in `JUGEND_FORSCHT/arbeit/`).
+- **Stand unbekannt, Malte fragen:** Anmeldung (Frist 30.11.), M0 Ideen-KI, Hook-Installation, T-006 `qire_L10_600`.
+- Vorregistrierte Läufe und Rechnungen erst nach Maltes Startsignal.
 
 ## 5. Bekannte Mängel (aus der Endkontrolle 14.10., nicht behoben, weil Ergebnisse festgeschrieben sind)
 - `abteilungen/struktur_aequivalenz.py` (I-038): Der einseitige Wilcoxon-Test liefert in Gegenrichtung einen zu kleinen p-Wert. In Datenrichtung ist er korrekt.
