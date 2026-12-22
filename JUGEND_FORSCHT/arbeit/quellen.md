@@ -28,7 +28,7 @@ Jafari, A. A.; Ozcinar, C.; Anbarjafari, G. (2026): Complex-Valued Unitary Repre
 
 Landman, J.; Thabet, S.; Dalyac, C.; Mhiri, H.; Kashefi, E. (2023): Classically approximating variational quantum machine learning with random Fourier features. arXiv:2210.13200. [PLATZHALTER prüfen: Venue (ICLR 2023?) nicht geprüft]
 
-Le, Q. V.; Sarlós, T.; Smola, A. J. (2013): Fastfood – Approximating Kernel Expansions in Loglinear Time. arXiv:1408.3060. [PLATZHALTER prüfen: Venue ICML 2013 (PMLR 28) und Seiten nicht geprüft; arXiv-Fassung stammt von 2014]
+Le, Q. V.; Sarlós, T.; Smola, A. J. (2013): Fastfood – Computing Hilbert Space Expansions in loglinear time. ICML 2013, PMLR 28(3):244–252. arXiv-Fassung (2014): „Fastfood: Approximate Kernel Expansions in Loglinear Time“, arXiv:1408.3060.
 
 Liu, Z.; Zhao, C.; Fedorov, I.; Soran, B.; Choudhary, D.; Krishnamoorthi, R.; Chandra, V.; Tian, Y.; Blankevoort, T. (2024): SpinQuant: LLM Quantization with Learned Rotations. arXiv:2405.16406. [PLATZHALTER prüfen: Venue (ICLR 2025?) nicht geprüft]
 

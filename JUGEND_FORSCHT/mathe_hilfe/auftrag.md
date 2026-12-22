@@ -137,7 +137,7 @@ Erwartete Rückmeldung: knappe Beweisskizzen.
 
 - Rechenregeln für das Kronecker-Produkt, z. B. $(A\otimes B)(C\otimes D) = AC \otimes BD$: Horn & Johnson, *Topics in Matrix Analysis*, Cambridge University Press 1991, Kapitel 4.
 - Schnelle Hadamard-Transformation: Fino & Algazi, „Unified matrix treatment of the fast Walsh-Hadamard transform“, *IEEE Trans. Computers* C-25(11), 1976; Arndt, *Matters Computational*, Springer 2011 (frei verfügbar), Kapitel zur Walsh-Transformation.
-- Fastfood-Mischung: Le, Sarlós & Smola, „Fastfood – Approximating Kernel Expansions in Loglinear Time“, ICML 2013.
+- Fastfood-Mischung: Le, Sarlós & Smola, „Fastfood – Computing Hilbert Space Expansions in loglinear time“, ICML 2013, PMLR 28(3):244–252.
 - Zu (e): Ailon & Chazelle, „The Fast Johnson–Lindenstrauss Transform and Approximate Nearest Neighbors“, *SIAM J. Computing* 39(1), 2009.
 
 

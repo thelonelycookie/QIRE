@@ -22,7 +22,7 @@
    - Feste Teile (Vorzeichen, Permutationen) werden aus einem Seed erzeugt (D22) und kosten keinen Speicher.
 3. **Spekulatives Dekodieren:**
    - Ein winziges QIRE-Entwurfsmodell schlägt k Token vor, das große Modell prüft sie in einem Durchgang (L03/L16, K18).
-   - Erfahrungsgemäß bringt das 2–3× mehr Token/s.
+   - Leviathan u. a. (2023) berichten 2–3× für T5-XXL auf Beschleunigern. Für den Pi 5 (durch die Speicherbandbreite begrenzt) ist das unbelegt, höchstens eine Schätzung; selbst messen.
 4. **Nur rechnen, was nötig ist:**
    - Frühausstieg (D14/W06), Mixture-of-Depths (L11), Born-Sampling-Matmul (P1).
    - Das spart zusätzlich Lesezugriffe.

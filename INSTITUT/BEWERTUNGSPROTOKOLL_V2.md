@@ -89,7 +89,7 @@ Das Urteil wird je Stufe getrennt berichtet. Beispiel: „schlägt naiv, gleicha
   - Hinweis aus einem nicht begutachteten Preprint (Singh 2026): Bei Quantisierung kann die Kalibrierstichprobe die Rangfolge der Methoden kippen. Deshalb werden mehrere Kalibrierstichproben genutzt.
 - **Tuning-Parität (Melis 2017, Lucic 2018, Dacrema 2019):** Die Kontrollen werden genauso stark getunt wie die Idee. Bei Skalierungsreihen wird je Größe neu getunt (Lehre aus dem Streit Kaplan gegen Chinchilla).
 - **Mehr als Perplexität (Jaiswal 2024):** Zusätzlich mindestens eine Aufgaben-Metrik, zum Beispiel Genauigkeit bei Fragen bzw. Lückentexten.
-- **Ausreißergrenze (Dettmers 2022):** Systematische Ausreißermerkmale treten erst ab etwa 6,7B Parametern auf.
+- **Ausreißergrenze (Dettmers 2022):** Systematische Ausreißermerkmale treten bei OPT in allen Schichten ab etwa 6,7B Parametern auf, in etwa 25 % der Schichten schon bei kleineren Modellen. Die Autoren vermuten, dass die Perplexität (Datenmenge und -qualität) mehr zählt als die Größe; die Zahl ist also keine harte Grenze für alle Modelle.
   - Rotation und Quantisierung lassen sich an Kleinmodellen deshalb nur eingeschränkt beurteilen.
   - Ein Kleinmodell-Ergebnis zur Rotation ist höchstens gelb oder grau, nie endgültig rot.
 

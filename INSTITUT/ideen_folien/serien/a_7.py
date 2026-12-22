@@ -179,7 +179,7 @@ AUSFUEHRLICH = {
  dict(titel="TR02 – Was dafür und dagegen spricht",
   punkte=["Erwartung: weniger Schritte bis zur Zielgenauigkeit.",
           "Bekannt: gewichtetes SGD (Needell 2014) und Importance Sampling (Katharopoulos/Fleuret 2018).",
-          "Wichtig: Die varianzminimale Wahl ist nach Needell p ~ ‖g‖ (ohne Quadrat); Born (~ ‖g‖²) ist die schärfere Variante und muss geprüft werden.",
+          "Wichtig: Die varianzminimale Wahl ist p ~ ‖g‖, ohne Quadrat (Zhao/Zhang 2015; auch Katharopoulos/Fleuret 2018); Born (~ ‖g‖²) ist die schärfere Variante und muss geprüft werden.",
           "Die Gradientenlänge selbst ist teuer; man schätzt sie billig über den Verlust.",
           "Stärkste Kontrolle: Auswahl nach Verlust bei gleichem Aufwand; Status: Idee."], bild=None),
 ],

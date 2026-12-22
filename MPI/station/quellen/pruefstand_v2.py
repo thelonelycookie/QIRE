@@ -6,7 +6,8 @@ Tuning-Seeds 950-959 (KEINE Mess-Seeds). Vorregistrierung folgt erst, wenn die E
 
 Stufen (--stufen, Standard alle):
   ausreisser  Ausreißerstatistik (Kurtosis je Kanal von Gewichten, Aktivierungen, vor/nach Hadamard; Massive-Activation-Verhältnis).
-              Zeigt, ob das Modell überhaupt Ausreißer hat (Dettmers 2022: systematisch erst ab ~6,7 Mrd.).
+              Zeigt, ob das Modell überhaupt Ausreißer hat (Dettmers 2022: bei OPT in allen Schichten ab ~6,7 Mrd.,
+              teils früher; laut Autoren zählt vermutlich die Perplexität mehr als die Größe).
   gewichte    Gewichtsquantisierung {2,3,4,8,1.58} Bit, Gruppen 64 (+32/128 bei 2/3 Bit), Arme RTN, RTN+Hadamard, RTN+Zufalls-Orthogonale,
               GPTQ-light, GPTQ-light+Hadamard, GPTQ-light+Zufalls-Orthogonale; Placebo-Arme; Perplexität Val/Test auf 2 Korpora + Wortvervollständigung.
   k05         KV-Cache 2-4 Bit, gedreht/ungedreht, mit/ohne Gleitfenster (fp16-Fenster), Kontext 1024 und 2048.

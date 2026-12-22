@@ -98,7 +98,7 @@ Zahlen stehen nur dort, wo ich sie im Text gesehen habe.
 
 **Dettmers, Lewis, Belkada, Zettlemoyer (2022): LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale. NeurIPS 2022. arXiv:2208.07339. https://arxiv.org/abs/2208.07339 [V, Volltext per pdftotext]**
 - Kernaussage (mit Zeilenbelegen):
-  - Extreme Ausreißermerkmale („outlier features“) tauchen ab ca. 6,7B Parametern systematisch in allen Schichten auf. Ein Phasenübergang liegt „bei rund 6.7B“.
+  - Extreme Ausreißermerkmale („outlier features“) tauchen ab ca. 6,7B Parametern systematisch in allen Schichten auf. Ein Phasenübergang liegt „bei rund 6.7B“ (OPT). Erste Ausreißer zeigen sich schon bei kleineren Modellen in etwa 25 % der Schichten; die Autoren vermuten, dass die Perplexität (Datenmenge und -qualität) mehr zählt als die Größe.
   - Einfache Quantisierungsmethoden (absmax, zeilenweise, zeropoint, vektorweise) sind darunter unauffällig, verlieren darüber stark an Perplexität und Zero-Shot-Genauigkeit. Bei 13B ist die 8-bit-Perplexität schlechter als bei 6,7B (C4, OPT-Reihe 125M–13B).
   - LLM.int8() (Mischpräzision: ca. 0,1 % der Dimensionen in 16 bit, über 99,9 % in 8 bit) erhält die Perplexität.
 - Folge für uns: Ergebnisse an Kleinmodellen (< 6,7B) können Rotation oder Quantisierung systematisch falsch bewerten. Das gilt in beide Richtungen: Einfache Quantisierung sieht klein „gut genug“ aus, und der Nutzen von Rotation (Ausreißer glätten) ist klein unsichtbar. Der Skalenbereich muss Teil der Aussage sein.
@@ -219,7 +219,7 @@ Richtung: **FP** = falsch positiv (Methode wirkt besser, als sie ist), **FN** = 
 **B. Messung**
 5. **Kosten in allen Einheiten:** Parameter, effektive Bits inklusive Skalen und Nullpunkte, FLOPs, Spitzenspeicher, gemessene Zeit (Median über viele Wiederholungen, nach Aufwärmphase, Hardware und Batchgröße angeben). Auswahlkosten (Top-k, Sortierung, Prädiktor) gehören dazu. (7, 9, 11)
 6. **Laufzeit mit starker Referenz:** Baseline in optimiertem Code (z. B. BLAS/torch.compile) laufen lassen, nicht in naiver Schleife. Ohne Sonderkernel nur Aussagen zu FLOPs und Bits machen, nicht zu Zeit. (8)
-7. **Skala festhalten:** Aussage nur für getestete Größen. Kleinmodell-Ergebnisse (unter ca. 6,7B Parameter) nicht auf große Sprachmodelle übertragen, vor allem bei Rotation/Quantisierung; als „im Kleinen getestet, Übertragung offen“ kennzeichnen. Stichproben der Aktivierungs-Ausreißer (Kurtosis, max/Median) mitprotokollieren, damit sichtbar ist, ob das Problem überhaupt vorliegt. (10)
+7. **Skala festhalten:** Aussage nur für getestete Größen. Kleinmodell-Ergebnisse (Richtwert unter ca. 6,7B Parameter, aus OPT; keine harte Grenze, Perplexität zählt laut den Autoren vermutlich mehr als die Größe) nicht auf große Sprachmodelle übertragen, vor allem bei Rotation/Quantisierung; als „im Kleinen getestet, Übertragung offen“ kennzeichnen. Stichproben der Aktivierungs-Ausreißer (Kurtosis, max/Median) mitprotokollieren, damit sichtbar ist, ob das Problem überhaupt vorliegt. (10)
 8. **Mehrere Gütemaße:** Perplexität und mindestens eine Downstream-Aufgabe; bei Klassifikation gepaarte Auswertung und Churn zusätzlich zur Genauigkeit. (6, 12)
 
 **C. Statistik (machbar auf 4 Kernen plus Cluster)**
