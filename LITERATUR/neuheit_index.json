@@ -1,7 +1,7 @@
 {
  "format": "qire-neuheit-index",
  "version": 1,
- "stand": "2026-10-14",
+ "stand": "2026-12-22",
  "beschreibung": "Begriffe -> Arbeiten fuer Lueckenkarte und Neuheitsfilter der Ideen-KI. Siehe LITERATUR/notizen.md (Kopf).",
  "urteil_skala": {
   "bekannt": "Idee/Baustein ist publiziert; nicht als eigene Neuheit behaupten.",
@@ -2667,6 +2667,21 @@
    ],
    "fundstellen": []
   },
+  "agarwal2021precipice": {
+   "arxiv": "2108.13264",
+   "autoren": "Agarwal, Schwarzer, Castro, Courville, Bellemare",
+   "jahr": 2021,
+   "titel": "Deep Reinforcement Learning at the Edge of the Statistical Precipice",
+   "status": "Auszug",
+   "kernaussage": "Bootstrap-Intervalle und Interquartilsmittel bei wenigen Laeufen.",
+   "qire_bezug": "Bewertungsprotokoll",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-12_vergleichen/VERGLEICHEN_RICHTIG.md:79"
+   ]
+  },
   "aggarwal2026rethinking": {
    "arxiv": "2603.08343",
    "autoren": "Aggarwal, Kumar",
@@ -3287,6 +3302,21 @@
     "INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:79"
    ]
   },
+  "blalock2020pruning": {
+   "arxiv": "2003.03033",
+   "autoren": "Blalock, Gonzalez Ortiz, Frankle, Guttag",
+   "jahr": 2020,
+   "titel": "What is the State of Neural Network Pruning?",
+   "status": "Auszug",
+   "kernaussage": "Meta-Analyse von 81 Pruning-Arbeiten; fordert mehrere Betriebspunkte und Paare.",
+   "qire_bezug": "Bewertungsprotokoll",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-12_vergleichen/VERGLEICHEN_RICHTIG.md:18"
+   ]
+  },
   "blier2018": {
    "arxiv": "1802.07044",
    "autoren": "Blier, Ollivier",
@@ -3394,6 +3424,21 @@
     "arXiv-ID"
    ],
    "fundstellen": []
+  },
+  "bouthillier2021variance": {
+   "arxiv": "2103.03098",
+   "autoren": "Bouthillier, Delaunay, Bronzi, Trofimov, Nichyporuk, Szeto, Sepah, Raff, Madan, Voleti, Ebrahimi Kahou, Michalski, Serdyuk, Arbel, Pal, Varoquaux, Vincent",
+   "jahr": 2021,
+   "titel": "Accounting for Variance in Machine Learning Benchmarks",
+   "status": "Auszug",
+   "kernaussage": "Mehrere Varianzquellen variieren; Entscheidungsregel ueber P(A>B).",
+   "qire_bezug": "Bewertungsprotokoll",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-12_vergleichen/VERGLEICHEN_RICHTIG.md:73"
+   ]
   },
   "bouza2023carbon": {
    "arxiv": "2306.08323",
@@ -3899,6 +3944,19 @@
     "INSTITUT/recherche/2026-10-05_breit/01_holevo.md:29",
     "INSTITUT/recherche/2026-10-05_breit/01_holevo.md:122"
    ]
+  },
+  "chen2023speculativesampling": {
+   "arxiv": "2302.01318",
+   "autoren": "Chen, Borgeaud, Irving, Lespiau, Sifre, Jumper",
+   "jahr": 2023,
+   "titel": "Accelerating Large Language Model Decoding with Speculative Sampling",
+   "status": "Auszug",
+   "kernaussage": "Spekulatives Sampling, unabhaengig von Leviathan et al.",
+   "qire_bezug": "Spekulatives Dekodieren",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": []
   },
   "chen2024ternaryllm": {
    "arxiv": "2406.07177",
@@ -4422,6 +4480,21 @@
     "INSTITUT/NEUHEIT_BORN_MAGIE.md:121"
    ]
   },
+  "dacrema2019progress": {
+   "arxiv": "1907.06902",
+   "autoren": "Ferrari Dacrema, Cremonesi, Jannach",
+   "jahr": 2019,
+   "titel": "Are We Really Making Much Progress? A Worrying Analysis of Recent Neural Recommendation Approaches",
+   "status": "Auszug",
+   "kernaussage": "Einfache getunte Baselines schlagen die meisten neuen Empfehlungsverfahren.",
+   "qire_bezug": "Bewertungsprotokoll",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-12_vergleichen/VERGLEICHEN_RICHTIG.md:67"
+   ]
+  },
   "dalberto2026statistical": {
    "arxiv": "2605.08114",
    "autoren": "D'Alberto",
@@ -4525,6 +4598,21 @@
     "INSTITUT/recherche/2026-10-05_breit/09_graphzustaende.md:257"
    ]
   },
+  "dehghani2022misnomer": {
+   "arxiv": "2110.12894",
+   "autoren": "Dehghani, Arnab, Beyer, Vaswani, Tay",
+   "jahr": 2022,
+   "titel": "The Efficiency Misnomer",
+   "status": "Auszug",
+   "kernaussage": "Parameterzahl, FLOPs und Laufzeit koennen sich widersprechen.",
+   "qire_bezug": "Bewertungsprotokoll",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-12_vergleichen/VERGLEICHEN_RICHTIG.md:42"
+   ]
+  },
   "delorenzis2025qelm": {
    "arxiv": "2509.06873",
    "autoren": "De Lorenzis et al.",
@@ -4599,6 +4687,36 @@
     "INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:106"
    ]
   },
+  "dettmers2022llmint8": {
+   "arxiv": "2208.07339",
+   "autoren": "Dettmers, Lewis, Belkada, Zettlemoyer",
+   "jahr": 2022,
+   "titel": "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale",
+   "status": "Auszug",
+   "kernaussage": "Systematische Ausreissermerkmale ab etwa 6,7 Mrd. Parametern (OPT); Autoren: eher Perplexitaet als reine Groesse entscheidend.",
+   "qire_bezug": "Skalenregime Rotation/Quantisierung",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-12_vergleichen/VERGLEICHEN_RICHTIG.md:99"
+   ]
+  },
+  "dettmers2023fourbit": {
+   "arxiv": "2212.09720",
+   "autoren": "Dettmers, Zettlemoyer",
+   "jahr": 2022,
+   "titel": "The case for 4-bit precision: k-bit Inference Scaling Laws",
+   "status": "Auszug",
+   "kernaussage": "4 Bit meist optimal je Gesamtbit.",
+   "qire_bezug": "Methodik Vergleiche",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-12_vergleichen/VERGLEICHEN_RICHTIG.md:107"
+   ]
+  },
   "dilip2022mps": {
    "arxiv": "2204.11170",
    "autoren": "Dilip, Liu, Smith, Pollmann",
@@ -4618,6 +4736,21 @@
    "fundstellen": [
     "INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:25",
     "INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:110"
+   ]
+  },
+  "dodge2019showyourwork": {
+   "arxiv": "1909.03004",
+   "autoren": "Dodge, Gururangan, Card, Schwartz, Smith",
+   "jahr": 2019,
+   "titel": "Show Your Work: Improved Reporting of Experimental Results",
+   "status": "Auszug",
+   "kernaussage": "Erwartete Bestleistung als Funktion des Tuningbudgets.",
+   "qire_bezug": "Methodik Vergleiche",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-12_vergleichen/VERGLEICHEN_RICHTIG.md:93"
    ]
   },
   "domb2026hyperquant": {
@@ -4685,6 +4818,21 @@
    "fundstellen": [
     "INSTITUT/recherche/zyklus/STROM.md:151"
    ]
+  },
+  "drineas2006matrixmult": {
+   "arxiv": null,
+   "autoren": "Drineas, Kannan, Mahoney",
+   "jahr": 2006,
+   "titel": "Fast Monte Carlo Algorithms for Matrices I: Approximating Matrix Multiplication",
+   "status": "nur Titel",
+   "kernaussage": "Randomisierte Matrixmultiplikation: Spalten mit p proportional zu ||A_j||*||B_j|| sind optimal (erwarteter Frobeniusfehler).",
+   "qire_bezug": "Born-Sampling; Pruning-Wichtigkeit",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "arXiv-ID"
+   ],
+   "fundstellen": []
   },
   "du2024bitdistiller": {
    "arxiv": "2402.10631",
@@ -4833,6 +4981,21 @@
    "fundstellen": [
     "INSTITUT/recherche/2026-10-05_breit/02_trainierbar_simulierbar.md:88",
     "INSTITUT/recherche/2026-10-05_breit/02_trainierbar_simulierbar.md:125"
+   ]
+  },
+  "ethayarajh2020utility": {
+   "arxiv": "2009.13888",
+   "autoren": "Ethayarajh, Jurafsky",
+   "jahr": 2020,
+   "titel": "Utility is in the Eye of the User: A Critique of NLP Leaderboards",
+   "status": "Auszug",
+   "kernaussage": "Kritik an Bestenlisten ohne Kostenmasse.",
+   "qire_bezug": "Methodik Vergleiche",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-12_vergleichen/VERGLEICHEN_RICHTIG.md:175"
    ]
   },
   "fan2021expressivity": {
@@ -5017,6 +5180,21 @@
     "INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:113"
    ]
   },
+  "frantar2023gptq": {
+   "arxiv": "2210.17323",
+   "autoren": "Frantar, Ashkboos, Hoefler, Alistarh",
+   "jahr": 2023,
+   "titel": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+   "status": "Auszug",
+   "kernaussage": "Gewichtsquantisierung nach dem Training mit Fehlerrueckgabe ueber eine naeherungsweise Hesse-Matrix.",
+   "qire_bezug": "Vergleichsmethode Quantisierung",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-12_vergleichen/VERGLEICHEN_RICHTIG.md:122"
+   ]
+  },
   "frantar2025compression": {
    "arxiv": "2502.16440",
    "autoren": "Frantar, Evci, Park, Houlsby, Alistarh",
@@ -5090,6 +5268,21 @@
    ],
    "fundstellen": [
     "INSTITUT/recherche/zyklus/STROM.md:190"
+   ]
+  },
+  "gale2019sparsity": {
+   "arxiv": "1902.09574",
+   "autoren": "Gale, Elsen, Hooker",
+   "jahr": 2019,
+   "titel": "The State of Sparsity in Deep Neural Networks",
+   "status": "Auszug",
+   "kernaussage": "Magnitude-Pruning ist eine starke Baseline.",
+   "qire_bezug": "Methodik Vergleiche",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-12_vergleichen/VERGLEICHEN_RICHTIG.md:33"
    ]
   },
   "gao2019compressing": {
@@ -5782,7 +5975,8 @@
    ],
    "fundstellen": [
     "INSTITUT/recherche/2026-10-05_breit/06_skalierung.md:17",
-    "INSTITUT/recherche/2026-10-05_breit/06_skalierung.md:127"
+    "INSTITUT/recherche/2026-10-05_breit/06_skalierung.md:127",
+    "INSTITUT/recherche/2026-12_vergleichen/VERGLEICHEN_RICHTIG.md:162"
    ]
   },
   "holevo_n_bit2026": {
@@ -5922,6 +6116,19 @@
     "INSTITUT/recherche/2026-10-05_breit/01_holevo.md:27",
     "INSTITUT/recherche/2026-10-05_breit/01_holevo.md:120"
    ]
+  },
+  "huang2021powerofdata": {
+   "arxiv": "2011.01938",
+   "autoren": "Huang, Broughton, Mohseni, Babbush, Boixo, Neven, McClean",
+   "jahr": 2021,
+   "titel": "Power of data in quantum machine learning",
+   "status": "Auszug",
+   "kernaussage": "Mit Daten koennen klassische Verfahren mit Quantenmodellen mithalten.",
+   "qire_bezug": "Kap. 3.4",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": []
   },
   "huang2022quantumadvantage": {
    "arxiv": "2112.00778",
@@ -6308,6 +6515,21 @@
     "INSTITUT/recherche/zyklus/STROM.md:81"
    ]
   },
+  "jaiswal2024truth": {
+   "arxiv": "2310.01382",
+   "autoren": "Jaiswal, Gan, Du, Zhang, Wang, Yang",
+   "jahr": 2024,
+   "titel": "Compressing LLMs: The Truth is Rarely Pure and Never Simple",
+   "status": "Auszug",
+   "kernaussage": "Perplexitaet uebersieht Faehigkeitsverluste komprimierter Modelle.",
+   "qire_bezug": "Bewertungsprotokoll",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-12_vergleichen/VERGLEICHEN_RICHTIG.md:137"
+   ]
+  },
   "jang2025blockdialect": {
    "arxiv": "2501.01144",
    "autoren": "Jang, Tambe",
@@ -6415,6 +6637,21 @@
     "arXiv-ID"
    ],
    "fundstellen": []
+  },
+  "kaplan2020scaling": {
+   "arxiv": "2001.08361",
+   "autoren": "Kaplan, McCandlish, Henighan, Brown, Chess, Child, Gray, Radford, Wu, Amodei",
+   "jahr": 2020,
+   "titel": "Scaling Laws for Neural Language Models",
+   "status": "Auszug",
+   "kernaussage": "Skalierungsgesetze fuer Sprachmodelle.",
+   "qire_bezug": "Methodik Vergleiche",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-12_vergleichen/VERGLEICHEN_RICHTIG.md:159"
+   ]
   },
   "karnick": {
    "arxiv": null,
@@ -6601,6 +6838,21 @@
    ],
    "fundstellen": [
     "INSTITUT/recherche/2026-10-05_breit/04_magie.md:72"
+   ]
+  },
+  "knopov2026equivalence": {
+   "arxiv": "2610.23700",
+   "autoren": "Knopov, Shvai",
+   "jahr": 2026,
+   "titel": "Equivalence testing and run-count design for stochastic machine-learning experiments",
+   "status": "Auszug",
+   "kernaussage": "Aequivalenztests und Laufzahlplanung.",
+   "qire_bezug": "Methodik Vergleiche",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-12_vergleichen/VERGLEICHEN_RICHTIG.md:171"
    ]
   },
   "kodierung_uebersicht2026": {
@@ -6956,7 +7208,7 @@
    "arxiv": "1408.3060",
    "autoren": "Le, Sarlos, Smola",
    "jahr": 2013,
-   "titel": "Fastfood - Approximating Kernel Expansions in Loglinear Time",
+   "titel": "Fastfood - Computing Hilbert Space Expansions in loglinear time",
    "status": "Volltext",
    "kernaussage": "Hadamard*Diagonal ersetzt Gauss-Matrix; O(n log d) Zeit, O(n) Speicher; Polynomkerne nur ueber Legendre-Entwicklung (Grad 10, UCI-Regression); CIFAR-10 mit RBF.",
    "qire_bezug": "I-038 (Fastfood-Mischung), I-041, I-044-v2, T-ternaer",
@@ -7026,6 +7278,19 @@
     "INSTITUT/recherche/2026-09-29_clifford_klassifikatoren.md:59",
     "INSTITUT/recherche/2026-09-29_clifford_klassifikatoren.md:134"
    ]
+  },
+  "leviathan2023speculative": {
+   "arxiv": "2211.17192",
+   "autoren": "Leviathan, Kalman, Matias",
+   "jahr": 2023,
+   "titel": "Fast Inference from Transformers via Speculative Decoding",
+   "status": "Auszug",
+   "kernaussage": "Spekulatives Dekodieren, ausgabeverteilung-erhaltend; 2x-3x auf T5-XXL.",
+   "qire_bezug": "Spekulatives Dekodieren",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": []
   },
   "li2018intrinsic": {
    "arxiv": "1804.08838",
@@ -7182,6 +7447,21 @@
     "INSTITUT/recherche/zyklus/STROM.md:34"
    ]
   },
+  "lin2024awq": {
+   "arxiv": "2306.00978",
+   "autoren": "Lin, Tang, Tang, Yang, Chen, Wang, Xiao, Dang, Gan, Han",
+   "jahr": 2024,
+   "titel": "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration",
+   "status": "Auszug",
+   "kernaussage": "Aktivierungsgewichtete Skalierung vor dem Runden.",
+   "qire_bezug": "Methodik Vergleiche",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-12_vergleichen/VERGLEICHEN_RICHTIG.md:126"
+   ]
+  },
   "lin2026duquant": {
    "arxiv": "2604.17789",
    "autoren": "Lin, Jia, Xu, Yao, Guo, Wu, Lu, Wei et al.",
@@ -7224,6 +7504,21 @@
     "INSTITUT/recherche/2026-10-05_breit/04_magie.md:297"
    ]
   },
+  "lipton2018troubling": {
+   "arxiv": "1807.03341",
+   "autoren": "Lipton, Steinhardt",
+   "jahr": 2018,
+   "titel": "Troubling Trends in Machine Learning Scholarship",
+   "status": "Auszug",
+   "kernaussage": "Kritik an ungeklaerten Gewinnquellen in ML-Arbeiten.",
+   "qire_bezug": "Methodik Vergleiche",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-12_vergleichen/VERGLEICHEN_RICHTIG.md:88"
+   ]
+  },
   "litinski2019": {
    "arxiv": "1905.06903",
    "autoren": "Litinski",
@@ -7244,6 +7539,21 @@
     "INSTITUT/recherche/2026-09-29_hardware_demo.md:49"
    ]
   },
+  "liu2019rethinking": {
+   "arxiv": "1810.05270",
+   "autoren": "Liu, Sun, Zhou, Huang, Darrell",
+   "jahr": 2019,
+   "titel": "Rethinking the Value of Network Pruning",
+   "status": "Auszug",
+   "kernaussage": "Kleines Netz von Null oft so gut wie geprunt.",
+   "qire_bezug": "Methodik Vergleiche",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-12_vergleichen/VERGLEICHEN_RICHTIG.md:38"
+   ]
+  },
   "liu2023deja": {
    "arxiv": "2310.17157",
    "autoren": "Liu, Wang, Dao, Zhou, Yuan, Song, Shrivastava, Zhang et al.",
@@ -7256,7 +7566,8 @@
    "begriffe": [],
    "unvollstaendig": [],
    "fundstellen": [
-    "INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:111"
+    "INSTITUT/recherche/2026-10-28_welle3/f2_bericht.md:111",
+    "INSTITUT/recherche/2026-12_vergleichen/VERGLEICHEN_RICHTIG.md:143"
    ]
   },
   "liu2024kivi": {
@@ -7340,6 +7651,21 @@
    ],
    "fundstellen": [
     "INSTITUT/recherche/zyklus/STROM.md:12"
+   ]
+  },
+  "liu2025teal": {
+   "arxiv": "2408.14690",
+   "autoren": "Liu, Ponnusamy, Cai, Guo, Kim, Athiwaratkun",
+   "jahr": 2025,
+   "titel": "Training-Free Activation Sparsity in Large Language Models",
+   "status": "Auszug",
+   "kernaussage": "Trainingsfreie Aktivierungssparsity.",
+   "qire_bezug": "Methodik Vergleiche",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-12_vergleichen/VERGLEICHEN_RICHTIG.md:151"
    ]
   },
   "liu2026position": {
@@ -7540,6 +7866,21 @@
    ],
    "fundstellen": [
     "INSTITUT/phase2/runde1/W5_ideen.md:32"
+   ]
+  },
+  "lucic2018gans": {
+   "arxiv": "1711.10337",
+   "autoren": "Lucic, Kurach, Michalski, Gelly, Bousquet",
+   "jahr": 2018,
+   "titel": "Are GANs Created Equal? A Large-Scale Study",
+   "status": "Auszug",
+   "kernaussage": "Bei gleichem Suchbudget keine GAN-Variante durchgehend besser.",
+   "qire_bezug": "Bewertungsprotokoll",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-12_vergleichen/VERGLEICHEN_RICHTIG.md:62"
    ]
   },
   "luo_li_sparse": {
@@ -7989,6 +8330,21 @@
     "INSTITUT/vorreg_entwurf/I-049.md:13"
    ]
   },
+  "melis2018evaluation": {
+   "arxiv": "1707.05589",
+   "autoren": "Melis, Dyer, Blunsom",
+   "jahr": 2018,
+   "titel": "On the State of the Art of Evaluation in Neural Language Models",
+   "status": "Auszug",
+   "kernaussage": "Gut getunte LSTMs schlagen neuere Architekturen.",
+   "qire_bezug": "Bewertungsprotokoll",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-12_vergleichen/VERGLEICHEN_RICHTIG.md:53"
+   ]
+  },
   "meng2026sharq": {
    "arxiv": "2606.26587",
    "autoren": "Meng, Luo, Zhao, Liu, Zheng, Ma, Zhang",
@@ -8152,6 +8508,32 @@
    "fundstellen": [
     "A/sources/literature_cards/mixture_of_experts.md:19"
    ]
+  },
+  "molchanov2017pruning": {
+   "arxiv": "1611.06440",
+   "autoren": "Molchanov, Tyree, Karras, Aila, Kautz",
+   "jahr": 2017,
+   "titel": "Pruning Convolutional Neural Networks for Resource Efficient Inference",
+   "status": "Auszug",
+   "kernaussage": "Taylor-Kriterium aus Aktivierung mal Gradient fuer Merkmalskarten.",
+   "qire_bezug": "Kontrolle Pruning W14",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": []
+  },
+  "molchanov2019importance": {
+   "arxiv": "1906.10771",
+   "autoren": "Molchanov, Mallya, Tyree, Frosio, Kautz",
+   "jahr": 2019,
+   "titel": "Importance Estimation for Neural Network Pruning",
+   "status": "Auszug",
+   "kernaussage": "Wichtigkeit als quadrierte Verlustaenderung, Taylor-Naeherung aus Gradient mal Gewicht.",
+   "qire_bezug": "Kontrolle Pruning W14",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": []
   },
   "mouret2015illuminating": {
    "arxiv": "1504.04909",
@@ -8383,6 +8765,19 @@
    ],
    "fundstellen": []
   },
+  "needell2016sgd": {
+   "arxiv": "1310.5715",
+   "autoren": "Needell, Srebro, Ward",
+   "jahr": 2016,
+   "titel": "Stochastic Gradient Descent, Weighted Sampling, and the Randomized Kaczmarz algorithm",
+   "status": "Auszug",
+   "kernaussage": "Gewichtetes SGD: Ziehen nach Lipschitz-Konstanten (nicht nach momentaner Gradientennorm), teilweise verzerrte Mischung mit der Gleichverteilung.",
+   "qire_bezug": "Born-Sampling TR02",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": []
+  },
   "needle2": {
    "arxiv": null,
    "autoren": "cactus-compute (Projektseiten)",
@@ -8418,6 +8813,21 @@
    ],
    "fundstellen": [
     "INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:93"
+   ]
+  },
+  "nie2020opinions": {
+   "arxiv": "2010.03532",
+   "autoren": "Nie, Zhou, Bansal",
+   "jahr": 2020,
+   "titel": "What Can We Learn from Collective Human Opinions on Natural Language Inference Data?",
+   "status": "Auszug",
+   "kernaussage": "Menschliche Uneinigkeit bei NLI-Daten.",
+   "qire_bezug": "Methodik Vergleiche",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-12_vergleichen/VERGLEICHEN_RICHTIG.md:247"
    ]
   },
   "nielsen2024bitnet": {
@@ -8889,6 +9299,19 @@
     "INSTITUT/recherche/2026-10-07_volltext_2.md:126"
    ]
   },
+  "panahi2020word2ket": {
+   "arxiv": "1911.04975",
+   "autoren": "Panahi, Saeedi, Arodz",
+   "jahr": 2020,
+   "titel": "word2ket: Space-efficient Word Embeddings inspired by Quantum Entanglement",
+   "status": "Auszug",
+   "kernaussage": "Speichersparende Einbettungen als Summen von Tensorprodukten.",
+   "qire_bezug": "W13",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": []
+  },
   "panferov2025quest": {
    "arxiv": "2502.05003",
    "autoren": "Panferov, Chen, Tabesh, Castro, Nikdan, Alistarh",
@@ -9012,6 +9435,21 @@
     "INSTITUT/recherche/zyklus/STROM.md:93"
    ]
   },
+  "pearce2024reconciling": {
+   "arxiv": "2406.12907",
+   "autoren": "Pearce, Song",
+   "jahr": 2024,
+   "titel": "Reconciling Kaplan and Chinchilla Scaling Laws",
+   "status": "Auszug",
+   "kernaussage": "Erklaert Unterschiede Kaplan gegen Chinchilla.",
+   "qire_bezug": "Methodik Vergleiche",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-12_vergleichen/VERGLEICHEN_RICHTIG.md:165"
+   ]
+  },
   "peng2025rwkv": {
    "arxiv": "2503.14456",
    "autoren": "Peng, Zhang, Goldstein, Alcaide, Du, Hou, Lin, Liu et al.",
@@ -9060,11 +9498,8 @@
    "qire_bezug": "Repo-Verweis: INSTITUT/daten/modelle/LLaMmlein_120M/README.md:27",
    "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
    "begriffe": [],
-   "unvollstaendig": [
-    "Venue"
-   ],
+   "unvollstaendig": [],
    "fundstellen": [
-    "INSTITUT/daten/modelle/LLaMmlein_120M/README.md:27",
     "INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:91",
     "INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:92",
     "INSTITUT/recherche/2026-12_flaggschiff/testsaetze.md:6",
@@ -9127,6 +9562,21 @@
     "INSTITUT/IDEEN.md:29",
     "INSTITUT/phase2/runde1/W5_ideen.md:40",
     "INSTITUT/recherche/zyklus/STROM.md:202"
+   ]
+  },
+  "porian2024discrepancies": {
+   "arxiv": "2406.19146",
+   "autoren": "Porian, Wortsman, Jitsev, Schmidt, Carmon",
+   "jahr": 2024,
+   "titel": "Resolving Discrepancies in Compute-Optimal Scaling of Language Models",
+   "status": "Auszug",
+   "kernaussage": "Klaert Abweichungen compute-optimaler Skalierung.",
+   "qire_bezug": "Methodik Vergleiche",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-12_vergleichen/VERGLEICHEN_RICHTIG.md:165"
    ]
   },
   "prejzner2026bielik": {
@@ -9602,7 +10052,8 @@
     "INSTITUT/recherche/2026-10-05_breit/11_hardware_effizienz_klassisch.md:128",
     "INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:14",
     "INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:53",
-    "INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:54"
+    "INSTITUT/recherche/2026-12_flaggschiff/bausteine.md:54",
+    "INSTITUT/recherche/2026-12_vergleichen/VERGLEICHEN_RICHTIG.md:111"
    ]
   },
   "quic2025": {
@@ -9647,6 +10098,21 @@
     "INSTITUT/recherche/2026-10-05_breit/07_quanten_sprachmodelle.md:22",
     "INSTITUT/recherche/2026-10-05_breit/07_quanten_sprachmodelle.md:115"
    ]
+  },
+  "rahimi2007randomfeatures": {
+   "arxiv": null,
+   "autoren": "Rahimi, Recht",
+   "jahr": 2007,
+   "titel": "Random Features for Large-Scale Kernel Machines",
+   "status": "nur Titel",
+   "kernaussage": "Zufaellige Fourier-Merkmale fuer Kernelverfahren.",
+   "qire_bezug": "Kap. 3.1",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [
+    "arXiv-ID"
+   ],
+   "fundstellen": []
   },
   "raji2025ecc": {
    "arxiv": "2508.12347",
@@ -10667,6 +11133,21 @@
    ],
    "fundstellen": []
   },
+  "singh2026certifying": {
+   "arxiv": "2608.15046",
+   "autoren": "Singh",
+   "jahr": 2026,
+   "titel": "Certifying Compressed Language Models: An Audit and a Statistical Toolkit",
+   "status": "Auszug",
+   "kernaussage": "Pruefung von Behauptungen verlustfreier Kompression.",
+   "qire_bezug": "Methodik Vergleiche",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": [
+    "INSTITUT/recherche/2026-12_vergleichen/VERGLEICHEN_RICHTIG.md:131"
+   ]
+  },
   "single_photon_cs2026": {
    "arxiv": "2604.25480",
    "autoren": null,
@@ -10742,9 +11223,7 @@
    "begriffe": [
     "quantisierung-ternaer"
    ],
-   "unvollstaendig": [
-    "Venue"
-   ],
+   "unvollstaendig": [],
    "fundstellen": [
     "INSTITUT/recherche/2026-10-05_breit/11_hardware_effizienz_klassisch.md:129",
     "INSTITUT/recherche/2026-10-27_welle/w11_bericht.md:80",
@@ -11106,6 +11585,19 @@
     "INSTITUT/recherche/zyklus/STROM.md:136"
    ]
   },
+  "sun2024wanda": {
+   "arxiv": "2306.11695",
+   "autoren": "Sun, Liu, Bair, Kolter",
+   "jahr": 2024,
+   "titel": "A Simple and Effective Pruning Approach for Large Language Models",
+   "status": "Auszug",
+   "kernaussage": "Gewichtswichtigkeit |W_ij| mal Norm des Eingangsmerkmals, ohne Nachtraining.",
+   "qire_bezug": "Kontrolle Pruning",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": []
+  },
   "surrogat_skalierbar2025": {
    "arxiv": "2508.06131",
    "autoren": null,
@@ -11230,6 +11722,19 @@
    "fundstellen": [
     "INSTITUT/recherche/zyklus/STROM.md:328"
    ]
+  },
+  "teerapittayanon2016branchynet": {
+   "arxiv": "1709.01686",
+   "autoren": "Teerapittayanon, McDanel, Kung",
+   "jahr": 2016,
+   "titel": "BranchyNet: Fast Inference via Early Exiting from Deep Neural Networks",
+   "status": "Auszug",
+   "kernaussage": "Fruehe Ausgaenge nach Entropie der Vorhersage.",
+   "qire_bezug": "Kaskade/Fruehausstieg",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": []
   },
   "tensorgpt2023": {
    "arxiv": "2307.00526",
@@ -11889,6 +12394,19 @@
     "INSTITUT/recherche/zyklus/STROM.md:104"
    ]
   },
+  "xiao2023smoothquant": {
+   "arxiv": "2211.10438",
+   "autoren": "Xiao, Lin, Seznec, Wu, Demouth, Han",
+   "jahr": 2023,
+   "titel": "SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models",
+   "status": "Auszug",
+   "kernaussage": "Verschiebt die Quantisierungsschwierigkeit von Aktivierungen auf Gewichte; fuer W8A8 entworfen.",
+   "qire_bezug": "Kontrolle L01",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": []
+  },
   "xiao2025outlier": {
    "arxiv": "2511.22316",
    "autoren": "Xiao, Ji, Li, Liu, Jun, Wang, Li, Zhong et al.",
@@ -12325,6 +12843,19 @@
     "INSTITUT/recherche/2026-10-07_volltext_2.md:175"
    ]
   },
+  "zhang2023h2o": {
+   "arxiv": "2306.14048",
+   "autoren": "Zhang, Sheng, Zhou, Chen, Zheng, Cai, Song, Tian, Ré, Barrett, Wang, Chen",
+   "jahr": 2023,
+   "titel": "H2O: Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models",
+   "status": "Auszug",
+   "kernaussage": "KV-Cache-Verdraengung nach aufsummierten Aufmerksamkeitswerten (Potenzgesetz).",
+   "qire_bezug": "Kontrolle L15",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": []
+  },
   "zhang2023lora": {
    "arxiv": "2308.03303",
    "autoren": "Zhang, Zhang, Shi, Chu, Li",
@@ -12593,6 +13124,19 @@
     "INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:18",
     "INSTITUT/recherche/2026-10-05_breit/03_datenladen.md:104"
    ]
+  },
+  "zhao2015importance": {
+   "arxiv": "1401.2753",
+   "autoren": "Zhao, Zhang",
+   "jahr": 2015,
+   "titel": "Stochastic Optimization with Importance Sampling for Regularized Loss Minimization",
+   "status": "Auszug",
+   "kernaussage": "Varianzminimales Ziehen proportional zur Gradientennorm; praktisch ueber Schranken.",
+   "qire_bezug": "Born-Sampling TR02",
+   "neuheit_hinweis": "keine eigene Neuheitsbewertung.",
+   "begriffe": [],
+   "unvollstaendig": [],
+   "fundstellen": []
   },
   "zhao2024qspec": {
    "arxiv": "2410.11305",

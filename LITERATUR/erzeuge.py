@@ -21,7 +21,7 @@ WURZEL = HIER.parent
 sys.path.insert(0, str(HIER))
 import quellen_daten as Q  # noqa: E402
 
-STAND = "2026-10-14"
+STAND = "2026-12-22"
 
 
 # ------------------------------------------------------------------ Fundstellen im Repo
